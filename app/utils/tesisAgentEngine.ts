@@ -177,22 +177,104 @@ export function normalizeGrado(raw: string | undefined): GradoTesis {
 function inferAreaConocimiento(text: string): string {
   const t = text.toLowerCase();
   if (
-    /(computaci[oó]n|machine learning|deep learning|red(?:es)? neuronal|inteligencia artificial|algoritm|software|ciberseguridad|visi[oó]n computacional|nlp|hpc|svm|soporte vectorial)/.test(
+    /(computaci[oó]n|machine learning|deep learning|red(?:es)? neuronal|inteligencia artificial|algoritm|software|ciberseguridad|visi[oó]n computacional|\bnlp\b|\bhpc\b|\bsvm\b|soporte vectorial|sistemas inform[aá]t|ingenier[ií]a de sistemas|desarrollo web|base de datos|aplicaci[oó]n m[oó]vil)/.test(
       t
     )
   ) {
-    return "Computación Científica";
+    return "Computación Científica e Informática";
   }
-  if (/(estad[ií]stic|regresi[oó]n|bayes|muestreo|bioestad|series temporales|econometr|ciencia de datos|data science)/.test(t)) {
+  if (
+    /(estad[ií]stic|regresi[oó]n|bayes|muestreo|bioestad|series temporales|econometr|ciencia de datos|data science|probabilidad|estoc[aá]stic)/.test(
+      t
+    )
+  ) {
     return "Estadística y Ciencia de Datos";
   }
-  if (/(investigaci[oó]n operativa|optimizaci[oó]n|log[ií]stic|programaci[oó]n lineal|simulación estoc|cadena de suministro|colas)/.test(t)) {
+  if (
+    /(investigaci[oó]n operativa|optimizaci[oó]n|log[ií]stic|programaci[oó]n lineal|simulaci[oó]n estoc|cadena de suministro|teor[ií]a de colas|minimax)/.test(
+      t
+    )
+  ) {
     return "Investigación Operativa";
   }
-  if (/(matem[aá]tic|[aá]lgebra|an[aá]lisis funcional|ecuaciones diferenciales|topolog|geometr|teor[ií]a de n[uú]meros|num[eé]ric)/.test(t)) {
+  if (
+    /(matem[aá]tic|[aá]lgebra|an[aá]lisis funcional|ecuaciones diferenciales|topolog|geometr|teor[ií]a de n[uú]meros|an[aá]lisis num[eé]ric|c[aá]lculo)/.test(
+      t
+    )
+  ) {
     return "Matemática";
   }
-  return "Ciencias Exactas e Ingeniería";
+  if (
+    /(medicin|enfermer|farmaci|odontolog|obstetric|nutrici[oó]n|veterinari|tecnolog[ií]a m[eé]dic|hospital|paciente|cl[ií]nic|patolog|epidemiol|cirug[ií]a|salud p[uú]blic|diabetes|hipertensi[oó]n|c[aá]ncer|covid|pediatr)/.test(
+      t
+    )
+  ) {
+    return "Medicina y Ciencias de la Salud";
+  }
+  if (
+    /(derecho|jur[ií]dic|penal|civil|constitucional|tributari|procesal|delito|sentencia|c[oó]digo civil|c[oó]digo penal|tribunal|administraci[oó]n p[uú]blic|ciencias pol[ií]tic|legislaci[oó]n)/.test(
+      t
+    )
+  ) {
+    return "Derecho y Ciencias Políticas";
+  }
+  if (
+    /(econom[ií]a|finanz|contabil|administraci[oó]n|marketing|empresa|negocios internacionales|auditor[ií]a|rentabilidad|pyme|mype|comercio exterior|turismo|gesti[oó]n empresarial|presupuesto|bancari|cr[eé]dit)/.test(
+      t
+    )
+  ) {
+    return "Economía, Finanzas y Gestión";
+  }
+  if (
+    /(psicolog|salud mental|depresi[oó]n|ansiedad|estr[eé]s laboral|clima laboral|autoestima|conducta|cognitiv|psicometr|inteligencia emocional)/.test(
+      t
+    )
+  ) {
+    return "Psicología";
+  }
+  if (
+    /(arquitectur|urbanismo|vivienda|edificaci[oó]n|espacio p[uú]blico|dise[nñ]o arquitect|patrimonio urbano)/.test(
+      t
+    )
+  ) {
+    return "Arquitectura y Urbanismo";
+  }
+  if (
+    /(ingenier[ií]a|civil|industrial|electr[oó]nic|mec[aá]nic|el[eé]ctric|minas|metal[uú]rg|geol[oó]gic|ambiental|telecomunicac|hidr[aá]ulic|concreto|estructura|s[ií]smic|energ[ií]a|automatizaci[oó]n|rob[oó]tic|manufactur)/.test(
+      t
+    )
+  ) {
+    return "Ingeniería y Tecnología";
+  }
+  if (
+    /(biolog|gen[eé]tic|microbiolog|biotecnolog|ecolog|bot[aá]nic|zoolog|agronom|agroindustri|pesquer|forestal|biodiversidad|flora|fauna|bacteri|virus)/.test(
+      t
+    )
+  ) {
+    return "Ciencias Biológicas y Naturales";
+  }
+  if (
+    /(f[ií]sic|qu[ií]mic|cu[aá]ntic|espectroscop|pol[ií]mer|nanotecnolog|cat[aá]lisis|termodin[aá]mic|[oó]ptic|electromagnet)/.test(
+      t
+    )
+  ) {
+    return "Física y Química";
+  }
+  if (
+    /(educaci[oó]n|pedagog|docente|aprendizaje escolar|curr[ií]cul|did[aá]ctic|literatur|ling[uü][ií]stic|historia|filosof|arte|m[uú]sic|biblioteca|comprensi[oó]n lectora)/.test(
+      t
+    )
+  ) {
+    return "Educación y Humanidades";
+  }
+  if (
+    /(sociolog|antropolog|trabajo social|comunicaci[oó]n social|periodismo|arqueolog|geograf|cultura|comunidad campesina|identidad cultural|g[eé]nero|redes sociales)/.test(
+      t
+    )
+  ) {
+    return "Ciencias Sociales y Comunicación";
+  }
+  return "Multidisciplinario";
 }
 
 function fallbackExtractTopics(title: string, abstract: string, existingSubjects: string[]): string[] {
@@ -841,8 +923,38 @@ export async function harvestAliciaConcytec(
 
     const autores = Object.keys(rec.authors?.primary || {});
     const asesores = Object.keys(rec.authors?.secondary || {});
+    const aliciaPrefix = (rec.id || "").split("_")[0];
+    const ALICIA_UNI_MAP: Record<string, string> = {
+      UNMS: "Universidad Nacional Mayor de San Marcos",
+      UUNI: "Universidad Nacional de Ingeniería (UNI)",
+      RPUC: "Pontificia Universidad Católica del Perú (PUCP)",
+      PUCP: "Pontificia Universidad Católica del Perú (PUCP)",
+      UUPC: "Universidad Peruana de Ciencias Aplicadas (UPC)",
+      UCVV: "Universidad César Vallejo (UCV)",
+      RPCH: "Universidad Peruana Cayetano Heredia (UPCH)",
+      UNIT: "Universidad Nacional de Trujillo (UNT)",
+      UNAC: "Universidad Nacional del Callao (UNAC)",
+      UNSA: "Universidad Nacional de San Agustín de Arequipa (UNSA)",
+      RULI: "Universidad de Lima",
+      RUNF: "Universidad Nacional Federico Villarreal (UNFV)",
+      RNAP: "Universidad Nacional del Altiplano (UNA Puno)",
+      UNAP: "Universidad Nacional de la Amazonía Peruana (UNAP)",
+      RUNS: "Universidad Nacional de San Antonio Abad del Cusco (UNSAAC)",
+      RUNM: "Universidad Nacional Santiago Antúnez de Mayolo (UNASAM)",
+      UCON: "Universidad Continental",
+      USIL: "Universidad San Ignacio de Loyola (USIL)",
+      UPAO: "Universidad Privada Antenor Orrego (UPAO)",
+      UDEP: "Universidad de Piura (UDEP)",
+      URPU: "Universidad Ricardo Palma (URP)",
+      UUPP: "Universidad del Pacífico (UP)",
+      UTEC: "Universidad de Ingeniería y Tecnología (UTEC)",
+      UCSP: "Universidad Católica San Pablo (UCSP)",
+      USUR: "Universidad Científica del Sur (UCSUR)",
+    };
     const universidad =
-      rec.institutions?.[0]?.trim() || "Repositorio Nacional ALICIA (Perú)";
+      rec.institutions?.[0]?.trim() ||
+      ALICIA_UNI_MAP[aliciaPrefix] ||
+      "Repositorio Nacional ALICIA (Perú)";
     const anio =
       Number(rec.publishDate?.[0]?.match(/\b(19\d{2}|20\d{2})\b/)?.[1]) ||
       new Date().getFullYear();

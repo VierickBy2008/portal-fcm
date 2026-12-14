@@ -85,9 +85,13 @@ export function TesisRepositorioView({
   const [anioMin, setAnioMin] = useState("");
   const [anioMax, setAnioMax] = useState("");
 
-  // Resultados y facetas
+  // Resultados, paginación y facetas
   const [items, setItems] = useState<TesisItem[]>([]);
   const [totalCatalogo, setTotalCatalogo] = useState(0);
+  const [totalResultados, setTotalResultados] = useState(0);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const pageSize = 20;
   const [cargando, setCargando] = useState(true);
   const [aiInfo, setAiInfo] = useState<AiInterpretationResponse | null>(null);
   const [facetUnis, setFacetUnis] = useState<string[]>([]);
@@ -114,12 +118,13 @@ export function TesisRepositorioView({
   const [botTrap, setBotTrap] = useState("");
 
   const cargarTesis = useCallback(
-    async (overrides?: { q?: string; ai?: boolean }) => {
+    async (overrides?: { q?: string; ai?: boolean; targetPage?: number }) => {
       setCargando(true);
       try {
         const params = new URLSearchParams();
         const qVal = overrides?.q !== undefined ? overrides.q : query;
         const aiVal = overrides?.ai !== undefined ? overrides.ai : aiMode;
+        const pageVal = overrides?.targetPage ?? page;
         if (qVal.trim()) params.set("q", qVal.trim());
         if (aiVal && qVal.trim()) params.set("aiMode", "true");
         if (universidad) params.set("universidad", universidad);
@@ -130,6 +135,8 @@ export function TesisRepositorioView({
         if (grado) params.set("grado", grado);
         if (anioMin) params.set("anioMin", anioMin);
         if (anioMax) params.set("anioMax", anioMax);
+        params.set("page", String(pageVal));
+        params.set("pageSize", String(pageSize));
 
         const res = await fetch(`/api/public/tesis?${params.toString()}`, {
           cache: "no-store",
@@ -139,6 +146,8 @@ export function TesisRepositorioView({
           if (data.ok) {
             setItems(Array.isArray(data.items) ? data.items : []);
             setTotalCatalogo(Number(data.totalCatalogo || 0));
+            setTotalResultados(Number(data.totalResultados ?? (Array.isArray(data.items) ? data.items.length : 0)));
+            setTotalPages(Math.max(1, Number(data.totalPages || 1)));
             setAiInfo(data.aiInterpretation || null);
             if (data.facets) {
               setFacetUnis(data.facets.universidades || []);
@@ -153,15 +162,20 @@ export function TesisRepositorioView({
         setCargando(false);
       }
     },
-    [query, aiMode, universidad, area, tema, autor, asesor, grado, anioMin, anioMax]
+    [query, aiMode, universidad, area, tema, autor, asesor, grado, anioMin, anioMax, page]
   );
+
+  // Reiniciar a página 1 cuando cambian filtros
+  useEffect(() => {
+    setPage(1);
+  }, [universidad, area, tema, autor, asesor, grado, anioMin, anioMax]);
 
   useEffect(() => {
     const t = setTimeout(() => {
       void cargarTesis();
     }, 180);
     return () => clearTimeout(t);
-  }, [universidad, area, tema, grado, anioMin, anioMax, cargarTesis]);
+  }, [cargarTesis]);
 
   const limpiarFiltros = () => {
     setQuery("");
@@ -173,6 +187,7 @@ export function TesisRepositorioView({
     setGrado("");
     setAnioMin("");
     setAnioMax("");
+    setPage(1);
     setAiInfo(null);
   };
 
@@ -318,7 +333,8 @@ export function TesisRepositorioView({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          void cargarTesis({ q: query, ai: aiMode });
+          setPage(1);
+          void cargarTesis({ q: query, ai: aiMode, targetPage: 1 });
         }}
         className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm space-y-3"
       >
@@ -529,8 +545,21 @@ export function TesisRepositorioView({
         <section className="lg:col-span-9 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
             <span>
-              Mostrando <strong className="text-[#002855] dark:text-white">{items.length}</strong>{" "}
-              {items.length === 1 ? "tesis" : "tesis"} (catálogo verificado: {totalCatalogo})
+              Mostrando{" "}
+              <strong className="text-[#002855] dark:text-white">
+                {totalResultados === 0
+                  ? 0
+                  : `${((page - 1) * pageSize + 1).toLocaleString("es-PE")}–${Math.min(
+                      page * pageSize,
+                      totalResultados
+                    ).toLocaleString("es-PE")}`}
+              </strong>{" "}
+              de{" "}
+              <strong className="text-[#002855] dark:text-white">
+                {totalResultados.toLocaleString("es-PE")}
+              </strong>{" "}
+              resultados (catálogo verificado:{" "}
+              <strong>{totalCatalogo.toLocaleString("es-PE")}</strong> tesis)
             </span>
             {tema && (
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950 text-[#002855] dark:text-blue-200 font-bold">
@@ -650,6 +679,45 @@ export function TesisRepositorioView({
                   </article>
                 );
               })}
+
+              {totalPages > 1 && (
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+                  <button
+                    type="button"
+                    disabled={page <= 1 || cargando}
+                    onClick={() => {
+                      const next = Math.max(1, page - 1);
+                      setPage(next);
+                      window.scrollTo({ top: 260, behavior: "smooth" });
+                    }}
+                    className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-[#002855] dark:text-white disabled:opacity-40 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800"
+                  >
+                    ← Anterior
+                  </button>
+
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300">
+                    <span>
+                      Página <strong className="text-[#002855] dark:text-white">{page}</strong> de{" "}
+                      <strong className="text-[#002855] dark:text-white">
+                        {totalPages.toLocaleString("es-PE")}
+                      </strong>
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={page >= totalPages || cargando}
+                    onClick={() => {
+                      const next = Math.min(totalPages, page + 1);
+                      setPage(next);
+                      window.scrollTo({ top: 260, behavior: "smooth" });
+                    }}
+                    className="px-4 py-2 rounded-xl bg-[#002855] hover:bg-blue-900 text-white text-xs font-bold disabled:opacity-40 cursor-pointer"
+                  >
+                    Siguiente →
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </section>

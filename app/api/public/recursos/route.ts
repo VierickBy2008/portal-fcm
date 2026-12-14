@@ -10,50 +10,140 @@ function normalizeStr(s: string): string {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
+function sanitizePostgrestPattern(raw: string): string {
+  return raw
+    .replace(/[%_\\,()]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+let cachedRecFacets: {
+  expiresAt: number;
+  totalCatalogo: number;
+  instituciones: string[];
+} | null = null;
+
+async function getRecursosMeta(
+  supabaseAdmin: NonNullable<ReturnType<typeof getSupabaseAdminClient>>
+): Promise<{ totalCatalogo: number; instituciones: string[] } | null> {
+  const now = Date.now();
+  if (cachedRecFacets && now < cachedRecFacets.expiresAt) {
+    return {
+      totalCatalogo: cachedRecFacets.totalCatalogo,
+      instituciones: cachedRecFacets.instituciones,
+    };
+  }
+
+  const { count, error: countErr } = await supabaseAdmin
+    .from("fcm_otros_recursos")
+    .select("id", { count: "exact", head: true })
+    .eq("estado", "aprobado");
+  if (countErr) return null;
+
+  const totalCatalogo = count || 0;
+  const instCounts = new Map<string, number>();
+  const maxScan = Math.min(totalCatalogo, 5000);
+  for (let offset = 0; offset < maxScan; offset += 1000) {
+    const { data, error } = await supabaseAdmin
+      .from("fcm_otros_recursos")
+      .select("institucion")
+      .eq("estado", "aprobado")
+      .range(offset, offset + 999);
+    if (error || !Array.isArray(data) || data.length === 0) break;
+    for (const row of data as Array<{ institucion?: string }>) {
+      if (row.institucion) {
+        instCounts.set(row.institucion, (instCounts.get(row.institucion) || 0) + 1);
+      }
+    }
+    if (data.length < 1000) break;
+  }
+
+  const instituciones = Array.from(instCounts.entries())
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 60)
+    .map(([inst]) => inst);
+
+  cachedRecFacets = { totalCatalogo, instituciones, expiresAt: now + 60_000 };
+  return { totalCatalogo, instituciones };
+}
+
 /**
  * GET /api/public/recursos
- * Devuelve recursos aprobados de "Otros Materiales" (Artículos/Papers, Libros, Datasets,
- * Software/Código, Guías) separados del Repositorio de Carreras y del Repositorio de Tesis.
+ * Devuelve recursos aprobados de "Otros Materiales" con paginación en servidor.
  */
 export async function GET(req: NextRequest) {
-  // Leer searchParams fuera del try/catch para que Next.js 16 (cacheComponents)
-  // detecte correctamente la ruta como dinámica sin atrapar NEXT_PRERENDER_INTERRUPTED.
   const sp = req.nextUrl.searchParams;
   try {
     const rawQ = (sp.get("q") || "").trim().slice(0, 200);
     const categoria = (sp.get("categoria") || "").trim();
     const institucion = (sp.get("institucion") || "").trim();
     const tema = (sp.get("tema") || "").trim();
+    const page = Math.max(1, Number(sp.get("page") || "1") || 1);
+    const pageSize = Math.min(40, Math.max(6, Number(sp.get("pageSize") || "18") || 18));
 
-    let todosAprobados: OtroRecursoItem[] = [];
     const supabaseAdmin = getSupabaseAdminClient();
-    let sourceMode: "supabase" | "memory" = "memory";
-
     if (supabaseAdmin) {
-      const { data, error } = await supabaseAdmin
-        .from("fcm_otros_recursos")
-        .select("*")
-        .eq("estado", "aprobado")
-        .order("anio", { ascending: false })
-        .order("created_at", { ascending: false })
-        .limit(500);
+      const meta = await getRecursosMeta(supabaseAdmin);
+      if (meta) {
+        let q = supabaseAdmin
+          .from("fcm_otros_recursos")
+          .select("*", { count: "exact" })
+          .eq("estado", "aprobado");
 
-      if (!error && Array.isArray(data)) {
-        todosAprobados = data as OtroRecursoItem[];
-        sourceMode = "supabase";
+        if (categoria) q = q.eq("categoria", categoria);
+        if (institucion) {
+          const safeInst = sanitizePostgrestPattern(institucion);
+          if (safeInst) q = q.ilike("institucion", `%${safeInst}%`);
+        }
+        if (tema) {
+          q = q.contains("temas", [tema]);
+        }
+        if (rawQ) {
+          const terms = rawQ
+            .split(/\s+/)
+            .map(sanitizePostgrestPattern)
+            .filter((t) => t.length >= 2)
+            .slice(0, 5);
+          for (const term of terms) {
+            q = q.or(
+              `titulo.ilike.%${term}%,institucion.ilike.%${term}%,descripcion.ilike.%${term}%`
+            );
+          }
+        }
+
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize - 1;
+        const { data, count, error } = await q
+          .order("anio", { ascending: false })
+          .order("created_at", { ascending: false })
+          .range(from, to);
+
+        if (!error && Array.isArray(data)) {
+          const totalResultados = count ?? data.length;
+          const totalPages = Math.max(1, Math.ceil(totalResultados / pageSize));
+          return NextResponse.json(
+            {
+              ok: true,
+              sourceMode: "supabase",
+              totalCatalogo: meta.totalCatalogo,
+              totalResultados,
+              page,
+              pageSize,
+              totalPages,
+              facets: { instituciones: meta.instituciones },
+              items: data as OtroRecursoItem[],
+            },
+            { headers: { "Cache-Control": "no-store" } }
+          );
+        }
       }
     }
 
-    if (sourceMode === "memory") {
-      todosAprobados = getMemoryRecursos().filter((r) => r.estado === "aprobado");
-    }
-
+    // Fallback memoria
+    const todosAprobados = getMemoryRecursos().filter((r) => r.estado === "aprobado");
     const instituciones = Array.from(
       new Set(todosAprobados.map((r) => r.institucion).filter(Boolean))
     ).sort();
-    const categorias = Array.from(
-      new Set(todosAprobados.map((r) => r.categoria).filter(Boolean))
-    );
 
     const normQ = normalizeStr(rawQ);
     const normCat = normalizeStr(categoria);
@@ -63,35 +153,38 @@ export async function GET(req: NextRequest) {
     const filtrados = todosAprobados.filter((r) => {
       if (normCat && normalizeStr(r.categoria) !== normCat) return false;
       if (normInst && !normalizeStr(r.institucion).includes(normInst)) return false;
-      if (normTema && !(r.temas || []).some((t) => normalizeStr(t).includes(normTema))) {
-        return false;
-      }
+      if (normTema && !(r.temas || []).some((t) => normalizeStr(t).includes(normTema))) return false;
       if (normQ) {
         const hay = normalizeStr(
-          [r.titulo, r.institucion, r.descripcion, ...(r.autores || []), ...(r.temas || [])].join(
-            " "
-          )
+          [r.titulo, r.institucion, r.descripcion, ...(r.autores || []), ...(r.temas || [])].join(" ")
         );
         if (!hay.includes(normQ)) return false;
       }
       return true;
     });
 
+    const totalResultados = filtrados.length;
+    const totalPages = Math.max(1, Math.ceil(totalResultados / pageSize));
+    const paged = filtrados.slice((page - 1) * pageSize, page * pageSize);
+
     return NextResponse.json(
       {
         ok: true,
-        sourceMode,
+        sourceMode: "memory",
         totalCatalogo: todosAprobados.length,
-        totalResultados: filtrados.length,
-        facets: { instituciones, categorias },
-        items: filtrados,
+        totalResultados,
+        page,
+        pageSize,
+        totalPages,
+        facets: { instituciones },
+        items: paged,
       },
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (err) {
     console.error("[PublicRecursos GET Err]:", err);
     return NextResponse.json(
-      { ok: false, error: "Error consultando el catálogo de otros recursos." },
+      { ok: false, error: "Error consultando otros recursos académicos." },
       { status: 500 }
     );
   }

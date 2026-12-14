@@ -39,26 +39,62 @@ export async function GET(req: NextRequest) {
     const supabaseAdmin = getSupabaseAdminClient();
     let tesis: TesisItem[] = getMemoryTesis();
     let recursos: OtroRecursoItem[] = getMemoryRecursos();
+    let totalTesis = tesis.length;
+    let totalRecursos = recursos.length;
     let persistenceMode: "supabase" | "memory" = "memory";
 
     if (supabaseAdmin) {
-      const { data: tData, error: tErr } = await supabaseAdmin
-        .from("fcm_tesis")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(500);
-      if (!tErr && Array.isArray(tData)) {
-        tesis = tData as TesisItem[];
+      const [
+        { count: tCount },
+        { data: tPend, error: tPendErr },
+        { data: tRec, error: tRecErr },
+        { count: rCount },
+        { data: rPend, error: rPendErr },
+        { data: rRec, error: rRecErr },
+      ] = await Promise.all([
+        supabaseAdmin.from("fcm_tesis").select("id", { count: "exact", head: true }),
+        supabaseAdmin
+          .from("fcm_tesis")
+          .select("*")
+          .eq("estado", "pendiente")
+          .order("created_at", { ascending: false })
+          .limit(200),
+        supabaseAdmin
+          .from("fcm_tesis")
+          .select("*")
+          .neq("estado", "pendiente")
+          .order("created_at", { ascending: false })
+          .limit(120),
+        supabaseAdmin.from("fcm_otros_recursos").select("id", { count: "exact", head: true }),
+        supabaseAdmin
+          .from("fcm_otros_recursos")
+          .select("*")
+          .eq("estado", "pendiente")
+          .order("created_at", { ascending: false })
+          .limit(200),
+        supabaseAdmin
+          .from("fcm_otros_recursos")
+          .select("*")
+          .neq("estado", "pendiente")
+          .order("created_at", { ascending: false })
+          .limit(120),
+      ]);
+
+      if (!tPendErr && !tRecErr) {
+        tesis = [
+          ...((tPend || []) as TesisItem[]),
+          ...((tRec || []) as TesisItem[]),
+        ];
+        totalTesis = tCount ?? tesis.length;
         persistenceMode = "supabase";
       }
 
-      const { data: rData, error: rErr } = await supabaseAdmin
-        .from("fcm_otros_recursos")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(500);
-      if (!rErr && Array.isArray(rData)) {
-        recursos = rData as OtroRecursoItem[];
+      if (!rPendErr && !rRecErr) {
+        recursos = [
+          ...((rPend || []) as OtroRecursoItem[]),
+          ...((rRec || []) as OtroRecursoItem[]),
+        ];
+        totalRecursos = rCount ?? recursos.length;
       }
     }
 
@@ -66,6 +102,8 @@ export async function GET(req: NextRequest) {
       {
         ok: true,
         persistenceMode,
+        totalTesis,
+        totalRecursos,
         tesis,
         recursos,
       },

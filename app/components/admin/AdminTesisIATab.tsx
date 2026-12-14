@@ -23,6 +23,8 @@ interface AdminTesisIATabProps {
 export function AdminTesisIATab({ lanzarToast }: AdminTesisIATabProps) {
   const [tesis, setTesis] = useState<TesisItem[]>([]);
   const [recursos, setRecursos] = useState<OtroRecursoItem[]>([]);
+  const [totalTesis, setTotalTesis] = useState(0);
+  const [totalRecursos, setTotalRecursos] = useState(0);
   const [persistenceMode, setPersistenceMode] = useState<"supabase" | "memory">("memory");
   const [cargando, setCargando] = useState(false);
 
@@ -53,6 +55,8 @@ export function AdminTesisIATab({ lanzarToast }: AdminTesisIATabProps) {
         if (data.ok) {
           setTesis(Array.isArray(data.tesis) ? data.tesis : []);
           setRecursos(Array.isArray(data.recursos) ? data.recursos : []);
+          setTotalTesis(Number(data.totalTesis ?? (Array.isArray(data.tesis) ? data.tesis.length : 0)));
+          setTotalRecursos(Number(data.totalRecursos ?? (Array.isArray(data.recursos) ? data.recursos.length : 0)));
           if (data.persistenceMode) setPersistenceMode(data.persistenceMode);
         }
       }
@@ -317,7 +321,7 @@ export function AdminTesisIATab({ lanzarToast }: AdminTesisIATabProps) {
             >
               <GraduationCap className="w-4 h-4" />
               <span>
-                Tesis ({tesis.length}){tesisPendientes > 0 ? ` • ${tesisPendientes} pend.` : ""}
+                Tesis ({totalTesis.toLocaleString("es-PE")}){tesisPendientes > 0 ? ` • ${tesisPendientes} pend.` : ""}
               </span>
             </button>
             <button
@@ -331,7 +335,7 @@ export function AdminTesisIATab({ lanzarToast }: AdminTesisIATabProps) {
             >
               <Library className="w-4 h-4" />
               <span>
-                Otros Recursos ({recursos.length})
+                Otros Recursos ({totalRecursos.toLocaleString("es-PE")})
                 {recursosPendientes > 0 ? ` • ${recursosPendientes} pend.` : ""}
               </span>
             </button>

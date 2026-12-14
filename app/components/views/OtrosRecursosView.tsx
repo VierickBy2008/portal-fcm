@@ -47,6 +47,11 @@ export function OtrosRecursosView({
   const [institucion, setInstitucion] = useState("");
   const [items, setItems] = useState<OtroRecursoItem[]>([]);
   const [instituciones, setInstituciones] = useState<string[]>([]);
+  const [totalCatalogo, setTotalCatalogo] = useState(0);
+  const [totalResultados, setTotalResultados] = useState(0);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const pageSize = 18;
   const [cargando, setCargando] = useState(true);
 
   // Modal sugerir recurso (comunidad con moderación)
@@ -70,6 +75,8 @@ export function OtrosRecursosView({
       if (query.trim()) params.set("q", query.trim());
       if (categoria) params.set("categoria", categoria);
       if (institucion) params.set("institucion", institucion);
+      params.set("page", String(page));
+      params.set("pageSize", String(pageSize));
 
       const res = await fetch(`/api/public/recursos?${params.toString()}`, {
         cache: "no-store",
@@ -78,6 +85,9 @@ export function OtrosRecursosView({
         const data = await res.json();
         if (data.ok) {
           setItems(Array.isArray(data.items) ? data.items : []);
+          setTotalCatalogo(Number(data.totalCatalogo || 0));
+          setTotalResultados(Number(data.totalResultados ?? (Array.isArray(data.items) ? data.items.length : 0)));
+          setTotalPages(Math.max(1, Number(data.totalPages || 1)));
           if (data.facets?.instituciones) {
             setInstituciones(data.facets.instituciones);
           }
@@ -88,6 +98,10 @@ export function OtrosRecursosView({
     } finally {
       setCargando(false);
     }
+  }, [query, categoria, institucion, page]);
+
+  useEffect(() => {
+    setPage(1);
   }, [query, categoria, institucion]);
 
   useEffect(() => {
@@ -218,6 +232,24 @@ export function OtrosRecursosView({
         </select>
       </div>
 
+      {/* Contador de resultados */}
+      <div className="text-xs text-slate-600 dark:text-slate-400">
+        Mostrando{" "}
+        <strong className="text-[#002855] dark:text-white">
+          {totalResultados === 0
+            ? 0
+            : `${((page - 1) * pageSize + 1).toLocaleString("es-PE")}–${Math.min(
+                page * pageSize,
+                totalResultados
+              ).toLocaleString("es-PE")}`}
+        </strong>{" "}
+        de{" "}
+        <strong className="text-[#002855] dark:text-white">
+          {totalResultados.toLocaleString("es-PE")}
+        </strong>{" "}
+        recursos (catálogo verificado: <strong>{totalCatalogo.toLocaleString("es-PE")}</strong>)
+      </div>
+
       {/* Grid de Recursos */}
       {cargando ? (
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-12 text-center">
@@ -296,6 +328,39 @@ export function OtrosRecursosView({
               </div>
             </article>
           ))}
+        </div>
+      )}
+
+      {totalPages > 1 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <button
+            type="button"
+            disabled={page <= 1 || cargando}
+            onClick={() => {
+              setPage((p) => Math.max(1, p - 1));
+              window.scrollTo({ top: 240, behavior: "smooth" });
+            }}
+            className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-[#002855] dark:text-white disabled:opacity-40 cursor-pointer"
+          >
+            ← Anterior
+          </button>
+          <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
+            Página <strong className="text-[#002855] dark:text-white">{page}</strong> de{" "}
+            <strong className="text-[#002855] dark:text-white">
+              {totalPages.toLocaleString("es-PE")}
+            </strong>
+          </span>
+          <button
+            type="button"
+            disabled={page >= totalPages || cargando}
+            onClick={() => {
+              setPage((p) => Math.min(totalPages, p + 1));
+              window.scrollTo({ top: 240, behavior: "smooth" });
+            }}
+            className="px-4 py-2 rounded-xl bg-[#002855] hover:bg-blue-900 text-white text-xs font-bold disabled:opacity-40 cursor-pointer"
+          >
+            Siguiente →
+          </button>
         </div>
       )}
 
