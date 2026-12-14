@@ -249,11 +249,15 @@ const geminiEnrichSchema = z.object({
     .optional(),
 });
 
-async function callGeminiJson(prompt: string, maxTokens = 450): Promise<string | null> {
+async function callGeminiJson(
+  prompt: string,
+  maxTokens = 450,
+  timeoutMs = 5000
+): Promise<string | null> {
   const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) return null;
 
-  const models = ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"];
+  const models = ["gemini-2.5-flash-lite", "gemini-2.5-flash"];
   for (const model of models) {
     try {
       const res = await fetch(
@@ -272,7 +276,7 @@ async function callGeminiJson(prompt: string, maxTokens = 450): Promise<string |
               responseMimeType: "application/json",
             },
           }),
-          signal: AbortSignal.timeout(8000),
+          signal: AbortSignal.timeout(timeoutMs),
         }
       );
       if (res.ok) {
@@ -295,6 +299,7 @@ export async function enrichTesisMetadataWithAI(input: {
   temas_existentes: string[];
   universidad: string;
   grado_actual?: GradoTesis;
+  timeoutMs?: number;
 }): Promise<{
   resumen_ia: string;
   area_conocimiento: string;
@@ -327,7 +332,7 @@ Universidad: ${input.universidad.slice(0, 140)}
 Temas fuente: ${input.temas_existentes.slice(0, 8).join(", ")}
 Resumen fuente: ${input.resumen_original.slice(0, 900)}`;
 
-  const rawJson = await callGeminiJson(prompt, 360);
+  const rawJson = await callGeminiJson(prompt, 360, input.timeoutMs || 4000);
   if (!rawJson) return fallback;
 
   try {
@@ -696,72 +701,76 @@ export async function harvestCybertesisUnmsm(
     _embedded?: { searchResult?: { _embedded?: { objects?: DSpaceObject[] } } };
   };
   const objects = json?._embedded?.searchResult?._embedded?.objects || [];
-  const tesisCosechadas: TesisItem[] = [];
+  const rawItems = objects
+    .map((wrapper) => {
+      const obj = wrapper?._embedded?.indexableObject;
+      if (!obj?.metadata) return null;
+      const m = obj.metadata;
+      const titulo = (m["dc.title"]?.[0]?.value || obj.name || "").replace(/\s+/g, " ").trim();
+      const handle = obj.handle || "";
+      const uri =
+        m["dc.identifier.uri"]?.[0]?.value ||
+        (handle ? `https://hdl.handle.net/${handle}` : "");
+      if (!titulo || !uri) return null;
 
-  for (const wrapper of objects) {
-    const obj = wrapper?._embedded?.indexableObject;
-    if (!obj?.metadata) continue;
-    const m = obj.metadata;
-    const titulo = m["dc.title"]?.[0]?.value || obj.name || "";
-    if (!titulo) continue;
+      return {
+        obj,
+        titulo,
+        handle,
+        uri,
+        autores: (m["dc.contributor.author"] || []).map((x) => x.value?.trim() || "").filter(Boolean),
+        asesores: (m["dc.contributor.advisor"] || []).map((x) => x.value?.trim() || "").filter(Boolean),
+        anio:
+          Number((m["dc.date.issued"]?.[0]?.value || "").match(/\b(19\d{2}|20\d{2})\b/)?.[1]) ||
+          new Date().getFullYear(),
+        resumenOriginal: (m["dc.description.abstract"]?.[0]?.value || "").replace(/\s+/g, " ").trim(),
+        subjects: (m["dc.subject"] || []).map((x) => x.value?.trim() || "").filter(Boolean),
+        rawDegree:
+          m["thesis.degree.level"]?.[0]?.value ||
+          m["thesis.degree.name"]?.[0]?.value ||
+          m["dc.type"]?.[0]?.value ||
+          "",
+        facultad:
+          m["thesis.degree.discipline"]?.[0]?.value ||
+          m["thesis.degree.name"]?.[0]?.value ||
+          "Universidad Nacional Mayor de San Marcos",
+      };
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null);
 
-    const handle = obj.handle || "";
-    const uri =
-      m["dc.identifier.uri"]?.[0]?.value ||
-      (handle ? `https://hdl.handle.net/${handle}` : "");
-    if (!uri) continue;
+  const tesisCosechadas: TesisItem[] = await Promise.all(
+    rawItems.map(async (item) => {
+      const enriched = await enrichTesisMetadataWithAI({
+        titulo: item.titulo,
+        resumen_original: item.resumenOriginal,
+        temas_existentes: item.subjects,
+        universidad: "Universidad Nacional Mayor de San Marcos",
+        grado_actual: normalizeGrado(item.rawDegree),
+        timeoutMs: 3500,
+      });
 
-    const autores = (m["dc.contributor.author"] || [])
-      .map((x) => x.value?.trim() || "")
-      .filter(Boolean);
-    const asesores = (m["dc.contributor.advisor"] || [])
-      .map((x) => x.value?.trim() || "")
-      .filter(Boolean);
-    const rawDate = m["dc.date.issued"]?.[0]?.value || "";
-    const anio = Number(rawDate.match(/\b(19\d{2}|20\d{2})\b/)?.[1]) || new Date().getFullYear();
-    const resumenOriginal = m["dc.description.abstract"]?.[0]?.value || "";
-    const subjects = (m["dc.subject"] || [])
-      .map((x) => x.value?.trim() || "")
-      .filter(Boolean);
-    const rawDegree =
-      m["thesis.degree.level"]?.[0]?.value ||
-      m["thesis.degree.name"]?.[0]?.value ||
-      m["dc.type"]?.[0]?.value ||
-      "";
-    const facultad =
-      m["thesis.degree.discipline"]?.[0]?.value ||
-      m["thesis.degree.name"]?.[0]?.value ||
-      "Universidad Nacional Mayor de San Marcos";
-
-    const enriched = await enrichTesisMetadataWithAI({
-      titulo,
-      resumen_original: resumenOriginal,
-      temas_existentes: subjects,
-      universidad: "Universidad Nacional Mayor de San Marcos",
-      grado_actual: normalizeGrado(rawDegree),
-    });
-
-    tesisCosechadas.push({
-      id: `tes-unmsm-${(handle || obj.id || Date.now()).toString().replace(/[^a-zA-Z0-9]/g, "-")}`,
-      titulo: titulo.slice(0, 300),
-      autores: autores.length > 0 ? autores : ["Autor UNMSM"],
-      asesores,
-      universidad: "Universidad Nacional Mayor de San Marcos",
-      facultad_escuela: facultad.slice(0, 140),
-      grado: enriched.grado,
-      anio,
-      area_conocimiento: enriched.area_conocimiento,
-      temas: enriched.temas,
-      resumen_original: resumenOriginal.slice(0, 2000),
-      resumen_ia: enriched.resumen_ia,
-      url_oficial: uri.replace(/^http:\/\//i, "https://"),
-      doi_o_handle: handle,
-      fuente: "cybertesis_unmsm",
-      estado: autoApprove ? "aprobado" : "pendiente",
-      aportado_por: "Agente IA • Cybertesis UNMSM",
-      created_at: new Date().toISOString(),
-    });
-  }
+      return {
+        id: `tes-unmsm-${(item.handle || item.obj.id || Date.now()).toString().replace(/[^a-zA-Z0-9]/g, "-")}`,
+        titulo: item.titulo.slice(0, 300),
+        autores: item.autores.length > 0 ? item.autores : ["Autor UNMSM"],
+        asesores: item.asesores,
+        universidad: "Universidad Nacional Mayor de San Marcos",
+        facultad_escuela: item.facultad.replace(/\s+/g, " ").trim().slice(0, 140),
+        grado: enriched.grado,
+        anio: item.anio,
+        area_conocimiento: enriched.area_conocimiento,
+        temas: enriched.temas,
+        resumen_original: item.resumenOriginal.slice(0, 2000),
+        resumen_ia: enriched.resumen_ia,
+        url_oficial: item.uri.replace(/^http:\/\//i, "https://"),
+        doi_o_handle: item.handle,
+        fuente: "cybertesis_unmsm" as const,
+        estado: autoApprove ? ("aprobado" as const) : ("pendiente" as const),
+        aportado_por: "Agente IA • Cybertesis UNMSM",
+        created_at: new Date().toISOString(),
+      };
+    })
+  );
 
   return {
     tesisCosechadas,
@@ -808,9 +817,21 @@ export async function harvestAliciaConcytec(
   const records = json?.records || [];
   const tesisCosechadas: TesisItem[] = [];
   const recursosEnrutados: OtroRecursoItem[] = [];
+  const tesisPendientesEnrich: Array<{
+    rec: AliciaRecord;
+    titulo: string;
+    primaryUrl: string;
+    autores: string[];
+    asesores: string[];
+    universidad: string;
+    anio: number;
+    resumenOriginal: string;
+    subjects: string[];
+    formatText: string;
+  }> = [];
 
   for (const rec of records) {
-    const titulo = rec.title?.trim();
+    const titulo = rec.title?.replace(/\s+/g, " ").trim();
     if (!titulo) continue;
 
     const primaryUrl =
@@ -825,7 +846,7 @@ export async function harvestAliciaConcytec(
     const anio =
       Number(rec.publishDate?.[0]?.match(/\b(19\d{2}|20\d{2})\b/)?.[1]) ||
       new Date().getFullYear();
-    const resumenOriginal = (rec.summary || []).join(" ").trim();
+    const resumenOriginal = (rec.summary || []).join(" ").replace(/\s+/g, " ").trim();
     const subjects = (rec.subjects || []).flat().filter(Boolean);
     const formatText = (rec.formats || []).join(" ").toLowerCase();
     const esArticuloOLibro =
@@ -853,35 +874,54 @@ export async function harvestAliciaConcytec(
       continue;
     }
 
-    const enriched = await enrichTesisMetadataWithAI({
+    tesisPendientesEnrich.push({
+      rec,
       titulo,
-      resumen_original: resumenOriginal,
-      temas_existentes: subjects,
-      universidad,
-      grado_actual: normalizeGrado(formatText),
-    });
-
-    tesisCosechadas.push({
-      id: `tes-alicia-${(rec.id || Date.now()).toString().replace(/[^a-zA-Z0-9]/g, "-").slice(0, 48)}`,
-      titulo: titulo.slice(0, 300),
-      autores: autores.length > 0 ? autores : ["Autor ALICIA"],
+      primaryUrl,
+      autores,
       asesores,
-      universidad: universidad.slice(0, 140),
-      facultad_escuela: "",
-      grado: enriched.grado,
+      universidad,
       anio,
-      area_conocimiento: enriched.area_conocimiento,
-      temas: enriched.temas,
-      resumen_original: resumenOriginal.slice(0, 2000),
-      resumen_ia: enriched.resumen_ia,
-      url_oficial: primaryUrl.replace(/^http:\/\//i, "https://"),
-      doi_o_handle: rec.id || "",
-      fuente: "alicia_concytec",
-      estado: autoApprove ? "aprobado" : "pendiente",
-      aportado_por: "Agente IA • ALICIA CONCYTEC",
-      created_at: new Date().toISOString(),
+      resumenOriginal,
+      subjects,
+      formatText,
     });
   }
+
+  const enrichedAlicia = await Promise.all(
+    tesisPendientesEnrich.map(async (item) => {
+      const enriched = await enrichTesisMetadataWithAI({
+        titulo: item.titulo,
+        resumen_original: item.resumenOriginal,
+        temas_existentes: item.subjects,
+        universidad: item.universidad,
+        grado_actual: normalizeGrado(item.formatText),
+        timeoutMs: 3500,
+      });
+
+      return {
+        id: `tes-alicia-${(item.rec.id || Date.now()).toString().replace(/[^a-zA-Z0-9]/g, "-").slice(0, 48)}`,
+        titulo: item.titulo.slice(0, 300),
+        autores: item.autores.length > 0 ? item.autores : ["Autor ALICIA"],
+        asesores: item.asesores,
+        universidad: item.universidad.slice(0, 140),
+        facultad_escuela: "",
+        grado: enriched.grado,
+        anio: item.anio,
+        area_conocimiento: enriched.area_conocimiento,
+        temas: enriched.temas,
+        resumen_original: item.resumenOriginal.slice(0, 2000),
+        resumen_ia: enriched.resumen_ia,
+        url_oficial: item.primaryUrl.replace(/^http:\/\//i, "https://"),
+        doi_o_handle: item.rec.id || "",
+        fuente: "alicia_concytec" as const,
+        estado: autoApprove ? ("aprobado" as const) : ("pendiente" as const),
+        aportado_por: "Agente IA • ALICIA CONCYTEC",
+        created_at: new Date().toISOString(),
+      };
+    })
+  );
+  tesisCosechadas.push(...enrichedAlicia);
 
   return {
     tesisCosechadas,
@@ -949,8 +989,20 @@ export async function harvestOpenAlex(
   const tesisCosechadas: TesisItem[] = [];
   const recursosEnrutados: OtroRecursoItem[] = [];
 
+  const tesisPendientesOa: Array<{
+    shortId: string;
+    titulo: string;
+    autores: string[];
+    universidad: string;
+    anio: number;
+    resumenOriginal: string;
+    topics: string[];
+    safeUrl: string;
+    doi?: string;
+  }> = [];
+
   for (const w of works) {
-    const titulo = w.title?.trim();
+    const titulo = w.title?.replace(/\s+/g, " ").trim();
     if (!titulo) continue;
     const rawUrl = w.primary_location?.landing_page_url || w.doi || w.id || "";
     if (!rawUrl) continue;
@@ -972,32 +1024,16 @@ export async function harvestOpenAlex(
 
     // ENRUTAMIENTO ESTRICTO: Solo "dissertation" entra a /tesis; papers/libros/datasets van a /recursos
     if (w.type === "dissertation") {
-      const enriched = await enrichTesisMetadataWithAI({
+      tesisPendientesOa.push({
+        shortId,
         titulo,
-        resumen_original: resumenOriginal,
-        temas_existentes: topics,
+        autores,
         universidad,
-      });
-
-      tesisCosechadas.push({
-        id: `tes-oa-${shortId}`,
-        titulo: titulo.slice(0, 300),
-        autores: autores.length > 0 ? autores : ["Autor registrado en OpenAlex"],
-        asesores: [],
-        universidad: universidad.slice(0, 140),
-        facultad_escuela: "",
-        grado: enriched.grado,
         anio,
-        area_conocimiento: enriched.area_conocimiento,
-        temas: enriched.temas,
-        resumen_original: resumenOriginal.slice(0, 2000),
-        resumen_ia: enriched.resumen_ia,
-        url_oficial: safeUrl,
-        doi_o_handle: w.doi || shortId,
-        fuente: "openalex",
-        estado: autoApprove ? "aprobado" : "pendiente",
-        aportado_por: "Agente IA • OpenAlex",
-        created_at: new Date().toISOString(),
+        resumenOriginal,
+        topics,
+        safeUrl,
+        doi: w.doi,
       });
     } else {
       const categoria: CategoriaRecurso =
@@ -1027,6 +1063,40 @@ export async function harvestOpenAlex(
       });
     }
   }
+
+  const enrichedOpenAlex = await Promise.all(
+    tesisPendientesOa.map(async (item) => {
+      const enriched = await enrichTesisMetadataWithAI({
+        titulo: item.titulo,
+        resumen_original: item.resumenOriginal,
+        temas_existentes: item.topics,
+        universidad: item.universidad,
+        timeoutMs: 3500,
+      });
+
+      return {
+        id: `tes-oa-${item.shortId}`,
+        titulo: item.titulo.slice(0, 300),
+        autores: item.autores.length > 0 ? item.autores : ["Autor registrado en OpenAlex"],
+        asesores: [],
+        universidad: item.universidad.slice(0, 140),
+        facultad_escuela: "",
+        grado: enriched.grado,
+        anio: item.anio,
+        area_conocimiento: enriched.area_conocimiento,
+        temas: enriched.temas,
+        resumen_original: item.resumenOriginal.slice(0, 2000),
+        resumen_ia: enriched.resumen_ia,
+        url_oficial: item.safeUrl,
+        doi_o_handle: item.doi || item.shortId,
+        fuente: "openalex" as const,
+        estado: autoApprove ? ("aprobado" as const) : ("pendiente" as const),
+        aportado_por: "Agente IA • OpenAlex",
+        created_at: new Date().toISOString(),
+      };
+    })
+  );
+  tesisCosechadas.push(...enrichedOpenAlex);
 
   return {
     tesisCosechadas,

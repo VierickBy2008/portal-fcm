@@ -15,6 +15,8 @@ import {
   type HarvestResult,
 } from "@/app/utils/tesisAgentEngine";
 
+export const maxDuration = 60;
+
 const harvestRequestSchema = z.object({
   fuente: z.enum(["cybertesis_unmsm", "alicia_concytec", "openalex", "oai_pmh"]),
   query: z.string().trim().max(160).optional().default("computacion cientifica"),
