@@ -52,40 +52,50 @@ async function getSupabaseFacetsAndTotal(
   const areaCounts = new Map<string, number>();
   const temaCounts = new Map<string, number>();
 
-  // Escanear columnas ligeras en lotes de 1000 (hasta 15,000 filas) para facetas reales completas
-  const maxScan = Math.min(totalCatalogo, 15000);
+  // Escanear columnas ligeras en lotes paralelos de 1000 (hasta 30,000 filas) con caché de 120s
+  const maxScan = Math.min(totalCatalogo, 30000);
   const batchSize = 1000;
+  const offsets: number[] = [];
   for (let offset = 0; offset < maxScan; offset += batchSize) {
-    const { data, error } = await supabaseAdmin
-      .from("fcm_tesis")
-      .select("universidad,area_conocimiento,temas")
-      .eq("estado", "aprobado")
-      .range(offset, offset + batchSize - 1);
+    offsets.push(offset);
+  }
 
-    if (error || !Array.isArray(data) || data.length === 0) break;
-    for (const row of data as Array<{
-      universidad?: string;
-      area_conocimiento?: string;
-      temas?: string[];
-    }>) {
-      if (row.universidad) {
-        uniCounts.set(row.universidad, (uniCounts.get(row.universidad) || 0) + 1);
-      }
-      if (row.area_conocimiento) {
-        areaCounts.set(row.area_conocimiento, (areaCounts.get(row.area_conocimiento) || 0) + 1);
-      }
-      for (const tg of row.temas || []) {
-        if (tg && tg.length >= 3) {
-          temaCounts.set(tg, (temaCounts.get(tg) || 0) + 1);
+  for (let i = 0; i < offsets.length; i += 4) {
+    const chunkOffsets = offsets.slice(i, i + 4);
+    const results = await Promise.all(
+      chunkOffsets.map((offset) =>
+        supabaseAdmin
+          .from("fcm_tesis")
+          .select("universidad,area_conocimiento,temas")
+          .eq("estado", "aprobado")
+          .range(offset, offset + batchSize - 1)
+      )
+    );
+    for (const { data, error } of results) {
+      if (error || !Array.isArray(data)) continue;
+      for (const row of data as Array<{
+        universidad?: string;
+        area_conocimiento?: string;
+        temas?: string[];
+      }>) {
+        if (row.universidad) {
+          uniCounts.set(row.universidad, (uniCounts.get(row.universidad) || 0) + 1);
+        }
+        if (row.area_conocimiento) {
+          areaCounts.set(row.area_conocimiento, (areaCounts.get(row.area_conocimiento) || 0) + 1);
+        }
+        for (const tg of row.temas || []) {
+          if (tg && tg.length >= 3) {
+            temaCounts.set(tg, (temaCounts.get(tg) || 0) + 1);
+          }
         }
       }
     }
-    if (data.length < batchSize) break;
   }
 
   const universidades = Array.from(uniCounts.entries())
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 80)
+    .slice(0, 120)
     .map(([u]) => u);
 
   const areas = Array.from(areaCounts.entries())
@@ -101,7 +111,7 @@ async function getSupabaseFacetsAndTotal(
     totalCatalogo,
     facets: { universidades, areas, temasPopulares },
   };
-  cachedFacets = { ...result, expiresAt: now + 60_000 };
+  cachedFacets = { ...result, expiresAt: now + 120_000 };
   return result;
 }
 
@@ -227,7 +237,7 @@ export async function GET(req: NextRequest) {
           const normAsesor = normalizeStr(asesor);
           const matchingIds: string[] = [];
           const batchSize = 1000;
-          for (let offset = 0; offset < 15000; offset += batchSize) {
+          for (let offset = 0; offset < 30000; offset += batchSize) {
             const { data: batch, error: bErr } = await buildFilteredQuery("id,autores,asesores")
               .order("anio", { ascending: false })
               .order("created_at", { ascending: false })
