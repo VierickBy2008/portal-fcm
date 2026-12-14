@@ -1,11 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
+import {
+  getTrustedClientIp,
+  isSameOriginRequest,
+  checkDistributedRateLimit,
+  getSupabaseAdminClient,
+} from "@/app/utils/serverSecurity";
+import {
+  DECOY_ADMIN_PASSWORDS,
+  triggerHoneytokenAlert,
+} from "@/app/utils/honeytokenService";
 
 const ADMIN_COOKIE_NAME = "fcm_admin_session";
-const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 horas
+const SESSION_TTL_SECONDS = 60 * 60 * 4; // Reducido a 4 horas para menor ventana de exposición
 
 // ==========================================================================
-// PILAR 6: RATE LIMITING EN SERVIDOR CONTRA FUERZA BRUTA (IP LOCKOUT)
+// CONTROL DE FUERZA BRUTA (IP CONFIABLE + BLOQUEO PROGRESIVO)
 // ==========================================================================
 const MAX_INTENTOS_FALLIDOS = 5;
 const TIEMPO_BLOQUEO_SEGUNDOS = 900; // 15 minutos = 900 segundos
@@ -17,13 +27,14 @@ interface EstadoIpAuth {
 }
 
 const intentosPorIp = new Map<string, EstadoIpAuth>();
+// Lista de tokens revocados en logout (jti -> expTimestamp)
+const revokedJtis = new Map<string, number>();
 
-function obtenerIpCliente(req: NextRequest): string {
-  const forwarded = req.headers.get("x-forwarded-for");
-  if (forwarded) {
-    return forwarded.split(",")[0].trim();
+function cleanupRevokedTokens() {
+  const now = Date.now();
+  for (const [jti, exp] of revokedJtis.entries()) {
+    if (now > exp) revokedJtis.delete(jti);
   }
-  return req.headers.get("x-real-ip") || "127.0.0.1";
 }
 
 function getAdminPassword(): string {
@@ -35,24 +46,75 @@ function getAdminPassword(): string {
   return "";
 }
 
+/**
+ * Exige un secreto HMAC independiente en producción (nunca reutilizar la contraseña
+ * maestra como clave de firma en producción).
+ */
 function getSigningSecret(): string {
   const secret = process.env.ADMIN_SESSION_SECRET?.trim();
-  if (secret) return secret;
-  const adminPass = getAdminPassword();
-  if (adminPass) {
-    return `fcm-unmsm-hmac-secret-2026-${adminPass}`;
-  }
+  if (secret && secret.length >= 32) return secret;
+
   if (process.env.NODE_ENV !== "production") {
-    return "fcm_dev_hmac_secret_2026";
+    return secret || "fcm_dev_only_hmac_signing_secret_minimum_32_bytes_2026";
+  }
+
+  // En producción, si ADMIN_SESSION_SECRET existe pero es corto o falta, derivar con KDF
+  // fuerte solo si se definió ADMIN_SESSION_SECRET; si falta por completo, fallar cerrado
+  // excepto compatibilidad de emergencia si ADMIN_ALLOW_DERIVED_SESSION_SECRET="true"
+  if (secret) {
+    return crypto.createHash("sha256").update(`fcm-session-kdf:${secret}`).digest("hex");
+  }
+  if (process.env.ADMIN_ALLOW_DERIVED_SESSION_SECRET === "true") {
+    const adminPass = getAdminPassword();
+    if (adminPass) {
+      return crypto
+        .scryptSync(adminPass, "fcm-unmsm-session-salt-v2", 32)
+        .toString("hex");
+    }
   }
   return "";
+}
+
+/**
+ * Comparación segura de contraseñas usando KDF lento (scrypt) + timingSafeEqual.
+ * Soporta ADMIN_MASTER_PASSWORD_HASH en formato "scrypt$<salt_hex>$<hash_hex>"
+ * o ADMIN_MASTER_PASSWORD en texto plano (hasheada en servidor con scrypt).
+ */
+function verifyMasterPassword(entered: string): boolean {
+  if (!entered) return false;
+
+  const prehashed = process.env.ADMIN_MASTER_PASSWORD_HASH?.trim();
+  if (prehashed && prehashed.startsWith("scrypt$")) {
+    const [, saltHex, expectedHex] = prehashed.split("$");
+    if (saltHex && expectedHex) {
+      try {
+        const derived = crypto.scryptSync(entered, Buffer.from(saltHex, "hex"), 64);
+        const expectedBuf = Buffer.from(expectedHex, "hex");
+        if (derived.length === expectedBuf.length) {
+          return crypto.timingSafeEqual(derived, expectedBuf);
+        }
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  const expected = getAdminPassword();
+  if (!expected) return false;
+
+  const salt = `fcm-auth-scrypt-salt:${getSigningSecret().slice(0, 16) || "local"}`;
+  const enteredDerived = crypto.scryptSync(entered, salt, 32);
+  const expectedDerived = crypto.scryptSync(expected, salt, 32);
+  return crypto.timingSafeEqual(enteredDerived, expectedDerived);
 }
 
 export function createAdminToken(): string {
   const secret = getSigningSecret();
   if (!secret) return "";
   const exp = Date.now() + SESSION_TTL_SECONDS * 1000;
-  const payload = `admin:${exp}`;
+  const jti = crypto.randomUUID();
+  const payload = `admin:${exp}:${jti}`;
   const sig = crypto
     .createHmac("sha256", secret)
     .update(payload)
@@ -67,9 +129,15 @@ export function verifyAdminToken(token: string | undefined): boolean {
   const parts = token.split(".");
   if (parts.length !== 2) return false;
   const [payload, sig] = parts;
-  const [, expStr] = payload.split(":");
-  const exp = Number(expStr);
+  const segments = payload.split(":");
+  if (segments.length < 2 || segments[0] !== "admin") return false;
+
+  const exp = Number(segments[1]);
+  const jti = segments[2];
   if (!exp || Number.isNaN(exp) || Date.now() > exp) return false;
+
+  cleanupRevokedTokens();
+  if (jti && revokedJtis.has(jti)) return false;
 
   const expectedSig = crypto
     .createHmac("sha256", secret)
@@ -77,17 +145,17 @@ export function verifyAdminToken(token: string | undefined): boolean {
     .digest("hex");
 
   try {
-    return crypto.timingSafeEqual(
-      Buffer.from(sig, "hex"),
-      Buffer.from(expectedSig, "hex")
-    );
+    const sigBuf = Buffer.from(sig, "hex");
+    const expectedBuf = Buffer.from(expectedSig, "hex");
+    if (sigBuf.length !== expectedBuf.length) return false;
+    return crypto.timingSafeEqual(sigBuf, expectedBuf);
   } catch {
     return false;
   }
 }
 
 export async function GET(req: NextRequest) {
-  const ip = obtenerIpCliente(req);
+  const ip = getTrustedClientIp(req);
   const ahora = Date.now();
   const infoIp = intentosPorIp.get(ip);
 
@@ -102,20 +170,35 @@ export async function GET(req: NextRequest) {
 
   const token = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
   const authenticated = verifyAdminToken(token);
-  return NextResponse.json({
-    authenticated,
-    locked: false,
-    retryAfterSeconds: 0,
-  });
+  return NextResponse.json(
+    {
+      authenticated,
+      locked: false,
+      retryAfterSeconds: 0,
+    },
+    {
+      headers: {
+        "Cache-Control": "no-store, private",
+      },
+    }
+  );
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const ip = obtenerIpCliente(req);
+    if (!isSameOriginRequest(req)) {
+      return NextResponse.json(
+        { ok: false, error: "Solicitud rechazada por política anti-CSRF." },
+        { status: 403 }
+      );
+    }
+
+    const ip = getTrustedClientIp(req);
+    const userAgent = req.headers.get("user-agent") || "";
     const ahora = Date.now();
     const infoIp = intentosPorIp.get(ip) || { intentos: 0, bloqueadoHasta: 0 };
 
-    // 1. Verificar si la IP se encuentra temporalmente bloqueada por intentos fallidos
+    // 1. Verificar bloqueo local + rate limit distribuido (Redis si está configurado)
     if (infoIp.bloqueadoHasta > ahora) {
       const segundosRestantes = Math.max(1, Math.ceil((infoIp.bloqueadoHasta - ahora) / 1000));
       const minutosRestantes = Math.ceil(segundosRestantes / 60);
@@ -125,36 +208,86 @@ export async function POST(req: NextRequest) {
           locked: true,
           retryAfterSeconds: segundosRestantes,
           remainingAttempts: 0,
-          error: `Demasiados intentos fallidos desde esta dirección IP. Acceso bloqueado temporalmente por seguridad (${minutosRestantes} min restantes).`,
+          error: `Demasiados intentos fallidos desde esta dirección IP. Acceso bloqueado temporalmente (${minutosRestantes} min restantes).`,
         },
         {
           status: 429,
-          headers: {
-            "Retry-After": String(segundosRestantes),
-          },
+          headers: { "Retry-After": String(segundosRestantes) },
+        }
+      );
+    }
+
+    const distRl = await checkDistributedRateLimit(`auth_login:${ip}`, MAX_INTENTOS_FALLIDOS + 2, 60);
+    if (!distRl.allowed) {
+      return NextResponse.json(
+        {
+          ok: false,
+          locked: true,
+          retryAfterSeconds: distRl.resetSeconds,
+          remainingAttempts: 0,
+          error: "Límite de intentos excedido. Intenta nuevamente en unos minutos.",
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(distRl.resetSeconds) },
         }
       );
     }
 
     const body = await req.json();
     const entered = typeof body?.password === "string" ? body.password.trim() : "";
-    const expected = getAdminPassword();
 
-    if (!expected) {
+    // 2. TRAMPA HONEYTOKEN DE CREDENCIALES SEÑUELO (HT-CRED-ADMIN-01)
+    if (
+      entered.length > 0 &&
+      (DECOY_ADMIN_PASSWORDS as readonly string[]).includes(entered)
+    ) {
+      triggerHoneytokenAlert({
+        tokenId: "HT-CRED-ADMIN-01",
+        ip,
+        path: "/api/admin/auth",
+        method: "POST",
+        userAgent,
+        severity: "CRITICAL",
+        details:
+          "Intento de inicio de sesión usando una contraseña señuelo plantada en archivos trampa.",
+      });
+
+      // Bloquear inmediatamente la IP por 15 minutos
+      intentosPorIp.set(ip, {
+        intentos: MAX_INTENTOS_FALLIDOS,
+        bloqueadoHasta: ahora + TIEMPO_BLOQUEO_MS,
+      });
+
+      return NextResponse.json(
+        {
+          ok: false,
+          locked: true,
+          retryAfterSeconds: TIEMPO_BLOQUEO_SEGUNDOS,
+          remainingAttempts: 0,
+          error: "Credenciales inválidas. Acceso bloqueado temporalmente por seguridad.",
+        },
+        { status: 401 }
+      );
+    }
+
+    const hasMasterConfigured = Boolean(
+      process.env.ADMIN_MASTER_PASSWORD_HASH?.trim() || getAdminPassword()
+    );
+    const hasSigningSecret = Boolean(getSigningSecret());
+
+    if (!hasMasterConfigured || !hasSigningSecret) {
       return NextResponse.json(
         {
           ok: false,
           error:
-            "El servidor requiere configurar la variable de entorno ADMIN_MASTER_PASSWORD en el proveedor de despliegue (Vercel).",
+            "Configuración de seguridad incompleta en el servidor (ADMIN_MASTER_PASSWORD y ADMIN_SESSION_SECRET requeridos en producción).",
         },
         { status: 500 }
       );
     }
 
-    const enteredHash = crypto.createHash("sha256").update(entered).digest();
-    const expectedHash = crypto.createHash("sha256").update(expected).digest();
-    const match =
-      entered.length > 0 && crypto.timingSafeEqual(enteredHash, expectedHash);
+    const match = verifyMasterPassword(entered);
 
     if (!match) {
       const nuevosIntentos = infoIp.intentos + 1;
@@ -171,13 +304,11 @@ export async function POST(req: NextRequest) {
             retryAfterSeconds: TIEMPO_BLOQUEO_SEGUNDOS,
             remainingAttempts: 0,
             error:
-              "Se alcanzaron 5 intentos fallidos consecutivos. Tu dirección IP ha sido bloqueada durante 15 minutos (900 s).",
+              "Se alcanzaron 5 intentos fallidos consecutivos. Tu dirección IP ha sido bloqueada durante 15 minutos.",
           },
           {
             status: 429,
-            headers: {
-              "Retry-After": String(TIEMPO_BLOQUEO_SEGUNDOS),
-            },
+            headers: { "Retry-After": String(TIEMPO_BLOQUEO_SEGUNDOS) },
           }
         );
       } else {
@@ -198,9 +329,8 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 2. Éxito: limpiar historial de intentos fallidos de esta IP
+    // 3. Éxito: limpiar intentos fallidos y emitir token firmado con jti único
     intentosPorIp.delete(ip);
-
     const token = createAdminToken();
     const res = NextResponse.json({
       ok: true,
@@ -224,7 +354,34 @@ export async function POST(req: NextRequest) {
   }
 }
 
-export async function DELETE() {
+export async function DELETE(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json(
+      { ok: false, error: "Solicitud rechazada por política anti-CSRF." },
+      { status: 403 }
+    );
+  }
+
+  // Revocar jti del token actual en memoria y (si existe) en Supabase
+  const token = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
+  if (token) {
+    const [payload] = token.split(".");
+    const parts = payload?.split(":") || [];
+    const exp = Number(parts[1]);
+    const jti = parts[2];
+    if (jti && exp && !Number.isNaN(exp)) {
+      revokedJtis.set(jti, exp);
+      const supabaseAdmin = getSupabaseAdminClient();
+      if (supabaseAdmin) {
+        void Promise.resolve(
+          supabaseAdmin
+            .from("fcm_admin_revoked_tokens")
+            .upsert({ jti, expires_at: new Date(exp).toISOString() })
+        ).catch(() => {});
+      }
+    }
+  }
+
   const res = NextResponse.json({ ok: true, authenticated: false });
   res.cookies.delete(ADMIN_COOKIE_NAME);
   return res;

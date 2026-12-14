@@ -9,12 +9,15 @@ import type {
   DisenoPortadaId,
   MaterialRepositorio,
   TipoArchivo,
+  VistaPortal,
 } from "@/app/types/portal";
 import { TEMA_CARRERA } from "@/app/data/portalInitialData";
+import { RepositoriosHubBar } from "@/app/components/views/RepositoriosHubBar";
 import { sanitizarTextoEnriquecido, sanitizarUrlSegura } from "@/app/utils/securitySanitizer";
 
 interface RepositorioViewProps {
   disenoActivo?: DisenoPortadaId;
+  navegar?: (vista: VistaPortal) => void;
   carreras: Carrera[];
   malla: CursoMalla[];
   repoFiltroCarrera: "TODAS" | CarreraId;
@@ -42,6 +45,7 @@ interface RepositorioViewProps {
 
 export function RepositorioView({
   disenoActivo = "bento_moderno",
+  navegar,
   carreras,
   malla,
   repoFiltroCarrera,
@@ -71,6 +75,7 @@ export function RepositorioView({
 
   return (
     <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8 view-transition-gpu">
+      {navegar && <RepositoriosHubBar activo="/repositorio" navegar={navegar} />}
       {esHarvard ? (
         <div className="rounded-none bg-gradient-to-r from-[#8B1515] via-[#2b070c] to-[#002855] text-white p-6 sm:p-10 border-t-4 border-amber-400 border-b-4 border-b-[#8B1515] shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">

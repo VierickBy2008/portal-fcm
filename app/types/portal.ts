@@ -20,6 +20,8 @@ export type VistaPortal =
   | "/carreras/[id]"
   | "/noticias/[id]"
   | "/repositorio"
+  | "/tesis"
+  | "/recursos"
   | "/contacto"
   | "/admin"
   | "/docentes"
@@ -353,4 +355,67 @@ export interface TemaCarreraConfig {
   tabPillActive: string;
   cycleBtn: string;
   cyclePill: string;
+}
+
+
+// ============================================================================
+// REPOSITORIO SEPARADO DE TESIS (IA) Y OTROS RECURSOS ACADÉMICOS
+// ============================================================================
+
+export type GradoTesis =
+  | "Bachiller"
+  | "Título Profesional"
+  | "Maestría"
+  | "Doctorado"
+  | "Otro";
+
+export type FuenteTesis =
+  | "cybertesis_unmsm"
+  | "alicia_concytec"
+  | "openalex"
+  | "oai_pmh"
+  | "comunidad";
+
+export interface TesisItem {
+  id: string;
+  titulo: string;
+  autores: string[];
+  asesores: string[];
+  universidad: string;
+  facultad_escuela: string;
+  grado: GradoTesis;
+  anio: number;
+  area_conocimiento: string;
+  temas: string[];
+  resumen_original: string;
+  resumen_ia: string;
+  url_oficial: string;
+  doi_o_handle?: string;
+  fuente: FuenteTesis;
+  estado: EstadoMaterial;
+  aportado_por?: string;
+  created_at?: string;
+}
+
+export type CategoriaRecurso =
+  | "Artículo"
+  | "Libro"
+  | "Dataset"
+  | "Software / Código"
+  | "Guía / Manual";
+
+export interface OtroRecursoItem {
+  id: string;
+  titulo: string;
+  categoria: CategoriaRecurso;
+  autores: string[];
+  institucion: string;
+  anio: number;
+  temas: string[];
+  descripcion: string;
+  url_externa: string;
+  fuente: "openalex" | "comunidad" | "admin";
+  estado: EstadoMaterial;
+  aportado_por?: string;
+  created_at?: string;
 }

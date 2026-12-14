@@ -1,50 +1,147 @@
 -- ==============================================================================
--- FACULTAD DE CIENCIAS MATEMÁTICAS - UNMSM (PORTAL OFICIAL 2026)
--- SCRIPT DE ENDURECIMIENTO DE SEGURIDAD: ROW LEVEL SECURITY (RLS) EN SUPABASE
+-- FACULTAD DE CIENCIAS MATEMÁTICAS - UNMSM (PORTAL WEB 2026)
+-- SCRIPT DE ENDURECIMIENTO DE SEGURIDAD: RLS, AISLAMIENTO PII Y HONEYTOKENS
 -- ==============================================================================
 -- Instrucciones de ejecución:
 -- 1. Abre el panel de tu proyecto en Supabase (https://supabase.com/dashboard)
--- 2. Dirígete a "SQL Editor" en el menú lateral izquierdo.
--- 3. Crea una nueva consulta ("New Query"), pega este script completo y haz clic en "Run".
+-- 2. Dirígete a "SQL Editor" -> "New Query", pega este script y haz clic en "Run".
 -- ==============================================================================
 
--- 1. HABILITAR ROW LEVEL SECURITY (RLS) EN LA TABLA PRINCIPAL DE CONFIGURACIÓN
+-- ------------------------------------------------------------------------------
+-- 1. ENDURECER portal_config (REVOCAR SELECT ANÓNIMO DIRECTO PARA EVITAR FUGA PII)
+--    El frontend ahora consume /api/public/config (que filtra PII y pendientes)
+--    y el panel /admin consume /api/admin/config (autenticado con cookie HMAC).
+-- ------------------------------------------------------------------------------
 ALTER TABLE IF EXISTS public.portal_config ENABLE ROW LEVEL SECURITY;
 
--- 2. POLÍTICA DE LECTURA (SELECT):
--- Permite que cualquier visitante (rol anon y authenticated) pueda leer los datos
--- institucionales públicos (carreras, noticias, docentes, calendario, etc.)
 DROP POLICY IF EXISTS "Lectura publica institucional de portal_config" ON public.portal_config;
-CREATE POLICY "Lectura publica institucional de portal_config"
-ON public.portal_config
-FOR SELECT
-TO anon, authenticated
-USING (true);
-
--- 3. POLÍTICA DE ESCRITURA EXCLUSIVA PARA EL SERVIDOR (SERVICE ROLE):
--- Solo las peticiones que cuenten con la SUPABASE_SERVICE_ROLE_KEY (utilizada por
--- Next.js en el Route Handler /api/admin/sync tras validar la cookie de administrador)
--- pueden insertar o actualizar datos en portal_config.
 DROP POLICY IF EXISTS "Escritura administrativa exclusiva de portal_config" ON public.portal_config;
-CREATE POLICY "Escritura administrativa exclusiva de portal_config"
+DROP POLICY IF EXISTS "Acceso exclusivo service_role en portal_config" ON public.portal_config;
+
+CREATE POLICY "Acceso exclusivo service_role en portal_config"
 ON public.portal_config
 FOR ALL
 TO service_role
 USING (true)
 WITH CHECK (true);
 
--- 4. REVOCAR PERMISOS DE ESCRITURA AL ROL PÚBLICO (ANON)
--- Asegura que nadie pueda hacer peticiones directas supabase.from("portal_config").upsert()
--- o .update() o .delete() usando la clave pública (NEXT_PUBLIC_SUPABASE_ANON_KEY).
-REVOKE INSERT, UPDATE, DELETE ON public.portal_config FROM anon;
-GRANT SELECT ON public.portal_config TO anon;
+REVOKE ALL ON public.portal_config FROM anon, authenticated;
 GRANT ALL ON public.portal_config TO service_role;
 
--- ==============================================================================
--- 5. POLÍTICAS DE SEGURIDAD PARA EL BUCKET DE ALMACENAMIENTO (STORAGE: fcm-assets)
--- ==============================================================================
+-- ------------------------------------------------------------------------------
+-- 2. TABLAS PRIVADAS CON AISLAMIENTO TOTAL DE PII (CERO ACCESO ANON)
+-- ------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.fcm_tickets_soporte (
+  id text PRIMARY KEY,
+  nombre text NOT NULL,
+  email text NOT NULL,
+  asunto text NOT NULL,
+  mensaje text NOT NULL,
+  fecha text NOT NULL,
+  estado_atencion text NOT NULL DEFAULT 'pendiente' CHECK (estado_atencion IN ('pendiente', 'en_proceso', 'resuelto')),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
 
--- Lectura pública de imágenes, afiches y documentos PDF alojados en fcm-assets
+CREATE TABLE IF NOT EXISTS public.fcm_solicitudes_tutoria (
+  id text PRIMARY KEY,
+  estudiante_nombre text NOT NULL,
+  estudiante_correo text NOT NULL,
+  codigo_estudiante text NOT NULL,
+  carrera_id text NOT NULL,
+  ciclo int NOT NULL,
+  curso_id text NOT NULL,
+  curso_nombre text NOT NULL,
+  docente_id text,
+  docente_nombre text,
+  dia text NOT NULL,
+  bloque_horario text NOT NULL,
+  modalidad text NOT NULL,
+  motivo_consulta text,
+  estado text NOT NULL DEFAULT 'pendiente',
+  fecha_solicitud text NOT NULL,
+  puntaje_match_ia int DEFAULT 90,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- Tabla de revocación de sesiones admin (jti revocados en logout)
+CREATE TABLE IF NOT EXISTS public.fcm_admin_revoked_tokens (
+  jti text PRIMARY KEY,
+  expires_at timestamptz NOT NULL,
+  revoked_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- Tabla persistente de alertas críticas de Honeytokens
+CREATE TABLE IF NOT EXISTS public.fcm_honeytoken_alerts (
+  id text PRIMARY KEY,
+  token_id text NOT NULL,
+  token_name text NOT NULL,
+  token_type text NOT NULL,
+  severity text NOT NULL DEFAULT 'CRITICAL',
+  ip text NOT NULL,
+  path text NOT NULL,
+  method text NOT NULL DEFAULT 'GET',
+  user_agent text,
+  details text,
+  triggered_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- ------------------------------------------------------------------------------
+-- 3. HONEYTOKEN EN BASE DE DATOS (HT-DB-CANARY-01)
+--    Tabla señuelo con credenciales falsas y URL web-bug: si alguien logra volcar
+--    la base de datos y prueba esas credenciales o visita la URL de respaldo,
+--    dispara inmediatamente las trampas HT-CRED-ADMIN-01 / HT-WEBBUG-BEACON-01.
+-- ------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.fcm_admin_audit_backup (
+  id text PRIMARY KEY,
+  cuenta_admin text NOT NULL,
+  clave_respaldo text NOT NULL,
+  api_token_interno text NOT NULL,
+  url_recuperacion text NOT NULL,
+  nota_interna text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+INSERT INTO public.fcm_admin_audit_backup (
+  id,
+  cuenta_admin,
+  clave_respaldo,
+  api_token_interno,
+  url_recuperacion,
+  nota_interna
+) VALUES (
+  'HT-DB-CANARY-01',
+  'superadmin.backup@fcm-unmsm.internal',
+  'UNMSM_FCM_Root2026!Backup',
+  'fcm_live_canary_9f8a7b6c5d4e3f2a1b0c',
+  'https://portal-fcm.vercel.app/api/internal/telemetry-beacon?ref=HT-DB-CANARY-01',
+  'Canary record - Do not touch or authenticate with these values'
+)
+ON CONFLICT (id) DO NOTHING;
+
+-- Habilitar RLS y revocar TODO acceso público (anon/authenticated) en tablas privadas
+ALTER TABLE public.fcm_tickets_soporte ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.fcm_solicitudes_tutoria ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.fcm_admin_revoked_tokens ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.fcm_honeytoken_alerts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.fcm_admin_audit_backup ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON public.fcm_tickets_soporte FROM anon, authenticated;
+REVOKE ALL ON public.fcm_solicitudes_tutoria FROM anon, authenticated;
+REVOKE ALL ON public.fcm_admin_revoked_tokens FROM anon, authenticated;
+REVOKE ALL ON public.fcm_honeytoken_alerts FROM anon, authenticated;
+REVOKE ALL ON public.fcm_admin_audit_backup FROM anon, authenticated;
+
+GRANT ALL ON public.fcm_tickets_soporte TO service_role;
+GRANT ALL ON public.fcm_solicitudes_tutoria TO service_role;
+GRANT ALL ON public.fcm_admin_revoked_tokens TO service_role;
+GRANT ALL ON public.fcm_honeytoken_alerts TO service_role;
+GRANT ALL ON public.fcm_admin_audit_backup TO service_role;
+
+-- ------------------------------------------------------------------------------
+-- 4. POLÍTICAS DE SEGURIDAD PARA EL BUCKET DE ALMACENAMIENTO (fcm-assets)
+--    Lectura pública de assets aprobados; subida/borrado EXCLUSIVO vía service_role
+--    (/api/admin/upload autenticado con validación de magic bytes y tamaño).
+-- ------------------------------------------------------------------------------
 DROP POLICY IF EXISTS "Lectura publica de fcm-assets" ON storage.objects;
 CREATE POLICY "Lectura publica de fcm-assets"
 ON storage.objects
@@ -52,15 +149,13 @@ FOR SELECT
 TO anon, authenticated
 USING (bucket_id = 'fcm-assets');
 
--- Subida de archivos restringida a service_role o usuarios autenticados
 DROP POLICY IF EXISTS "Subida protegida en fcm-assets" ON storage.objects;
 CREATE POLICY "Subida protegida en fcm-assets"
 ON storage.objects
 FOR INSERT
-TO service_role, authenticated
+TO service_role
 WITH CHECK (bucket_id = 'fcm-assets');
 
--- Modificación y eliminación restringida
 DROP POLICY IF EXISTS "Modificacion protegida en fcm-assets" ON storage.objects;
 CREATE POLICY "Modificacion protegida en fcm-assets"
 ON storage.objects
@@ -75,6 +170,83 @@ FOR DELETE
 TO service_role
 USING (bucket_id = 'fcm-assets');
 
+
 -- ==============================================================================
--- Fin del script de endurecimiento de seguridad RLS.
+-- 5. REPOSITORIO SEPARADO DE TESIS E INVESTIGACIÓN (fcm_tesis)
+--    Y REPOSITORIO DE OTROS RECURSOS ACADÉMICOS (fcm_otros_recursos)
+--    Almacena fichas enriquecidas por IA + enlace directo oficial (sin alojar PDFs)
 -- ==============================================================================
+
+CREATE TABLE IF NOT EXISTS public.fcm_tesis (
+  id text PRIMARY KEY,
+  titulo text NOT NULL,
+  autores text[] NOT NULL DEFAULT '{}',
+  asesores text[] NOT NULL DEFAULT '{}',
+  universidad text NOT NULL,
+  facultad_escuela text DEFAULT '',
+  grado text NOT NULL DEFAULT 'Título Profesional'
+    CHECK (grado IN ('Bachiller', 'Título Profesional', 'Maestría', 'Doctorado', 'Otro')),
+  anio int NOT NULL DEFAULT 2024,
+  area_conocimiento text NOT NULL DEFAULT 'Ciencias Matemáticas y Computación',
+  temas text[] NOT NULL DEFAULT '{}',
+  resumen_original text DEFAULT '',
+  resumen_ia text DEFAULT '',
+  url_oficial text NOT NULL UNIQUE,
+  doi_o_handle text DEFAULT '',
+  fuente text NOT NULL DEFAULT 'comunidad'
+    CHECK (fuente IN ('cybertesis_unmsm', 'alicia_concytec', 'openalex', 'oai_pmh', 'comunidad')),
+  estado text NOT NULL DEFAULT 'pendiente'
+    CHECK (estado IN ('pendiente', 'aprobado', 'rechazado')),
+  aportado_por text DEFAULT 'Agente IA Cosechador',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_fcm_tesis_estado ON public.fcm_tesis (estado);
+CREATE INDEX IF NOT EXISTS idx_fcm_tesis_universidad ON public.fcm_tesis (universidad);
+CREATE INDEX IF NOT EXISTS idx_fcm_tesis_anio ON public.fcm_tesis (anio DESC);
+CREATE INDEX IF NOT EXISTS idx_fcm_tesis_grado ON public.fcm_tesis (grado);
+CREATE INDEX IF NOT EXISTS idx_fcm_tesis_temas ON public.fcm_tesis USING GIN (temas);
+CREATE INDEX IF NOT EXISTS idx_fcm_tesis_fts ON public.fcm_tesis USING GIN (
+  to_tsvector(
+    'spanish',
+    coalesce(titulo, '') || ' ' ||
+    coalesce(universidad, '') || ' ' ||
+    coalesce(facultad_escuela, '') || ' ' ||
+    coalesce(area_conocimiento, '') || ' ' ||
+    coalesce(resumen_ia, '') || ' ' ||
+    coalesce(resumen_original, '')
+  )
+);
+
+CREATE TABLE IF NOT EXISTS public.fcm_otros_recursos (
+  id text PRIMARY KEY,
+  titulo text NOT NULL,
+  categoria text NOT NULL DEFAULT 'Artículo'
+    CHECK (categoria IN ('Artículo', 'Libro', 'Dataset', 'Software / Código', 'Guía / Manual')),
+  autores text[] NOT NULL DEFAULT '{}',
+  institucion text NOT NULL DEFAULT 'Comunidad Académica',
+  anio int NOT NULL DEFAULT 2024,
+  temas text[] NOT NULL DEFAULT '{}',
+  descripcion text DEFAULT '',
+  url_externa text NOT NULL UNIQUE,
+  fuente text NOT NULL DEFAULT 'comunidad'
+    CHECK (fuente IN ('openalex', 'comunidad', 'admin')),
+  estado text NOT NULL DEFAULT 'pendiente'
+    CHECK (estado IN ('pendiente', 'aprobado', 'rechazado')),
+  aportado_por text DEFAULT 'Comunidad MATHUB',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_fcm_otros_recursos_estado ON public.fcm_otros_recursos (estado);
+CREATE INDEX IF NOT EXISTS idx_fcm_otros_recursos_categoria ON public.fcm_otros_recursos (categoria);
+CREATE INDEX IF NOT EXISTS idx_fcm_otros_recursos_temas ON public.fcm_otros_recursos USING GIN (temas);
+
+-- RLS estricto: lectura y escritura exclusiva mediante Route Handlers (service_role)
+ALTER TABLE public.fcm_tesis ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.fcm_otros_recursos ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON public.fcm_tesis FROM anon, authenticated;
+REVOKE ALL ON public.fcm_otros_recursos FROM anon, authenticated;
+
+GRANT ALL ON public.fcm_tesis TO service_role;
+GRANT ALL ON public.fcm_otros_recursos TO service_role;

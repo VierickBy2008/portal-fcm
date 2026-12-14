@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import type { TicketSoporte, SolicitudTutoria } from "@/app/types/portal";
+import { escapeHtml, stripHeaderCRLF } from "./serverSecurity";
 
 interface SendEmailResult {
   ok: boolean;
@@ -11,9 +12,21 @@ const DEFAULT_DESTINATARIO =
   process.env.ADMIN_NOTIFICATION_EMAIL || "decanato.matematicas@unmsm.edu.pe";
 
 /**
- * Plantilla HTML Institucional UNMSM - FCM para nuevos tickets de Mesa de Ayuda
+ * Plantilla HTML Institucional UNMSM - FCM para nuevos tickets de Mesa de Ayuda.
+ * BLINDAJE HTML INJECTION: Todos los datos de entrada son escapados con escapeHtml().
  */
 function generarHtmlTicket(ticket: TicketSoporte, urlAdmin: string): string {
+  const safeAsunto = escapeHtml(ticket.asunto);
+  const safeNombre = escapeHtml(ticket.nombre || "Anónimo");
+  const safeEmail = escapeHtml(ticket.email);
+  const safeFecha = escapeHtml(ticket.fecha || "Reciente");
+  const safeMensaje = escapeHtml(ticket.mensaje);
+  const safeUrlAdmin = escapeHtml(urlAdmin);
+  const safeMailtoHref = `mailto:${encodeURIComponent(stripHeaderCRLF(ticket.email, 120))}`;
+  const safeReplyHref = `${safeMailtoHref}?subject=${encodeURIComponent(
+    `Re: [FCM UNMSM] ${stripHeaderCRLF(ticket.asunto, 120)}`
+  )}`;
+
   return `
 <!DOCTYPE html>
 <html lang="es">
@@ -43,28 +56,28 @@ function generarHtmlTicket(ticket: TicketSoporte, urlAdmin: string): string {
             <td style="padding: 30px;">
               <div style="background-color: #fef2f2; border-left: 4px solid #8B1515; padding: 12px 16px; border-radius: 6px; margin-bottom: 22px;">
                 <span style="color: #8B1515; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">
-                  🔔 Nuevo mensaje recibido desde el Portal Web
+                  Nuevo mensaje recibido desde el Portal Web
                 </span>
               </div>
 
               <h2 style="margin: 0 0 16px 0; color: #002855; font-size: 17px; font-weight: 800; line-height: 1.4;">
-                ${ticket.asunto}
+                ${safeAsunto}
               </h2>
 
               <table role="presentation" width="100%" style="margin-bottom: 22px; font-size: 13px; color: #475569;">
                 <tr>
                   <td style="padding: 6px 0; font-weight: bold; width: 140px; color: #64748b;">Estudiante:</td>
-                  <td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${ticket.nombre || "Anónimo"}</td>
+                  <td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${safeNombre}</td>
                 </tr>
                 <tr>
                   <td style="padding: 6px 0; font-weight: bold; color: #64748b;">Correo:</td>
                   <td style="padding: 6px 0;">
-                    <a href="mailto:${ticket.email}" style="color: #2563eb; text-decoration: none; font-weight: 600;">${ticket.email}</a>
+                    <a href="${safeMailtoHref}" style="color: #2563eb; text-decoration: none; font-weight: 600;">${safeEmail}</a>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding: 6px 0; font-weight: bold; color: #64748b;">Fecha y Hora:</td>
-                  <td style="padding: 6px 0; color: #0f172a;">${ticket.fecha || "Reciente"}</td>
+                  <td style="padding: 6px 0; color: #0f172a;">${safeFecha}</td>
                 </tr>
               </table>
 
@@ -74,7 +87,7 @@ function generarHtmlTicket(ticket: TicketSoporte, urlAdmin: string): string {
                   Mensaje del Estudiante:
                 </p>
                 <p style="margin: 0; color: #1e293b; font-size: 13px; line-height: 1.6; white-space: pre-wrap;">
-                  ${ticket.mensaje}
+                  ${safeMensaje}
                 </p>
               </div>
 
@@ -82,15 +95,15 @@ function generarHtmlTicket(ticket: TicketSoporte, urlAdmin: string): string {
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td align="center" style="padding-bottom: 10px;">
-                    <a href="${urlAdmin}" target="_blank" style="display: inline-block; background-color: #002855; color: #ffffff; font-size: 13px; font-weight: bold; text-decoration: none; padding: 12px 24px; border-radius: 10px;">
-                      Gestionar en el Panel /admin →
+                    <a href="${safeUrlAdmin}" target="_blank" style="display: inline-block; background-color: #002855; color: #ffffff; font-size: 13px; font-weight: bold; text-decoration: none; padding: 12px 24px; border-radius: 10px;">
+                      Gestionar en el Panel /admin
                     </a>
                   </td>
                 </tr>
                 <tr>
                   <td align="center">
-                    <a href="mailto:${ticket.email}?subject=Re: [FCM UNMSM] ${encodeURIComponent(ticket.asunto)}" style="display: inline-block; color: #002855; font-size: 12px; font-weight: 600; text-decoration: underline;">
-                      Responder directamente al estudiante (${ticket.email})
+                    <a href="${safeReplyHref}" style="display: inline-block; color: #002855; font-size: 12px; font-weight: 600; text-decoration: underline;">
+                      Responder directamente al estudiante (${safeEmail})
                     </a>
                   </td>
                 </tr>
@@ -115,9 +128,10 @@ function generarHtmlTicket(ticket: TicketSoporte, urlAdmin: string): string {
 }
 
 /**
- * Plantilla HTML para solicitudes de Tutoría IA
+ * Plantilla HTML para solicitudes de Tutoría IA (escapada contra HTML Injection)
  */
 function generarHtmlTutoria(tut: SolicitudTutoria, urlAdmin: string): string {
+  const safeCorreoHref = `mailto:${encodeURIComponent(stripHeaderCRLF(tut.estudiante_correo, 120))}`;
   return `
 <!DOCTYPE html>
 <html lang="es">
@@ -125,19 +139,19 @@ function generarHtmlTutoria(tut: SolicitudTutoria, urlAdmin: string): string {
 <body style="margin:0;padding:20px;background:#f8fafc;font-family:sans-serif;">
   <div style="max-width:560px;margin:auto;background:#fff;border-radius:14px;padding:26px;border:1px solid #e2e8f0;box-shadow:0 2px 10px rgba(0,0,0,0.04);">
     <div style="background:#002855;color:#fff;padding:14px 18px;border-radius:10px;text-align:center;">
-      <h2 style="margin:0;font-size:16px;">🎓 Nueva Reserva de Tutoría Académica con IA</h2>
+      <h2 style="margin:0;font-size:16px;">Nueva Reserva de Tutoría Académica</h2>
     </div>
     <div style="margin-top:20px;font-size:13px;color:#334155;line-height:1.6;">
-      <p><strong>Estudiante:</strong> ${tut.estudiante_nombre} (${tut.codigo_estudiante})</p>
-      <p><strong>Correo:</strong> <a href="mailto:${tut.estudiante_correo}">${tut.estudiante_correo}</a></p>
-      <p><strong>Curso:</strong> ${tut.curso_nombre}</p>
-      <p><strong>Docente Asignado:</strong> ${tut.docente_nombre}</p>
-      <p><strong>Horario:</strong> ${tut.dia} ${tut.bloque_horario} (${tut.modalidad})</p>
-      <p><strong>Motivo / Consulta:</strong> ${tut.motivo_consulta}</p>
+      <p><strong>Estudiante:</strong> ${escapeHtml(tut.estudiante_nombre)} (${escapeHtml(tut.codigo_estudiante)})</p>
+      <p><strong>Correo:</strong> <a href="${safeCorreoHref}">${escapeHtml(tut.estudiante_correo)}</a></p>
+      <p><strong>Curso:</strong> ${escapeHtml(tut.curso_nombre)}</p>
+      <p><strong>Docente Asignado:</strong> ${escapeHtml(tut.docente_nombre)}</p>
+      <p><strong>Horario:</strong> ${escapeHtml(tut.dia)} ${escapeHtml(tut.bloque_horario)} (${escapeHtml(tut.modalidad)})</p>
+      <p><strong>Motivo / Consulta:</strong> ${escapeHtml(tut.motivo_consulta)}</p>
     </div>
     <div style="margin-top:24px;text-align:center;">
-      <a href="${urlAdmin}" style="background:#002855;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:bold;">
-        Revisar en Panel Administrativo →
+      <a href="${escapeHtml(urlAdmin)}" style="background:#002855;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:bold;">
+        Revisar en Panel Administrativo
       </a>
     </div>
   </div>
@@ -146,24 +160,17 @@ function generarHtmlTutoria(tut: SolicitudTutoria, urlAdmin: string): string {
   `.trim();
 }
 
-/**
- * Envía una notificación por correo electrónico del ticket recibido.
- * Soporta automáticamente:
- * 1. Resend API (si está configurada RESEND_API_KEY)
- * 2. Nodemailer SMTP (si están configurados SMTP_USER y SMTP_PASS)
- * 3. Modo Simulación / Log si no hay credenciales (no rompe la web)
- */
 export async function enviarNotificacionTicketEmail(
   ticket: TicketSoporte,
   destinatarioOverride?: string
 ): Promise<SendEmailResult> {
-  const destinatario = destinatarioOverride || DEFAULT_DESTINATARIO;
+  const destinatario = stripHeaderCRLF(destinatarioOverride || DEFAULT_DESTINATARIO, 120);
+  const safeReplyTo = stripHeaderCRLF(ticket.email, 120);
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://portal-fcm.vercel.app";
   const urlAdmin = `${baseUrl}/admin`;
-  const subject = `[FCM UNMSM] Nueva consulta de soporte: ${ticket.asunto}`;
+  const subject = stripHeaderCRLF(`[FCM UNMSM] Nueva consulta de soporte: ${ticket.asunto}`, 180);
   const html = generarHtmlTicket(ticket, urlAdmin);
 
-  // 1. INTENTO VÍA RESEND (Recomendado para Vercel)
   const resendApiKey = (process.env.RESEND_API_KEY || "").trim();
   if (resendApiKey) {
     try {
@@ -178,7 +185,7 @@ export async function enviarNotificacionTicketEmail(
         body: JSON.stringify({
           from: fromEmail,
           to: [destinatario],
-          reply_to: ticket.email,
+          reply_to: safeReplyTo,
           subject,
           html,
         }),
@@ -187,14 +194,12 @@ export async function enviarNotificacionTicketEmail(
       if (resp.ok) {
         return { ok: true, provider: "resend" };
       }
-      const errJson = await resp.json().catch(() => null);
-      console.warn("[EmailService Resend Error]:", errJson);
+      console.warn("[EmailService Resend Error]: status", resp.status);
     } catch (err) {
       console.warn("[EmailService Resend Fetch Exception]:", err);
     }
   }
 
-  // 2. INTENTO VÍA SMTP / NODEMAILER (Gmail u otro servidor SMTP)
   const smtpUser = (process.env.SMTP_USER || "").trim();
   const smtpPass = (process.env.SMTP_PASS || "").trim();
   if (smtpUser && smtpPass) {
@@ -210,9 +215,9 @@ export async function enviarNotificacionTicketEmail(
       });
 
       await transporter.sendMail({
-        from: `"${process.env.SMTP_FROM_NAME || "Mesa de Ayuda FCM"}" <${smtpUser}>`,
+        from: `"${stripHeaderCRLF(process.env.SMTP_FROM_NAME || "Mesa de Ayuda FCM", 80)}" <${smtpUser}>`,
         to: destinatario,
-        replyTo: ticket.email,
+        replyTo: safeReplyTo,
         subject,
         html,
       });
@@ -223,32 +228,30 @@ export async function enviarNotificacionTicketEmail(
       return {
         ok: false,
         provider: "smtp",
-        error: err instanceof Error ? err.message : "Error enviando correo SMTP",
+        error: "Error enviando correo SMTP",
       };
     }
   }
 
-  // 3. MODO SIMULACIÓN (Si no hay variables de entorno aún)
-  console.log(
-    `[EmailService Simulado]: Ticket de ${ticket.email} procesado. Para recibir correos reales configura RESEND_API_KEY o SMTP_USER/SMTP_PASS en Vercel.`
-  );
+  console.log("[EmailService Simulado]: Ticket procesado.");
   return {
     ok: true,
     provider: "simulated",
   };
 }
 
-/**
- * Envía notificación de solicitud de tutoría
- */
 export async function enviarNotificacionTutoriaEmail(
   tutoria: SolicitudTutoria,
   destinatarioOverride?: string
 ): Promise<SendEmailResult> {
-  const destinatario = destinatarioOverride || DEFAULT_DESTINATARIO;
+  const destinatario = stripHeaderCRLF(destinatarioOverride || DEFAULT_DESTINATARIO, 120);
+  const safeReplyTo = stripHeaderCRLF(tutoria.estudiante_correo, 120);
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://portal-fcm.vercel.app";
   const urlAdmin = `${baseUrl}/admin`;
-  const subject = `[Tutorías IA FCM] Reserva de tutoría: ${tutoria.curso_nombre} - ${tutoria.estudiante_nombre}`;
+  const subject = stripHeaderCRLF(
+    `[Tutorías IA FCM] Reserva de tutoría: ${tutoria.curso_nombre} - ${tutoria.estudiante_nombre}`,
+    180
+  );
   const html = generarHtmlTutoria(tutoria, urlAdmin);
 
   const resendApiKey = (process.env.RESEND_API_KEY || "").trim();
@@ -265,7 +268,7 @@ export async function enviarNotificacionTutoriaEmail(
         body: JSON.stringify({
           from: fromEmail,
           to: [destinatario],
-          reply_to: tutoria.estudiante_correo,
+          reply_to: safeReplyTo,
           subject,
           html,
         }),
@@ -287,9 +290,9 @@ export async function enviarNotificacionTutoriaEmail(
         auth: { user: smtpUser, pass: smtpPass },
       });
       await transporter.sendMail({
-        from: `"${process.env.SMTP_FROM_NAME || "Tutorías IA FCM"}" <${smtpUser}>`,
+        from: `"${stripHeaderCRLF(process.env.SMTP_FROM_NAME || "Tutorías IA FCM", 80)}" <${smtpUser}>`,
         to: destinatario,
-        replyTo: tutoria.estudiante_correo,
+        replyTo: safeReplyTo,
         subject,
         html,
       });

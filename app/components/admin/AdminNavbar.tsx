@@ -5,6 +5,7 @@ import { Lock } from "lucide-react";
 
 export type AdminTabId =
   | "dashboard"
+  | "tesis_ia_cms"
   | "tutorias_ia_cms"
   | "firewall"
   | "carreras_cms"
@@ -55,6 +56,7 @@ export function AdminNavbar({
 }: AdminNavbarProps) {
   const tabs: { id: AdminTabId; label: string }[] = [
     { id: "dashboard", label: "📊 Resumen" },
+    { id: "tesis_ia_cms", label: "🎓 Tesis IA & Recursos" },
     { id: "tutorias_ia_cms", label: "🧠 Tutorías IA (Servicio Estudiante)" },
     { id: "firewall", label: "🛡️ Cortafuegos WAF" },
     { id: "carreras_cms", label: "🏛️ Carreras & Portada" },
@@ -107,6 +109,17 @@ export function AdminNavbar({
 
       {tabAdmin === "dashboard" && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 view-transition-gpu">
+          <div
+            onClick={() => setTabAdmin("tesis_ia_cms")}
+            className="gpu-card rounded-2xl border-2 border-indigo-400/80 dark:border-indigo-500/60 bg-gradient-to-br from-indigo-50/70 to-white dark:from-slate-900 dark:to-slate-900 p-5 cursor-pointer hover:border-[#002855] dark:hover:border-indigo-400 transition-all shadow-xs"
+          >
+            <p className="text-xs text-indigo-700 dark:text-indigo-400 font-extrabold uppercase">
+              🎓 Repositorio Tesis IA & Recursos
+            </p>
+            <p className="text-2xl font-bold text-[#002855] dark:text-white mt-2">
+              Cosechador & Moderación
+            </p>
+          </div>
           <div
             onClick={() => setTabAdmin("tutorias_ia_cms")}
             className="gpu-card rounded-2xl border-2 border-amber-400/80 dark:border-amber-500/60 bg-gradient-to-br from-amber-50/70 to-white dark:from-slate-900 dark:to-slate-900 p-5 cursor-pointer hover:border-[#8B1515] dark:hover:border-amber-400 transition-all shadow-xs"

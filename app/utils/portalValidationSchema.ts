@@ -1,16 +1,32 @@
 import { z } from "zod";
 
+const SAFE_DATA_IMAGE_REGEX = /^data:image\/(png|jpeg|jpg|webp|avif);base64,[A-Za-z0-9+/=]+$/i;
+const SAFE_DATA_PDF_REGEX = /^data:application\/pdf;base64,[A-Za-z0-9+/=]+$/i;
+
+/**
+ * Valida URLs multimedia seguras:
+ * - Solo https://, http:// (solo dev/legado), rutas relativas "/" o
+ * - data: estrictamente restringido a imágenes raster (PNG/JPG/WEBP/AVIF) o PDF en base64.
+ * Bloquea javascript:, vbscript:, data:text/html y data:image/svg+xml.
+ */
 const urlMultimediaSchema = z
   .string()
+  .max(4_000_000)
   .refine(
-    (val) =>
-      val.trim() === "" ||
-      val.startsWith("https://") ||
-      val.startsWith("http://") ||
-      val.startsWith("data:") ||
-      val.startsWith("/"),
+    (val) => {
+      const trimmed = val.trim();
+      if (trimmed === "") return true;
+      if (trimmed.startsWith("https://") || trimmed.startsWith("http://") || trimmed.startsWith("/")) {
+        return true;
+      }
+      if (SAFE_DATA_IMAGE_REGEX.test(trimmed) || SAFE_DATA_PDF_REGEX.test(trimmed)) {
+        return true;
+      }
+      return false;
+    },
     {
-      message: "La URL multimedia debe iniciar con https:// o ser un recurso institucional válido.",
+      message:
+        "La URL multimedia debe ser https://, ruta interna o imagen/PDF base64 válido (se bloquea SVG/HTML inline).",
     }
   );
 
@@ -146,35 +162,34 @@ export const transparenciaSchema = z
   })
   .passthrough();
 
-export const portalConfigSyncSchema = z
-  .object({
-    logo_url: urlMultimediaSchema.optional(),
-    hero_bg_url: z.string().optional(),
-    hero_blur: z.number().min(0).max(40).optional(),
-    hero_overlay_opacity: z.number().min(0).max(100).optional(),
-    hero_overlay_color: z.string().optional(),
-    carreras_data: z.array(carreraSchema).optional(),
-    calendario_data: calendarioConfigSchema.optional(),
-    noticias_data: z.array(noticiaSchema).optional(),
-    docentes_data: z.array(docenteSchema).optional(),
-    materiales_data: z.array(materialSchema).optional(),
-    orgullo_data: z.array(orgulloSchema).optional(),
-    transparencia_data: z.array(transparenciaSchema).optional(),
-    resenas_docentes: z.array(z.record(z.string(), z.unknown())).optional(),
-    resenas_data: z.array(z.record(z.string(), z.unknown())).optional(),
-    malla_data: z.array(z.record(z.string(), z.unknown())).optional(),
-    tickets_data: z.array(z.record(z.string(), z.unknown())).optional(),
-    storage_data: z.array(z.record(z.string(), z.unknown())).optional(),
-    asistente_ia_data: z.record(z.string(), z.unknown()).optional(),
-    accesibilidad_data: z.record(z.string(), z.unknown()).optional(),
-    tipografia_activa: z
-      .enum(["inter", "merriweather", "outfit", "atkinson"])
-      .optional(),
-    diseno_portada_activo: z
-      .enum(["bento_moderno", "harvard_editorial", "academico_moderno"])
-      .optional(),
-    hero_config_bento: z.record(z.string(), z.unknown()).optional(),
-    hero_config_harvard: z.record(z.string(), z.unknown()).optional(),
-    hero_config_academico: z.record(z.string(), z.unknown()).optional(),
-  })
-  .passthrough();
+// Esquema raíz SIN .passthrough(): Zod elimina automáticamente cualquier campo desconocido
+export const portalConfigSyncSchema = z.object({
+  logo_url: urlMultimediaSchema.optional(),
+  hero_bg_url: urlMultimediaSchema.optional(),
+  hero_blur: z.number().min(0).max(40).optional(),
+  hero_overlay_opacity: z.number().min(0).max(100).optional(),
+  hero_overlay_color: z.string().max(40).optional(),
+  carreras_data: z.array(carreraSchema).max(20).optional(),
+  calendario_data: calendarioConfigSchema.optional(),
+  noticias_data: z.array(noticiaSchema).max(500).optional(),
+  docentes_data: z.array(docenteSchema).max(500).optional(),
+  materiales_data: z.array(materialSchema).max(1000).optional(),
+  orgullo_data: z.array(orgulloSchema).max(500).optional(),
+  transparencia_data: z.array(transparenciaSchema).max(500).optional(),
+  resenas_docentes: z.array(z.record(z.string(), z.unknown())).max(1000).optional(),
+  resenas_data: z.array(z.record(z.string(), z.unknown())).max(1000).optional(),
+  malla_data: z.array(z.record(z.string(), z.unknown())).max(600).optional(),
+  tickets_data: z.array(z.record(z.string(), z.unknown())).max(1000).optional(),
+  storage_data: z.array(z.record(z.string(), z.unknown())).max(500).optional(),
+  asistente_ia_data: z.record(z.string(), z.unknown()).optional(),
+  accesibilidad_data: z.record(z.string(), z.unknown()).optional(),
+  tipografia_activa: z
+    .enum(["inter", "merriweather", "outfit", "atkinson"])
+    .optional(),
+  diseno_portada_activo: z
+    .enum(["bento_moderno", "harvard_editorial", "academico_moderno"])
+    .optional(),
+  hero_config_bento: z.record(z.string(), z.unknown()).optional(),
+  hero_config_harvard: z.record(z.string(), z.unknown()).optional(),
+  hero_config_academico: z.record(z.string(), z.unknown()).optional(),
+});

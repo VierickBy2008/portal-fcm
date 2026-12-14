@@ -1,0 +1,10 @@
+# Portal Web FCM UNMSM - Robots Policy
+User-agent: *
+Allow: /
+
+# Rutas privadas (incluye rutas señuelo monitorizadas por el sistema Honeytoken)
+Disallow: /admin
+Disallow: /api/internal/db-backup
+Disallow: /api/admin/export-credentials
+Disallow: /backup/fcm-secrets.env
+Disallow: /config/database.yml

@@ -9,9 +9,8 @@ import {
   Image as ImageIcon, Copy, ExternalLink, Phone, UserCheck, ShoppingBag,
   FileSpreadsheet, Check, MapPin, Briefcase, Target, Lightbulb, Edit3,
   ArrowLeft, ArrowRight, Share2, Users, Clock, Globe, Bold, Italic, List, ListOrdered,
-  Quote, Minus, Link2, Heading2, Menu, X, ShieldCheck, Sliders, Sun, Moon,
+  Quote, Minus, Link2, Heading2, Menu, X, ShieldCheck, Sliders, Sun, Moon, Library,
 } from "lucide-react";
-import { supabase } from "@/lib/supabaseClient";
 import {
   CarreraId,
   VistaPortal,
@@ -107,6 +106,9 @@ import { AdminFirewallTab } from "@/app/components/admin/AdminFirewallTab";
 import { AdminAparienciaSelector } from "@/app/components/admin/AdminAparienciaSelector";
 import { TutoriasView } from "@/app/components/views/TutoriasView";
 import { AdminTutoriasIATab } from "@/app/components/admin/AdminTutoriasIATab";
+import { TesisRepositorioView } from "@/app/components/views/TesisRepositorioView";
+import { OtrosRecursosView } from "@/app/components/views/OtrosRecursosView";
+import { AdminTesisIATab } from "@/app/components/admin/AdminTesisIATab";
 
 export default function PortalFacultadCienciasMatematicas() {
   const [vistaActual, setVistaActual] = useState<VistaPortal>("/");
@@ -491,6 +493,14 @@ export default function PortalFacultadCienciasMatematicas() {
       setVistaActual("/repositorio");
       return;
     }
+    if (hash === "/tesis" || hash.startsWith("/tesis")) {
+      setVistaActual("/tesis");
+      return;
+    }
+    if (hash === "/recursos" || hash.startsWith("/recursos")) {
+      setVistaActual("/recursos");
+      return;
+    }
     if (hash === "/transparencia" || hash.startsWith("/transparencia")) {
       setVistaActual("/transparencia");
       return;
@@ -537,6 +547,10 @@ export default function PortalFacultadCienciasMatematicas() {
           nuevoHash = `#/noticias/${idNoticiaFinal}`;
         } else if (nuevaVista === "/repositorio") {
           nuevoHash = "#/repositorio";
+        } else if (nuevaVista === "/tesis") {
+          nuevoHash = "#/tesis";
+        } else if (nuevaVista === "/recursos") {
+          nuevoHash = "#/recursos";
         } else if (nuevaVista === "/transparencia") {
         nuevoHash = "#/transparencia";
       } else if (nuevaVista === "/contacto") {
@@ -591,7 +605,7 @@ export default function PortalFacultadCienciasMatematicas() {
         setModalSubirAbierto(false);
         return;
       }
-      aplicarHashAEstado(window.location.hash);
+      aplicarHashAEstado(window.location.hash || window.location.pathname);
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
@@ -779,24 +793,25 @@ export default function PortalFacultadCienciasMatematicas() {
           if (localMateriales && activo) {
             const parsed = JSON.parse(localMateriales);
             if (Array.isArray(parsed)) {
-              const limpios = parsed.filter((m: MaterialRepositorio) => m.id !== "mat-pend-1" && m.id !== "mat-pend-2");
+              const limpios = parsed.filter(
+                (m: MaterialRepositorio) =>
+                  m.id !== "mat-pend-1" &&
+                  m.id !== "mat-pend-2" &&
+                  (!m.estado || m.estado === "aprobado")
+              );
               setMateriales(limpios);
             }
           }
-          const localTickets = window.localStorage.getItem("fcm_tickets_data");
-          if (localTickets && activo) {
-            try {
-              const parsed = JSON.parse(localTickets);
-              if (Array.isArray(parsed) && parsed.length > 0) setTickets(parsed);
-            } catch {}
-          }
+          // SEGURIDAD PII: Limpiar residuos legados de tickets privados en localStorage público
+          window.localStorage.removeItem("fcm_tickets_data");
         }
 
-        const { data, error } = await supabase
-          .from("portal_config")
-          .select("*")
-          .eq("id", 1)
-          .maybeSingle();
+        // SEGURIDAD PII: Leer configuración pública filtrada desde /api/public/config
+        // (nunca consultar SELECT * a portal_config directamente desde el navegador con clave anon)
+        const respPublic = await fetch("/api/public/config", { cache: "no-store" });
+        const jsonPublic = respPublic.ok ? await respPublic.json() : null;
+        const data = jsonPublic?.ok ? jsonPublic.data : null;
+        const error = !respPublic.ok;
 
         if (!error && data && activo) {
           if (data.logo_url && typeof data.logo_url === "string") {
@@ -873,17 +888,6 @@ export default function PortalFacultadCienciasMatematicas() {
             const limpios = data.materiales_data.filter((m: MaterialRepositorio) => m.id !== "mat-pend-1" && m.id !== "mat-pend-2");
             setMateriales(limpios);
             if (typeof window !== "undefined") window.localStorage.setItem("fcm_materiales_data", JSON.stringify(limpios));
-          }
-
-          if (Array.isArray(data.tickets_data) && data.tickets_data.length > 0) {
-            setTickets(data.tickets_data);
-            if (typeof window !== "undefined") window.localStorage.setItem("fcm_tickets_data", JSON.stringify(data.tickets_data));
-          } else if (Array.isArray(data.storage_data)) {
-            const metaTck = data.storage_data.find((x: { id?: string; tickets?: TicketSoporte[] }) => x && x.id === "__fcm_tickets_config__");
-            if (metaTck && Array.isArray(metaTck.tickets) && metaTck.tickets.length > 0) {
-              setTickets(metaTck.tickets);
-              if (typeof window !== "undefined") window.localStorage.setItem("fcm_tickets_data", JSON.stringify(metaTck.tickets));
-            }
           }
 
           if (data.calendario_data && Array.isArray(data.calendario_data.actividades)) {
@@ -1026,6 +1030,39 @@ export default function PortalFacultadCienciasMatematicas() {
     return () => { activo = false; };
   }, []);
 
+  // Hidratación de datos privados (tickets, tutorías y colas pendientes) EXCLUSIVA para sesión admin autenticada
+  useEffect(() => {
+    if (!adminAutenticado) return;
+    let mounted = true;
+    fetch("/api/admin/config", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (!mounted || !res?.ok || !res.data) return;
+        if (Array.isArray(res.data.tickets_data)) {
+          setTickets(res.data.tickets_data);
+        }
+        if (Array.isArray(res.data.resenas_docentes) && res.data.resenas_docentes.length > 0) {
+          setResenasDocentes(res.data.resenas_docentes);
+        }
+        if (Array.isArray(res.data.materiales_data) && res.data.materiales_data.length > 0) {
+          const limpios = res.data.materiales_data.filter(
+            (m: MaterialRepositorio) => m.id !== "mat-pend-1" && m.id !== "mat-pend-2"
+          );
+          setMateriales(limpios);
+        }
+        if (
+          res.data.tutorias_ia_config &&
+          Array.isArray(res.data.tutorias_ia_config.disponibilidades)
+        ) {
+          setTutoriasConfig(res.data.tutorias_ia_config);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, [adminAutenticado]);
+
   // Temporizador en tiempo real para desbloqueo de IP tras ataques de fuerza bruta (Pilar 6)
   useEffect(() => {
     if (bloqueoSegundosRestantes <= 0) return;
@@ -1074,7 +1111,6 @@ export default function PortalFacultadCienciasMatematicas() {
       if (cambios.docentes_data) window.localStorage.setItem("fcm_docentes_data", JSON.stringify(cambios.docentes_data));
       if (cambios.resenas_docentes) window.localStorage.setItem("fcm_resenas_docentes", JSON.stringify(cambios.resenas_docentes));
       if (cambios.materiales_data) window.localStorage.setItem("fcm_materiales_data", JSON.stringify(cambios.materiales_data));
-      if (cambios.tickets_data) window.localStorage.setItem("fcm_tickets_data", JSON.stringify(cambios.tickets_data));
       if (cambios.orgullo_data) window.localStorage.setItem("fcm_orgullo_data", JSON.stringify(cambios.orgullo_data));
       if (cambios.calendario_data) window.localStorage.setItem("fcm_calendario_data", JSON.stringify(cambios.calendario_data));
       if (cambios.asistente_ia_data) window.localStorage.setItem("fcm_asistente_ia_data", JSON.stringify(cambios.asistente_ia_data));
@@ -1583,21 +1619,37 @@ export default function PortalFacultadCienciasMatematicas() {
 
   const subirArchivoASupabaseStorage = async (file: File, carpeta: string): Promise<string> => {
     try {
-      const safeName = `${carpeta}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
-      const { data, error } = await supabase.storage.from("fcm-assets").upload(safeName, file, {
-        contentType: file.type || "image/jpeg",
-        upsert: true,
+      // Subida exclusiva vía Route Handler autenticado con validación de magic bytes y tamaño (<= 5 MB)
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("folder", carpeta);
+
+      const res = await fetch("/api/admin/upload", {
+        method: "POST",
+        body: formData,
       });
 
-      if (!error && data) {
-        const { data: publicData } = supabase.storage.from("fcm-assets").getPublicUrl(safeName);
-        if (publicData?.publicUrl) return publicData.publicUrl;
+      if (res.ok) {
+        const json = await res.json();
+        if (json?.ok && typeof json.url === "string" && json.url) {
+          return json.url;
+        }
+      } else {
+        const errJson = await res.json().catch(() => null);
+        if (errJson?.error) {
+          lanzarToast(`⚠️ ${errJson.error}`);
+        }
       }
     } catch (err) {
-      console.warn("Fallo upload a Supabase Storage fcm-assets:", err);
+      console.warn("Fallo upload autenticado a /api/admin/upload:", err);
     }
 
-    // Fallback: Convertir a DataURL Base64 persistente (nunca devolver blob:)
+    // Fallback seguro solo para imágenes raster pequeñas (< 800 KB) en modo local sin Storage
+    const allowedFallbackMimes = ["image/png", "image/jpeg", "image/webp", "image/avif"];
+    if (!allowedFallbackMimes.includes(file.type) || file.size > 800 * 1024) {
+      return "";
+    }
+
     return new Promise((resolve) => {
       const reader = new FileReader();
       reader.onloadend = () => {
@@ -2895,7 +2947,11 @@ Universidad Nacional Mayor de San Marcos`;
                 aria-expanded={dropdownFormacionAbierto}
                 onClick={() => setDropdownFormacionAbierto((prev) => !prev)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
-                  vistaActual === "/carreras/[id]" || vistaActual === "/repositorio" || vistaActual === "/docentes"
+                  vistaActual === "/carreras/[id]" ||
+                  vistaActual === "/repositorio" ||
+                  vistaActual === "/tesis" ||
+                  vistaActual === "/recursos" ||
+                  vistaActual === "/docentes"
                     ? "bg-white text-[#002855] shadow-sm"
                     : "text-blue-100 hover:bg-blue-900"
                 }`}
@@ -2949,8 +3005,9 @@ Universidad Nacional Mayor de San Marcos`;
                           <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0 self-center" />
                         </button>
 
-                        {/* Item 2: Repositorio Académico */}
+                        {/* Item 2: Repositorios Separados (Carreras, Tesis IA y Otros Recursos) */}
                         {!modoAvance1 && (
+                        <>
                         <button
                           type="button"
                           onClick={() => {
@@ -2964,14 +3021,64 @@ Universidad Nacional Mayor de San Marcos`;
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="text-xs font-bold text-[#002855] dark:text-slate-100 group-hover:text-red-700 transition-colors">
-                              Repositorio Académico FCM
+                              Repositorio de Carreras
                             </div>
                             <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
-                              Banco de exámenes pasados, solucionarios y apuntes
+                              Sílabos, exámenes pasados, PPTs y apuntes por ciclo
                             </div>
                           </div>
                           <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0 self-center" />
                         </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDropdownFormacionAbierto(false);
+                            navegar("/tesis");
+                          }}
+                          className="w-full text-left p-2.5 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors flex items-start gap-3 group cursor-pointer border border-transparent hover:border-blue-200 dark:hover:border-slate-700"
+                        >
+                          <div className="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 group-hover:bg-[#002855] group-hover:text-white transition-colors shrink-0">
+                            <GraduationCap className="w-4 h-4" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-xs font-bold text-[#002855] dark:text-slate-100 group-hover:text-red-700 transition-colors">
+                                Repositorio de Tesis IA
+                              </span>
+                              <span className="px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-200 text-[9px] font-extrabold uppercase">
+                                IA
+                              </span>
+                            </div>
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
+                              Tesis por tema, autor, asesor y universidad (Cybertesis / ALICIA)
+                            </div>
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0 self-center" />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDropdownFormacionAbierto(false);
+                            navegar("/recursos");
+                          }}
+                          className="w-full text-left p-2.5 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors flex items-start gap-3 group cursor-pointer border border-transparent hover:border-blue-200 dark:hover:border-slate-700"
+                        >
+                          <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 group-hover:bg-[#002855] group-hover:text-white transition-colors shrink-0">
+                            <Library className="w-4 h-4" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="text-xs font-bold text-[#002855] dark:text-slate-100 group-hover:text-red-700 transition-colors">
+                              Otros Recursos Científicos
+                            </div>
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
+                              Papers, libros abiertos, datasets y software académico
+                            </div>
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0 self-center" />
+                        </button>
+                        </>
                         )}
                       </div>
 
@@ -3435,7 +3542,7 @@ Universidad Nacional Mayor de San Marcos`;
 
               {!modoAvance1 && (
               <>
-              {/* Pregrado: Repositorio */}
+              {/* Pregrado: Repositorios Separados */}
               <button
                 onClick={() => {
                   navegar("/repositorio");
@@ -3446,7 +3553,38 @@ Universidad Nacional Mayor de San Marcos`;
                 }`}
               >
                 <FolderGit2 className="w-4 h-4 text-red-400" />
-                <span>Repositorio Académico FCM</span>
+                <span>Repositorio de Carreras</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  navegar("/tesis");
+                  setMenuMovilAbierto(false);
+                }}
+                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[44px] flex items-center justify-between ${
+                  vistaActual === "/tesis" ? "bg-white text-[#002855] shadow-sm" : "text-blue-100 hover:bg-blue-900"
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <GraduationCap className="w-4 h-4 text-amber-300" />
+                  <span>Repositorio de Tesis IA</span>
+                </span>
+                <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-indigo-600 text-white">
+                  IA
+                </span>
+              </button>
+
+              <button
+                onClick={() => {
+                  navegar("/recursos");
+                  setMenuMovilAbierto(false);
+                }}
+                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[44px] flex items-center gap-2 ${
+                  vistaActual === "/recursos" ? "bg-white text-[#002855] shadow-sm" : "text-blue-100 hover:bg-blue-900"
+                }`}
+              >
+                <Library className="w-4 h-4 text-emerald-400" />
+                <span>Otros Recursos Científicos</span>
               </button>
 
               {/* Posgrado: UPG FCM */}
@@ -3719,10 +3857,11 @@ Universidad Nacional Mayor de San Marcos`;
       )}
 
 
-      {/* VISTAS MODULARES: REPOSITORIO (/repositorio), TRANSPARENCIA (/transparencia) Y CONTACTO (/contacto) */}
+      {/* VISTAS MODULARES: REPOSITORIOS (/repositorio, /tesis, /recursos), TRANSPARENCIA (/transparencia) Y CONTACTO (/contacto) */}
       {vistaActual === "/repositorio" && (
         <RepositorioView
           disenoActivo={disenoPortadaActivo}
+          navegar={navegar}
           carreras={carreras}
           malla={malla}
           repoFiltroCarrera={repoFiltroCarrera}
@@ -3749,6 +3888,22 @@ Universidad Nacional Mayor de San Marcos`;
             setExitoSubidaModal(false);
             setModalSubirAbierto(true);
           }}
+        />
+      )}
+
+      {vistaActual === "/tesis" && (
+        <TesisRepositorioView
+          disenoActivo={disenoPortadaActivo}
+          navegar={navegar}
+          lanzarToast={lanzarToast}
+        />
+      )}
+
+      {vistaActual === "/recursos" && (
+        <OtrosRecursosView
+          disenoActivo={disenoPortadaActivo}
+          navegar={navegar}
+          lanzarToast={lanzarToast}
         />
       )}
 
@@ -3925,6 +4080,10 @@ Universidad Nacional Mayor de San Marcos`;
                   setAdminFiltroCarreraMalla={setAdminFiltroCarreraMalla}
                   onActualizarCarreraCompleta={handleActualizarCarreraCompleta}
                 />
+              )}
+
+              {tabAdmin === "tesis_ia_cms" && (
+                <AdminTesisIATab lanzarToast={lanzarToast} />
               )}
 
               {tabAdmin === "tutorias_ia_cms" && (

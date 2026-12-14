@@ -1,14 +1,25 @@
+import { escapeHtml } from "./serverSecurity";
+
 export type WafMode = "normal" | "strict" | "under_attack";
 
 export interface WafBlockedEvent {
   id: string;
   timestamp: string;
   ip: string;
-  threatType: "SQLi" | "XSS" | "Scanner" | "PathProbe" | "RateLimit" | "CSRF" | "SimulacionTest";
+  threatType:
+    | "SQLi"
+    | "XSS"
+    | "Scanner"
+    | "PathProbe"
+    | "RateLimit"
+    | "CSRF"
+    | "Honeytoken"
+    | "SimulacionTest";
   reason: string;
   path: string;
   userAgent: string;
-  action: "blocked" | "rate_limited";
+  action: "blocked" | "rate_limited" | "honeytoken_triggered";
+  tokenId?: string;
 }
 
 export interface WafStats {
@@ -18,6 +29,7 @@ export interface WafStats {
   scannersBlocked: number;
   pathProbesBlocked: number;
   rateLimited: number;
+  honeytokensTriggered: number;
   activeMode: WafMode;
   lastUpdated: string;
 }
@@ -25,18 +37,19 @@ export interface WafStats {
 // Estado en memoria para Edge Runtime y Node.js Runtime
 let currentWafMode: WafMode = "normal";
 
-let wafStats: WafStats = {
+const wafStats: WafStats = {
   totalBlocked: 0,
   sqliBlocked: 0,
   xssBlocked: 0,
   scannersBlocked: 0,
   pathProbesBlocked: 0,
   rateLimited: 0,
+  honeytokensTriggered: 0,
   activeMode: "normal",
   lastUpdated: new Date().toISOString(),
 };
 
-// Ring buffer de los últimos 50 eventos bloqueados reales
+// Ring buffer de los últimos 80 eventos bloqueados / honeytokens reales
 const recentEvents: WafBlockedEvent[] = [];
 
 export function getWafStats(): WafStats {
@@ -67,7 +80,7 @@ export function recordBlockedEvent(
   };
 
   recentEvents.unshift(newEvent);
-  if (recentEvents.length > 50) {
+  if (recentEvents.length > 80) {
     recentEvents.pop();
   }
 
@@ -77,6 +90,7 @@ export function recordBlockedEvent(
   if (eventData.threatType === "Scanner") wafStats.scannersBlocked += 1;
   if (eventData.threatType === "PathProbe") wafStats.pathProbesBlocked += 1;
   if (eventData.threatType === "RateLimit") wafStats.rateLimited += 1;
+  if (eventData.threatType === "Honeytoken") wafStats.honeytokensTriggered += 1;
   wafStats.lastUpdated = new Date().toISOString();
 
   return newEvent;
@@ -90,11 +104,14 @@ export function clearWafEvents(): void {
   wafStats.scannersBlocked = 0;
   wafStats.pathProbesBlocked = 0;
   wafStats.rateLimited = 0;
+  wafStats.honeytokensTriggered = 0;
   wafStats.lastUpdated = new Date().toISOString();
 }
 
 /**
- * Genera la página HTML oficial e institucional de bloqueo cuando una solicitud es interceptada.
+ * Genera la página HTML oficial de bloqueo cuando una solicitud es interceptada.
+ * BLINDAJE XSS: Todos los valores son escapados estrictamente con escapeHtml() y
+ * nunca se reflejan query strings arbitrarios del atacante.
  */
 export function generateWafBlockHtml(details: {
   ip: string;
@@ -105,6 +122,14 @@ export function generateWafBlockHtml(details: {
 }): string {
   const ESCUDO_URL =
     "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/UNMSM_coatofarms_seal.svg/320px-UNMSM_coatofarms_seal.svg.png";
+
+  // Solo mostrar la ruta base limpia sin parámetros de consulta y escapada por completo
+  const safePathOnly = escapeHtml(details.path.split("?")[0].slice(0, 120));
+  const safeEventId = escapeHtml(details.eventId);
+  const safeIp = escapeHtml(details.ip.slice(0, 64));
+  const safeThreatType = escapeHtml(details.threatType);
+  const safeReason = escapeHtml(details.reason);
+  const safeTimestamp = escapeHtml(new Date().toISOString());
 
   return `<!DOCTYPE html>
 <html lang="es">
@@ -193,15 +218,17 @@ export function generateWafBlockHtml(details: {
       font-size: 12px;
       margin-bottom: 24px;
       color: #cbd5e1;
+      word-break: break-all;
     }
     .details-row {
       display: flex;
       justify-content: space-between;
+      gap: 12px;
       padding: 6px 0;
       border-bottom: 1px solid #1e293b;
     }
     .details-row:last-child { border-bottom: none; }
-    .label { color: #64748b; font-weight: 700; }
+    .label { color: #64748b; font-weight: 700; flex-shrink: 0; }
     .val-threat { color: #f87171; font-weight: 700; }
     .btn {
       display: inline-block;
@@ -234,7 +261,7 @@ export function generateWafBlockHtml(details: {
     <div class="card">
       <img src="${ESCUDO_URL}" alt="UNMSM" class="logo">
       <div>
-        <span class="badge">HTTP 403 • FCM CORTAFUEGOS WAF v2.0</span>
+        <span class="badge">HTTP 403 • FCM CORTAFUEGOS WAF v2.1</span>
       </div>
       <h1>Solicitud Interceptada por el Cortafuegos</h1>
       <p>
@@ -244,27 +271,27 @@ export function generateWafBlockHtml(details: {
       <div class="details">
         <div class="details-row">
           <span class="label">ID de Incidente:</span>
-          <span>${details.eventId}</span>
+          <span>${safeEventId}</span>
         </div>
         <div class="details-row">
           <span class="label">Dirección IP:</span>
-          <span>${details.ip}</span>
+          <span>${safeIp}</span>
         </div>
         <div class="details-row">
           <span class="label">Amenaza Detectada:</span>
-          <span class="val-threat">${details.threatType}</span>
+          <span class="val-threat">${safeThreatType}</span>
         </div>
         <div class="details-row">
           <span class="label">Motivo de Bloqueo:</span>
-          <span>${details.reason}</span>
+          <span>${safeReason}</span>
         </div>
         <div class="details-row">
-          <span class="label">Ruta Solicitada:</span>
-          <span>${details.path}</span>
+          <span class="label">Ruta Base:</span>
+          <span>${safePathOnly}</span>
         </div>
         <div class="details-row">
           <span class="label">Fecha y Hora UTC:</span>
-          <span>${new Date().toISOString()}</span>
+          <span>${safeTimestamp}</span>
         </div>
       </div>
 

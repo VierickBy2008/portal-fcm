@@ -1,14 +1,18 @@
 import type { NextConfig } from "next";
 
+const isProduction = process.env.NODE_ENV === "production";
+
+// CSP endurecida: sin comodín global https: en script-src/connect-src/frame-src
+// y sin 'unsafe-eval' en producción.
 const ContentSecurityPolicy = `
   default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' https:;
+  script-src 'self' 'unsafe-inline'${isProduction ? "" : " 'unsafe-eval'"};
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-  img-src 'self' blob: data: https:;
+  img-src 'self' blob: data: https://*.supabase.co https://images.unsplash.com https://*.unmsm.edu.pe https://*.gstatic.com https://*.wikimedia.org https://*.googleusercontent.com;
   font-src 'self' data: https://fonts.gstatic.com;
-  connect-src 'self' https://*.supabase.co wss://*.supabase.co https:;
-  media-src 'self' blob: data: https:;
-  frame-src 'self' https:;
+  connect-src 'self' https://*.supabase.co wss://*.supabase.co;
+  media-src 'self' blob: data: https://*.supabase.co;
+  frame-src 'self' https://drive.google.com https://docs.google.com https://www.youtube.com https://www.youtube-nocookie.com;
   frame-ancestors 'self';
   base-uri 'self';
   form-action 'self';
@@ -52,8 +56,17 @@ const securityHeaders = [
     value: "none",
   },
   {
+    // OWASP recomienda deshabilitar el filtro legacy X-XSS-Protection y confiar en CSP
     key: "X-XSS-Protection",
-    value: "1; mode=block",
+    value: "0",
+  },
+  {
+    key: "Cross-Origin-Opener-Policy",
+    value: "same-origin",
+  },
+  {
+    key: "Cross-Origin-Resource-Policy",
+    value: "same-origin",
   },
 ];
 

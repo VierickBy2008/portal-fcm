@@ -14,8 +14,14 @@ import {
   CheckCircle2,
   Trash2,
   Lock,
+  BellRing,
+  Eye,
 } from "lucide-react";
 import type { WafStats, WafBlockedEvent, WafMode } from "@/app/utils/wafEngine";
+import type {
+  HoneytokenDefinition,
+  HoneytokenAlertEvent,
+} from "@/app/utils/honeytokenService";
 
 interface AdminFirewallTabProps {
   lanzarToast: (msg: string) => void;
@@ -29,51 +35,33 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
     scannersBlocked: 0,
     pathProbesBlocked: 0,
     rateLimited: 0,
+    honeytokensTriggered: 0,
     activeMode: "normal",
     lastUpdated: new Date().toISOString(),
   });
   const [events, setEvents] = useState<WafBlockedEvent[]>([]);
+  const [honeytokenCatalog, setHoneytokenCatalog] = useState<HoneytokenDefinition[]>([]);
+  const [honeytokenAlerts, setHoneytokenAlerts] = useState<HoneytokenAlertEvent[]>([]);
   const [cargando, setCargando] = useState(false);
   const [cambiandoModo, setCambiandoModo] = useState(false);
   const [ejecutandoTest, setEjecutandoTest] = useState(false);
-
-  // Inicializar estado persistente desde localStorage si existe
-  useEffect(() => {
-    try {
-      const localStats = localStorage.getItem("fcm_waf_stats");
-      const localEvents = localStorage.getItem("fcm_waf_events");
-      if (localStats) {
-        setStats(JSON.parse(localStats));
-      }
-      if (localEvents) {
-        setEvents(JSON.parse(localEvents));
-      }
-    } catch {
-      // noop
-    }
-  }, []);
+  const [probandoHoneytoken, setProbandoHoneytoken] = useState(false);
 
   const cargarDatosWaf = useCallback(async () => {
     setCargando(true);
     try {
-      const res = await fetch("/api/admin/firewall");
+      const res = await fetch("/api/admin/firewall", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         if (data.ok) {
-          if (data.stats) {
-            setStats(data.stats);
-            try {
-              localStorage.setItem("fcm_waf_stats", JSON.stringify(data.stats));
-            } catch {
-              // noop
+          if (data.stats) setStats(data.stats);
+          if (Array.isArray(data.events)) setEvents(data.events);
+          if (data.honeytokens) {
+            if (Array.isArray(data.honeytokens.catalog)) {
+              setHoneytokenCatalog(data.honeytokens.catalog);
             }
-          }
-          if (Array.isArray(data.events)) {
-            setEvents(data.events);
-            try {
-              localStorage.setItem("fcm_waf_events", JSON.stringify(data.events));
-            } catch {
-              // noop
+            if (Array.isArray(data.honeytokens.alerts)) {
+              setHoneytokenAlerts(data.honeytokens.alerts);
             }
           }
         }
@@ -100,11 +88,6 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
       const data = await res.json();
       if (res.ok && data.ok) {
         setStats(data.stats);
-        try {
-          localStorage.setItem("fcm_waf_stats", JSON.stringify(data.stats));
-        } catch {
-          // noop
-        }
         lanzarToast(`🛡️ Modo del Cortafuegos actualizado a: ${nuevoModo.toUpperCase()}`);
       }
     } catch {
@@ -126,20 +109,36 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
       if (res.ok && data.ok) {
         setStats(data.stats);
         if (Array.isArray(data.events)) setEvents(data.events);
-        try {
-          localStorage.setItem("fcm_waf_stats", JSON.stringify(data.stats));
-          if (Array.isArray(data.events)) {
-            localStorage.setItem("fcm_waf_events", JSON.stringify(data.events));
-          }
-        } catch {
-          // noop
-        }
-        lanzarToast("⚡ Ataque simulado interceptado en 0 ms por las reglas WAF.");
+        lanzarToast("⚡ Ataque simulado interceptado por las reglas WAF.");
       }
     } catch {
       lanzarToast("Error en la prueba de intercepción");
     } finally {
       setEjecutandoTest(false);
+    }
+  };
+
+  const handleProbarHoneytoken = async () => {
+    setProbandoHoneytoken(true);
+    try {
+      const res = await fetch("/api/admin/firewall", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "test_honeytoken" }),
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        if (data.stats) setStats(data.stats);
+        if (Array.isArray(data.events)) setEvents(data.events);
+        if (Array.isArray(data.honeytokens?.alerts)) {
+          setHoneytokenAlerts(data.honeytokens.alerts);
+        }
+        lanzarToast("🚨 Alerta de prueba Honeytoken disparada y registrada correctamente.");
+      }
+    } catch {
+      lanzarToast("Error al probar el sistema Honeytoken");
+    } finally {
+      setProbandoHoneytoken(false);
     }
   };
 
@@ -156,27 +155,8 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
       const data = await res.json();
       if (res.ok && data.ok) {
         setEvents([]);
+        setHoneytokenAlerts([]);
         if (data.stats) setStats(data.stats);
-        try {
-          localStorage.removeItem("fcm_waf_events");
-          localStorage.setItem(
-            "fcm_waf_stats",
-            JSON.stringify(
-              data.stats || {
-                totalBlocked: 0,
-                sqliBlocked: 0,
-                xssBlocked: 0,
-                scannersBlocked: 0,
-                pathProbesBlocked: 0,
-                rateLimited: 0,
-                activeMode: "normal",
-                lastUpdated: new Date().toISOString(),
-              }
-            )
-          );
-        } catch {
-          // noop
-        }
         lanzarToast("🗑️ Historial de eventos y contadores vaciados a 0.");
       }
     } catch {
@@ -186,34 +166,43 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
 
   return (
     <div className="space-y-6">
-      {/* BANNER PRINCIPAL DEL CORTAFUEGOS WAF */}
+      {/* BANNER PRINCIPAL DEL CORTAFUEGOS WAF + HONEYTOKENS */}
       <div className="rounded-3xl bg-gradient-to-r from-[#001c3d] via-[#002855] to-[#450a0a] text-white p-6 sm:p-8 border-2 border-red-600/50 shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-80 h-80 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-500/50 text-red-300 text-[11px] font-extrabold uppercase tracking-wider">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>CORTAFUEGOS INSTITUCIONAL WAF v2.0 • ACTIVO</span>
+              <span>WAF v2.1 + HONEYTOKENS ACTIVOS</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
               <ShieldCheck className="w-8 h-8 text-emerald-400" />
-              <span>Escudo Perimetral y Mitigación de Amenazas</span>
+              <span>Escudo Perimetral y Detección por Honeytokens</span>
             </h2>
             <p className="text-xs sm:text-sm text-blue-100 max-w-2xl leading-relaxed">
-              Inspección profunda de peticiones HTTP en el borde del servidor. Bloqueo automático de
-              inyecciones SQL, scripts XSS, escáneres automatizados y sondeos maliciosos.
+              Inspección HTTP con IP confiable, anti-CSRF estricto, bloqueo de inyecciones y 6
+              trampas Honeytoken de cero falsos positivos con alertas en tiempo real.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={handleProbarHoneytoken}
+              disabled={probandoHoneytoken}
+              className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-lg flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+            >
+              <BellRing className="w-4 h-4 text-amber-200" />
+              <span>{probandoHoneytoken ? "Disparando..." : "Probar Honeytoken"}</span>
+            </button>
             <button
               type="button"
               onClick={handleSimularTest}
               disabled={ejecutandoTest}
-              className="px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-600 text-white font-bold text-xs shadow-lg flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+              className="px-4 py-2.5 rounded-xl bg-red-800 hover:bg-red-700 text-white font-bold text-xs shadow-lg flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
             >
               <Terminal className="w-4 h-4 text-amber-300" />
-              <span>{ejecutandoTest ? "Interceptando..." : "Simular Ataque de Prueba"}</span>
+              <span>{ejecutandoTest ? "Interceptando..." : "Simular Ataque"}</span>
             </button>
             <button
               type="button"
@@ -228,8 +217,21 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
         </div>
       </div>
 
-      {/* METRIC CARDS DEL WAF */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* METRIC CARDS DEL WAF + HONEYTOKENS */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="rounded-2xl border border-rose-200 dark:border-rose-900/70 bg-rose-50/40 dark:bg-rose-950/20 p-5 shadow-xs space-y-2">
+          <div className="flex items-center justify-between text-rose-700 dark:text-rose-300 text-xs font-bold uppercase tracking-wider">
+            <span>Honeytokens</span>
+            <BellRing className="w-5 h-5 text-rose-600" />
+          </div>
+          <div className="text-3xl font-extrabold text-rose-700 dark:text-rose-400">
+            {honeytokenAlerts.length}
+          </div>
+          <p className="text-[11px] text-slate-600 dark:text-slate-400">
+            {honeytokenCatalog.length} trampas activas vigilando
+          </p>
+        </div>
+
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs space-y-2">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
             <span>Total Bloqueados</span>
@@ -243,7 +245,7 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
 
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs space-y-2">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
-            <span>Inyecciones (SQLi / XSS)</span>
+            <span>SQLi / XSS</span>
             <AlertTriangle className="w-5 h-5 text-amber-500" />
           </div>
           <div className="text-3xl font-extrabold text-amber-600 dark:text-amber-400">
@@ -256,24 +258,102 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
 
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs space-y-2">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
-            <span>Escáneres y Bots</span>
+            <span>Escáneres</span>
             <Radio className="w-5 h-5 text-blue-600 dark:text-blue-400" />
           </div>
           <div className="text-3xl font-extrabold text-blue-700 dark:text-blue-400">
             {stats.scannersBlocked}
           </div>
-          <p className="text-[11px] text-slate-500">sqlmap, nikto, dirbuster interceptados</p>
+          <p className="text-[11px] text-slate-500">sqlmap, nikto, nuclei interceptados</p>
         </div>
 
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs space-y-2">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
-            <span>Sondeo de Archivos</span>
+            <span>Sondeos</span>
             <Lock className="w-5 h-5 text-purple-600 dark:text-purple-400" />
           </div>
           <div className="text-3xl font-extrabold text-purple-700 dark:text-purple-400">
             {stats.pathProbesBlocked}
           </div>
           <p className="text-[11px] text-slate-500">Intentos hacia .env, .git y wp-admin</p>
+        </div>
+      </div>
+
+      {/* PANEL DE ALERTAS E INVENTARIO DE HONEYTOKENS */}
+      <div className="rounded-2xl border-2 border-rose-200 dark:border-rose-900/60 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div>
+            <h3 className="text-sm font-bold text-rose-700 dark:text-rose-400 flex items-center gap-2">
+              <Eye className="w-4 h-4" />
+              <span>Trampas Honeytoken Activas ({honeytokenCatalog.length}) & Alertas de Intrusión ({honeytokenAlerts.length})</span>
+            </h3>
+            <p className="text-xs text-slate-500">
+              Cualquier disparo en estas trampas indica exploración maliciosa o abuso activo (cero falsos positivos).
+            </p>
+          </div>
+        </div>
+
+        {honeytokenAlerts.length > 0 && (
+          <div className="overflow-x-auto rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/30 dark:bg-rose-950/20 p-3">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 uppercase text-[10px] font-bold">
+                  <th className="pb-2">Token / Hora</th>
+                  <th className="pb-2">IP Atacante</th>
+                  <th className="pb-2">Ruta Tocada</th>
+                  <th className="pb-2">Detalle de Intrusión</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-rose-100 dark:divide-rose-900/40">
+                {honeytokenAlerts.map((al) => (
+                  <tr key={al.id}>
+                    <td className="py-2.5 font-mono text-[11px]">
+                      <div className="font-extrabold text-rose-700 dark:text-rose-300">
+                        {al.tokenId}
+                      </div>
+                      <div className="text-[10px] text-slate-500">
+                        {new Date(al.timestamp).toLocaleString()}
+                      </div>
+                    </td>
+                    <td className="py-2.5 font-mono font-bold text-slate-900 dark:text-white">
+                      {al.ip}
+                    </td>
+                    <td className="py-2.5 font-mono text-[11px] text-slate-700 dark:text-slate-300">
+                      {al.method} {al.path}
+                    </td>
+                    <td className="py-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+                      {al.details}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {honeytokenCatalog.map((ht) => (
+            <div
+              key={ht.tokenId}
+              className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] font-extrabold px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                  {ht.tokenId}
+                </span>
+                <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                  ● ACTIVA
+                </span>
+              </div>
+              <div className="text-xs font-bold text-[#002855] dark:text-white">{ht.name}</div>
+              <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 break-all">
+                {ht.location}
+              </div>
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                {ht.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -295,7 +375,6 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* MODO NORMAL */}
           <button
             type="button"
             onClick={() => handleCambiarModo("normal")}
@@ -317,11 +396,10 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
               )}
             </div>
             <p className="text-[11px] text-slate-600 dark:text-slate-300">
-              Protección balanceada contra SQLi, XSS, escáneres y límite de 60 peticiones/min en autenticación.
+              Protección balanceada contra SQLi, XSS, escáneres y límite de 8 intentos/min en autenticación.
             </p>
           </button>
 
-          {/* MODO ESTRICTO */}
           <button
             type="button"
             onClick={() => handleCambiarModo("strict")}
@@ -343,11 +421,10 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
               )}
             </div>
             <p className="text-[11px] text-slate-600 dark:text-slate-300">
-              Inspección rigurosa de parámetros y límite reducido de 5 intentos/min para periodos de matrícula o exámenes.
+              Inspección rigurosa y límite reducido de 5 intentos/min para periodos de matrícula o exámenes.
             </p>
           </button>
 
-          {/* MODO BAJO ATAQUE */}
           <button
             type="button"
             onClick={() => handleCambiarModo("under_attack")}
@@ -369,7 +446,7 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
               )}
             </div>
             <p className="text-[11px] text-slate-600 dark:text-slate-300">
-              Máxima severidad perimetral. Bloqueo instantáneo con límite estricto de 3 intentos/min y filtrado agresivo.
+              Máxima severidad perimetral. Bloqueo estricto de 3 intentos/min y filtrado agresivo.
             </p>
           </button>
         </div>
@@ -384,7 +461,7 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
               <span>Registro de Incidentes y Peticiones Interceptadas ({events.length})</span>
             </h3>
             <p className="text-xs text-slate-500">
-              Últimos eventos bloqueados por el motor perimetral en tiempo real.
+              Últimos eventos bloqueados por el motor perimetral y trampas Honeytoken en tiempo real.
             </p>
           </div>
           {events.length > 0 && (
@@ -406,7 +483,7 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
               No hay incidentes recientes registrados
             </p>
             <p className="text-[11px] text-slate-500">
-              El cortafuegos está vigilando activamente todas las peticiones del portal.
+              El cortafuegos y los Honeytokens están vigilando activamente todas las peticiones del portal.
             </p>
           </div>
         ) : (
@@ -438,7 +515,9 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
                     <td className="py-3">
                       <span
                         className={`inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${
-                          ev.threatType === "SQLi"
+                          ev.threatType === "Honeytoken"
+                            ? "bg-rose-600 text-white border border-rose-700"
+                            : ev.threatType === "SQLi"
                             ? "bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300 border border-red-300 dark:border-red-800"
                             : ev.threatType === "XSS"
                             ? "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-800"
@@ -460,7 +539,11 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
                     </td>
                     <td className="py-3 text-right">
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-50 dark:bg-red-950/70 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800">
-                        HTTP 403 Bloqueado
+                        {ev.action === "honeytoken_triggered"
+                          ? "Alerta Crítica"
+                          : ev.action === "rate_limited"
+                          ? "HTTP 429"
+                          : "HTTP 403"}
                       </span>
                     </td>
                   </tr>
@@ -469,52 +552,6 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
             </table>
           </div>
         )}
-      </div>
-
-      {/* POLÍTICAS Y REGLAS PERIMETRALES ACTIVAS */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-6 space-y-3">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-[#002855] dark:text-blue-300 flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-500" />
-          <span>Políticas de Protección Activas en el Cortafuegos FCM</span>
-        </h4>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs text-slate-600 dark:text-slate-300">
-          <div className="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
-            <span className="font-bold text-[#002855] dark:text-white block">🛡️ Anti-SQL Injection</span>
-            <p className="text-[11px]">
-              Inspección de operadores UNION, DROP, SELECT y secuencias de escape en queries y cuerpos.
-            </p>
-          </div>
-          <div className="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
-            <span className="font-bold text-[#002855] dark:text-white block">🚫 Scanner Blocker</span>
-            <p className="text-[11px]">
-              Filtro de User-Agents contra sqlmap, nikto, dirbuster, nmap, masscan, acunetix y metasploit.
-            </p>
-          </div>
-          <div className="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
-            <span className="font-bold text-[#002855] dark:text-white block">🔒 Anti-Path Traversal</span>
-            <p className="text-[11px]">
-              Interrupción automática de secuencias ../, /etc/passwd y sondeos hacia .env o .git.
-            </p>
-          </div>
-          <div className="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
-            <span className="font-bold text-[#002855] dark:text-white block">⏱️ Rate Limiting Adaptativo</span>
-            <p className="text-[11px]">
-              Límites por ventana de tiempo en login administrativo y sincronizaciones para evitar DoS.
-            </p>
-          </div>
-          <div className="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
-            <span className="font-bold text-[#002855] dark:text-white block">🔐 Anti-CSRF Cross-Site</span>
-            <p className="text-[11px]">
-              Verificación estricta de encabezados Sec-Fetch-Site en operaciones mutadoras del CMS.
-            </p>
-          </div>
-          <div className="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
-            <span className="font-bold text-[#002855] dark:text-white block">📜 Auditoría WAF Headers</span>
-            <p className="text-[11px]">
-              Inyección de encabezados de seguridad X-Firewall-Status y Content-Security-Policy oficial.
-            </p>
-          </div>
-        </div>
       </div>
     </div>
   );
