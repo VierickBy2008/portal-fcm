@@ -14,9 +14,19 @@ function normalizeStr(s: string): string {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
-function sanitizePostgrestPattern(raw: string): string {
+// Para cláusulas .or(...) de PostgREST (donde coma y paréntesis rompen el parser)
+function sanitizePostgrestOrTerm(raw: string): string {
   return raw
     .replace(/[%_\\,()]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// Para filtros standalone .ilike(col, pattern) donde paréntesis y comas SÍ son válidos
+// (ej. "ETH Zurich (Suiza)", "Massachusetts Institute of Technology (MIT, EE.UU.)")
+function sanitizeSqlLikeValue(raw: string): string {
+  return raw
+    .replace(/[%_\\]/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -53,7 +63,7 @@ async function getSupabaseFacetsAndTotal(
   const temaCounts = new Map<string, number>();
 
   // Escanear columnas ligeras en lotes paralelos de 1000 (hasta 30,000 filas) con caché de 120s
-  const maxScan = Math.min(totalCatalogo, 40000);
+  const maxScan = Math.min(totalCatalogo, 60000);
   const batchSize = 1000;
   const offsets: number[] = [];
   for (let offset = 0; offset < maxScan; offset += batchSize) {
@@ -171,7 +181,7 @@ export async function GET(req: NextRequest) {
     if (supabaseAdmin) {
       const metaInfo = await getSupabaseFacetsAndTotal(supabaseAdmin);
       if (metaInfo) {
-        const cleanTerms = searchTerms.map(sanitizePostgrestPattern).filter((t) => t.length >= 2);
+        const cleanTerms = searchTerms.map(sanitizePostgrestOrTerm).filter((t) => t.length >= 2);
         const buildFilteredQuery = (selectCols: string, withCount = false) => {
           let q = supabaseAdmin
             .from("fcm_tesis")
@@ -179,11 +189,11 @@ export async function GET(req: NextRequest) {
             .eq("estado", "aprobado");
 
           if (universidad) {
-            const safeUni = sanitizePostgrestPattern(universidad);
+            const safeUni = sanitizeSqlLikeValue(universidad);
             if (safeUni) q = q.ilike("universidad", `%${safeUni}%`);
           }
           if (area) {
-            const safeArea = sanitizePostgrestPattern(area);
+            const safeArea = sanitizeSqlLikeValue(area);
             if (safeArea) q = q.ilike("area_conocimiento", `%${safeArea}%`);
           }
           if (grado) {
@@ -237,7 +247,7 @@ export async function GET(req: NextRequest) {
           const normAsesor = normalizeStr(asesor);
           const matchingIds: string[] = [];
           const batchSize = 1000;
-          for (let offset = 0; offset < 40000; offset += batchSize) {
+          for (let offset = 0; offset < 60000; offset += batchSize) {
             const { data: batch, error: bErr } = await buildFilteredQuery("id,autores,asesores")
               .order("anio", { ascending: false })
               .order("created_at", { ascending: false })

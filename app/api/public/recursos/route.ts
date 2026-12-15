@@ -10,9 +10,16 @@ function normalizeStr(s: string): string {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
-function sanitizePostgrestPattern(raw: string): string {
+function sanitizePostgrestOrTerm(raw: string): string {
   return raw
     .replace(/[%_\\,()]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function sanitizeSqlLikeValue(raw: string): string {
+  return raw
+    .replace(/[%_\\]/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -100,7 +107,7 @@ export async function GET(req: NextRequest) {
 
         if (categoria) q = q.eq("categoria", categoria);
         if (institucion) {
-          const safeInst = sanitizePostgrestPattern(institucion);
+          const safeInst = sanitizeSqlLikeValue(institucion);
           if (safeInst) q = q.ilike("institucion", `%${safeInst}%`);
         }
         if (tema) {
@@ -109,7 +116,7 @@ export async function GET(req: NextRequest) {
         if (rawQ) {
           const terms = rawQ
             .split(/\s+/)
-            .map(sanitizePostgrestPattern)
+            .map(sanitizePostgrestOrTerm)
             .filter((t) => t.length >= 2)
             .slice(0, 5);
           for (const term of terms) {
