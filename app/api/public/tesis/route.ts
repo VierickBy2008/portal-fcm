@@ -53,15 +53,15 @@ async function getSupabaseFacetsAndTotal(
   const temaCounts = new Map<string, number>();
 
   // Escanear columnas ligeras en lotes paralelos de 1000 (hasta 30,000 filas) con caché de 120s
-  const maxScan = Math.min(totalCatalogo, 30000);
+  const maxScan = Math.min(totalCatalogo, 40000);
   const batchSize = 1000;
   const offsets: number[] = [];
   for (let offset = 0; offset < maxScan; offset += batchSize) {
     offsets.push(offset);
   }
 
-  for (let i = 0; i < offsets.length; i += 4) {
-    const chunkOffsets = offsets.slice(i, i + 4);
+  for (let i = 0; i < offsets.length; i += 6) {
+    const chunkOffsets = offsets.slice(i, i + 6);
     const results = await Promise.all(
       chunkOffsets.map((offset) =>
         supabaseAdmin
@@ -95,7 +95,7 @@ async function getSupabaseFacetsAndTotal(
 
   const universidades = Array.from(uniCounts.entries())
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 120)
+    .slice(0, 150)
     .map(([u]) => u);
 
   const areas = Array.from(areaCounts.entries())
@@ -237,7 +237,7 @@ export async function GET(req: NextRequest) {
           const normAsesor = normalizeStr(asesor);
           const matchingIds: string[] = [];
           const batchSize = 1000;
-          for (let offset = 0; offset < 30000; offset += batchSize) {
+          for (let offset = 0; offset < 40000; offset += batchSize) {
             const { data: batch, error: bErr } = await buildFilteredQuery("id,autores,asesores")
               .order("anio", { ascending: false })
               .order("created_at", { ascending: false })

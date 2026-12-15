@@ -488,6 +488,29 @@ export async function interpretNaturalSearchQuery(
   else if (/\bpucp\b|cat[oó]lica del per[uú]/i.test(lower)) universidad = "Pontificia";
   else if (/\buni\b|universidad nacional de ingenier/i.test(lower)) universidad = "Ingeniería";
   else if (/\bupch\b|cayetano/i.test(lower)) universidad = "Cayetano";
+  else if (/\bupc\b/i.test(lower)) universidad = "Ciencias Aplicadas";
+  else if (/\bmit\b|massachusetts institute/i.test(lower)) universidad = "Massachusetts Institute";
+  else if (/harvard/i.test(lower)) universidad = "Harvard";
+  else if (/stanford/i.test(lower)) universidad = "Stanford";
+  else if (/oxford/i.test(lower)) universidad = "Oxford";
+  else if (/cambridge/i.test(lower)) universidad = "Cambridge";
+  else if (/\beth\b|zurich/i.test(lower)) universidad = "ETH Zurich";
+  else if (/caltech/i.test(lower)) universidad = "California Institute of Technology";
+  else if (/berkeley/i.test(lower)) universidad = "Berkeley";
+  else if (/carnegie mellon|\bcmu\b/i.test(lower)) universidad = "Carnegie Mellon";
+  else if (/princeton/i.test(lower)) universidad = "Princeton";
+  else if (/columbia/i.test(lower)) universidad = "Columbia";
+  else if (/yale/i.test(lower)) universidad = "Yale";
+  else if (/imperial college/i.test(lower)) universidad = "Imperial College";
+  else if (/\bepfl\b|lausanne/i.test(lower)) universidad = "Lausanne";
+  else if (/munich|\btum\b/i.test(lower)) universidad = "Munich";
+  else if (/toronto/i.test(lower)) universidad = "Toronto";
+  else if (/\bunam\b|aut[oó]noma de m[eé]xico/i.test(lower)) universidad = "UNAM";
+  else if (/universidad de chile/i.test(lower)) universidad = "Universidad de Chile";
+  else if (/\buba\b|buenos aires/i.test(lower)) universidad = "Buenos Aires";
+  else if (/nacional de colombia/i.test(lower)) universidad = "Colombia";
+  else if (/barcelona/i.test(lower)) universidad = "Barcelona";
+  else if (/polit[eé]cnica de madrid|\bupm\b/i.test(lower)) universidad = "Madrid";
 
   let grado: GradoTesis | undefined;
   if (/doctor/i.test(lower)) grado = "Doctorado";
@@ -496,7 +519,10 @@ export async function interpretNaturalSearchQuery(
 
   const stopWords = new Set([
     "tesis", "sobre", "para", "como", "desde", "hasta", "entre", "unas", "unos", "necesito",
-    "busco", "buscar", "quiero", "dame", "unmsm", "san", "marcos", "pucp", "uni", "del",
+    "busco", "buscar", "quiero", "dame", "unmsm", "san", "marcos", "pucp", "uni", "upc", "upch",
+    "mit", "harvard", "stanford", "oxford", "cambridge", "eth", "zurich", "caltech", "berkeley",
+    "cmu", "carnegie", "mellon", "princeton", "columbia", "yale", "imperial", "epfl", "munich",
+    "tum", "toronto", "unam", "uba", "chile", "barcelona", "madrid", "upm", "del",
     "las", "los", "con", "por", "que", "una", "universidad", "maestria", "doctorado", "bachiller",
   ]);
   const fallbackTerms = lower

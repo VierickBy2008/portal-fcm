@@ -42,28 +42,36 @@ async function getRecursosMeta(
 
   const totalCatalogo = count || 0;
   const instCounts = new Map<string, number>();
-  const maxScan = Math.min(totalCatalogo, 5000);
-  for (let offset = 0; offset < maxScan; offset += 1000) {
-    const { data, error } = await supabaseAdmin
-      .from("fcm_otros_recursos")
-      .select("institucion")
-      .eq("estado", "aprobado")
-      .range(offset, offset + 999);
-    if (error || !Array.isArray(data) || data.length === 0) break;
-    for (const row of data as Array<{ institucion?: string }>) {
-      if (row.institucion) {
-        instCounts.set(row.institucion, (instCounts.get(row.institucion) || 0) + 1);
+  const maxScan = Math.min(totalCatalogo, 12000);
+  const offsets: number[] = [];
+  for (let offset = 0; offset < maxScan; offset += 1000) offsets.push(offset);
+  for (let i = 0; i < offsets.length; i += 4) {
+    const chunk = offsets.slice(i, i + 4);
+    const res = await Promise.all(
+      chunk.map((offset) =>
+        supabaseAdmin
+          .from("fcm_otros_recursos")
+          .select("institucion")
+          .eq("estado", "aprobado")
+          .range(offset, offset + 999)
+      )
+    );
+    for (const { data, error } of res) {
+      if (error || !Array.isArray(data)) continue;
+      for (const row of data as Array<{ institucion?: string }>) {
+        if (row.institucion) {
+          instCounts.set(row.institucion, (instCounts.get(row.institucion) || 0) + 1);
+        }
       }
     }
-    if (data.length < 1000) break;
   }
 
   const instituciones = Array.from(instCounts.entries())
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 60)
+    .slice(0, 100)
     .map(([inst]) => inst);
 
-  cachedRecFacets = { totalCatalogo, instituciones, expiresAt: now + 60_000 };
+  cachedRecFacets = { totalCatalogo, instituciones, expiresAt: now + 120_000 };
   return { totalCatalogo, instituciones };
 }
 
