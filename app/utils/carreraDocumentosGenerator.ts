@@ -109,6 +109,7 @@ function obtenerPlanAnio(carrera: Carrera): string {
       "economia",
       "economia-publica",
       "economia-internacional",
+      "arqueologia",
     ].includes(carrera.id)
   ) {
     return "2025";
@@ -126,6 +127,10 @@ function obtenerPlanAnio(carrera: Carrera): string {
       "microbiologia-y-parasitologia",
       "ciencia-politica",
       "derecho",
+      "antropologia",
+      "historia",
+      "sociologia",
+      "trabajo-social",
     ].includes(carrera.id)
   ) {
     return "2024";
@@ -147,6 +152,7 @@ function obtenerPlanAnio(carrera: Carrera): string {
       "marketing",
       "presupuesto-finanzas-publicas",
       "educacion-inicial",
+      "geografia",
       "filosofia",
       "linguistica",
       "literatura",
@@ -166,6 +172,7 @@ function obtenerPlanAnio(carrera: Carrera): string {
       "ingenieria-electronica",
       "ingenieria-de-telecomunicaciones",
       "ingenieria-biomedica",
+      "psicologia",
     ].includes(carrera.id)
   ) {
     return "2022";
@@ -262,6 +269,16 @@ function obtenerSiglaCarrera(carrera: Carrera): string {
     "economia-publica": "ECP",
     "economia-internacional": "ECI",
     "presupuesto-finanzas-publicas": "PFP",
+    contabilidad: "CON",
+    "gestion-tributaria": "GTR",
+    "auditoria-empresarial-sector-publico": "AUD",
+    antropologia: "ANT",
+    arqueologia: "ARQ",
+    geografia: "GEG",
+    historia: "HIS",
+    sociologia: "SOC",
+    "trabajo-social": "TRS",
+    psicologia: "PSI",
     "ingenieria-de-sistemas": "IS",
     "ingenieria-de-software": "SW",
     "ciencia-de-la-computacion-fisi": "CC",

@@ -680,14 +680,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-a",
     facultad_id: "fac-psicologia",
     color_tema: "indigo",
-    subtitulo: "Psicología Clínica, Educativa, Social & Neuropsicología",
-    pilares: ["Psicología Clínica", "Psicometría e Investigación", "Psicología Educativa"],
+    subtitulo: "Psicología Clínica y de la Salud, Educativa, Social, Neuropsicología & Psicometría",
+    pilares: ["Psicología Clínica, Psicopatología y Terapias Basadas en Evidencia", "Neuropsicología, Psicometría y Construcción de Pruebas", "Psicología Educativa, Social Comunitaria y Prácticas Intensivas I–II"],
     grado: "Bachiller en Psicología",
     titulo: "Licenciado en Psicología",
-    duracion: "6 años • 12 ciclos",
-    creditos: 230,
+    duracion: "5 años • 10 ciclos",
+    creditos: 240,
+    plan_anio: "2022",
+    imagen_url: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Estudia los procesos cognitivos, emocionales y conductuales para la evaluación, diagnóstico e intervención en salud mental y desarrollo humano.",
+      "Forma psicólogos científicos con dominio de los procesos cognitivos, psicofisiología, neuropsicología, construcción de pruebas, evaluación de la personalidad, psicopatología, intervención cognitivo-conductual y psicodinámica, psicología educativa y comunitaria, coronados por dos semestres completos de Prácticas Preprofesionales I y II y tres talleres de tesis.",
+    vision:
+      "Liderar la formación psicológica, la investigación en salud mental y el desarrollo humano en el Perú, aportando profesionales éticos con rigor científico y vocación de servicio comunitario.",
+    perfil_egreso:
+      "El Licenciado en Psicología de la FPSI-UNMSM evalúa, diagnostica e interviene en problemáticas clínicas, educativas, sociales y neuropsicológicas, construye e interpreta instrumentos psicométricos y proyectivos, redacta informes especializados y gestiona programas de bienestar psicológico.",
+    campo_laboral:
+      "Hospitales, centros de salud mental comunitarios y consultorios clínicos, instituciones educativas y departamentos psicopedagógicos, programas sociales y ONG, investigación científica y neuropsicológica, asesoría forense y gestión de servicios psicológicos.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2022 combina psicometría rigurosa, neuropsicología y rutas electivas en Clínica, Educativa y Social —incluyendo Psicodiagnóstico de Rorschach, Psicoterapia Familiar y Psiconeuroinmunología— con un año íntegro de Prácticas Preprofesionales supervisadas.",
   },
   {
     id: "psicologia-organizacional",
@@ -1511,12 +1521,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-d",
     facultad_id: "fac-ciencias-contables",
     color_tema: "orange",
-    subtitulo: "Normas NIIF, Finanzas Corporativas & Control Financiero",
-    pilares: ["Normas Internacionales NIIF", "Finanzas y Costos", "Control Interno"],
+    subtitulo: "Contabilidad Financiera Internacional, Costos, Auditoría, SQL, Power BI & Programación",
+    pilares: ["Contabilidad Financiera, Patrimonial, Sectorial e Internacional", "Costos Estratégicos, Finanzas Corporativas y Auditoría Forense", "Analítica Contable: SQL, Power BI, Programación y Auditoría de TI"],
     grado: "Bachiller en Contabilidad",
     titulo: "Contador Público",
+    duracion: "5 años • 10 ciclos",
+    creditos: 228,
+    plan_anio: "2026",
+    imagen_url: "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma contadores públicos con dominio de NIIF, finanzas corporativas, costos estratégicos y transparencia financiera.",
+      "Forma contadores públicos de nueva generación que combinan el dominio riguroso de las NIIF, contabilidad patrimonial y de sociedades, costos sectoriales, tributación empresarial, finanzas corporativas, auditoría financiera y forense con herramientas tecnológicas de vanguardia como SQL aplicado a la contabilidad, Power BI, programación y auditoría de tecnologías de la información.",
+    vision:
+      "Consolidar el liderazgo histórico de la FCC-UNMSM formando contadores públicos íntegros, digitales y estratégicos capaces de asegurar la transparencia financiera en organizaciones globales.",
+    perfil_egreso:
+      "El Contador Público de la FCC-UNMSM prepara, analiza y audita estados financieros bajo estándares internacionales y gubernamentales, lidera sistemas integrados de información contable y BI, gestiona riesgos y sostenibilidad corporativa y asesora decisiones financieras y tributarias.",
+    campo_laboral:
+      "Firmas globales de auditoría y consultoría (Big Four), gerencias de contabilidad, contraloría y finanzas corporativas, banca y mercado de valores, peritaje contable y auditoría forense, sector público y consultoría independiente.",
+    por_que_estudiar:
+      "Porque el renovado Plan de Estudios 2026 moderniza la contaduría pública integrando Fundamentos de SQL, Análisis y Reportes con Power BI, Sistemas de Programación Aplicados, Auditoría de TI y Reportes de Sostenibilidad Corporativa desde la formación de pregrado.",
   },
   {
     id: "gestion-tributaria",
@@ -1525,12 +1547,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-d",
     facultad_id: "fac-ciencias-contables",
     color_tema: "red",
-    subtitulo: "Derecho Tributario, Planeamiento Fiscal & Aduanas",
-    pilares: ["Tributación Empresarial", "Fiscalidad Internacional", "Gestión Aduanera"],
+    subtitulo: "Tributación Internacional, Planeamiento Fiscal, Compliance, Aduanas & IA Tributaria",
+    pilares: ["Derecho Tributario, Código Tributario, IGV, Renta y Aduanas", "Tributación Internacional I–III y NIIF con Incidencia Tributaria", "Compliance Tributario, Analítica de Datos e IA Aplicada"],
     grado: "Bachiller en Gestión Tributaria",
     titulo: "Contador Público con mención en Gestión Tributaria",
+    duracion: "5 años • 10 ciclos",
+    creditos: 228,
+    plan_anio: "2026",
+    imagen_url: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Especializa en planeamiento tributario ético, legislación fiscal nacional e internacional y cumplimiento ante administraciones tributarias.",
+      "Especializa profesionales en tributación nacional e internacional sobre una base integral de NIIF Plenas y para PYMES, finanzas corporativas y auditoría, abarcando tres niveles de Tributos y Tributación Internacional, talleres prácticos de Código Tributario, Impuesto a la Renta e IVA, operatividad aduanera, compliance tributario, prevención del delito fiscal y analítica con IA.",
+    vision:
+      "Ser la escuela referente en gestión fiscal y tributación internacional en el Perú, promoviendo cumplimiento ético, planeamiento estratégico y modernización digital tributaria.",
+    perfil_egreso:
+      "El especialista en Gestión Tributaria de la FCC-UNMSM diseña planeamiento fiscal lícito para empresas y grupos multinacionales, audita contingencias tributarias y aduaneras, implementa programas de compliance y utiliza analítica de datos e IA para la toma de decisiones fiscales.",
+    campo_laboral:
+      "Áreas de impuestos y precios de transferencia en firmas consultoras y estudios jurídicos, gerencias tributarias de corporaciones, SUNAT y Tribunal Fiscal, comercio exterior y operatividad aduanera, auditoría forense y asesoría a MYPES.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2026 integra tres niveles de Tributación Internacional, talleres especializados de Código Tributario, Renta e IVA, Compliance Tributario y Prevención del Delito Fiscal, y Analítica de Datos e Inteligencia Artificial aplicadas a la Tributación.",
   },
   {
     id: "auditoria-empresarial-sector-publico",
@@ -1539,12 +1573,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-d",
     facultad_id: "fac-ciencias-contables",
     color_tema: "indigo",
-    subtitulo: "Auditoría Financiera, Control Gubernamental & Forense",
-    pilares: ["Auditoría Financiera", "Control Gubernamental", "Gestión de Riesgos"],
+    subtitulo: "Auditoría Integral y Forense, Control Gubernamental, Auditoría de TI & Analítica con IA",
+    pilares: ["Auditoría Financiera, Integral I–II, Interna y de Entidades Financieras", "Auditoría del Sector Público, Sistema Nacional de Control y Forense", "Auditoría de TI, Extracción de Datos e IA en Auditoría"],
     grado: "Bachiller en Auditoría Empresarial y del Sector Público",
     titulo: "Licenciado en Auditoría Empresarial y del Sector Público",
+    duracion: "5 años • 10 ciclos",
+    creditos: 222,
+    plan_anio: "2026",
+    imagen_url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Prepara auditores especializados en control interno, auditoría de cumplimiento, aseguramiento financiero y lucha anticorrupción.",
+      "Forma auditores integrales con profundo dominio de las Normas Internacionales de Auditoría y de Información Financiera, control interno y gestión de riesgos, auditoría financiera, tributaria, gubernamental, de entidades financieras y forense, potenciados por extracción y análisis de datos, auditoría de tecnologías de la información e inteligencia artificial aplicada a la auditoría.",
+    vision:
+      "Consolidarse como el principal semillero nacional de auditores éticos e independientes que fortalezcan el gobierno corporativo, la transparencia y el control gubernamental en el Perú.",
+    perfil_egreso:
+      "El Licenciado en Auditoría Empresarial y del Sector Público planifica y ejecuta auditorías financieras, integrales, especiales, forenses y de TI, evalúa sistemas de control interno y riesgos, emite informes de aseguramiento y aplica analítica de datos e IA para detectar anomalías y fraudes.",
+    campo_laboral:
+      "Sociedades de auditoría y consultoras internacionales, Contraloría General de la República y Órganos de Control Institucional (OCI), auditoría interna en banca, seguros y corporaciones, peritaje judicial y auditoría forense, y gobierno corporativo.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2026 incluye una línea especializada de punta —Extracción y Análisis de Datos, Auditoría de TI, Analítica de Datos e Inteligencia Artificial en Auditoría, Auditoría Forense, Auditoría de Entidades Financieras y Prácticas Preprofesionales.",
   },
   {
     id: "presupuesto-finanzas-publicas",
@@ -1945,12 +1991,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-ciencias-sociales",
     color_tema: "orange",
-    subtitulo: "Investigación Histórica, Archivos & Patrimonio Documental",
-    pilares: ["Historia del Perú y América", "Investigación de Archivos", "Docencia e Historiografía"],
+    subtitulo: "Historia del Perú, América y el Mundo, Paleografía, Archivística & Historiografía",
+    pilares: ["Historia Prehispánica, Virreinal, Republicana y Mundial", "Seminarios de Fuentes, Paleografía, Diplomática y Archivística", "Historia Social, Política, Económica y Patrimonio Histórico"],
     grado: "Bachiller en Historia",
     titulo: "Licenciado en Historia",
+    duracion: "5 años • 10 ciclos",
+    creditos: 210,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma historiadores investigadores con rigor documental para analizar procesos políticos, económicos y culturales.",
+      "Forma historiadores investigadores con dominio crítico de la historia universal, americana y peruana —desde el Perú Prehispánico y Virreinal hasta la República y el mundo contemporáneo—, respaldado por paleografía, archivística y gestión documental, seminarios de fuentes, metodología cuantitativa y cualitativa, y tres seminarios progresivos de tesis.",
+    vision:
+      "Mantener el prestigio de la escuela histórica sanmarquina como referente latinoamericano en investigación de archivos, memoria nacional, historiografía y puesta en valor del patrimonio documental.",
+    perfil_egreso:
+      "El Licenciado en Historia de la FCS-UNMSM investiga procesos históricos con rigor paleográfico y documental, dirige archivos históricos y proyectos de gestión patrimonial, analiza fenómenos políticos, económicos y culturales y ejerce docencia e investigación especializada.",
+    campo_laboral:
+      "Archivo General de la Nación y archivos institucionales, museos, Ministerio de Cultura y proyectos de patrimonio histórico, centros de investigación y docencia universitaria, industria editorial y documental, asesoría cultural y políticas de memoria.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2024 combina cobertura cronológica íntegra con herramientas técnicas como Paleografía, Archivística, Seminarios de Fuentes Prehispánicas, Coloniales y Republicanas, Informática para Historiadores y Prácticas Preprofesionales.",
   },
   {
     id: "sociologia",
@@ -1959,12 +2017,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-ciencias-sociales",
     color_tema: "indigo",
-    subtitulo: "Análisis Social, Políticas Públicas & Investigación Cuantitativa",
-    pilares: ["Teoría Sociológica", "Metodología Social", "Desarrollo y Políticas Públicas"],
+    subtitulo: "Teoría Sociológica, Investigación Cuantitativa y Cualitativa, Políticas Públicas & Era Digital",
+    pilares: ["Teoría Sociológica I–IV y Pensamiento Latinoamericano", "Métodos, Estadística Sociológica y Talleres de Investigación I–III", "Sociología Política, Urbana, Rural, Digital y Planificación Social"],
     grado: "Bachiller en Sociología",
     titulo: "Licenciado en Sociología",
+    duracion: "5 años • 10 ciclos",
+    creditos: 216,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Analiza la estructura social, dinámicas urbanas, movimientos sociales y diseño de programas de desarrollo.",
+      "Analiza científicamente la estructura social, las relaciones en la era digital, los conflictos sociales, el mundo del trabajo, lo urbano y lo rural, el género y la interculturalidad, articulando cuatro niveles de Teoría Sociológica, estadística sociológica, tres talleres de investigación, planificación social y dos ciclos de Prácticas Preprofesionales.",
+    vision:
+      "Ser la escuela líder en investigación sociológica e intervención social en el Perú, generando conocimiento crítico y evidencia empírica para el desarrollo equitativo y democrático.",
+    perfil_egreso:
+      "El Licenciado en Sociología de la FCS-UNMSM diseña investigaciones sociales mixtas, analiza opinión pública y conflictos socioambientales, formula y evalúa políticas y proyectos sociales y asesora gobiernos, empresas y organismos de cooperación.",
+    campo_laboral:
+      "Ministerios, gobiernos regionales y locales (planificación social y políticas públicas), consultoras de investigación social y estudios de mercado, organismos internacionales y ONG, relaciones comunitarias y sostenibilidad corporativa, y docencia universitaria.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2024 actualiza la formación con Relaciones Sociales en la Era Digital, Estadística para el Análisis Sociológico, electivos en Quechua y Lenguas Extranjeras I–IV, Políticas Públicas y dos semestres de Prácticas Preprofesionales.",
   },
   {
     id: "antropologia",
@@ -1973,12 +2043,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-ciencias-sociales",
     color_tema: "teal",
-    subtitulo: "Etnografía, Interculturalidad & Antropología Social",
-    pilares: ["Etnografía e Interculturalidad", "Antropología Urbana", "Gestión Comunitaria"],
+    subtitulo: "Etnografía, Antropología Andina, Amazónica y Urbana, Interculturalidad & Ecología Política",
+    pilares: ["Antropología Andina, Amazónica, Urbana y Latinoamericana", "Métodos Etnográficos, Escritura, Trabajo de Campo y Tesis I–III", "Interculturalidad, Ecología Política y Políticas Públicas"],
     grado: "Bachiller en Antropología",
     titulo: "Licenciado en Antropología",
+    duracion: "5 años • 10 ciclos",
+    creditos: 214,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Estudia la diversidad cultural, relaciones interculturales y procesos comunitarios del Perú y América Latina.",
+      "Estudia la diversidad cultural, simbólica, política y ecológica de las sociedades peruanas y latinoamericanas a través de antropología andina, amazónica y urbana, escritura etnográfica, lengua y cultura, ecología política, etnografías del capitalismo contemporáneo, sistematización de trabajo de campo y proyectos interculturales.",
+    vision:
+      "Consolidarse como escuela referente en antropología andina, amazónica y urbana en América Latina, promoviendo diálogo intercultural, derechos colectivos y políticas públicas inclusivas.",
+    perfil_egreso:
+      "El Licenciado en Antropología de la FCS-UNMSM realiza investigación etnográfica y trabajo de campo multisituado, gestiona proyectos de desarrollo e interculturalidad, media en conflictos socioambientales y asesora en patrimonio cultural material e inmaterial.",
+    campo_laboral:
+      "Ministerio de Cultura y programas de interculturalidad, gestión social y relaciones comunitarias en industrias extractivas e infraestructura, ONG y cooperación internacional, museos y patrimonio inmaterial, peritaje antropológico, consultoría e investigación.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2024 reúne la tradición etnográfica sanmarquina con temas contemporáneos —Ecología Política, Antropología Visual, Jurídica, Forense, de la Salud y Multisituada— y tres talleres progresivos de tesis más sistematización de campo.",
   },
   {
     id: "arqueologia",
@@ -1987,12 +2069,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-ciencias-sociales",
     color_tema: "orange",
-    subtitulo: "Arqueología Andina, Gestión Patrimonial & Excavación",
-    pilares: ["Arqueología Andina", "Gestión del Patrimonio", "Bioarqueología"],
+    subtitulo: "Arqueología Andino-Amazónica, Arqueometría, Bioantropología & Gestión del Patrimonio",
+    pilares: ["Arqueología Andino-Amazónica I–VI y Tecnologías Ancestrales", "Análisis Lítico, Cerámico, Textil, Orgánico, Metalúrgico y Arqueometría", "Gestión del Patrimonio, Museografía y Arqueología de Contrato"],
     grado: "Bachiller en Arqueología",
     titulo: "Licenciado en Arqueología",
+    duracion: "5 años • 10 ciclos",
+    creditos: 208,
+    plan_anio: "2025",
+    imagen_url: "https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Investiga y protege el legado arqueológico prehispánico e histórico mediante técnicas modernas de excavación y análisis.",
+      "Forma arqueólogos científicos con sólida base en geología del Cuaternario, biología aplicada y análisis cuantitativo, seis ciclos consecutivos de Arqueología Andino-Amazónica, laboratorios de material lítico, cerámico, textil, orgánico y metalurgia andina, arqueometría, bioantropología, museografía, arqueología de contrato y conservación preventiva.",
+    vision:
+      "Liderar la investigación científica, conservación y puesta en valor del extraordinario patrimonio arqueológico del Perú y los Andes con estándares internacionales.",
+    perfil_egreso:
+      "El Licenciado en Arqueología de la FCS-UNMSM dirige excavaciones y prospecciones científicas, realiza análisis de materiales culturales y bioantropológicos, aplica modelamiento espacial y arqueometría, ejecuta proyectos de arqueología de contrato y gestiona museos y sitios patrimoniales.",
+    campo_laboral:
+      "Proyectos de investigación arqueológica nacionales e internacionales, Ministerio de Cultura y complejos monumentales, arqueología de contrato y rescate en obras de infraestructura y minería, museos y laboratorios de conservación, y turismo patrimonial.",
+    por_que_estudiar:
+      "Porque el renovado Plan de Estudios 2025 integra seis niveles de Arqueología Andino-Amazónica con Arqueometría, Modelamiento Espacial, Metalurgia Andina, Arqueología de Contrato y talleres electivos en Arqueoastronomía, Fotografía y Topografía Arqueológica.",
   },
   {
     id: "trabajo-social",
@@ -2001,12 +2095,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-ciencias-sociales",
     color_tema: "purple",
-    subtitulo: "Bienestar Social, Gestión de Programas & Derechos Humanos",
-    pilares: ["Bienestar y Familia", "Gestión Social", "Responsabilidad Social"],
+    subtitulo: "Bienestar Social, Políticas Públicas, Familias, Derechos Humanos & Práctica Intensiva I–VI",
+    pilares: ["Metodología del Trabajo Social, Familias y Promoción Social", "Políticas Públicas, Gestión Social y Derechos Humanos", "Seis Semestres Continuos de Práctica Preprofesional (I–VI)"],
     grado: "Bachiller en Trabajo Social",
     titulo: "Licenciado en Trabajo Social",
+    duracion: "5 años • 10 ciclos",
+    creditos: 220,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma profesionales en intervención social, bienestar laboral, derechos humanos y gerencia de proyectos sociales.",
+      "Forma profesionales especializados en intervención social con familias, comunidades e instituciones, articulando estado y bienestar social, derecho de familia y laboral, políticas sociales, gerencia y proyectos sociales, sistematización de experiencias y una formación práctica incomparable de seis semestres consecutivos de Práctica Preprofesional del 5.º al 10.º ciclo.",
+    vision:
+      "Ser referente nacional en formación ética y técnica en trabajo social, contribuyendo a la justicia social, la protección de derechos y la gestión efectiva del bienestar humano.",
+    perfil_egreso:
+      "El Licenciado en Trabajo Social de la FCS-UNMSM diagnostica problemáticas sociales complejas, diseña y gerencia programas de bienestar laboral, salud pública y protección familiar, media conflictos sociales y sistematiza intervenciones con enfoque de derechos y género.",
+    campo_laboral:
+      "Áreas de bienestar social y gestión del talento humano en empresas, hospitales y redes de salud pública (EsSalud, MINSA), programas sociales del Estado (MIDIS, MIMP, Poder Judicial, DEMUNA), municipalidades, ONG y responsabilidad social empresarial.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2024 ofrece seis ciclos ininterrumpidos de Práctica Preprofesional real junto con tres Seminarios de Investigación, Gerencia Social, Derecho de Familia y electivos en Salud Pública, Gerontología, Discapacidad y Mediación Social.",
   },
   {
     id: "geografia",
@@ -2015,12 +2121,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-ciencias-sociales",
     color_tema: "emerald",
-    subtitulo: "Geografía Humana, Análisis Espacial & Territorio",
-    pilares: ["Análisis Territorial", "Cartografía y SIG", "Geografía Ambiental"],
+    subtitulo: "Geomática, Teledetección, SIG, Ordenamiento Territorial, Cuencas & Gestión de Riesgos",
+    pilares: ["Geografía Física, Humana, Económica, Urbana y Rural", "Cartografía, Teledetección, SIG y Talleres de Geomática I–II", "Ordenamiento Territorial, Cuencas y Gestión de Riesgo de Desastres"],
     grado: "Bachiller en Geografía",
     titulo: "Licenciado en Geografía",
+    duracion: "5 años • 10 ciclos",
+    creditos: 210,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Analiza la relación sociedad-territorio, planificación regional, gestión de riesgos y cartografía temática.",
+      "Integra geografía física y humana, geología, hidrología, meteorología, climatología y biogeografía con herramientas tecnológicas de análisis espacial —topografía, cartografía general, teledetección satelital, Sistemas de Información Geográfica (SIG) y dos talleres de Geomática— aplicadas a catastro, cuencas hidrográficas, gestión de riesgos y ordenamiento territorial.",
+    vision:
+      "Liderar la ciencia geográfica y la planificación territorial sostenible en el Perú, formando profesionales que articulen conocimiento físico-ambiental, análisis espacial digital y gobernanza territorial.",
+    perfil_egreso:
+      "El Licenciado en Geografía de la FCS-UNMSM elabora planes de ordenamiento territorial, demarcación y planificación urbana y rural, ejecuta análisis espacial con SIG y teledetección, evalúa recursos naturales e impactos ambientales y diseña planes de gestión de riesgos de desastres.",
+    campo_laboral:
+      "Gobiernos regionales y municipalidades (planificación urbana, catastro y demarcación), ministerios y organismos técnicos (MINAM, CENEPRED, ANA, IGN, Vivienda), consultoras de SIG, teledetección y EIA, manejo de cuencas y proyectos de desarrollo regional.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 combina base sólida en ciencias de la Tierra y análisis socioeconómico con Talleres de Geomática I y II, Planificación Urbana, Ordenamiento Territorial, Desarrollo Regional y Prácticas Preprofesionales.",
   },
   {
     id: "educacion-inicial",
