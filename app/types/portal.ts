@@ -49,6 +49,7 @@ export type DisenoPortadaId =
 
 export type VistaPortal =
   | "/"
+  | "/areas/[id]"
   | "/carreras/[id]"
   | "/noticias/[id]"
   | "/repositorio"

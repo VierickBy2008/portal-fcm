@@ -41,7 +41,17 @@ interface OfertaAcademicaExplorerProps {
   malla: CursoMalla[];
   adminAutenticado: boolean;
   setTabAdmin: (tab: AdminTabId) => void;
-  navegar: (ruta: VistaPortal) => void;
+  navegar: (
+    ruta: VistaPortal,
+    params?: {
+      areaId?: string;
+      facultadId?: string | null;
+      carreraId?: CarreraId;
+      noticiaId?: string;
+      docenteCarrera?: "TODAS" | CarreraId;
+      skipScroll?: boolean;
+    }
+  ) => void;
   navegarACarrera: (id: CarreraId) => void;
   handleDescargarTripticoPorCarrera: (car: Carrera, e: React.MouseEvent) => void;
 }
@@ -401,7 +411,7 @@ export function OfertaAcademicaExplorer({
             return (
               <article
                 key={area.id}
-                onClick={() => setAreaActivaId(area.id)}
+                onClick={() => navegar("/areas/[id]", { areaId: area.id, facultadId: null })}
                 className={`group rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200/90 dark:border-slate-800 ${temaArea.cardHoverBorder} shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer gpu-card ${
                   areasAcademicas.length % 2 === 1 && idx === areasAcademicas.length - 1
                     ? "md:col-span-2"
@@ -459,12 +469,18 @@ export function OfertaAcademicaExplorer({
 
                     <div className="flex flex-wrap gap-1.5">
                       {facsArea.map((fac) => (
-                        <span
+                        <button
                           key={fac.id}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border ${temaArea.badgeSoft}`}
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            navegar("/areas/[id]", { areaId: area.id, facultadId: fac.id });
+                          }}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border ${temaArea.badgeSoft} hover:brightness-95 transition-all cursor-pointer`}
+                          title={`Ir a ${fac.nombre}`}
                         >
                           ✦ {fac.nombre}
-                        </span>
+                        </button>
                       ))}
                     </div>
                   </div>

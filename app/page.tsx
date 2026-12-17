@@ -101,6 +101,7 @@ import { RepositorioView } from "@/app/components/views/RepositorioView";
 import { TransparenciaView } from "@/app/components/views/TransparenciaView";
 import { ContactoView } from "@/app/components/views/ContactoView";
 import { HomeView } from "@/app/components/views/HomeView";
+import { AreaDetalleView } from "@/app/components/views/AreaDetalleView";
 import { BentoCarrerasHome } from "@/app/components/views/BentoCarrerasHome";
 import { CarreraMallaView } from "@/app/components/views/CarreraMallaView";
 import { DetalleNoticiaModal } from "@/app/components/modals/DetalleNoticiaModal";
@@ -127,6 +128,8 @@ import { AdminTesisIATab } from "@/app/components/admin/AdminTesisIATab";
 
 export default function PortalFacultadCienciasMatematicas() {
   const [vistaActual, setVistaActual] = useState<VistaPortal>("/");
+  const [areaSeleccionadaId, setAreaSeleccionadaId] = useState<string>("area-a");
+  const [facultadSeleccionadaId, setFacultadSeleccionadaId] = useState<string | null>(null);
   const [carreraSeleccionadaId, setCarreraSeleccionadaId] = useState<CarreraId>("computacion-cientifica");
   const [noticiaSeleccionadaId, setNoticiaSeleccionadaId] = useState<string>(NOTICIAS_INICIALES[0].id);
 
@@ -474,6 +477,19 @@ export default function PortalFacultadCienciasMatematicas() {
       setVistaActual("/");
       return;
     }
+    if (hash.startsWith("/areas/")) {
+      const segmentos = hash
+        .replace("/areas/", "")
+        .split("/")
+        .map((s) => decodeURIComponent(s.trim()))
+        .filter(Boolean);
+      if (segmentos[0]) {
+        setAreaSeleccionadaId(segmentos[0]);
+      }
+      setFacultadSeleccionadaId(segmentos[1] || null);
+      setVistaActual("/areas/[id]");
+      return;
+    }
     if (hash.startsWith("/carreras/")) {
       const id = decodeURIComponent(hash.replace("/carreras/", "").trim()) as CarreraId;
       if (id) {
@@ -539,15 +555,22 @@ export default function PortalFacultadCienciasMatematicas() {
     (
       nuevaVista: VistaPortal,
       params?: {
+        areaId?: string;
+        facultadId?: string | null;
         carreraId?: CarreraId;
         noticiaId?: string;
         docenteCarrera?: "TODAS" | CarreraId;
         skipScroll?: boolean;
       }
     ) => {
+      const idAreaFinal = params?.areaId || areaSeleccionadaId;
+      const idFacultadFinal =
+        params && "facultadId" in params ? (params.facultadId ?? null) : facultadSeleccionadaId;
       const idCarreraFinal = params?.carreraId || carreraSeleccionadaId;
       const idNoticiaFinal = params?.noticiaId || noticiaSeleccionadaId;
 
+      if (params?.areaId) setAreaSeleccionadaId(params.areaId);
+      if (params && "facultadId" in params) setFacultadSeleccionadaId(params.facultadId ?? null);
       if (params?.carreraId) setCarreraSeleccionadaId(params.carreraId);
       if (params?.noticiaId) setNoticiaSeleccionadaId(params.noticiaId);
       if (params?.docenteCarrera) setFiltroDocenteCarrera(params.docenteCarrera);
@@ -556,7 +579,11 @@ export default function PortalFacultadCienciasMatematicas() {
 
       if (typeof window !== "undefined") {
         let nuevoHash = "#/";
-        if (nuevaVista === "/carreras/[id]") {
+        if (nuevaVista === "/areas/[id]") {
+          nuevoHash = idFacultadFinal
+            ? `#/areas/${encodeURIComponent(idAreaFinal)}/${encodeURIComponent(idFacultadFinal)}`
+            : `#/areas/${encodeURIComponent(idAreaFinal)}`;
+        } else if (nuevaVista === "/carreras/[id]") {
           nuevoHash = `#/carreras/${idCarreraFinal}`;
         } else if (nuevaVista === "/noticias/[id]") {
           nuevoHash = `#/noticias/${idNoticiaFinal}`;
@@ -567,8 +594,8 @@ export default function PortalFacultadCienciasMatematicas() {
         } else if (nuevaVista === "/recursos") {
           nuevoHash = "#/recursos";
         } else if (nuevaVista === "/transparencia") {
-        nuevoHash = "#/transparencia";
-      } else if (nuevaVista === "/contacto") {
+          nuevoHash = "#/transparencia";
+        } else if (nuevaVista === "/contacto") {
           nuevoHash = "#/contacto";
         } else if (nuevaVista === "/admin") {
           nuevoHash = "#/admin";
@@ -587,6 +614,8 @@ export default function PortalFacultadCienciasMatematicas() {
           window.history.pushState(
             {
               vista: nuevaVista,
+              areaId: idAreaFinal,
+              facultadId: idFacultadFinal,
               carreraId: idCarreraFinal,
               noticiaId: idNoticiaFinal,
               docenteCarrera: params?.docenteCarrera || filtroDocenteCarrera,
@@ -600,7 +629,7 @@ export default function PortalFacultadCienciasMatematicas() {
         }
       }
     },
-    [carreraSeleccionadaId, noticiaSeleccionadaId, filtroDocenteCarrera]
+    [areaSeleccionadaId, facultadSeleccionadaId, carreraSeleccionadaId, noticiaSeleccionadaId, filtroDocenteCarrera]
   );
 
   useEffect(() => {
@@ -3791,6 +3820,23 @@ Universidad Nacional Mayor de San Marcos`;
           setModalDetalleOrgullo={setModalDetalleOrgullo}
           setTabAdmin={setTabAdmin}
           modoAvance1={modoAvance1}
+        />
+      )}
+
+      {/* VISTA DEDICADA POR ÁREA ACADÉMICA Y FACULTAD (/areas/[id]) */}
+      {vistaActual === "/areas/[id]" && (
+        <AreaDetalleView
+          areasAcademicas={areasAcademicas}
+          facultades={facultades}
+          carreras={carreras}
+          malla={malla}
+          areaSeleccionadaId={areaSeleccionadaId}
+          facultadSeleccionadaId={facultadSeleccionadaId}
+          adminAutenticado={adminAutenticado}
+          setTabAdmin={setTabAdmin}
+          navegar={navegar}
+          navegarACarrera={navegarACarrera}
+          handleDescargarTripticoPorCarrera={handleDescargarTripticoPorCarrera}
         />
       )}
 

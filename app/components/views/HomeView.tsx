@@ -62,9 +62,12 @@ export interface HomeViewProps {
   navegar: (
     ruta: VistaPortal,
     opciones?: {
+      areaId?: string;
+      facultadId?: string | null;
       carreraId?: CarreraId;
       noticiaId?: string;
       docenteCarrera?: "TODAS" | CarreraId;
+      skipScroll?: boolean;
     }
   ) => void;
   navegarACarrera: (id: CarreraId) => void;

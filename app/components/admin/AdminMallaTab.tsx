@@ -1094,7 +1094,7 @@ export function AdminMallaTab({
           <input
             type="number"
             min={1}
-            max={10}
+            max={14}
             value={formCursoMalla.ciclo}
             onChange={(e) => setFormCursoMalla({ ...formCursoMalla, ciclo: Number(e.target.value) })}
             className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-3 py-2 text-xs"
@@ -1120,7 +1120,7 @@ export function AdminMallaTab({
           <input
             type="number"
             min={1}
-            max={12}
+            max={60}
             value={formCursoMalla.creditos}
             onChange={(e) => setFormCursoMalla({ ...formCursoMalla, creditos: Number(e.target.value) })}
             placeholder="Créditos"

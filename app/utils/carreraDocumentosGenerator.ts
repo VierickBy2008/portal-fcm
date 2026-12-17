@@ -104,6 +104,19 @@ function obtenerPlanAnio(carrera: Carrera): string {
   }
   if (
     [
+      "medicina-humana",
+      "enfermeria",
+      "nutricion",
+      "obstetricia",
+      "tecnologia-medica",
+      "ciencia-politica",
+      "derecho",
+    ].includes(carrera.id)
+  ) {
+    return "2024";
+  }
+  if (
+    [
       "ingenieria-de-sistemas",
       "ingenieria-de-software",
       "ciencia-de-la-computacion-fisi",
@@ -113,6 +126,8 @@ function obtenerPlanAnio(carrera: Carrera): string {
       "ingenieria-de-minas",
       "ingenieria-ambiental",
       "ingenieria-civil",
+      "filosofia",
+      "linguistica",
     ].includes(carrera.id)
   ) {
     return "2023";
@@ -130,12 +145,51 @@ function obtenerPlanAnio(carrera: Carrera): string {
   return "2026";
 }
 
+function obtenerCiclosDinamicos(cursos: CursoMalla[]): number[] {
+  if (cursos.length === 0) return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const unicos = Array.from(new Set(cursos.map((c) => c.ciclo))).sort((a, b) => a - b);
+  const maxC = unicos[unicos.length - 1] || 10;
+  if (maxC > 10) return unicos;
+  const credC9 = cursos.filter((c) => c.ciclo === 9).reduce((acc, c) => acc + c.creditos, 0);
+  if (maxC === 9 && credC9 >= 30) return [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+}
+
+function etiquetaSemestre(num: number): string {
+  const mapa: Record<number, string> = {
+    1: "1er Sem",
+    2: "2do Sem",
+    3: "3er Sem",
+    4: "4to Sem",
+    5: "5to Sem",
+    6: "6to Sem",
+    7: "7mo Sem",
+    8: "8vo Sem",
+    9: "9no Sem",
+    10: "10mo Sem",
+    11: "11vo Sem",
+    12: "12vo Sem",
+    13: "13vo Sem",
+    14: "14vo Sem",
+  };
+  return mapa[num] || `Ciclo ${num}`;
+}
+
 function obtenerSiglaCarrera(carrera: Carrera): string {
   const mapa: Record<string, string> = {
     "computacion-cientifica": "MC",
     matematica: "MAT",
     estadistica: "EST",
     "investigacion-operativa": "IO",
+    "medicina-humana": "MED",
+    enfermeria: "ENF",
+    nutricion: "NUT",
+    obstetricia: "OBS",
+    "tecnologia-medica": "TM",
+    derecho: "DER",
+    "ciencia-politica": "CP",
+    filosofia: "FIL",
+    linguistica: "LIN",
     "ingenieria-de-sistemas": "IS",
     "ingenieria-de-software": "SW",
     "ciencia-de-la-computacion-fisi": "CC",
@@ -255,6 +309,11 @@ export function generarHtmlTripticoOficial(params: {
     ? carrera.pilares_bento
     : ["Formación Científica", "Especialización Profesional", "Investigación Aplicada"]
   ).slice(0, 4);
+
+  const ciclosTriptico = obtenerCiclosDinamicos(cursos);
+  const mitadTriptico = Math.ceil(ciclosTriptico.length / 2);
+  const ciclosCol1 = ciclosTriptico.slice(0, mitadTriptico);
+  const ciclosCol2 = ciclosTriptico.slice(mitadTriptico);
 
   const obligatoriosTotales = cursos.filter((c) => c.tipo_curso !== "E");
   const electivosTotales = cursos.filter((c) => c.tipo_curso === "E");
@@ -630,25 +689,25 @@ export function generarHtmlTripticoOficial(params: {
           Estructura Curricular • Plan ${escapeHtml(planAnio)}
         </div>
         <div style="font-size:7.4pt;color:#334155;line-height:1.4;">
-          <strong>${obligatoriosTotales.length}</strong> asignaturas obligatorias y <strong>${electivosTotales.length}</strong> cursos electivos distribuidos en 10 ciclos académicos (${creditosMostrar} créditos).
+          <strong>${obligatoriosTotales.length}</strong> asignaturas obligatorias y <strong>${electivosTotales.length}</strong> cursos electivos distribuidos en ${ciclosTriptico.length} ciclos académicos (${creditosMostrar} créditos).
         </div>
       </div>
     </div>
 
     <div class="int-col-malla">
       <div class="malla-banner">
-        <span>Malla Plan ${escapeHtml(planAnio)} • Ciclos I – V</span>
+        <span>Malla Plan ${escapeHtml(planAnio)} • Ciclos ${ciclosCol1[0] || 1} – ${ciclosCol1[ciclosCol1.length - 1] || 5}</span>
         <span>${codigoEsc}</span>
       </div>
-      ${renderColumnaCiclos([1, 2, 3, 4, 5])}
+      ${renderColumnaCiclos(ciclosCol1)}
     </div>
 
     <div class="int-col-malla">
       <div class="malla-banner">
-        <span>Malla Plan ${escapeHtml(planAnio)} • Ciclos VI – X</span>
+        <span>Malla Plan ${escapeHtml(planAnio)} • Ciclos ${ciclosCol2[0] || 6} – ${ciclosCol2[ciclosCol2.length - 1] || 10}</span>
         <span>${creditosMostrar} cr.</span>
       </div>
-      ${renderColumnaCiclos([6, 7, 8, 9, 10])}
+      ${renderColumnaCiclos(ciclosCol2)}
     </div>
   </div>
 </body>
@@ -696,18 +755,7 @@ export function generarHtmlPosterOficial(params: {
     }
   }
 
-  const nombresSem = [
-    "1er Sem",
-    "2do Sem",
-    "3er Sem",
-    "4to Sem",
-    "5to Sem",
-    "6to Sem",
-    "7mo Sem",
-    "8vo Sem",
-    "9no Sem",
-    "10mo Sem",
-  ];
+  const ciclosPoster = obtenerCiclosDinamicos(cursos);
 
   // Estadísticas por área temática y por nivel
   const credArea = {
@@ -725,6 +773,7 @@ export function generarHtmlPosterOficial(params: {
   };
 
   interface FilaTablaDist {
+    cicloNum: number;
     sem: string;
     generales: number;
     especificos: number;
@@ -733,7 +782,7 @@ export function generarHtmlPosterOficial(params: {
   }
   const filasDist: FilaTablaDist[] = [];
 
-  for (let s = 1; s <= 10; s++) {
+  for (const s of ciclosPoster) {
     const obligSem = obligatorios.filter((c) => c.ciclo === s);
     let gen = 0;
     let esp = 0;
@@ -751,7 +800,8 @@ export function generarHtmlPosterOficial(params: {
       else espz += c.creditos;
     }
     filasDist.push({
-      sem: nombresSem[s - 1],
+      cicloNum: s,
+      sem: etiquetaSemestre(s),
       generales: Math.round(gen),
       especificos: Math.round(esp),
       especializacion: Math.round(espz),
@@ -788,11 +838,11 @@ export function generarHtmlPosterOficial(params: {
     const padL = 22;
     const padB = 18;
     const plotH = H - padB - 10;
-    const groupW = (W - padL - 6) / 10;
+    const groupW = (W - padL - 6) / Math.max(filasDist.length, 1);
     const bars = filasDist
       .map((r, i) => {
         const x = padL + i * groupW + 2;
-        const bw = Math.max(4, (groupW - 6) / 3);
+        const bw = Math.max(3.2, (groupW - 5) / 3);
         const hG = (r.generales / maxCredSem) * plotH;
         const hE = (r.especificos / maxCredSem) * plotH;
         const hZ = (r.especializacion / maxCredSem) * plotH;
@@ -800,12 +850,14 @@ export function generarHtmlPosterOficial(params: {
           <rect x="${x.toFixed(1)}" y="${(H - padB - hG).toFixed(1)}" width="${bw.toFixed(1)}" height="${hG.toFixed(1)}" fill="#dc2626" />
           <rect x="${(x + bw).toFixed(1)}" y="${(H - padB - hE).toFixed(1)}" width="${bw.toFixed(1)}" height="${hE.toFixed(1)}" fill="#2563eb" />
           <rect x="${(x + bw * 2).toFixed(1)}" y="${(H - padB - hZ).toFixed(1)}" width="${bw.toFixed(1)}" height="${hZ.toFixed(1)}" fill="#eab308" />
-          <text x="${(x + bw * 1.5).toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="7" fill="#334155">${i + 1}°</text>
+          <text x="${(x + bw * 1.5).toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="6.8" fill="#334155">${r.cicloNum}°</text>
         `;
       })
       .join("");
 
-    const yTicks = [0, 10, 20, 25]
+    const stepTick = Math.ceil(maxCredSem / 4 / 5) * 5;
+    const yTicks = [0, stepTick, stepTick * 2, stepTick * 3, stepTick * 4]
+      .filter((v) => v <= maxCredSem)
       .map((val) => {
         const y = H - padB - (val / maxCredSem) * plotH;
         return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - 4}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="0.6" />
@@ -833,9 +885,8 @@ export function generarHtmlPosterOficial(params: {
     elecCols[idx % 3].push(el);
   });
 
-  // Filas de los 10 semestres (estilo horizontal como MAT-UNMSM-poster-ES.pdf)
-  const semestresHtml = Array.from({ length: 10 }, (_, idx) => {
-    const s = idx + 1;
+  // Filas de los semestres dinámicos (soporta 9, 10, 12 o 13 ciclos como Medicina y Derecho)
+  const semestresHtml = ciclosPoster.map((s) => {
     const obligSem = obligatorios.filter((c) => c.ciclo === s);
     const credSem = obligSem.reduce((acc, c) => acc + c.creditos, 0);
 
@@ -847,7 +898,7 @@ export function generarHtmlPosterOficial(params: {
               const esCritico =
                 (conteoDesbloqueos.get(cur.codigo) || 0) >= 2 ||
                 cat.clave === "tesis" ||
-                (s <= 2 && /CÁLCULO|CALCULO|ÁLGEBRA|ALGEBRA|PROGRAMACIÓN|PROGRAMACION/.test(cur.nombre_curso.toUpperCase()));
+                (s <= 2 && /CÁLCULO|CALCULO|ÁLGEBRA|ALGEBRA|PROGRAMACIÓN|PROGRAMACION|ANATOM|BIOLOG|DERECHO|CIENCIA/.test(cur.nombre_curso.toUpperCase()));
               return `
                 <div class="course-node ${esCritico ? "critical-node" : ""}" data-code="${escapeHtml(cur.codigo)}" data-reqs="${escapeHtml(cur.prerequisitos.join(","))}" style="background:${cat.bg};border-color:${esCritico ? "#dc2626" : cat.border};">
                   ${esCritico ? `<div class="critical-tag">Camino crítico</div>` : ""}
@@ -868,7 +919,7 @@ export function generarHtmlPosterOficial(params: {
     return `
       <div class="sem-row">
         <div class="sem-pill">
-          <strong>${nombresSem[idx]}</strong>
+          <strong>${etiquetaSemestre(s)}</strong>
           <span>(${obligSem.length > 0 ? `${Math.round(credSem)} cr` : "—"})</span>
         </div>
         <div class="sem-courses">
@@ -1660,7 +1711,8 @@ export function generarHtmlMallaImprimible(params: {
   const nombreArea = area ? `Área ${area.letra}: ${area.nombre_corto}` : "UNMSM";
   const totalCreditos = cursos.filter((c) => c.tipo_curso !== "E").reduce((acc, c) => acc + c.creditos, 0);
 
-  const bloquesCiclosHtml = Array.from({ length: 10 }, (_, i) => i + 1)
+  const ciclosImpresion = obtenerCiclosDinamicos(cursos);
+  const bloquesCiclosHtml = ciclosImpresion
     .map((numCiclo) => {
       const cursosCiclo = cursos.filter((c) => c.ciclo === numCiclo);
       const credCiclo = cursosCiclo.filter((c) => c.tipo_curso !== "E").reduce((acc, c) => acc + c.creditos, 0);

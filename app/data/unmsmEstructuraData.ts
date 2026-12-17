@@ -430,14 +430,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-a",
     facultad_id: "fac-medicina-humana",
     color_tema: "emerald",
-    subtitulo: "Ciencias Clínicas, Cirugía & Salud Pública — San Fernando",
-    pilares: ["Medicina Clínica", "Investigación Biomédica", "Salud Pública"],
+    subtitulo: "Medicina Clínica, Cirugía, Pediatría, Gineco-Obstetricia & San Fernando",
+    pilares: ["Ciencias Básicas y Morfofisiología", "Medicina Interna, Cirugía y Pediatría", "Salud Pública, Investigación e Internado"],
     grado: "Bachiller en Medicina",
     titulo: "Médico Cirujano",
-    duracion: "7 años • 14 ciclos",
-    creditos: 280,
+    duracion: "7 años • Internado Médico",
+    creditos: 387,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma médicos cirujanos de excelencia científica y humanística en la histórica Facultad de Medicina San Fernando, con rotaciones hospitalarias e investigación clínica.",
+      "Forma médicos cirujanos de excelencia científica, clínica y humanística en la histórica Facultad de Medicina San Fernando, integrando ciencias básicas, clínica hospitalaria, atención integral en comunidad e internado rotatorio.",
+    vision:
+      "Consolidarse como la escuela médica líder de América Latina en investigación biomédica, formación clínica de alta complejidad y servicio a la salud pública del Perú.",
+    perfil_egreso:
+      "El Médico Cirujano de San Fernando domina el diagnóstico clínico y por imágenes, medicina interna, cirugía, pediatría, gineco-obstetricia, psiquiatría, emergencias, gerencia en salud e investigación médica con sólidos principios de ética y seguridad del paciente.",
+    campo_laboral:
+      "Hospitales nacionales y clínicas privadas, especialidades médico-quirúrgicas (residentado), institutos de investigación biomédica, gestión de servicios de salud (MINSA/EsSalud), docencia universitaria y organismos internacionales de salud.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2024 articula ciencias básicas integradas, rotaciones anuales en Medicina Interna, Cirugía, Pediatría y Gineco-Obstetricia, Atención Integral en Comunidad e Internado Médico en los principales hospitales del país.",
   },
   {
     id: "obstetricia",
@@ -446,12 +456,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-a",
     facultad_id: "fac-medicina-humana",
     color_tema: "emerald",
-    subtitulo: "Salud Sexual, Reproductiva & Atención Materno-Perinatal",
-    pilares: ["Salud Materno-Perinatal", "Salud Sexual y Reproductiva", "Gestión Sanitaria"],
+    subtitulo: "Salud Materno-Perinatal, Obstetricia Clínica & Salud Reproductiva",
+    pilares: ["Obstetricia Clínica y Patología Obstétrica", "Salud Sexual, Reproductiva y Perinatal", "Gestión Sanitaria e Internado Hospitalario"],
     grado: "Bachiller en Obstetricia",
     titulo: "Licenciado(a) en Obstetricia",
+    duracion: "5 años • Internado Anual",
+    creditos: 249,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma profesionales dedicados al cuidado integral de la salud sexual, reproductiva y materno-perinatal con enfoque preventivo y clínico.",
+      "Forma profesionales especialistas en salud sexual y reproductiva, obstetricia clínica y quirúrgica, psicoprofilaxis, diagnóstico por imágenes en obstetricia, neonatología básica, patología obstétrica e internado hospitalario.",
+    vision:
+      "Ser la escuela referente en el Perú en reducción de la morbimortalidad materna y perinatal, investigación en salud reproductiva y atención obstétrica humanizada de excelencia.",
+    perfil_egreso:
+      "El Licenciado en Obstetricia de la UNMSM lidera el control prenatal, la atención del parto y puerperio, psicoprofilaxis, planificación familiar, manejo de emergencias obstétricas, obstetricia comunitaria y gestión de programas de salud materna.",
+    campo_laboral:
+      "Institutos materno-perinatales, hospitales públicos y clínicas privadas, centros de atención primaria, consultorios obstétricos, gerencia de programas de salud reproductiva, docencia e investigación sanitaria.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2024 de la Facultad de Medicina combina formación biomédica rigurosa, Obstetricia I, II y III, diagnóstico por imágenes, medicina legal obstétrica e internado anual supervisado.",
   },
   {
     id: "enfermeria",
@@ -460,12 +482,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-a",
     facultad_id: "fac-medicina-humana",
     color_tema: "teal",
-    subtitulo: "Cuidado Integral de la Salud, Cuidados Críticos & Comunidad",
-    pilares: ["Cuidados Críticos", "Enfermería Comunitaria", "Gestión del Cuidado"],
+    subtitulo: "Cuidado Integral del Adulto y Niño, Salud Comunitaria & Gestión Clínica",
+    pilares: ["Cuidado Clínico del Adulto, Madre y Niño", "Salud Mental, Comunitaria y Paliativos", "Administración, Liderazgo e Internado"],
     grado: "Bachiller en Enfermería",
     titulo: "Licenciado(a) en Enfermería",
+    duracion: "5 años • Internado Anual",
+    creditos: 225,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Capacita profesionales en el cuidado holístico del paciente, prevención de enfermedades, gestión hospitalaria e investigación en ciencias de la enfermería.",
+      "Forma profesionales altamente calificados en el cuidado científico y humanizado a lo largo del ciclo vital: cuidado al adulto, madre y recién nacido, niño y adolescente, salud mental, cuidados paliativos, salud comunitaria y liderazgo hospitalario.",
+    vision:
+      "Consolidarse como escuela líder en ciencias del cuidado de enfermería, investigación clínica-comunitaria y gestión de servicios de salud en el Perú y la región.",
+    perfil_egreso:
+      "El Licenciado en Enfermería de San Marcos aplica el proceso de atención de enfermería (NANDA-NIC-NOC), dirige unidades de hospitalización y cuidados críticos, gestiona programas de inmunizaciones y prevención, y conduce indagación científica en salud.",
+    campo_laboral:
+      "Hospitales de alta complejidad (UCI, emergencias, centro quirúrgico, pediatría), clínicas privadas, redes de atención primaria y salud comunitaria, salud ocupacional, gestión sanitaria, docencia e investigación.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2024 integra cursos clínicos intensivos con ciencias básicas aplicadas, cuidados paliativos y terapia del dolor, gestión del riesgo en emergencias, indagación científica e internado hospitalario anual.",
   },
   {
     id: "tecnologia-medica",
@@ -474,12 +508,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-a",
     facultad_id: "fac-medicina-humana",
     color_tema: "teal",
-    subtitulo: "Laboratorio Clínico, Radiología, Terapia Física & Ocupacional",
-    pilares: ["Laboratorio Clínico", "Radiología Diagnóstica", "Terapia Física y Rehabilitación"],
+    subtitulo: "Laboratorio Clínico, Radiología, Terapia Física & Terapia Ocupacional",
+    pilares: ["Laboratorio Clínico y Anatomía Patológica", "Radiología e Imágenes Diagnósticas", "Terapia Física y Terapia Ocupacional"],
     grado: "Bachiller en Tecnología Médica",
     titulo: "Licenciado en Tecnología Médica",
+    duracion: "5 años • 10 ciclos",
+    creditos: 220,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma especialistas en diagnóstico de laboratorio clínico, anatomía patológica, radiología, terapia física y rehabilitación y terapia ocupacional.",
+      "Forma tecnólogos médicos con sólida base en Estudios Generales de Ciencias de la Salud y especialización en cuatro áreas clínicas clave: Laboratorio Clínico y Anatomía Patológica, Terapia Física y Rehabilitación, Radiología y Terapia Ocupacional.",
+    vision:
+      "Ser la escuela líder del Perú en diagnóstico clínico de precisión, imagenología médica avanzada y rehabilitación integral centrada en el paciente.",
+    perfil_egreso:
+      "El Licenciado en Tecnología Médica de la Facultad de Medicina domina técnicas avanzadas de diagnóstico laboratorial, imágenes médicas, terapia física y ocupacional, garantizando control de calidad, bioseguridad e investigación aplicada.",
+    campo_laboral:
+      "Hospitales, clínicas y centros de diagnóstico por imágenes, laboratorios clínicos y de biología molecular, centros de medicina física y rehabilitación, deporte de alto rendimiento, industria diagnóstica y docencia.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2024 de la Facultad de Medicina San Fernando inicia con una rigurosa formación científica común en biofísica, biología celular, química e informática en salud, abriendo paso a cuatro especialidades de altísima demanda clínica.",
   },
   {
     id: "nutricion",
@@ -488,12 +534,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-a",
     facultad_id: "fac-medicina-humana",
     color_tema: "emerald",
-    subtitulo: "Nutrición Clínica, Alimentación Colectiva & Salud Pública",
-    pilares: ["Nutrición Clínica", "Seguridad Alimentaria", "Dietoterapia"],
+    subtitulo: "Nutrición Clínica, Soporte Metabólico, Seguridad Alimentaria & Salud Pública",
+    pilares: ["Nutrición Clínica y Estados Patológicos", "Seguridad Alimentaria y Nutrición Pública", "Servicios de Alimentación, Deporte y Calidad"],
     grado: "Bachiller en Nutrición",
     titulo: "Licenciado en Nutrición",
+    duracion: "5 años • 10 ciclos",
+    creditos: 208,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma profesionales expertos en dietoterapia clínica, seguridad alimentaria, nutrición comunitaria e investigación en metabolismo humano.",
+      "Forma profesionales expertos en metabolismo, valoración nutricional y composición corporal, dietoterapia en estados patológicos, soporte nutricional, nutrición deportiva, control de calidad de alimentos, seguridad alimentaria y políticas públicas.",
+    vision:
+      "Liderar la ciencia de la alimentación y nutrición en el Perú, combatiendo la malnutrición y las enfermedades crónicas mediante intervención clínica basada en evidencia y políticas públicas sostenibles.",
+    perfil_egreso:
+      "El Licenciado en Nutrición de San Fernando prescribe terapia nutricional clínica y soporte metabólico, dirige servicios hospitalarios e industriales de alimentación, diseña programas de nutrición pública y evalúa la calidad e inocuidad alimentaria.",
+    campo_laboral:
+      "Hospitales y clínicas (nutrición clínica y soporte metabólico), clubes y centros deportivos, concesionarios y servicios de alimentación colectiva, industria alimentaria, programas sociales del Estado, ONG y consultoría privada.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2024 integra bioquímica, fisiopatología, nutrición en estados patológicos I y II, nutrición deportiva, análisis de alimentos y dos ciclos completos de prácticas preprofesionales en nutrición clínica y pública.",
   },
   {
     id: "farmacia-y-bioquimica",
@@ -1365,14 +1423,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-derecho-ciencia-politica",
     color_tema: "red",
-    subtitulo: "Ciencias Jurídicas, Derecho Constitucional, Civil, Penal & Corporativo",
-    pilares: ["Derecho Constitucional y Penal", "Derecho Civil y Corporativo", "Litigación y Arbitraje"],
+    subtitulo: "Ciencias Jurídicas, Derecho Constitucional, Civil, Penal, Corporativo & Litigación",
+    pilares: ["Derecho Civil, Procesal y Litigación Oral", "Derecho Penal, Constitucional y Administrativo", "Derecho Corporativo, Tributario e Internacional"],
     grado: "Bachiller en Derecho",
     titulo: "Abogado",
     duracion: "6 años • 12 ciclos",
     creditos: 240,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "La facultad de derecho más antigua de América forma juristas, magistrados y abogados con sólido pensamiento crítico y rigor legal.",
+      "La facultad jurídica más antigua de América forma abogados, juristas y magistrados con dominio integral del Derecho Civil, Penal, Constitucional, Procesal, Laboral, Administrativo, Mercantil, Tributario, Internacional y técnicas de litigación oral.",
+    vision:
+      "Mantener el liderazgo histórico en el pensamiento jurídico peruano y latinoamericano, formando juristas íntegros comprometidos con la justicia, los derechos humanos y la transformación digital del derecho.",
+    perfil_egreso:
+      "El Abogado de la UNMSM interpreta y aplica el ordenamiento jurídico nacional e internacional, conduce litigación estratégica y arbitraje, asesora operaciones societarias, bancarias y tributarias, y formula investigación jurídica rigurosa.",
+    campo_laboral:
+      "Poder Judicial, Ministerio Público y Tribunal Constitucional, estudios jurídicos corporativos y boutiques legales, gerencias legales de empresas y bancos, arbitraje nacional e internacional, administración pública y academia.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2024 de 12 ciclos ofrece formación exhaustiva en todas las ramas troncales del derecho, cuatro niveles de idiomas y electivos de vanguardia en Blockchain, Inteligencia Artificial y Derecho, Tributación Digital y Litigación Estratégica.",
   },
   {
     id: "ciencia-politica",
@@ -1381,12 +1449,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-derecho-ciencia-politica",
     color_tema: "indigo",
-    subtitulo: "Gobernabilidad, Relaciones Internacionales & Análisis Político",
-    pilares: ["Políticas Públicas", "Relaciones Internacionales", "Teoría Política"],
+    subtitulo: "Políticas Públicas, Gobernabilidad, Política Comparada & Geopolítica",
+    pilares: ["Políticas Públicas y Gestión del Estado", "Análisis Político, Electoral y Comparado", "Relaciones Internacionales y Geopolítica"],
     grado: "Bachiller en Ciencia Política",
     titulo: "Licenciado en Ciencia Política",
+    duracion: "5 años • 10 ciclos",
+    creditos: 215,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma politólogos expertos en instituciones democráticas, gestión pública, geopolítica y análisis electoral.",
+      "Forma politólogos con sólida base teórica y cuantitativa en teoría del Estado y del poder, metodología cualitativa y cuantitativa, políticas públicas, partidos y sistemas electorales, política comparada, comunicación política, relaciones internacionales y geopolítica.",
+    vision:
+      "Ser la escuela referente en investigación política y diseño de políticas públicas en el Perú, aportando análisis riguroso para fortalecer la democracia y la modernización del Estado.",
+    perfil_egreso:
+      "El Politólogo de la FDCP-UNMSM diseña, implementa y evalúa políticas públicas, dirige análisis electoral y de opinión pública, asesora instituciones estatales y parlamentos, y aplica estadística, programación y planeamiento estratégico al sector público.",
+    campo_laboral:
+      "Ministerios, Congreso, gobiernos regionales y locales, organismos electorales (JNE/ONPE), consultoras de asuntos públicos y riesgo político, encuestadoras, organismos internacionales, think tanks y periodismo político.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2024 integra teoría política clásica y contemporánea, estadística y programación aplicada a la ciencia política, gobierno digital, planeamiento estratégico y cuatro talleres progresivos de tesis.",
   },
   {
     id: "literatura",
@@ -1409,12 +1489,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-letras-ciencias-humanas",
     color_tema: "purple",
-    subtitulo: "Epistemología, Lógica, Ética & Pensamiento Contemporáneo",
-    pilares: ["Epistemología y Lógica", "Ética y Filosofía Política", "Historia de la Filosofía"],
+    subtitulo: "Epistemología, Lógica, Ética, Seminarios Clásicos & Pensamiento Peruano",
+    pilares: ["Lógica, Epistemología y Filosofía de la Ciencia", "Ética, Estética y Filosofía Política", "Historia de la Filosofía y Pensamiento Peruano"],
     grado: "Bachiller en Filosofía",
     titulo: "Licenciado en Filosofía",
+    duracion: "5 años • 10 ciclos",
+    creditos: 205,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Desarrolla investigación rigurosa en lógica, filosofía de la ciencia, ética aplicada y pensamiento crítico.",
+      "Forma investigadores y pensadores con formación rigurosa en lógica, epistemología, ontología, ética, estética, filosofía política, seminarios de autores clásicos y modernos (Platón, Aristóteles, Kant, Hegel, Marx, Fenomenología y Filosofía Analítica) y pensamiento latinoamericano y peruano.",
+    vision:
+      "Consolidar la tradición filosófica sanmarquina como núcleo de investigación crítica, diálogo interdisciplinario con la ciencia y aporte ético-político para la sociedad contemporánea.",
+    perfil_egreso:
+      "El Licenciado en Filosofía de la FLCH-UNMSM analiza argumentos complejos con rigor lógico, investiga problemas epistemológicos, bioéticos y culturales, traduce fuentes clásicas (griego/latín) y produce investigación académica, editorial y docente.",
+    campo_laboral:
+      "Docencia e investigación universitaria, comités de bioética y ética aplicada en salud y tecnología, gestión cultural y editorial, consultoría en pensamiento crítico y políticas educativas, medios y divulgación humanística.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 combina seminarios profundos de filósofos fundamentales, lenguas clásicas opcionales (griego y latín) y una amplísima oferta electiva en filosofía de la mente, de la matemática, de la tecnología, bioética y pensamiento andino.",
   },
   {
     id: "linguistica",
@@ -1423,12 +1515,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-letras-ciencias-humanas",
     color_tema: "indigo",
-    subtitulo: "Lenguas Originarias, Fonología, Semántica & Lingüística Computacional",
-    pilares: ["Lenguas Andinas y Amazónicas", "Teoría Lingüística", "Procesamiento del Lenguaje"],
+    subtitulo: "Fonología, Sintaxis, Lenguas Andinas y Amazónicas & Lingüística Computacional",
+    pilares: ["Fonética, Fonología, Morfología y Sintaxis", "Lenguas Andinas, Amazónicas e Interculturalidad", "Lingüística Aplicada, Forense y Computacional"],
     grado: "Bachiller en Lingüística",
     titulo: "Licenciado en Lingüística",
+    duracion: "5 años • 10 ciclos",
+    creditos: 205,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Estudia científicamente el lenguaje humano, revitalización de lenguas originarias del Perú y lingüística aplicada.",
+      "Estudia científicamente la estructura y diversidad del lenguaje humano: fonética, fonología, morfología, sintaxis, semántica, pragmática, dialectología, sociolingüística, psicolingüística, gramática de lenguas andinas y amazónicas, y política lingüística.",
+    vision:
+      "Liderar la investigación lingüística del Perú y Sudamérica, impulsando la documentación y revitalización de lenguas originarias así como la innovación en lingüística computacional y educación intercultural.",
+    perfil_egreso:
+      "El Licenciado en Lingüística de la FLCH-UNMSM realiza trabajo de campo descriptivo y lexicográfico, diseña políticas de planificación lingüística y educación intercultural bilingüe, y aplica el análisis lingüístico a la edición, la terapia del lenguaje, la lingüística forense y el procesamiento computacional.",
+    campo_laboral:
+      "Investigación lingüística y documentación de lenguas originarias, Ministerio de Educación y Cultura (EIB y políticas lingüísticas), industria editorial y corrección de estilo, tecnología del lenguaje (NLP/IA), peritaje lingüístico forense y docencia.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 integra teoría lingüística formal, trabajo de campo y gramáticas de lenguas andinas y amazónicas con electivos de alta especialización como Lingüística Computacional, Lingüística Forense, Biolingüística y Terapia del Lenguaje.",
   },
   {
     id: "comunicacion-social",

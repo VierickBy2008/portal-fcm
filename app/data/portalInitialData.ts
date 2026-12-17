@@ -19,6 +19,7 @@ import {
 } from "@/app/data/unmsmEstructuraData";
 import { MALLAS_INGENIERIA_UNMSM } from "@/app/data/mallasIngenieriaData";
 import { MALLAS_INGENIERIA_BATCH2_UNMSM } from "@/app/data/mallasIngenieriaBatch2Data";
+import { MALLAS_SALUD_HUMANIDADES_UNMSM } from "@/app/data/mallasSaludHumanidadesData";
 
 export const DOCUMENTOS_TRANSPARENCIA_INICIALES: DocumentoTransparencia[] = [
   {
@@ -640,6 +641,7 @@ export const MALLA_INICIAL: CursoMalla[] = [
   ...MALLA_FCM_INICIAL,
   ...MALLAS_INGENIERIA_UNMSM,
   ...MALLAS_INGENIERIA_BATCH2_UNMSM,
+  ...MALLAS_SALUD_HUMANIDADES_UNMSM,
 ];
 
 export const NOTICIAS_INICIALES: Noticia[] = [

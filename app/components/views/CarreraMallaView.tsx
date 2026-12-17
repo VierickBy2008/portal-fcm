@@ -46,6 +46,8 @@ interface CarreraMallaViewProps {
   navegar: (
     nuevaVista: VistaPortal,
     params?: {
+      areaId?: string;
+      facultadId?: string | null;
       carreraId?: CarreraId;
       noticiaId?: string;
       docenteCarrera?: "TODAS" | CarreraId;
@@ -116,6 +118,22 @@ export function CarreraMallaView({
     return { cursoEnFoco, prerrequisitosSet, desbloqueadosSet };
   }, [codigoActivo, cursosDeCarreraActiva]);
 
+  const ciclosLista = useMemo(() => {
+    if (cursosDeCarreraActiva.length === 0) {
+      return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    }
+    const unicos = Array.from(new Set(cursosDeCarreraActiva.map((c) => c.ciclo))).sort((a, b) => a - b);
+    const maxC = unicos[unicos.length - 1] || 10;
+    if (maxC > 10) return unicos;
+    const credC9 = cursosDeCarreraActiva
+      .filter((c) => c.ciclo === 9)
+      .reduce((acc, c) => acc + c.creditos, 0);
+    if (maxC === 9 && credC9 >= 30) {
+      return [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    }
+    return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  }, [cursosDeCarreraActiva]);
+
   const handleToggleFijarCurso = (codigo: string) => {
     setCursoFijadoCodigo((prev) => (prev === codigo ? null : codigo));
   };
@@ -132,6 +150,59 @@ export function CarreraMallaView({
             : "rounded-2xl"
         }`}
       >
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800 text-xs">
+          <div className="flex flex-wrap items-center gap-1.5 font-bold">
+            <button
+              type="button"
+              onClick={() => navegar("/")}
+              className="text-slate-500 dark:text-slate-400 hover:text-[#002855] dark:hover:text-blue-300 hover:underline cursor-pointer"
+            >
+              Inicio UNMSM
+            </button>
+            <span className="text-slate-400">/</span>
+            {areaActivaObj && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => navegar("/areas/[id]", { areaId: areaActivaObj.id, facultadId: null })}
+                  className="text-[#002855] dark:text-blue-300 hover:underline cursor-pointer"
+                >
+                  Área {areaActivaObj.letra}: {areaActivaObj.nombre_corto}
+                </button>
+                <span className="text-slate-400">/</span>
+              </>
+            )}
+            {facultadActivaObj && (
+              <button
+                type="button"
+                onClick={() =>
+                  navegar("/areas/[id]", {
+                    areaId: areaActivaId,
+                    facultadId: facultadActivaObj.id,
+                  })
+                }
+                className="text-[#8B1515] dark:text-amber-300 hover:underline cursor-pointer"
+              >
+                {facultadActivaObj.nombre} ({facultadActivaObj.codigo})
+              </button>
+            )}
+          </div>
+          {facultadActivaObj && (
+            <button
+              type="button"
+              onClick={() =>
+                navegar("/areas/[id]", {
+                  areaId: areaActivaId,
+                  facultadId: facultadActivaObj.id,
+                })
+              }
+              className="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#002855] hover:text-white text-slate-700 dark:text-slate-200 text-[11px] font-bold cursor-pointer transition-colors"
+            >
+              ← Ver Facultad {facultadActivaObj.codigo}
+            </button>
+          )}
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
           <div>
             <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block mb-1">
@@ -463,7 +534,7 @@ export function CarreraMallaView({
                 }`}
               >
                 <span>
-                  Malla Curricular de {carreraActiva.nombre} — Plan {carreraActiva.plan_estudios_anio || "2026"} (Ciclo 1 al Ciclo 10)
+                  Malla Curricular de {carreraActiva.nombre} — Plan {carreraActiva.plan_estudios_anio || "2026"} (Ciclo {ciclosLista[0]} al Ciclo {ciclosLista[ciclosLista.length - 1]})
                 </span>
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-400">
@@ -569,7 +640,7 @@ export function CarreraMallaView({
 
         {modoMalla === "acordeon" ? (
           <div className="space-y-4">
-            {Array.from({ length: 10 }, (_, i) => i + 1).map((numCiclo) => {
+            {ciclosLista.map((numCiclo) => {
               const cursosCiclo = cursosDeCarreraActiva.filter((c) => c.ciclo === numCiclo);
               const totalCreditos = cursosCiclo.reduce((acc, c) => acc + c.creditos, 0);
               const abierto = ciclosAbiertos.includes(numCiclo);
@@ -720,7 +791,7 @@ export function CarreraMallaView({
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            {Array.from({ length: 10 }, (_, i) => i + 1).map((numCiclo) => {
+            {ciclosLista.map((numCiclo) => {
               const cursosCiclo = cursosDeCarreraActiva.filter((c) => c.ciclo === numCiclo);
               const totalCred = cursosCiclo.reduce((acc, c) => acc + c.creditos, 0);
               return (
