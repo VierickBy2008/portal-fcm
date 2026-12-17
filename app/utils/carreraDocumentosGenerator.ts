@@ -102,6 +102,9 @@ function obtenerPlanAnio(carrera: Carrera): string {
   if (carrera.plan_estudios_anio && carrera.plan_estudios_anio.trim()) {
     return carrera.plan_estudios_anio.trim();
   }
+  if (["educacion-fisica", "educacion-primaria"].includes(carrera.id)) {
+    return "2025";
+  }
   if (
     [
       "medicina-humana",
@@ -109,6 +112,7 @@ function obtenerPlanAnio(carrera: Carrera): string {
       "nutricion",
       "obstetricia",
       "tecnologia-medica",
+      "odontologia",
       "ciencia-politica",
       "derecho",
     ].includes(carrera.id)
@@ -126,6 +130,10 @@ function obtenerPlanAnio(carrera: Carrera): string {
       "ingenieria-de-minas",
       "ingenieria-ambiental",
       "ingenieria-civil",
+      "administracion",
+      "administracion-de-turismo",
+      "administracion-negocios-internacionales",
+      "educacion-inicial",
       "filosofia",
       "linguistica",
       "literatura",
@@ -154,6 +162,9 @@ function obtenerPlanAnio(carrera: Carrera): string {
       "farmacia-y-bioquimica",
       "ciencia-de-los-alimentos",
       "toxicologia",
+      "quimica",
+      "ingenieria-quimica",
+      "ingenieria-agroindustrial",
     ].includes(carrera.id)
   ) {
     return "2018";
@@ -216,6 +227,16 @@ function obtenerSiglaCarrera(carrera: Carrera): string {
     "farmacia-y-bioquimica": "FYB",
     "ciencia-de-los-alimentos": "CAL",
     toxicologia: "TOX",
+    odontologia: "ODO",
+    quimica: "QUI",
+    "ingenieria-quimica": "IQ",
+    "ingenieria-agroindustrial": "IAG",
+    administracion: "ADM",
+    "administracion-de-turismo": "TUR",
+    "administracion-negocios-internacionales": "ANI",
+    "educacion-inicial": "EDI",
+    "educacion-primaria": "EDP",
+    "educacion-fisica": "EDF",
     "ingenieria-de-sistemas": "IS",
     "ingenieria-de-software": "SW",
     "ciencia-de-la-computacion-fisi": "CC",

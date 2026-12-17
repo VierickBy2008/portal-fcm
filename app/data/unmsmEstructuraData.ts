@@ -638,14 +638,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-a",
     facultad_id: "fac-odontologia",
     color_tema: "emerald",
-    subtitulo: "Estomatología Integral, Cirugía Oral & Rehabilitación",
-    pilares: ["Rehabilitación Oral", "Cirugía Bucomaxilofacial", "Ortodoncia y Prevención"],
+    subtitulo: "Clínica Integral Estomatológica, Cirugía Bucomaxilofacial, Ortodoncia & Rehabilitación Oral",
+    pilares: ["Clínica Integral del Adulto, Niño y Adolescente", "Cirugía Bucomaxilofacial, Imagenología y Patología", "Estomatología Rehabilitadora, Ortodoncia y Salud Comunitaria"],
     grado: "Bachiller en Odontología",
     titulo: "Cirujano Dentista",
     duracion: "6 años • 12 ciclos",
-    creditos: 240,
+    creditos: 247,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma cirujanos dentistas con sólida preparación clínica, preventiva y quirúrgica en salud estomatológica.",
+      "Forma cirujanos dentistas con sólida preparación biomédica, preventiva, diagnóstica, rehabilitadora y quirúrgica en salud estomatológica, articulando cinco niveles de Clínica Integral del Adulto, tres de Clínica Integral del Niño y Adolescente, cuatro niveles de Cirugía Bucomaxilofacial e Internado Hospitalario I y II.",
+    vision:
+      "Liderar la formación estomatológica, la investigación clínica y la atención odontológica preventiva y de alta complejidad en el Perú, sirviendo con ética y rigor científico a la comunidad.",
+    perfil_egreso:
+      "El Cirujano Dentista de la FO-UNMSM diagnostica y trata integralmente las patologías del sistema estomatognático en adultos, niños y adolescentes, ejecuta procedimientos rehabilitadores, periodontales, ortodónticos y quirúrgicos, interpreta imagenología avanzada y gestiona servicios odontológicos y comunitarios.",
+    campo_laboral:
+      "Clínicas odontológicas y consultorios privados, hospitales del MINSA, EsSalud y Fuerzas Armadas, centros de salud comunitarios, especialidades clínicas (ortodoncia, implantología, rehabilitación oral, odontopediatría, cirugía maxilofacial), odontología legal y forense, e investigación universitaria.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2024 ofrece una progresión clínica intensiva y estructurada desde los primeros ciclos —Clínica Integral del Adulto I–V, Niño y Adolescente I–III, Estomatología Rehabilitadora I–IV, Cirugía Bucomaxilofacial I–IV e Imagenología I–III— coronada con dos semestres de Internado Hospitalario.",
   },
   {
     id: "medicina-veterinaria",
@@ -773,12 +783,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-b",
     facultad_id: "fac-quimica-ing-quimica",
     color_tema: "teal",
-    subtitulo: "Síntesis Química, Espectroscopía & Ciencia de Materiales",
-    pilares: ["Química Analítica", "Química Orgánica e Inorgánica", "Nanomateriales"],
+    subtitulo: "Química Inorgánica y Orgánica, Análisis Instrumental, Química Cuántica & Productos Naturales",
+    pilares: ["Química Inorgánica, Orgánica y Productos Naturales", "Análisis Instrumental I–III y Aseguramiento de Calidad", "Fisicoquímica, Química Cuántica, Catálisis y Coloides"],
     grado: "Bachiller en Química",
     titulo: "Químico",
+    duracion: "5 años • 10 ciclos",
+    creditos: 215,
+    plan_anio: "2018",
+    imagen_url: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma científicos especializados en química pura, análisis instrumental, síntesis molecular, catálisis y desarrollo de nuevos materiales.",
+      "Forma científicos con profundo dominio teórico y experimental en química inorgánica, orgánica, analítica, fisicoquímica, química cuántica, bioquímica, análisis instrumental avanzado, química coloidal y de interfases, productos naturales y sistemas integrados de gestión de laboratorios.",
+    vision:
+      "Consolidarse como la escuela científica líder en investigación química pura y aplicada del Perú, generando conocimiento en catálisis, espectroscopia, biomoléculas, materiales avanzados y química ambiental.",
+    perfil_egreso:
+      "El Químico de la FQIQ-UNMSM diseña síntesis moleculares orgánicas e inorgánicas, opera instrumentación analítica de alta precisión, valida metodologías bajo sistemas integrados de calidad, investiga productos naturales de la biodiversidad peruana y lidera laboratorios científicos e industriales.",
+    campo_laboral:
+      "Laboratorios de análisis instrumental, control y aseguramiento de calidad (ISO 17025), industria farmacéutica, cosmética, alimentaria y minera, centros de I+D en materiales, polímeros y electroquímica, consultoría ambiental y carrera científica universitaria.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2018 combina formación teórica de alto rigor con laboratorios paralelos en prácticamente cada asignatura —cuatro niveles de Inorgánica, tres de Orgánica, tres de Análisis Instrumental, Química Cuántica y Catálisis— además de una amplia oferta electiva especializada.",
   },
   {
     id: "ingenieria-quimica",
@@ -787,12 +809,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-b",
     facultad_id: "fac-quimica-ing-quimica",
     color_tema: "teal",
-    subtitulo: "Procesos Industriales, Petroquímica & Sostenibilidad",
-    pilares: ["Diseño de Procesos", "Ingeniería Ambiental", "Control de Calidad"],
+    subtitulo: "Procesos Industriales Sostenibles, Transferencia de Masa y Calor, Reactores & Diseño de Plantas",
+    pilares: ["Fenómenos de Transporte y Operaciones Unitarias", "Diseño de Reactores, Control y Optimización de Procesos", "Diseño de Plantas, Biotecnología y Sostenibilidad Industrial"],
     grado: "Bachiller en Ingeniería Química",
     titulo: "Ingeniero Químico",
+    duracion: "5 años • 10 ciclos",
+    creditos: 220,
+    plan_anio: "2018",
+    imagen_url: "https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Diseña, optimiza y gestiona plantas de procesos químicos, petroquímicos, ambientales y de transformación de materias primas.",
+      "Forma ingenieros especialistas en el diseño, simulación, control, optimización y gestión de procesos físicos, químicos y biológicos a escala industrial, integrando balances de materia y energía, fenómenos de transporte, operaciones de transferencia de calor y masa, diseño de reactores, mineralurgia, biotecnología y diseño de plantas químicas.",
+    vision:
+      "Ser referente nacional e internacional en ingeniería de procesos sostenibles, eficiencia energética, transformación limpia de recursos naturales e innovación industrial.",
+    perfil_egreso:
+      "El Ingeniero Químico de la FQIQ-UNMSM diseña reactores, columnas de separación y plantas industriales completas, implementa instrumentación y control automático de procesos, evalúa factibilidad técnica y económica de proyectos y lidera operaciones seguras y ambientalmente responsables.",
+    campo_laboral:
+      "Industria petroquímica, refinerías e hidrocarburos, minería y mineralurgia, manufactura química, polímeros y papel, industria alimentaria y biotecnológica, plantas de tratamiento de aguas industriales, ingeniería de procesos y gerencia de proyectos.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2018 articula física, química y matemática aplicada con laboratorios de Ingeniería Química I y II, Instrumentación y Control de Procesos, Optimización, Análisis y Síntesis de Procesos y electivos de alto impacto en petroquímica, polímeros y medio ambiente.",
   },
   {
     id: "ingenieria-agroindustrial",
@@ -801,12 +835,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-b",
     facultad_id: "fac-quimica-ing-quimica",
     color_tema: "emerald",
-    subtitulo: "Transformación Agroalimentaria, Bioprocesos & Agroexportación",
-    pilares: ["Bioprocesos Alimentarios", "Gestión Agroexportadora", "Calidad e Inocuidad"],
+    subtitulo: "Transformación Agroalimentaria, Operaciones Unitarias, Biotecnología & Agroexportación",
+    pilares: ["Tecnología Post-Cosecha, Post-Beneficio y Agroindustria", "Operaciones Unitarias, Ingeniería del Frío y Diseño de Planta", "Calidad Alimentaria, Biotecnología y Agroexportación"],
     grado: "Bachiller en Ingeniería Agroindustrial",
     titulo: "Ingeniero Agroindustrial",
+    duracion: "5 años • 10 ciclos",
+    creditos: 210,
+    plan_anio: "2018",
+    imagen_url: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Integra ingeniería de procesos y biotecnología para agregar valor a la cadena agroalimentaria y agroexportadora del país.",
+      "Integra ingeniería de procesos, química y microbiología alimentaria, tecnología post-cosecha y post-beneficio, ingeniería del frío, envases y embalaje, biotecnología, automatización y gestión comercial para dar alto valor agregado a los recursos agrícolas, pecuarios, forestales e hidrobiológicos del Perú.",
+    vision:
+      "Impulsar la competitividad global de la agroindustria peruana formando ingenieros capaces de innovar en bioprocesos, inocuidad alimentaria, sostenibilidad y agroexportación de excelencia.",
+    perfil_egreso:
+      "El Ingeniero Agroindustrial de la FQIQ-UNMSM diseña plantas y líneas de procesamiento agroindustrial, optimiza cadenas de frío y conservación, asegura sistemas de calidad e inocuidad, desarrolla nuevos productos con evaluación sensorial y formula proyectos de agroexportación.",
+    campo_laboral:
+      "Empresas agroexportadoras de frutas, granos, cafés y derivados, industrias lácteas, cárnicas, pesqueras y de bebidas, diseño de plantas agroindustriales, certificación y gestión de calidad, cadenas de suministro e innovación en bioprocesos.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2018 abarca la cadena completa del campo a los mercados globales —Operaciones Unitarias I–III, Ingeniería del Frío, Diseño de Planta, Biotecnología Agroindustrial y Agroexportación— junto con veinticinco electivos sectoriales desde lácteos y enología hasta nanotecnología agroindustrial.",
   },
 
   // ==================== ÁREA C: INGENIERÍA ====================
@@ -1301,12 +1347,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-d",
     facultad_id: "fac-ciencias-administrativas",
     color_tema: "orange",
-    subtitulo: "Dirección Estratégica, Innovación Empresarial & Finanzas",
-    pilares: ["Estrategia Empresarial", "Gestión de Proyectos", "Emprendimiento"],
+    subtitulo: "Alta Dirección Estratégica, Finanzas Corporativas, Talento Humano, Marketing & Logística",
+    pilares: ["Dirección Estratégica, Prospectiva y Alta Gerencia", "Finanzas Corporativas, Proyectos y Gestión Pública", "Especialidades Electivas en Talento, Marketing y Operaciones"],
     grado: "Bachiller en Administración",
     titulo: "Licenciado en Administración",
+    duracion: "5 años • 10 ciclos",
+    creditos: 210,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma gestores y directivos con visión estratégica para conducir organizaciones competitivas, proyectos de inversión e innovación empresarial.",
+      "Forma directivos y estrategas con sólido dominio en procesos administrativos, economía, finanzas corporativas, investigación de mercados, cadena de valor, derecho empresarial y laboral, prospectiva empresarial, gestión pública, emprendimiento y gerencia general.",
+    vision:
+      "Ser la escuela líder en ciencias de la gestión en el Perú, formando líderes éticos e innovadores capaces de transformar organizaciones privadas, públicas y emprendimientos con impacto sostenible.",
+    perfil_egreso:
+      "El Licenciado en Administración de la FCA-UNMSM formula y ejecuta planes estratégicos, dirige finanzas corporativas y proyectos de inversión, optimiza cadenas de suministro, lidera equipos de alto desempeño y diseña estrategias comerciales y de transformación organizacional.",
+    campo_laboral:
+      "Alta dirección y gerencia general en empresas corporativas y PYMES, banca, mercado de capitales y finanzas, gerencia de talento humano, marketing y branding, operaciones y logística, consultoría estratégica, emprendimiento y gestión pública.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 combina un núcleo riguroso en economía, estadística, finanzas y estrategia con rutas electivas profundas en Talento Humano, Finanzas y Proyectos, Marketing y Neuromarketing, y Operaciones y Logística Internacional.",
   },
   {
     id: "administracion-de-turismo",
@@ -1315,12 +1373,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-d",
     facultad_id: "fac-ciencias-administrativas",
     color_tema: "teal",
-    subtitulo: "Gestión de Destinos, Hotelería & Turismo Sostenible",
-    pilares: ["Turismo Sostenible", "Gestión Hotelera", "Patrimonio y Destinos"],
+    subtitulo: "Gestión de Destinos Turísticos, Hotelería Internacional, Gastronomía & Turismo Sostenible",
+    pilares: ["Planificación Estratégica y Gestión de Destinos Sostenibles", "Administración Hotelera, Sistemas GDS y Eventos", "Gastronomía, Patrimonio Cultural y Marketing Turístico"],
     grado: "Bachiller en Administración de Turismo",
     titulo: "Licenciado en Administración de Turismo",
+    duracion: "5 años • 10 ciclos",
+    creditos: 212,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Prepara líderes en planificación turística sostenible, gestión hotelera y puesta en valor del patrimonio cultural y natural.",
+      "Prepara gestores y estrategas en el sector turismo y hospitalidad integrando economía y legislación turística, patrimonio cultural y natural, marketing digital turístico, inteligencia artificial aplicada a la gestión, auditoría y dirección estratégica de destinos, agencias, congresos y establecimientos de hospedaje.",
+    vision:
+      "Posicionar al Perú como destino sostenible y competitivo de clase mundial mediante profesionales capaces de gestionar empresas turísticas, hoteleras y proyectos territoriales con visión global.",
+    perfil_egreso:
+      "El Licenciado en Administración de Turismo de la FCA-UNMSM planifica y gestiona destinos y circuitos turísticos, dirige hoteles, operadores y congresos internacionales, formula proyectos de inversión turística y promueve el patrimonio natural, cultural y gastronómico.",
+    campo_laboral:
+      "Cadenas hoteleras y resorts, agencias de viajes y operadores turísticos (sistemas GDS), organización de congresos y eventos internacionales, gestión de alimentos y bebidas, MINCETUR, PROMPERÚ, gobiernos locales y consultoría en turismo sostenible.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 incorpora cursos en inglés de gestión turística internacional, Inteligencia Artificial para la Administración y tres líneas de especialización práctica en Agencias y Viajes, Hotelería y Hospedaje, y Gastronomía y Enología.",
   },
   {
     id: "administracion-negocios-internacionales",
@@ -1329,12 +1399,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-d",
     facultad_id: "fac-ciencias-administrativas",
     color_tema: "blue",
-    subtitulo: "Comercio Exterior, Logística Global & Mercados Internacionales",
-    pilares: ["Comercio Exterior", "Logística Internacional", "Finanzas Globales"],
+    subtitulo: "Comercio Exterior, Gestión Aduanera, Logística Global & Finanzas Internacionales",
+    pilares: ["Comercio Exterior, Tratados y Gestión Aduanera", "Estrategia de Internacionalización y Agronegocios", "Finanzas Globales, Marketing y Logística Internacional"],
     grado: "Bachiller en Administración de Negocios Internacionales",
     titulo: "Licenciado en Administración de Negocios Internacionales",
+    duracion: "5 años • 10 ciclos",
+    creditos: 215,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma especialistas en importaciones, exportaciones, acuerdos comerciales y expansión de empresas peruanas en mercados globales.",
+      "Forma ejecutivos globales en economía e integración internacional, tratados comerciales, clasificación arancelaria y gestión aduanera, logística y distribución física internacional, finanzas corporativas, agronegocios, interculturalidad, inteligencia artificial aplicada y dirección de empresas internacionales.",
+    vision:
+      "Liderar la inserción competitiva de las empresas peruanas en las cadenas globales de valor, formando estrategas bilingües y éticos en comercio exterior, inversión y cooperación internacional.",
+    perfil_egreso:
+      "El Licenciado en Administración de Negocios Internacionales de la FCA-UNMSM diseña planes de exportación e internacionalización, negocia contratos y tratados comerciales, gestiona operaciones aduaneras y de carga global, y evalúa inversiones y riesgos financieros internacionales.",
+    campo_laboral:
+      "Empresas exportadoras, importadoras y agroexportadoras, agencias de aduanas y operadores logísticos internacionales, navieras y puertos, banca de comercio exterior, embajadas y oficinas comerciales (OCEX), organismos multilaterales y consultoría global.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 exige dominio de idiomas (acreditación de inglés y una segunda lengua), integra Inteligencia Artificial para Negocios y ofrece menciones electivas en Dirección Financiera Internacional, Marketing Internacional y Logística Global.",
   },
   {
     id: "marketing",
@@ -1827,12 +1909,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-educacion",
     color_tema: "purple",
-    subtitulo: "Primera Infancia, Didáctica & Estimulación Temprana",
-    pilares: ["Pedagogía Infantil", "Neuroeducación", "Gestión Educativa"],
+    subtitulo: "Primera Infancia (0 a 6 años), Atención Temprana, Neurociencia & Práctica Preprofesional",
+    pilares: ["Desarrollo Infantil, Neurociencia y Atención Temprana", "Didáctica Integral, Psicomotricidad y Expresión Artística", "Inclusión, Educación Intercultural y Prácticas I–IV"],
     grado: "Bachiller en Educación",
     titulo: "Licenciado en Educación Inicial",
+    duracion: "5 años • 10 ciclos",
+    creditos: 220,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma docentes especializados en el desarrollo cognitivo, afectivo y psicomotor de la primera infancia.",
+      "Forma docentes especialistas en el desarrollo integral de la primera infancia (0 a 6 años), integrando neurociencia del aprendizaje, atención temprana I y II, educación psicomotriz, didáctica de la comunicación, matemática, ciencia, música y artes plásticas, inclusión educativa, diez niveles de inglés y cuatro semestres progresivos de práctica preprofesional.",
+    vision:
+      "Ser referente en formación docente para la primera infancia, promoviendo modelos pedagógicos inclusivos, afectivos y basados en evidencia neuroeducativa en beneficio de la niñez peruana.",
+    perfil_egreso:
+      "El Licenciado en Educación Inicial diseña y evalúa propuestas curriculares para los ciclos I y II de la educación inicial, aplica programas de atención temprana y psicomotricidad, atiende habilidades diferentes y trabaja articuladamente con familias y comunidades.",
+    campo_laboral:
+      "Instituciones educativas iniciales y cunas públicas y privadas, centros de estimulación y atención temprana, dirección y coordinación pedagógica, diseño de materiales y programas infantiles, ONG educativas, MINEDU y consultoría en primera infancia.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 articula formación humanística y científica con atención temprana, educación inclusiva (lenguaje de señas y Braille como electivos), diez niveles de inglés y cuatro ciclos intensivos de Práctica Preprofesional en aulas reales.",
   },
   {
     id: "educacion-primaria",
@@ -1841,12 +1935,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-educacion",
     color_tema: "purple",
-    subtitulo: "Didáctica Integral, Innovación Pedagógica & Currículo",
-    pilares: ["Didáctica General", "Innovación Curricular", "Evaluación Educativa"],
+    subtitulo: "Didácticas Especializadas, Innovación Pedagógica, Interculturalidad & Práctica Intensiva",
+    pilares: ["Didácticas de Lectoescritura, Matemática, Ciencia y Ciudadanía", "Interculturalidad, Lenguas Originarias y Habilidades Diferenciadas", "Gestión Escolar, Investigación y Práctica Pedagógica Progresiva"],
     grado: "Bachiller en Educación",
     titulo: "Licenciado en Educación Primaria",
+    duracion: "5 años • 10 ciclos",
+    creditos: 228,
+    plan_anio: "2025",
+    imagen_url: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Prepara educadores líderes en enseñanza básica, inclusión educativa e innovación pedagógica.",
+      "Prepara docentes integrales para la educación básica regular mediante didácticas especializadas en lectura y escritura, números, geometría, estadística, indagación científica, historia, geografía y artes integradas, fortalecidas con TIC educativas, educación inclusiva, talleres de lenguas originarias (Quechua y Aimara) y prácticas pedagógicas desde el cuarto ciclo.",
+    vision:
+      "Liderar la transformación de la escuela primaria peruana con maestros investigadores, éticos e innovadores que garanticen aprendizajes significativos, equitativos e interculturales.",
+    perfil_egreso:
+      "El Licenciado en Educación Primaria planifica, ejecuta y evalúa experiencias de aprendizaje interdisciplinarias, dirige instituciones educativas bajo estándares de calidad y acreditación, promueve la inclusión y desarrolla proyectos de investigación e innovación pedagógica.",
+    campo_laboral:
+      "Instituciones educativas de nivel primario públicas y privadas, dirección y gestión escolar, diseño curricular y editorial educativo, proyectos de educación intercultural bilingüe, acompañamiento pedagógico en UGEL/DRE/MINEDU e investigación educativa.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2021-2025 ofrece una ruta continua de prácticas en aula desde el 4.º hasta el 10.º ciclo (Diagnóstico, Observación, Proyectos, Ayudantía, Práctica Inicial, Intermedia e Intensiva), además de electivos en Quechua, Aimara y literatura infantil andina.",
   },
   {
     id: "educacion-secundaria",
@@ -1869,12 +1975,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-educacion",
     color_tema: "emerald",
-    subtitulo: "Ciencias del Deporte, Entrenamiento & Actividad Física Saludable",
-    pilares: ["Entrenamiento Deportivo", "Biomecánica y Fisiología", "Gestión Deportiva"],
+    subtitulo: "Ciencias de la Motricidad, Fisiología del Esfuerzo, Entrenamiento Deportivo & Pedagogía",
+    pilares: ["Anatomía Funcional, Fisiología del Esfuerzo y Biomecánica", "Metodología de Deportes: Gimnasia, Natación, Atletismo, Vóley, Básquet y Fútbol", "Entrenamiento Deportivo, Inclusión, Gestión y Prácticas I–IV"],
     grado: "Bachiller en Educación Física",
     titulo: "Licenciado en Educación Física",
+    duracion: "5 años • 10 ciclos",
+    creditos: 208,
+    plan_anio: "2025",
+    imagen_url: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Integra ciencias del movimiento, fisiología del ejercicio, pedagogía deportiva y promoción de la salud física.",
+      "Integra ciencias biológicas del movimiento (anatomía funcional, fisiología del esfuerzo, bioquímica, nutrición, biomecánica deportiva y cineantropometría) con neurociencia del aprendizaje, metodología de seis disciplinas deportivas, actividad física inclusiva y del adulto mayor, entrenamiento y gestión de proyectos deportivos.",
+    vision:
+      "Consolidarse como la escuela referente en ciencias de la actividad física, la educación corporal y el entrenamiento deportivo en el Perú, promoviendo salud, rendimiento e inclusión a lo largo de la vida.",
+    perfil_egreso:
+      "El Licenciado en Educación Física de la FE-UNMSM enseña y evalúa educación física escolar, planifica programas de entrenamiento y preparación física, atiende actividad física adaptada para personas con discapacidad y adultos mayores, y gestiona proyectos e instituciones deportivas.",
+    campo_laboral:
+      "Instituciones educativas públicas y privadas, clubes, federaciones y selecciones deportivas (preparación física y metodología), centros de acondicionamiento y salud, programas municipales y del IPD, recreación, rehabilitación deportiva y gestión de eventos.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2025 combina rigor biomédico y pedagógico con progresión de dos niveles en Gimnasia, Natación, Atletismo, Voleibol, Baloncesto y Fútbol, talleres prácticos de fitness, musculación y psicomotricidad, y cuatro ciclos de Práctica Preprofesional.",
   },
 ];
 
