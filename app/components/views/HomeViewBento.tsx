@@ -18,11 +18,11 @@ import {
   Users,
 } from "lucide-react";
 import type { HomeViewProps } from "@/app/components/views/HomeView";
-import { TEMA_CARRERA } from "@/app/data/portalInitialData";
-import { formatearFechaEspanol, obtenerInicialesDocente } from "@/app/utils/portalFormatters";
+import { formatearFechaEspanol } from "@/app/utils/portalFormatters";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
-import { BentoCarrerasHome } from "@/app/components/views/BentoCarrerasHome";
 import { CalendarioAcademicoSection } from "@/app/components/views/CalendarioAcademicoSection";
+import { OfertaAcademicaExplorer } from "@/app/components/views/OfertaAcademicaExplorer";
+import { PlanaDocenteExplorer } from "@/app/components/views/PlanaDocenteExplorer";
 import {
   BentoSkeleton,
   CalendarioSkeleton,
@@ -49,6 +49,8 @@ export function HomeViewBento({
   busquedaGlobal,
   setBusquedaGlobal,
   resultadosBusquedaHero,
+  areasAcademicas,
+  facultades,
   carreras,
   malla,
   noticias,
@@ -72,10 +74,10 @@ export function HomeViewBento({
   const overlayColorBento = heroConfigBento?.hero_overlay_color || heroOverlayColor || "#0f172a";
   const overlayOpacityBento = heroConfigBento?.hero_overlay_opacity ?? heroOverlayOpacity;
   const subtituloBento =
-    heroConfigBento?.subtitulo_superior || "Facultad de Ciencias Matemáticas • UNMSM";
+    heroConfigBento?.subtitulo_superior || "Universidad Nacional Mayor de San Marcos • Campus Digital";
   const tituloPrincipalBento =
     heroConfigBento?.titulo_principal ||
-    "Portal Académico e Investigación en Ciencias Exactas y Computación Científica";
+    "Campus Digital Universitario • Áreas Académicas, Facultades y Escuelas Profesionales";
 
   if (cargandoConfig && carreras.length === 0) {
     return (
@@ -187,11 +189,9 @@ export function HomeViewBento({
               </h1>
 
               <p className="text-blue-100 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed drop-shadow font-normal">
-                Explora los planes de estudio completos de los 10 ciclos para{" "}
-                <strong className="text-white">Computación Científica</strong>,{" "}
-                <strong className="text-white">Matemática</strong>,{" "}
-                <strong className="text-white">Estadística</strong> e{" "}
-                <strong className="text-white">Investigación Operativa</strong>.
+                Explora todas las <strong className="text-white">Áreas Académicas (A–E)</strong>,{" "}
+                <strong className="text-white">20 Facultades</strong> y{" "}
+                <strong className="text-white">Escuelas Profesionales</strong> de la Decana de América, con planes de estudio, plana docente y repositorios académicos.
               </p>
 
               {/* Buscador Global en el Hero */}
@@ -412,12 +412,17 @@ export function HomeViewBento({
       </section>
 
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10 sm:space-y-14">
-      {/* 2. BENTO GRID DE LAS 4 ESCUELAS PROFESIONALES */}
-      <BentoCarrerasHome
+      {/* 2. EXPLORADOR JERÁRQUICO UNMSM: ÁREAS (A-E) -> FACULTADES -> ESCUELAS PROFESIONALES */}
+      <OfertaAcademicaExplorer
+        areasAcademicas={areasAcademicas}
+        facultades={facultades}
         carreras={carreras}
         malla={malla}
-        onExplorarCarrera={navegarACarrera}
-        onDescargarTripticoCarrera={handleDescargarTripticoPorCarrera}
+        adminAutenticado={adminAutenticado}
+        setTabAdmin={setTabAdmin}
+        navegar={navegar}
+        navegarACarrera={navegarACarrera}
+        handleDescargarTripticoPorCarrera={handleDescargarTripticoPorCarrera}
       />
 
       {!modoAvance1 && (
@@ -702,163 +707,18 @@ export function HomeViewBento({
         </div>
       </section>
 
-      {/* 5. SECCIÓN "PLANA DOCENTE E INVESTIGADORES" EN EL HOME */}
-      <section id="plana-docente" className="pt-4 space-y-8 reveal-on-scroll">
-        <div className="text-center max-w-3xl mx-auto space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 text-[#002855] dark:text-blue-300 text-xs font-bold uppercase tracking-wider">
-            <Users className="w-3.5 h-3.5 text-red-700 dark:text-red-400" />
-            <span>Excelencia Académica e Investigación • FCM UNMSM</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#002855] dark:text-white tracking-tight">
-            Plana Docente e Investigadores de la Facultad
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Selecciona una Escuela Profesional para conocer el perfil académico, especialidad,
-            líneas de investigación y horarios de asesoría de nuestros catedráticos en una vista
-            detallada.
-          </p>
-        </div>
-
-        <div className="max-w-2xl mx-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-3 shadow-sm">
-          <div className="relative w-full">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
-            <input
-              type="text"
-              value={busquedaDocentes}
-              onChange={(e) => setBusquedaDocentes(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  navegar("/docentes");
-                }
-              }}
-              placeholder="Buscar docente por apellido, especialidad o asignatura (Enter para ver directorio)..."
-              className="w-full pl-10 pr-24 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#002855]"
-            />
-            <button
-              type="button"
-              onClick={() => navegar("/docentes")}
-              className="absolute right-1.5 top-1.5 px-4 py-2 rounded-lg bg-[#002855] hover:bg-blue-900 text-[11px] font-bold text-white cursor-pointer transition-colors shadow-xs"
-            >
-              Buscar
-            </button>
-          </div>
-        </div>
-
-        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {carreras.map((car, idx) => {
-            const temaCar = TEMA_CARRERA[car.id];
-            const docentesEscuela = docentes.filter((d) => d.carrera_id === car.id);
-            const principalesCount = docentesEscuela.filter(
-              (d) => d.categoria_docente === "Principal"
-            ).length;
-            return (
-              <div
-                key={car.id}
-                onClick={() => navegar("/docentes", { docenteCarrera: car.id })}
-                className={`stagger-fade-up stagger-delay-${(idx % 4) + 1} gpu-card group rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200/90 dark:border-slate-800 ${temaCar.cardHoverBorder} shadow-sm overflow-hidden cursor-pointer flex flex-col justify-between text-center`}
-              >
-                <div>
-                  <div
-                    className={`relative h-44 w-full ${temaCar.headerBg} overflow-hidden flex flex-col items-center justify-center p-5 text-white`}
-                  >
-                    <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-black/25 text-white/95">
-                      {car.codigo_escuela}
-                    </div>
-                    <div className="absolute top-3 right-3 px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-white/20 text-white backdrop-blur-xs">
-                      {docentesEscuela.length}{" "}
-                      {docentesEscuela.length === 1 ? "Docente" : "Docentes"}
-                    </div>
-
-                    <div className="flex items-center justify-center -space-x-3 mb-3 mt-3">
-                      {docentesEscuela.slice(0, 4).map((doc) => (
-                        <div
-                          key={doc.id}
-                          className="w-12 h-12 rounded-full border-2 border-white bg-slate-800 overflow-hidden shadow-md flex items-center justify-center text-xs font-bold text-white"
-                          title={`${doc.grado_academico} ${doc.nombre_completo}`}
-                        >
-                          {doc.foto_url ? (
-                            <img
-                              src={doc.foto_url}
-                              alt={doc.nombre_completo}
-                              className="w-full h-full object-cover object-top"
-                            />
-                          ) : (
-                            <span>{obtenerInicialesDocente(doc.nombre_completo)}</span>
-                          )}
-                        </div>
-                      ))}
-                      {docentesEscuela.length > 4 && (
-                        <div className="w-12 h-12 rounded-full border-2 border-white bg-black/60 text-white text-xs font-bold flex items-center justify-center shadow-md">
-                          +{docentesEscuela.length - 4}
-                        </div>
-                      )}
-                    </div>
-
-                    <span className="text-[11px] font-bold text-white/90 tracking-wide uppercase">
-                      Plana Catedrática Oficial
-                    </span>
-                  </div>
-
-                  <div className={`h-1.5 w-full ${temaCar.headerBg} opacity-80`} />
-
-                  <div className="p-5 space-y-3">
-                    <span
-                      className={`inline-block px-3 py-0.5 rounded-full text-[10px] font-bold uppercase border ${temaCar.badgeSoft}`}
-                    >
-                      Escuela Profesional
-                    </span>
-                    <h3
-                      className={`text-base sm:text-lg font-bold text-[#002855] dark:text-slate-100 ${temaCar.groupHoverText} transition-colors leading-snug`}
-                    >
-                      {car.nombre}
-                    </h3>
-                    <p className="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
-                      {docentesEscuela
-                        .slice(0, 2)
-                        .map((d) => `${d.grado_academico} ${d.nombre_completo.split(",")[0]}`)
-                        .join(" • ")}
-                      {docentesEscuela.length > 2 ? ` y ${docentesEscuela.length - 2} más` : ""}
-                    </p>
-                    <div className="flex items-center justify-center gap-2 pt-1">
-                      <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[10px] font-bold border border-slate-200 dark:border-slate-700">
-                        {principalesCount} Principales
-                      </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 text-[10px] font-bold border border-amber-200 dark:border-amber-800 flex items-center gap-1">
-                        <Star className="w-3 h-3 text-amber-400 fill-amber-400" /> Calificar
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className={`px-4 py-3.5 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-800 flex items-center justify-center gap-1.5 text-xs font-bold text-[#002855] dark:text-blue-300 ${temaCar.groupHoverText}`}>
-                  <span>Ver Docentes de {car.nombre}</span>
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="max-w-4xl mx-auto p-5 rounded-2xl bg-gradient-to-r from-blue-50 to-slate-50 dark:from-slate-900 dark:to-[#0f1d38] border border-blue-200 dark:border-blue-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left shadow-xs">
-          <div className="space-y-0.5">
-            <h4 className="text-sm font-bold text-[#002855] dark:text-slate-100">
-              Directorio Completo de la Plana Docente FCM
-            </h4>
-            <p className="text-xs text-slate-600 dark:text-slate-400">
-              Explora las 4 escuelas profesionales, categorías de cátedra, horarios de asesoría y
-              valoraciones estudiantiles.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => navegar("/docentes", { docenteCarrera: "TODAS" })}
-            className="px-5 py-2.5 rounded-xl bg-[#002855] hover:bg-blue-900 text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-sm transition-all shrink-0"
-          >
-            <Users className="w-4 h-4 text-red-400" />
-            <span>Explorar Directorio General ({docentes.length}) →</span>
-          </button>
-        </div>
-      </section>
+      {/* 5. SECCIÓN "PLANA DOCENTE E INVESTIGADORES" EN EL HOME (ÁREA -> FACULTAD -> ESCUELA) */}
+      <PlanaDocenteExplorer
+        areasAcademicas={areasAcademicas}
+        facultades={facultades}
+        carreras={carreras}
+        docentes={docentes}
+        busquedaDocentes={busquedaDocentes}
+        setBusquedaDocentes={setBusquedaDocentes}
+        adminAutenticado={adminAutenticado}
+        setTabAdmin={setTabAdmin}
+        navegar={navegar}
+      />
       </>
       )}
 

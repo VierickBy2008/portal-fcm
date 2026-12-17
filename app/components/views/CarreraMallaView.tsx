@@ -13,16 +13,26 @@ import {
   X,
 } from "lucide-react";
 import type {
+  AreaAcademica,
   Carrera,
   CarreraId,
   CursoMalla,
   DisenoPortadaId,
+  FacultadUnmsm,
   VistaPortal,
 } from "@/app/types/portal";
-import { TEMA_CARRERA } from "@/app/data/portalInitialData";
+import { obtenerTemaCarrera } from "@/app/data/portalInitialData";
+import {
+  AREAS_UNMSM_INICIALES,
+  FACULTADES_UNMSM_INICIALES,
+  resolverAreaIdDeCarrera,
+  resolverFacultadIdDeCarrera,
+} from "@/app/data/unmsmEstructuraData";
 
 interface CarreraMallaViewProps {
   disenoActivo?: DisenoPortadaId;
+  areasAcademicas?: AreaAcademica[];
+  facultades?: FacultadUnmsm[];
   carreras: Carrera[];
   carreraSeleccionadaId: CarreraId;
   carreraActiva: Carrera;
@@ -51,6 +61,8 @@ interface CarreraMallaViewProps {
 
 export function CarreraMallaView({
   disenoActivo = "bento_moderno",
+  areasAcademicas = AREAS_UNMSM_INICIALES,
+  facultades = FACULTADES_UNMSM_INICIALES,
   carreras,
   carreraSeleccionadaId,
   carreraActiva,
@@ -70,7 +82,15 @@ export function CarreraMallaView({
 }: CarreraMallaViewProps) {
   const esHarvard = disenoActivo === "harvard_editorial";
   const esAcademico = disenoActivo === "academico_moderno";
-  const temaActivo = TEMA_CARRERA[carreraActiva.id];
+  const temaActivo = obtenerTemaCarrera(carreraActiva.id, carreraActiva);
+  const areaActivaId = resolverAreaIdDeCarrera(carreraActiva, facultades);
+  const facultadActivaId = resolverFacultadIdDeCarrera(carreraActiva);
+  const areaActivaObj = areasAcademicas.find((a) => a.id === areaActivaId);
+  const facultadActivaObj = facultades.find((f) => f.id === facultadActivaId);
+  const facultadesDelAreaActiva = facultades.filter((f) => f.area_id === areaActivaId);
+  const escuelasDeLaFacultadActiva = carreras.filter(
+    (c) => resolverFacultadIdDeCarrera(c) === facultadActivaId
+  );
 
   // Estado para el Resaltado Inteligente de Prerrequisitos (Hover en Desktop / Tap en Móvil)
   const [cursoHoverCodigo, setCursoHoverCodigo] = useState<string | null>(null);
@@ -102,9 +122,9 @@ export function CarreraMallaView({
 
   return (
     <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8 view-transition-gpu">
-      {/* Selector de Escuela Profesional */}
+      {/* Navegador Jerárquico Área -> Facultad -> Escuela Profesional */}
       <div
-        className={`bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 shadow-sm flex flex-wrap items-center justify-between gap-4 print:hidden ${
+        className={`bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3 print:hidden ${
           esHarvard
             ? "rounded-none border-t-4 border-t-[#8B1515]"
             : esAcademico
@@ -112,48 +132,127 @@ export function CarreraMallaView({
             : "rounded-2xl"
         }`}
       >
-        <div className="flex flex-wrap gap-2">
-          {carreras.map((c) => {
-            const count = malla.filter((m) => m.carrera_id === c.id).length;
-            const temaTab = TEMA_CARRERA[c.id];
-            const esActiva = carreraSeleccionadaId === c.id;
-            return (
-              <button
-                key={c.id}
-                onClick={() => {
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+          <div>
+            <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block mb-1">
+              1. Área Académica UNMSM
+            </label>
+            <select
+              value={areaActivaId}
+              onChange={(e) => {
+                const newAreaId = e.target.value;
+                const firstFac = facultades.find((f) => f.area_id === newAreaId);
+                const firstCar = firstFac
+                  ? carreras.find((c) => resolverFacultadIdDeCarrera(c) === firstFac.id)
+                  : carreras.find((c) => resolverAreaIdDeCarrera(c, facultades) === newAreaId);
+                if (firstCar) {
                   setCursoFijadoCodigo(null);
                   setCursoHoverCodigo(null);
-                  navegar("/carreras/[id]", { carreraId: c.id, skipScroll: true });
-                }}
-                className={`px-4 py-2.5 text-xs font-bold transition-all flex items-center gap-2 cursor-pointer gpu-btn ${
-                  esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
-                } ${
-                  esActiva
-                    ? esHarvard
-                      ? "bg-[#8B1515] text-white shadow-md border-b-2 border-amber-400"
-                      : temaTab.tabActive
-                    : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
-                }`}
-              >
-                <span>{c.nombre}</span>
-                <span
-                  className={`px-2 py-0.5 text-[10px] ${esHarvard ? "rounded-none" : "rounded-full"} ${
+                  navegar("/carreras/[id]", { carreraId: firstCar.id, skipScroll: true });
+                }
+              }}
+              className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+            >
+              {areasAcademicas.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.nombre}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block mb-1">
+              2. Facultad ({facultadesDelAreaActiva.length})
+            </label>
+            <select
+              value={facultadActivaId}
+              onChange={(e) => {
+                const newFacId = e.target.value;
+                const firstCar = carreras.find((c) => resolverFacultadIdDeCarrera(c) === newFacId);
+                if (firstCar) {
+                  setCursoFijadoCodigo(null);
+                  setCursoHoverCodigo(null);
+                  navegar("/carreras/[id]", { carreraId: firstCar.id, skipScroll: true });
+                }
+              }}
+              className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+            >
+              {facultadesDelAreaActiva.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.nombre} ({f.codigo})
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block mb-1">
+              3. Escuela Profesional ({escuelasDeLaFacultadActiva.length})
+            </label>
+            <select
+              value={carreraSeleccionadaId}
+              onChange={(e) => {
+                setCursoFijadoCodigo(null);
+                setCursoHoverCodigo(null);
+                navegar("/carreras/[id]", { carreraId: e.target.value, skipScroll: true });
+              }}
+              className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+            >
+              {escuelasDeLaFacultadActiva.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.nombre} ({c.codigo_escuela})
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex flex-wrap gap-2">
+            {escuelasDeLaFacultadActiva.map((c) => {
+              const count = malla.filter((m) => m.carrera_id === c.id).length;
+              const temaTab = obtenerTemaCarrera(c.id, c);
+              const esActiva = carreraSeleccionadaId === c.id;
+              return (
+                <button
+                  key={c.id}
+                  onClick={() => {
+                    setCursoFijadoCodigo(null);
+                    setCursoHoverCodigo(null);
+                    navegar("/carreras/[id]", { carreraId: c.id, skipScroll: true });
+                  }}
+                  className={`px-3.5 py-2 text-xs font-bold transition-all flex items-center gap-2 cursor-pointer gpu-btn ${
+                    esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
+                  } ${
                     esActiva
                       ? esHarvard
-                        ? "bg-amber-400 text-slate-950 font-bold"
-                        : temaTab.tabPillActive
-                      : "bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-200"
+                        ? "bg-[#8B1515] text-white shadow-md border-b-2 border-amber-400"
+                        : temaTab.tabActive
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
                   }`}
                 >
-                  {count} cursos
-                </span>
-              </button>
-            );
-          })}
+                  <span>{c.nombre}</span>
+                  <span
+                    className={`px-2 py-0.5 text-[10px] ${esHarvard ? "rounded-none" : "rounded-full"} ${
+                      esActiva
+                        ? esHarvard
+                          ? "bg-amber-400 text-slate-950 font-bold"
+                          : temaTab.tabPillActive
+                        : "bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-200"
+                    }`}
+                  >
+                    {count} cursos
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            {areaActivaObj ? `Área ${areaActivaObj.letra}` : "UNMSM"} • {facultadActivaObj?.codigo || "Facultad"} •{" "}
+            <strong className={temaActivo.textAccent}>/carreras/{carreraActiva.id}</strong>
+          </span>
         </div>
-        <span className="text-xs font-mono text-slate-500 dark:text-slate-400 px-2">
-          Ruta: <strong className={temaActivo.textAccent}>/carreras/{carreraActiva.id}</strong>
-        </span>
       </div>
 
       {/* ENCABEZADO DE LA CARRERA CON COLOR PROPIO POR ESCUELA */}

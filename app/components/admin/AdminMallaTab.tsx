@@ -1,9 +1,24 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Upload, Sparkles, RotateCcw, CheckCircle2 } from "lucide-react";
-import { Carrera, CarreraId, CursoMalla } from "../../types/portal";
+import { Upload, Sparkles, RotateCcw, CheckCircle2, Plus, Trash2, Layers, Building2, GraduationCap } from "lucide-react";
+import {
+  AreaAcademica,
+  Carrera,
+  CarreraId,
+  ColorTemaUnmsm,
+  CursoMalla,
+  FacultadUnmsm,
+} from "../../types/portal";
 import { BENTO_ESPECIALIZACIONES_DEFAULT } from "../../data/portalExtrasData";
+import {
+  AREAS_UNMSM_INICIALES,
+  FACULTADES_UNMSM_INICIALES,
+  IMAGENES_AREA_DEFAULT,
+  resolverAreaIdDeCarrera,
+  resolverFacultadIdDeCarrera,
+} from "../../data/unmsmEstructuraData";
+import { AdminEstructuraPanel } from "./AdminEstructuraPanel";
 
 export interface FormCursoMallaState {
   id: string;
@@ -18,6 +33,14 @@ export interface FormCursoMallaState {
 
 interface AdminMallaTabProps {
   mode: "carreras_cms" | "malla";
+  areasAcademicas?: AreaAcademica[];
+  facultades?: FacultadUnmsm[];
+  onGuardarEstructuraUnmsm?: (
+    nuevasAreas: AreaAcademica[],
+    nuevasFacultades: FacultadUnmsm[]
+  ) => Promise<void> | void;
+  onCrearNuevaCarrera?: (nuevaCarrera: Carrera) => Promise<void> | void;
+  onEliminarCarrera?: (carreraId: CarreraId) => Promise<void> | void;
   carreras: Carrera[];
   malla: CursoMalla[];
   adminCarreraEditId: CarreraId;
@@ -48,6 +71,11 @@ interface AdminMallaTabProps {
 
 export function AdminMallaTab({
   mode,
+  areasAcademicas = AREAS_UNMSM_INICIALES,
+  facultades = FACULTADES_UNMSM_INICIALES,
+  onGuardarEstructuraUnmsm,
+  onCrearNuevaCarrera,
+  onEliminarCarrera,
   carreras,
   malla,
   adminCarreraEditId,
@@ -77,6 +105,41 @@ export function AdminMallaTab({
 }: AdminMallaTabProps) {
   const defaultsBento = BENTO_ESPECIALIZACIONES_DEFAULT[carreraAdminSeleccionada.id];
 
+  // Sub-pestaña en modo carreras_cms: Escuelas | Facultades | Áreas
+  const [subTabEstructura, setSubTabEstructura] = useState<"escuelas" | "facultades" | "areas">("escuelas");
+  const [filtroAreaSelector, setFiltroAreaSelector] = useState<string>(() =>
+    resolverAreaIdDeCarrera(carreraAdminSeleccionada, facultades)
+  );
+  const [filtroFacultadSelector, setFiltroFacultadSelector] = useState<string>(() =>
+    resolverFacultadIdDeCarrera(carreraAdminSeleccionada)
+  );
+  const [mostrarFormNuevaCarrera, setMostrarFormNuevaCarrera] = useState(false);
+  const [nuevaNombre, setNuevaNombre] = useState("");
+  const [nuevaCodigo, setNuevaCodigo] = useState("E.P. 99.1");
+  const [nuevaAreaId, setNuevaAreaId] = useState("area-b");
+  const [nuevaFacultadId, setNuevaFacultadId] = useState("fac-ciencias-matematicas");
+  const [nuevaColor, setNuevaColor] = useState<ColorTemaUnmsm>("blue");
+
+  // Filtros en cascada para el modo "malla"
+  const [mallaAreaFiltro, setMallaAreaFiltro] = useState<string>(() => {
+    const car = carreras.find((c) => c.id === adminFiltroCarreraMalla);
+    return car ? resolverAreaIdDeCarrera(car, facultades) : "area-b";
+  });
+  const [mallaFacFiltro, setMallaFacFiltro] = useState<string>(() => {
+    const car = carreras.find((c) => c.id === adminFiltroCarreraMalla);
+    return car ? resolverFacultadIdDeCarrera(car) : "fac-ciencias-matematicas";
+  });
+
+  const [nombreEscuela, setNombreEscuela] = useState(carreraAdminSeleccionada.nombre || "");
+  const [areaCarreraEdit, setAreaCarreraEdit] = useState(
+    resolverAreaIdDeCarrera(carreraAdminSeleccionada, facultades)
+  );
+  const [facultadCarreraEdit, setFacultadCarreraEdit] = useState(
+    resolverFacultadIdDeCarrera(carreraAdminSeleccionada)
+  );
+  const [colorCarreraEdit, setColorCarreraEdit] = useState<ColorTemaUnmsm>(
+    carreraAdminSeleccionada.color_tema || "blue"
+  );
   const [codigoEscuela, setCodigoEscuela] = useState(carreraAdminSeleccionada.codigo_escuela || "");
   const [subtituloBento, setSubtituloBento] = useState(
     carreraAdminSeleccionada.subtitulo_bento || defaultsBento.subtitulo
@@ -110,6 +173,14 @@ export function AdminMallaTab({
 
   useEffect(() => {
     const def = BENTO_ESPECIALIZACIONES_DEFAULT[carreraAdminSeleccionada.id];
+    const resolvedArea = resolverAreaIdDeCarrera(carreraAdminSeleccionada, facultades);
+    const resolvedFac = resolverFacultadIdDeCarrera(carreraAdminSeleccionada);
+    setNombreEscuela(carreraAdminSeleccionada.nombre || "");
+    setAreaCarreraEdit(resolvedArea);
+    setFacultadCarreraEdit(resolvedFac);
+    setColorCarreraEdit(carreraAdminSeleccionada.color_tema || "blue");
+    setFiltroAreaSelector(resolvedArea);
+    setFiltroFacultadSelector(resolvedFac);
     setCodigoEscuela(carreraAdminSeleccionada.codigo_escuela || "");
     setSubtituloBento(carreraAdminSeleccionada.subtitulo_bento || def.subtitulo);
     setPilar1(carreraAdminSeleccionada.pilares_bento?.[0] || def.pilares[0] || "");
@@ -142,6 +213,10 @@ export function AdminMallaTab({
       const pilaresLimpios = [pilar1.trim(), pilar2.trim(), pilar3.trim()].filter((p) => p.length > 0);
       const actualizada: Carrera = {
         ...carreraAdminSeleccionada,
+        nombre: nombreEscuela.trim() || carreraAdminSeleccionada.nombre,
+        area_id: areaCarreraEdit,
+        facultad_id: facultadCarreraEdit,
+        color_tema: colorCarreraEdit,
         codigo_escuela: codigoEscuela.trim() || carreraAdminSeleccionada.codigo_escuela,
         subtitulo_bento: subtituloBento.trim(),
         pilares_bento: pilaresLimpios.length > 0 ? pilaresLimpios : defaultsBento.pilares,
@@ -165,37 +240,344 @@ export function AdminMallaTab({
     }
   };
 
+  const handleCrearCarreraSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!nuevaNombre.trim() || !onCrearNuevaCarrera) return;
+    const slug = nuevaNombre
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 60);
+    const idFinal = carreras.some((c) => c.id === slug)
+      ? `${slug}-${Date.now().toString(36).slice(-4)}`
+      : slug || `escuela-${Date.now().toString(36)}`;
+
+    const nuevaCarrera: Carrera = {
+      id: idFinal,
+      codigo_escuela: nuevaCodigo.trim() || "E.P. 00.0",
+      nombre: nuevaNombre.trim(),
+      area_id: nuevaAreaId,
+      facultad_id: nuevaFacultadId,
+      color_tema: nuevaColor,
+      descripcion: `Escuela Profesional de ${nuevaNombre.trim()} de la Universidad Nacional Mayor de San Marcos.`,
+      perfil_egreso: `El egresado de ${nuevaNombre.trim()} destaca por su rigor científico, ética profesional y liderazgo en investigación.`,
+      grado_academico: `Bachiller en ${nuevaNombre.trim()}`,
+      titulo_profesional: `Licenciado en ${nuevaNombre.trim()}`,
+      vision_carrera: `Consolidarse como escuela líder en ${nuevaNombre.trim()} en el Perú y Latinoamérica.`,
+      campo_laboral: `Sector público, privado, consultoría especializada e investigación académica.`,
+      por_que_estudiar: `Formación de excelencia en la Universidad Nacional Mayor de San Marcos, Decana de América.`,
+      imagen_referencial_url: IMAGENES_AREA_DEFAULT[nuevaAreaId] || IMAGENES_AREA_DEFAULT["area-b"],
+      triptico_pdf_url: "",
+      subtitulo_bento: "Formación Profesional, Investigación & Excelencia Sanmarquina",
+      pilares_bento: ["Investigación Científica", "Formación Profesional", "Impacto Nacional"],
+      creditos_bento: 210,
+      duracion_bento: "5 años • 10 ciclos",
+    };
+
+    await onCrearNuevaCarrera(nuevaCarrera);
+    setNuevaNombre("");
+    setMostrarFormNuevaCarrera(false);
+    handleSeleccionarCarreraEnAdmin(idFinal);
+  };
+
   if (mode === "carreras_cms") {
+    const facultadesFiltroSelector = facultades.filter((f) => f.area_id === filtroAreaSelector);
+    const carrerasFiltroSelector = carreras.filter(
+      (c) => resolverFacultadIdDeCarrera(c) === filtroFacultadSelector
+    );
+
     return (
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 view-transition-gpu">
-        <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5">
-          <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
-            <h3 className="text-lg font-bold text-[#002855] dark:text-white">
-              Editor Integral de Escuela Profesional, Tarjeta Bento Home, Píldoras y PDFs
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Personaliza las píldoras de especialización del póster, métricas del Bento Grid, textos institucionales, tríptico y póster en Supabase.
-            </p>
+      <div className="space-y-5 view-transition-gpu">
+        {/* Sub-navegación completa del CMS Universitario UNMSM */}
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl">
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setSubTabEstructura("escuelas")}
+              className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
+                subTabEstructura === "escuelas"
+                  ? "bg-[#002855] text-white shadow"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+              }`}
+            >
+              <GraduationCap className="w-4 h-4" />
+              <span>Escuelas / Carreras ({carreras.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubTabEstructura("facultades")}
+              className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
+                subTabEstructura === "facultades"
+                  ? "bg-[#002855] text-white shadow"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+              }`}
+            >
+              <Building2 className="w-4 h-4" />
+              <span>Facultades ({facultades.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubTabEstructura("areas")}
+              className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
+                subTabEstructura === "areas"
+                  ? "bg-[#002855] text-white shadow"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+              }`}
+            >
+              <Layers className="w-4 h-4" />
+              <span>Áreas Académicas ({areasAcademicas.length})</span>
+            </button>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {carreras.map((c) => (
+          {subTabEstructura === "escuelas" && onCrearNuevaCarrera && (
+            <button
+              type="button"
+              onClick={() => setMostrarFormNuevaCarrera((v) => !v)}
+              className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs"
+            >
+              <Plus className="w-4 h-4" />
+              <span>{mostrarFormNuevaCarrera ? "Cerrar Formulario" : "Crear Nueva Escuela / Carrera"}</span>
+            </button>
+          )}
+        </div>
+
+        {subTabEstructura !== "escuelas" && onGuardarEstructuraUnmsm ? (
+          <AdminEstructuraPanel
+            vista={subTabEstructura}
+            areasAcademicas={areasAcademicas}
+            facultades={facultades}
+            carreras={carreras}
+            onGuardarEstructura={onGuardarEstructuraUnmsm}
+          />
+        ) : (
+        <>
+        {mostrarFormNuevaCarrera && (
+          <form
+            onSubmit={handleCrearCarreraSubmit}
+            className="rounded-2xl border-2 border-emerald-500/50 bg-emerald-50/40 dark:bg-emerald-950/20 p-5 grid grid-cols-1 md:grid-cols-6 gap-3 text-xs"
+          >
+            <div className="md:col-span-6 flex items-center justify-between">
+              <h4 className="font-extrabold text-emerald-900 dark:text-emerald-300">
+                + Nueva Escuela Profesional / Carrera UNMSM
+              </h4>
+            </div>
+            <input
+              type="text"
+              required
+              value={nuevaNombre}
+              onChange={(e) => setNuevaNombre(e.target.value)}
+              placeholder="Nombre de la nueva carrera *"
+              className="md:col-span-2 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+            />
+            <input
+              type="text"
+              value={nuevaCodigo}
+              onChange={(e) => setNuevaCodigo(e.target.value)}
+              placeholder="Código (ej. E.P. 14.6)"
+              className="rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-mono font-bold text-slate-900 dark:text-white"
+            />
+            <select
+              value={nuevaAreaId}
+              onChange={(e) => {
+                const aId = e.target.value;
+                setNuevaAreaId(aId);
+                const firstFac = facultades.find((f) => f.area_id === aId);
+                if (firstFac) setNuevaFacultadId(firstFac.id);
+              }}
+              className="rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+            >
+              {areasAcademicas.map((a) => (
+                <option key={a.id} value={a.id}>
+                  Área {a.letra}: {a.nombre_corto}
+                </option>
+              ))}
+            </select>
+            <select
+              value={nuevaFacultadId}
+              onChange={(e) => setNuevaFacultadId(e.target.value)}
+              className="rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+            >
+              {facultades
+                .filter((f) => f.area_id === nuevaAreaId)
+                .map((f) => (
+                  <option key={f.id} value={f.id}>
+                    {f.nombre} ({f.codigo})
+                  </option>
+                ))}
+            </select>
+            <button
+              type="submit"
+              className="rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold px-4 py-2 cursor-pointer"
+            >
+              Crear y Editar
+            </button>
+          </form>
+        )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 view-transition-gpu">
+        <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5">
+          <div className="border-b border-slate-200 dark:border-slate-800 pb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-lg font-bold text-[#002855] dark:text-white">
+                Editor Integral de Escuela Profesional, Tarjeta, Píldoras y PDFs
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Selecciona cualquier escuela por Área → Facultad → Carrera para editarla y sincronizarla con Supabase.
+              </p>
+            </div>
+            {onEliminarCarrera && carreras.length > 1 && (
               <button
-                key={c.id}
                 type="button"
-                onClick={() => handleSeleccionarCarreraEnAdmin(c.id)}
-                className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
-                  adminCarreraEditId === c.id
-                    ? "bg-[#002855] text-white border-[#002855] dark:bg-blue-600 dark:border-blue-600 shadow-sm"
-                    : "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700"
-                }`}
+                onClick={() => void onEliminarCarrera(carreraAdminSeleccionada.id)}
+                className="px-3 py-1.5 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 hover:bg-red-700 hover:text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
               >
-                {c.nombre}
+                <Trash2 className="w-3.5 h-3.5" /> Eliminar Escuela
               </button>
-            ))}
+            )}
+          </div>
+
+          {/* Selector jerárquico en cascada Área -> Facultad -> Carrera */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div>
+              <label className="text-[10px] font-bold uppercase text-slate-500 block mb-1">
+                1. Área Académica
+              </label>
+              <select
+                value={filtroAreaSelector}
+                onChange={(e) => {
+                  const aId = e.target.value;
+                  setFiltroAreaSelector(aId);
+                  const firstFac = facultades.find((f) => f.area_id === aId);
+                  if (firstFac) {
+                    setFiltroFacultadSelector(firstFac.id);
+                    const firstCar = carreras.find((c) => resolverFacultadIdDeCarrera(c) === firstFac.id);
+                    if (firstCar) handleSeleccionarCarreraEnAdmin(firstCar.id);
+                  }
+                }}
+                className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+              >
+                {areasAcademicas.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.nombre}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="text-[10px] font-bold uppercase text-slate-500 block mb-1">
+                2. Facultad ({facultadesFiltroSelector.length})
+              </label>
+              <select
+                value={filtroFacultadSelector}
+                onChange={(e) => {
+                  const fId = e.target.value;
+                  setFiltroFacultadSelector(fId);
+                  const firstCar = carreras.find((c) => resolverFacultadIdDeCarrera(c) === fId);
+                  if (firstCar) handleSeleccionarCarreraEnAdmin(firstCar.id);
+                }}
+                className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+              >
+                {facultadesFiltroSelector.map((f) => (
+                  <option key={f.id} value={f.id}>
+                    {f.nombre} ({f.codigo})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="text-[10px] font-bold uppercase text-slate-500 block mb-1">
+                3. Escuela ({carrerasFiltroSelector.length})
+              </label>
+              <select
+                value={adminCarreraEditId}
+                onChange={(e) => handleSeleccionarCarreraEnAdmin(e.target.value)}
+                className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+              >
+                {carrerasFiltroSelector.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.nombre} ({c.codigo_escuela})
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
           <form onSubmit={handleSubmitCompleto} className="space-y-5">
+            {/* BLOQUE 0: IDENTIDAD Y UBICACIÓN EN ÁREA / FACULTAD */}
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">
+                  Nombre de la Escuela Profesional
+                </label>
+                <input
+                  type="text"
+                  value={nombreEscuela}
+                  onChange={(e) => setNombreEscuela(e.target.value)}
+                  className="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">
+                  Color Cromático de Tarjeta
+                </label>
+                <select
+                  value={colorCarreraEdit}
+                  onChange={(e) => setColorCarreraEdit(e.target.value as ColorTemaUnmsm)}
+                  className="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+                >
+                  <option value="blue">Azul Institucional</option>
+                  <option value="red">Rojo San Marcos</option>
+                  <option value="emerald">Verde Ciencias / Salud</option>
+                  <option value="orange">Ámbar / Naranja</option>
+                  <option value="purple">Púrpura Humanidades</option>
+                  <option value="indigo">Índigo Tecnológico</option>
+                  <option value="teal">Turquesa</option>
+                </select>
+              </div>
+              <div>
+                <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">
+                  Área Académica Asignada
+                </label>
+                <select
+                  value={areaCarreraEdit}
+                  onChange={(e) => {
+                    const aId = e.target.value;
+                    setAreaCarreraEdit(aId);
+                    const firstFac = facultades.find((f) => f.area_id === aId);
+                    if (firstFac) setFacultadCarreraEdit(firstFac.id);
+                  }}
+                  className="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+                >
+                  {areasAcademicas.map((a) => (
+                    <option key={a.id} value={a.id}>
+                      {a.nombre}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">
+                  Facultad Asignada
+                </label>
+                <select
+                  value={facultadCarreraEdit}
+                  onChange={(e) => setFacultadCarreraEdit(e.target.value)}
+                  className="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+                >
+                  {facultades
+                    .filter((f) => f.area_id === areaCarreraEdit)
+                    .map((f) => (
+                      <option key={f.id} value={f.id}>
+                        {f.nombre} ({f.codigo})
+                      </option>
+                    ))}
+                </select>
+              </div>
+            </div>
             {/* BLOQUE 1: BENTO GRID & PÍLDORAS DE ESPECIALIZACIÓN DEL PÓSTER */}
             <div className="p-4 rounded-2xl bg-blue-50/50 dark:bg-slate-950/80 border-2 border-blue-200/80 dark:border-blue-900/50 space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -543,6 +925,9 @@ export function AdminMallaTab({
           </p>
         </div>
       </div>
+      </>
+      )}
+      </div>
     );
   }
 
@@ -560,13 +945,21 @@ export function AdminMallaTab({
           onChange={(e) =>
             setFormCursoMalla({ ...formCursoMalla, carrera_id: e.target.value as CarreraId })
           }
-          className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-3 py-2 text-xs"
+          className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-3 py-2 text-xs font-semibold"
         >
-          {carreras.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.nombre}
-            </option>
-          ))}
+          {facultades.map((fac) => {
+            const lista = carreras.filter((c) => resolverFacultadIdDeCarrera(c) === fac.id);
+            if (lista.length === 0) return null;
+            return (
+              <optgroup key={fac.id} label={`${fac.nombre} (${fac.codigo})`}>
+                {lista.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.nombre}
+                  </option>
+                ))}
+              </optgroup>
+            );
+          })}
         </select>
         <div className="grid grid-cols-2 gap-2">
           <input
@@ -633,21 +1026,58 @@ export function AdminMallaTab({
       </form>
 
       <div className="lg:col-span-8 space-y-3">
-        <div className="flex flex-wrap gap-2">
-          {carreras.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => setAdminFiltroCarreraMalla(c.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
-                adminFiltroCarreraMalla === c.id
-                  ? "bg-[#002855] text-white"
-                  : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700"
-              }`}
-            >
-              {c.nombre}
-            </button>
-          ))}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-2xl text-xs">
+          <select
+            value={mallaAreaFiltro}
+            onChange={(e) => {
+              const aId = e.target.value;
+              setMallaAreaFiltro(aId);
+              const firstFac = facultades.find((f) => f.area_id === aId);
+              if (firstFac) {
+                setMallaFacFiltro(firstFac.id);
+                const firstCar = carreras.find((c) => resolverFacultadIdDeCarrera(c) === firstFac.id);
+                if (firstCar) setAdminFiltroCarreraMalla(firstCar.id);
+              }
+            }}
+            className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+          >
+            {areasAcademicas.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.nombre}
+              </option>
+            ))}
+          </select>
+          <select
+            value={mallaFacFiltro}
+            onChange={(e) => {
+              const fId = e.target.value;
+              setMallaFacFiltro(fId);
+              const firstCar = carreras.find((c) => resolverFacultadIdDeCarrera(c) === fId);
+              if (firstCar) setAdminFiltroCarreraMalla(firstCar.id);
+            }}
+            className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+          >
+            {facultades
+              .filter((f) => f.area_id === mallaAreaFiltro)
+              .map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.nombre} ({f.codigo})
+                </option>
+              ))}
+          </select>
+          <select
+            value={adminFiltroCarreraMalla}
+            onChange={(e) => setAdminFiltroCarreraMalla(e.target.value)}
+            className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+          >
+            {carreras
+              .filter((c) => resolverFacultadIdDeCarrera(c) === mallaFacFiltro)
+              .map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.nombre} ({malla.filter((m) => m.carrera_id === c.id).length} cursos)
+                </option>
+              ))}
+          </select>
         </div>
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden max-h-96 overflow-y-auto">
           <table className="w-full text-left border-collapse text-xs">

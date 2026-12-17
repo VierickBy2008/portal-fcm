@@ -7,13 +7,13 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  title: "Escuelas Profesionales y Mallas Curriculares (Plan 2026)",
+  title: "Áreas Académicas, Facultades y Escuelas Profesionales | UNMSM",
   description:
-    "Explora las 4 escuelas profesionales de la Facultad de Ciencias Matemáticas de la UNMSM: Matemática, Estadística, Investigación Operativa y Computación Científica.",
+    "Explora las 5 áreas académicas (A, B, C, D y E), las 20 facultades y las escuelas profesionales de la Universidad Nacional Mayor de San Marcos (UNMSM).",
   openGraph: {
-    title: "Escuelas Profesionales y Mallas Curriculares | FCM - UNMSM",
+    title: "Escuelas Profesionales y Planes de Estudio 2026 | UNMSM",
     description:
-      "Plan de estudios 2026, malla curricular interactiva con resaltado de prerrequisitos, trípticos oficiales y perfil del graduado en la FCM - UNMSM.",
+      "Plan de estudios 2026, malla curricular interactiva con resaltado de prerrequisitos, trípticos oficiales y perfil del graduado en la UNMSM.",
   },
 };
 

@@ -1,14 +1,29 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { ArrowLeft, ChevronRight, Filter, Search, Star, Users } from "lucide-react";
-import type { Carrera, CarreraId, DisenoPortadaId, Docente } from "@/app/types/portal";
-import { CARRERAS_INICIALES, TEMA_CARRERA } from "@/app/data/portalInitialData";
+import type {
+  AreaAcademica,
+  Carrera,
+  CarreraId,
+  DisenoPortadaId,
+  Docente,
+  FacultadUnmsm,
+} from "@/app/types/portal";
+import { CARRERAS_INICIALES, obtenerTemaCarrera } from "@/app/data/portalInitialData";
+import {
+  AREAS_UNMSM_INICIALES,
+  FACULTADES_UNMSM_INICIALES,
+  resolverAreaIdDeCarrera,
+  resolverFacultadIdDeCarrera,
+} from "@/app/data/unmsmEstructuraData";
 import { obtenerInicialesDocente } from "@/app/utils/portalFormatters";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
 
 interface DocentesViewProps {
   disenoActivo?: DisenoPortadaId;
+  areasAcademicas?: AreaAcademica[];
+  facultades?: FacultadUnmsm[];
   carreras: Carrera[];
   docentes: Docente[];
   docentesFiltradosHome: Docente[];
@@ -25,6 +40,8 @@ interface DocentesViewProps {
 
 export function DocentesView({
   disenoActivo = "bento_moderno",
+  areasAcademicas = AREAS_UNMSM_INICIALES,
+  facultades = FACULTADES_UNMSM_INICIALES,
   carreras,
   docentes,
   docentesFiltradosHome,
@@ -44,7 +61,50 @@ export function DocentesView({
   const escuelaObj = esTodas
     ? null
     : carreras.find((c) => c.id === filtroDocenteCarrera) || CARRERAS_INICIALES[0];
-  const temaEsc = escuelaObj ? TEMA_CARRERA[escuelaObj.id] : null;
+  const temaEsc = escuelaObj ? obtenerTemaCarrera(escuelaObj.id, escuelaObj) : null;
+
+  const [filtroAreaId, setFiltroAreaId] = useState<string>(() =>
+    escuelaObj ? resolverAreaIdDeCarrera(escuelaObj, facultades) : "TODAS"
+  );
+  const [filtroFacultadId, setFiltroFacultadId] = useState<string>(() =>
+    escuelaObj ? resolverFacultadIdDeCarrera(escuelaObj) : "TODAS"
+  );
+
+  useEffect(() => {
+    if (escuelaObj) {
+      setFiltroAreaId(resolverAreaIdDeCarrera(escuelaObj, facultades));
+      setFiltroFacultadId(resolverFacultadIdDeCarrera(escuelaObj));
+    }
+  }, [escuelaObj, facultades]);
+
+  const facultadesDisponibles =
+    filtroAreaId === "TODAS"
+      ? facultades
+      : facultades.filter((f) => f.area_id === filtroAreaId);
+
+  const escuelasDisponibles = carreras.filter((c) => {
+    if (filtroFacultadId !== "TODAS") {
+      return resolverFacultadIdDeCarrera(c) === filtroFacultadId;
+    }
+    if (filtroAreaId !== "TODAS") {
+      return resolverAreaIdDeCarrera(c, facultades) === filtroAreaId;
+    }
+    return true;
+  });
+
+  // Aplicar además filtro por Área / Facultad cuando filtroDocenteCarrera === "TODAS"
+  const docentesVisibles = docentesFiltradosHome.filter((d) => {
+    if (!esTodas) return true;
+    const car = carreras.find((c) => c.id === d.carrera_id);
+    if (!car) return filtroAreaId === "TODAS" && filtroFacultadId === "TODAS";
+    if (filtroFacultadId !== "TODAS") {
+      return resolverFacultadIdDeCarrera(car) === filtroFacultadId;
+    }
+    if (filtroAreaId !== "TODAS") {
+      return resolverAreaIdDeCarrera(car, facultades) === filtroAreaId;
+    }
+    return true;
+  });
 
   return (
     <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8 view-transition-gpu">
@@ -67,7 +127,7 @@ export function DocentesView({
 
         <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
           <Users className="w-4 h-4 text-red-700" />
-          <span>{docentesFiltradosHome.length} catedráticos encontrados</span>
+          <span>{docentesVisibles.length} catedráticos encontrados</span>
         </div>
       </div>
 
@@ -99,8 +159,8 @@ export function DocentesView({
               <Users className="w-3.5 h-3.5 text-red-300" />
               <span>
                 {esTodas
-                  ? "CLAUSTRO ACADÉMICO • 4 ESCUELAS PROFESIONALES UNMSM"
-                  : `${escuelaObj?.codigo_escuela} • Plana Catedrática Oficial`}
+                  ? `CLAUSTRO ACADÉMICO • ${areasAcademicas.length} ÁREAS Y ${facultades.length} FACULTADES UNMSM`
+                  : `${escuelaObj?.codigo_escuela} • Plana Catedrática Oficial UNMSM`}
               </span>
             </div>
             <h1
@@ -109,13 +169,13 @@ export function DocentesView({
               }`}
             >
               {esTodas
-                ? "Claustro Docente e Investigadores FCM"
+                ? "Claustro Docente e Investigadores UNMSM"
                 : `Docentes de la Escuela Profesional de ${escuelaObj?.nombre}`}
             </h1>
             <p className="text-xs sm:text-sm text-white/85 max-w-2xl leading-relaxed">
               {esTodas
-                ? "Cuerpo docente adscrito a los departamentos académicos de Computación Científica, Matemática, Estadística e Investigación Operativa."
-                : `Catedráticos e investigadores dedicados a la formación académica en la Escuela de ${escuelaObj?.nombre}.`}
+                ? "Directorio catedrático organizado jerárquicamente por Área Académica (A–E), Facultad y Escuela Profesional en la Decana de América."
+                : `Catedráticos e investigadores dedicados a la formación académica en la Escuela Profesional de ${escuelaObj?.nombre}.`}
             </p>
           </div>
 
@@ -130,10 +190,10 @@ export function DocentesView({
                   esHarvard ? "font-harvard-serif text-amber-300" : ""
                 }`}
               >
-                {docentesFiltradosHome.length}
+                {docentesVisibles.length}
               </span>
               <span className="text-[11px] font-bold text-white/80 uppercase tracking-wider">
-                {docentesFiltradosHome.length === 1 ? "Catedrático" : "Catedráticos"}
+                {docentesVisibles.length === 1 ? "Catedrático" : "Catedráticos"}
               </span>
             </div>
           </div>
@@ -146,64 +206,111 @@ export function DocentesView({
           esHarvard ? "rounded-none border-t-4 border-t-[#8B1515]" : "rounded-2xl"
         }`}
       >
-        {/* Pestañas de Escuela */}
-        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
-          <button
-            type="button"
-            onClick={() => onCambiarCarrera("TODAS")}
-            className={`px-4 py-2 text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
-              esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
-            } ${
-              filtroDocenteCarrera === "TODAS"
-                ? esHarvard
-                  ? "bg-[#8B1515] text-white shadow-md border-b-2 border-amber-400"
-                  : "bg-[#002855] text-white shadow-md border-b-2 border-red-600"
-                : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
-            }`}
-          >
-            <span>Todas (FCM)</span>
-            <span
-              className={`px-2 py-0.5 text-[10px] ${esHarvard ? "rounded-none" : "rounded-full"} ${
+        {/* Filtros Jerárquicos en Cascada: Área -> Facultad -> Carrera */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 border-b border-slate-100 dark:border-slate-800 pb-4 text-xs">
+          <div>
+            <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block mb-1">
+              1. Área Académica
+            </label>
+            <select
+              value={filtroAreaId}
+              onChange={(e) => {
+                setFiltroAreaId(e.target.value);
+                setFiltroFacultadId("TODAS");
+                onCambiarCarrera("TODAS");
+              }}
+              className="w-full py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold text-slate-800 dark:text-white"
+            >
+              <option value="TODAS">Todas las Áreas (UNMSM — {docentes.length})</option>
+              {areasAcademicas.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.nombre}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block mb-1">
+              2. Facultad
+            </label>
+            <select
+              value={filtroFacultadId}
+              onChange={(e) => {
+                setFiltroFacultadId(e.target.value);
+                onCambiarCarrera("TODAS");
+              }}
+              className="w-full py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold text-slate-800 dark:text-white"
+            >
+              <option value="TODAS">Todas las Facultades ({facultadesDisponibles.length})</option>
+              {facultadesDisponibles.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.nombre} ({f.codigo})
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block mb-1">
+              3. Escuela Profesional / Carrera
+            </label>
+            <select
+              value={filtroDocenteCarrera}
+              onChange={(e) => onCambiarCarrera(e.target.value as "TODAS" | CarreraId)}
+              className="w-full py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold text-slate-800 dark:text-white"
+            >
+              <option value="TODAS">Todas las Escuelas ({escuelasDisponibles.length})</option>
+              {escuelasDisponibles.map((c) => {
+                const cnt = docentes.filter((d) => d.carrera_id === c.id).length;
+                return (
+                  <option key={c.id} value={c.id}>
+                    {c.nombre} ({cnt})
+                  </option>
+                );
+              })}
+            </select>
+          </div>
+        </div>
+
+        {/* Pestañas rápidas de las escuelas de la facultad seleccionada */}
+        {filtroFacultadId !== "TODAS" && escuelasDisponibles.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+            <button
+              type="button"
+              onClick={() => onCambiarCarrera("TODAS")}
+              className={`px-3.5 py-1.5 text-xs font-bold rounded-xl cursor-pointer ${
                 filtroDocenteCarrera === "TODAS"
-                  ? "bg-red-700 text-white"
-                  : "bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-200"
+                  ? "bg-[#002855] text-white shadow-sm"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
               }`}
             >
-              {docentes.length}
-            </span>
-          </button>
-
-          {carreras.map((car) => {
-            const temaCar = TEMA_CARRERA[car.id];
-            const activo = filtroDocenteCarrera === car.id;
-            const totalPorEscuela = docentes.filter((d) => d.carrera_id === car.id).length;
-            return (
-              <button
-                key={car.id}
-                type="button"
-                onClick={() => onCambiarCarrera(car.id)}
-                className={`px-4 py-2 text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
-                  esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
-                } ${
-                  activo
-                    ? temaCar.tabActive
-                    : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
-                }`}
-              >
-                <span>{car.nombre}</span>
-                <span
-                  className={`px-2 py-0.5 text-[10px] ${esHarvard ? "rounded-none" : "rounded-full"} ${
+              Todas de esta Facultad
+            </button>
+            {escuelasDisponibles.map((car) => {
+              const temaCar = obtenerTemaCarrera(car.id, car);
+              const activo = filtroDocenteCarrera === car.id;
+              const totalPorEscuela = docentes.filter((d) => d.carrera_id === car.id).length;
+              return (
+                <button
+                  key={car.id}
+                  type="button"
+                  onClick={() => onCambiarCarrera(car.id)}
+                  className={`px-3.5 py-1.5 text-xs font-bold rounded-xl cursor-pointer flex items-center gap-1.5 ${
                     activo
-                      ? temaCar.tabPillActive
-                      : "bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-200"
+                      ? temaCar.tabActive
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
                   }`}
                 >
-                  {totalPorEscuela}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                  <span>{car.nombre}</span>
+                  <span className="px-1.5 py-0.5 text-[10px] rounded-full bg-black/15">
+                    {totalPorEscuela}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Buscador + Filtro por Categoría Docente */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
@@ -249,7 +356,7 @@ export function DocentesView({
       </div>
 
       {/* Grid de Profesores */}
-      {docentesFiltradosHome.length === 0 ? (
+      {docentesVisibles.length === 0 ? (
         <div
           className={`max-w-xl mx-auto border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-12 text-center space-y-4 shadow-sm ${
             esHarvard ? "rounded-none border-t-4 border-t-[#8B1515]" : "rounded-3xl"
@@ -262,13 +369,15 @@ export function DocentesView({
             No se encontraron docentes con esos filtros
           </h3>
           <p className="text-xs text-slate-500 max-w-sm mx-auto">
-            Intenta seleccionando otra categoría académica, limpiando el texto del buscador o cambiando de escuela profesional.
+            Intenta seleccionando otra área, facultad o categoría académica, o limpiando el texto del buscador.
           </p>
           <button
             type="button"
             onClick={() => {
               setBusquedaDocentes("");
               setFiltroCategoriaDocente("TODAS");
+              setFiltroAreaId("TODAS");
+              setFiltroFacultadId("TODAS");
               onCambiarCarrera("TODAS");
             }}
             className="px-5 py-2.5 rounded-xl bg-[#002855] hover:bg-blue-900 text-white text-xs font-bold cursor-pointer shadow-sm transition-all"
@@ -279,11 +388,11 @@ export function DocentesView({
       ) : (
         <div className="space-y-8">
           {(filtroDocenteCarrera === "TODAS"
-            ? carreras.filter((c) => docentesFiltradosHome.some((d) => d.carrera_id === c.id))
+            ? carreras.filter((c) => docentesVisibles.some((d) => d.carrera_id === c.id))
             : carreras.filter((c) => c.id === filtroDocenteCarrera)
           ).map((escuelaGrupo) => {
-            const temaGrupo = TEMA_CARRERA[escuelaGrupo.id];
-            const listaDocentesGrupo = docentesFiltradosHome.filter(
+            const temaGrupo = obtenerTemaCarrera(escuelaGrupo.id, escuelaGrupo);
+            const listaDocentesGrupo = docentesVisibles.filter(
               (d) => d.carrera_id === escuelaGrupo.id
             );
             return (
@@ -322,9 +431,9 @@ export function DocentesView({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                   {listaDocentesGrupo.map((doc) => {
-                    const temaDoc = TEMA_CARRERA[doc.carrera_id];
-                    const nombreEscuela =
-                      carreras.find((c) => c.id === doc.carrera_id)?.nombre || "FCM";
+                    const carDoc = carreras.find((c) => c.id === doc.carrera_id);
+                    const temaDoc = obtenerTemaCarrera(doc.carrera_id, carDoc);
+                    const nombreEscuela = carDoc?.nombre || "UNMSM";
                     const statsDoc = obtenerEstadisticasDocente(doc.id);
                     return (
                       <div

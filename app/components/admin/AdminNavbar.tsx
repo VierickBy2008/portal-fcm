@@ -59,7 +59,7 @@ export function AdminNavbar({
     { id: "tesis_ia_cms", label: "🎓 Tesis IA & Recursos" },
     { id: "tutorias_ia_cms", label: "🧠 Tutorías IA (Servicio Estudiante)" },
     { id: "firewall", label: "🛡️ Cortafuegos WAF" },
-    { id: "carreras_cms", label: "🏛️ Carreras & Portada" },
+    { id: "carreras_cms", label: "🏛️ Áreas, Facultades & Carreras" },
     { id: "calendario_cms", label: `📅 Calendario 2026 (${calendarioCount})` },
     { id: "asistente_ia_cms", label: `🤖 Asistente IA (${asistenteFaqsCount})` },
     { id: "arquitectura_3a_cms", label: "♿ Accesibilidad & DB 3A" },
@@ -77,7 +77,7 @@ export function AdminNavbar({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 bg-[#002855] text-white rounded-2xl p-5 border-b-4 border-red-700 shadow-lg">
         <div>
-          <h1 className="text-lg sm:text-xl font-bold">Panel de Administración CMS • FCM UNMSM</h1>
+          <h1 className="text-lg sm:text-xl font-bold">Panel de Administración CMS • UNMSM Campus Digital</h1>
           <p className="text-xs text-blue-200">
             Sincronizado con la tabla <code className="text-red-300">portal_config</code> de Supabase.
           </p>
@@ -136,9 +136,9 @@ export function AdminNavbar({
             className="gpu-card rounded-2xl border-2 border-blue-200 dark:border-blue-900/60 bg-white dark:bg-slate-900 p-5 cursor-pointer hover:border-[#002855] dark:hover:border-blue-400 transition-all"
           >
             <p className="text-xs text-[#002855] dark:text-blue-300 font-bold uppercase">
-              Carreras, Píldoras & Bento
+              Áreas, Facultades & Escuelas
             </p>
-            <p className="text-2xl font-bold text-[#002855] dark:text-white mt-2">4 Escuelas</p>
+            <p className="text-2xl font-bold text-[#002855] dark:text-white mt-2">5 Áreas • 20 Fac.</p>
           </div>
           <div
             onClick={() => setTabAdmin("calendario_cms")}

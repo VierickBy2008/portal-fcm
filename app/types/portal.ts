@@ -1,8 +1,40 @@
-export type CarreraId =
-  | "computacion-cientifica"
-  | "matematica"
-  | "estadistica"
-  | "investigacion-operativa";
+export type CarreraId = string;
+
+export type AreaAcademicaId = string;
+
+export type ColorTemaUnmsm =
+  | "blue"
+  | "red"
+  | "orange"
+  | "emerald"
+  | "purple"
+  | "teal"
+  | "indigo";
+
+export interface AreaAcademica {
+  id: AreaAcademicaId;
+  letra: string; // "A" | "B" | "C" | "D" | "E" | ...
+  nombre: string;
+  nombre_corto: string;
+  descripcion: string;
+  color_tema: ColorTemaUnmsm;
+  imagen_url?: string;
+}
+
+export interface FacultadUnmsm {
+  id: string;
+  codigo: string;
+  nombre: string;
+  area_id: AreaAcademicaId;
+  descripcion: string;
+  color_tema?: ColorTemaUnmsm;
+}
+
+export interface EstructuraUnmsmConfig {
+  version: number;
+  areas: AreaAcademica[];
+  facultades: FacultadUnmsm[];
+}
 
 export type TipografiaPortalId =
   | "inter"
@@ -126,6 +158,9 @@ export interface Carrera {
   id: CarreraId;
   codigo_escuela: string;
   nombre: string;
+  area_id?: AreaAcademicaId;
+  facultad_id?: string;
+  color_tema?: ColorTemaUnmsm;
   descripcion: string;
   perfil_egreso: string;
   grado_academico: string;
@@ -241,6 +276,7 @@ export interface AccesibilidadConfig {
   hero_config_academico?: HeroAcademicoConfig;
   tutorias_ia_config?: TutoriasIAConfig;
   modo_avance_1?: boolean;
+  estructura_unmsm?: EstructuraUnmsmConfig;
 }
 
 export type DiaSemanaTutoria =

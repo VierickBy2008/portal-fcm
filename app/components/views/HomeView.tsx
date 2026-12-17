@@ -2,12 +2,14 @@
 
 import React from "react";
 import type {
+  AreaAcademica,
   CalendarioSemestralConfig,
   Carrera,
   CarreraId,
   CursoMalla,
   DisenoPortadaId,
   Docente,
+  FacultadUnmsm,
   HeroAcademicoConfig,
   HeroBentoConfig,
   HeroHarvardConfig,
@@ -46,6 +48,8 @@ export interface HomeViewProps {
     cursos: CursoMalla[];
     materiales: MaterialRepositorio[];
   };
+  areasAcademicas: AreaAcademica[];
+  facultades: FacultadUnmsm[];
   carreras: Carrera[];
   malla: CursoMalla[];
   noticias: Noticia[];

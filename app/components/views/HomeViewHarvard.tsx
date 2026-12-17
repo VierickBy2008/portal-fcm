@@ -23,9 +23,11 @@ import {
   Users,
 } from "lucide-react";
 import type { HomeViewProps } from "@/app/components/views/HomeView";
-import { formatearFechaEspanol, obtenerInicialesDocente } from "@/app/utils/portalFormatters";
+import { formatearFechaEspanol } from "@/app/utils/portalFormatters";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
 import { CalendarioAcademicoSection } from "@/app/components/views/CalendarioAcademicoSection";
+import { OfertaAcademicaExplorer } from "@/app/components/views/OfertaAcademicaExplorer";
+import { PlanaDocenteExplorer } from "@/app/components/views/PlanaDocenteExplorer";
 import {
   BentoSkeleton,
   CalendarioSkeleton,
@@ -51,6 +53,8 @@ export function HomeViewHarvard({
   busquedaGlobal,
   setBusquedaGlobal,
   resultadosBusquedaHero,
+  areasAcademicas,
+  facultades,
   carreras,
   malla,
   noticias,
@@ -95,13 +99,13 @@ export function HomeViewHarvard({
     heroConfigHarvard?.lema_institucional ||
     "VERITAS ET SCIENTIA • DECANA DE AMÉRICA • FUNDADA EN 1551";
   const subtituloEscuelaHarvard =
-    heroConfigHarvard?.subtitulo_escuela || "Facultad de Ciencias Matemáticas • UNMSM";
+    heroConfigHarvard?.subtitulo_escuela || "Universidad Nacional Mayor de San Marcos • Campus Digital";
   const tituloEditorialHarvard =
     heroConfigHarvard?.titulo_editorial ||
-    "Excelencia en Ciencias Exactas, Estadística y Computación Científica";
+    "Universidad Nacional Mayor de San Marcos • Decana de América";
   const citaDecanatoHarvard =
     heroConfigHarvard?.cita_decanato ||
-    "Formando investigadores, matemáticos y científicos de datos con rigor demostrativo y compromiso con el desarrollo científico del Perú y del mundo.";
+    "Formando investigadores, científicos y profesionales en 5 Áreas Académicas y 20 Facultades con rigor académico y compromiso con el Perú.";
 
   return (
     <main className="flex-1 w-full bg-[#fcfbf8] dark:bg-[#070b14] text-slate-900 dark:text-slate-100 transition-colors view-transition-gpu">
@@ -397,143 +401,19 @@ export function HomeViewHarvard({
       {/* Contenedor Central Editorial */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16 sm:space-y-20">
         {/* ===================================================================
-            2. ESCUELAS PROFESIONALES (ESTILO HARVARD ACADEMIC DEPARTMENTS)
+            2. EXPLORADOR JERÁRQUICO UNMSM: ÁREAS (A-E) -> FACULTADES -> ESCUELAS
             =================================================================== */}
-        <section className="space-y-8">
-          <div className="border-t-2 border-b-2 border-[#002855] dark:border-slate-700 py-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8B1515] dark:text-red-400 block">
-                Programas de Pregrado y Licenciatura • Plan Curricular 2026
-              </span>
-              <h2 className="font-harvard-serif text-2xl sm:text-4xl font-bold text-[#002855] dark:text-white tracking-tight mt-1">
-                Escuelas Profesionales de la Facultad
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-md font-harvard-body">
-              Cuatro escuelas académicas acreditadas que integran la teoría matemática rigurosa con
-              la tecnología computacional y la analítica moderna.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {carreras.map((car, idx) => {
-              const totalCursos = malla.filter((m) => m.carrera_id === car.id).length;
-              const pilares = car.pilares_bento || [];
-              const staggerClass = `stagger-fade-up stagger-delay-${(idx % 4) + 1}`;
-              return (
-                <article
-                  key={car.id}
-                  className={`${staggerClass} harvard-card-gpu group bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-4 border-t-[#8B1515] shadow-md hover:shadow-xl flex flex-col justify-between`}
-                >
-                  <div>
-                    {/* Cabecera Clásica con Imagen y Sello de Escuela */}
-                    <div className="grid grid-cols-1 sm:grid-cols-12 border-b border-slate-200 dark:border-slate-800">
-                      <div className="sm:col-span-5 relative h-48 sm:h-auto bg-slate-900 overflow-hidden">
-                        <OptimizedImage
-                          src={car.imagen_referencial_url}
-                          alt={car.nombre}
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                          className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500 ease-out transform-gpu"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                        <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#8B1515] text-white font-mono text-[11px] font-bold tracking-wider">
-                          E.P. {car.codigo_escuela}
-                        </span>
-                        <span className="absolute bottom-3 left-3 right-3 text-[11px] font-bold text-amber-300 uppercase tracking-wider">
-                          {car.duracion_bento || "10 Semestres (5 Años)"}
-                        </span>
-                      </div>
-
-                      <div className="sm:col-span-7 p-6 flex flex-col justify-between space-y-3">
-                        <div className="space-y-1.5">
-                          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8B1515] dark:text-red-400">
-                            {car.subtitulo_bento || "Escuela Académico Profesional"}
-                          </span>
-                          <h3
-                            onClick={() => navegarACarrera(car.id)}
-                            className="font-harvard-serif text-xl sm:text-2xl font-bold text-[#002855] dark:text-white hover:text-[#8B1515] dark:hover:text-red-400 cursor-pointer transition-colors leading-tight"
-                          >
-                            Escuela Profesional de {car.nombre}
-                          </h3>
-                          <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
-                            {car.descripcion}
-                          </p>
-                        </div>
-
-                        <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
-                          <span className="flex items-center gap-1">
-                            <GraduationCap className="w-3.5 h-3.5 text-[#8B1515]" />
-                            {car.creditos_bento || 200} Créditos
-                          </span>
-                          <span>•</span>
-                          <span className="flex items-center gap-1">
-                            <BookOpen className="w-3.5 h-3.5 text-[#002855] dark:text-blue-400" />
-                            {totalCursos} Asignaturas
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Líneas de Especialización en Formato Clásico */}
-                    {pilares.length > 0 && (
-                      <div className="px-6 py-4 bg-[#f8f6f0] dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800">
-                        <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400 block mb-2">
-                          Áreas de Investigación y Especialización Curricular:
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {pilares.slice(0, 5).map((pilar, idx) => (
-                            <span
-                              key={idx}
-                              className="px-2.5 py-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[11px] font-medium text-slate-800 dark:text-slate-200"
-                            >
-                              § {pilar}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Barra de Acciones Académicas */}
-                  <div className="px-6 py-4 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => navegarACarrera(car.id)}
-                      className="gpu-btn px-4 py-2 bg-[#002855] hover:bg-[#8B1515] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors cursor-pointer"
-                    >
-                      <span>Plan de Estudios (10 Ciclos)</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                    </button>
-
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={(e) => handleDescargarTripticoPorCarrera(car, e)}
-                        className="gpu-btn px-3 py-2 border border-slate-300 dark:border-slate-700 hover:border-[#8B1515] hover:bg-rose-50/40 dark:hover:bg-rose-950/30 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
-                        title="Descargar Tríptico Oficial en PDF"
-                      >
-                        <Download className="w-3.5 h-3.5 text-[#8B1515]" />
-                        <span>Tríptico</span>
-                      </button>
-                      {car.poster_pdf_url && (
-                        <a
-                          href={car.poster_pdf_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="gpu-btn px-3 py-2 border border-amber-500/60 bg-amber-50/60 dark:bg-amber-950/30 text-amber-900 dark:text-amber-300 text-xs font-bold flex items-center gap-1.5 hover:bg-amber-100 transition-colors"
-                        >
-                          <FileText className="w-3.5 h-3.5" />
-                          <span>Póster</span>
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
+        <OfertaAcademicaExplorer
+          areasAcademicas={areasAcademicas}
+          facultades={facultades}
+          carreras={carreras}
+          malla={malla}
+          adminAutenticado={adminAutenticado}
+          setTabAdmin={setTabAdmin}
+          navegar={navegar}
+          navegarACarrera={navegarACarrera}
+          handleDescargarTripticoPorCarrera={handleDescargarTripticoPorCarrera}
+        />
 
         {/* ===================================================================
             3. THE HARVARD GAZETTE LAYOUT (NOTICIAS Y COMUNICADOS OFICIALES)
@@ -772,121 +652,19 @@ export function HomeViewHarvard({
         </section>
 
         {/* ===================================================================
-            5. DIRECTORIO DEL CLAUSTRO DOCENTE E INVESTIGADORES
+            5. DIRECTORIO DEL CLAUSTRO DOCENTE E INVESTIGADORES (ÁREA -> FACULTAD -> ESCUELA)
             =================================================================== */}
-        <section id="plana-docente" className="space-y-8">
-          <div className="border-t-2 border-b-2 border-[#002855] dark:border-slate-700 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8B1515] dark:text-red-400 block">
-                Claustro Universitario • Catedráticos e Investigadores RENACYT
-              </span>
-              <h2 className="font-harvard-serif text-2xl sm:text-4xl font-bold text-[#002855] dark:text-white tracking-tight mt-1">
-                Plana Docente por Escuela Profesional
-              </h2>
-            </div>
-
-            {/* Buscador Clásico de Cátedra */}
-            <div className="w-full lg:w-96 flex items-center border-2 border-[#002855] dark:border-slate-700 bg-white dark:bg-slate-900">
-              <Search className="w-4 h-4 text-slate-400 ml-3 shrink-0" />
-              <input
-                type="text"
-                value={busquedaDocentes}
-                onChange={(e) => setBusquedaDocentes(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") navegar("/docentes");
-                }}
-                placeholder="Apellido del catedrático o línea..."
-                className="w-full px-3 py-2 text-xs bg-transparent text-slate-900 dark:text-white focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => navegar("/docentes")}
-                className="px-4 py-2 bg-[#002855] hover:bg-[#8B1515] text-white text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors shrink-0"
-              >
-                Buscar
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {carreras.map((car, idx) => {
-              const docentesEscuela = docentes.filter((d) => d.carrera_id === car.id);
-              const principalesCount = docentesEscuela.filter(
-                (d) => d.categoria_docente === "Principal"
-              ).length;
-              return (
-                <div
-                  key={car.id}
-                  onClick={() => navegar("/docentes", { docenteCarrera: car.id })}
-                  className={`stagger-fade-up stagger-delay-${(idx % 4) + 1} harvard-card-gpu bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-4 border-t-[#002855] p-6 shadow-sm hover:shadow-xl cursor-pointer flex flex-col justify-between space-y-5 group`}
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
-                      <span>Depto. {car.codigo_escuela}</span>
-                      <span className="text-[#8B1515] dark:text-red-400">
-                        {docentesEscuela.length} Catedráticos
-                      </span>
-                    </div>
-
-                    <h3 className="font-harvard-serif text-lg font-bold text-[#002855] dark:text-white group-hover:text-[#8B1515] dark:group-hover:text-red-400 transition-colors leading-snug">
-                      Claustro de {car.nombre}
-                    </h3>
-
-                    <div className="flex items-center -space-x-2 py-1">
-                      {docentesEscuela.slice(0, 5).map((doc) => (
-                        <div
-                          key={doc.id}
-                          className="w-10 h-10 rounded-full border-2 border-white dark:border-slate-900 bg-slate-800 overflow-hidden shadow-xs flex items-center justify-center text-[10px] font-bold text-white"
-                          title={`${doc.grado_academico} ${doc.nombre_completo}`}
-                        >
-                          {doc.foto_url ? (
-                            <img
-                              src={doc.foto_url}
-                              alt={doc.nombre_completo}
-                              className="w-full h-full object-cover object-top"
-                            />
-                          ) : (
-                            <span>{obtenerInicialesDocente(doc.nombre_completo)}</span>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-
-                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                      {docentesEscuela
-                        .slice(0, 2)
-                        .map((d) => `${d.grado_academico} ${d.nombre_completo.split(",")[0]}`)
-                        .join(" • ")}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] font-bold">
-                    <span className="text-slate-600 dark:text-slate-400 flex items-center gap-1">
-                      <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-                      {principalesCount} Principales
-                    </span>
-                    <span className="text-[#8B1515] dark:text-red-400 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                      <span>Directorio</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="flex justify-center pt-2">
-            <button
-              type="button"
-              onClick={() => navegar("/docentes", { docenteCarrera: "TODAS" })}
-              className="px-6 py-3 bg-[#002855] hover:bg-[#8B1515] text-white text-xs font-bold uppercase tracking-widest flex items-center gap-2 transition-colors cursor-pointer shadow-md"
-            >
-              <Users className="w-4 h-4 text-amber-300" />
-              <span>Explorar Directorio General del Claustro Docente ({docentes.length})</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </section>
+        <PlanaDocenteExplorer
+          areasAcademicas={areasAcademicas}
+          facultades={facultades}
+          carreras={carreras}
+          docentes={docentes}
+          busquedaDocentes={busquedaDocentes}
+          setBusquedaDocentes={setBusquedaDocentes}
+          adminAutenticado={adminAutenticado}
+          setTabAdmin={setTabAdmin}
+          navegar={navegar}
+        />
 
         {/* ===================================================================
             6. CRONOGRAMA ACADÉMICO OFICIAL 2026-I Y 2026-II

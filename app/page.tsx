@@ -12,7 +12,9 @@ import {
   Quote, Minus, Link2, Heading2, Menu, X, ShieldCheck, Sliders, Sun, Moon, Library,
 } from "lucide-react";
 import {
+  AreaAcademica,
   CarreraId,
+  FacultadUnmsm,
   VistaPortal,
   TipoArchivo,
   EstadoMaterial,
@@ -51,6 +53,7 @@ import {
   DOCUMENTOS_TRANSPARENCIA_INICIALES,
   LOGO_UNMSM_TRANSPARENTE_DEFAULT,
   HERO_BG_DEFAULT,
+  CARRERAS_FCM_INICIALES,
   CARRERAS_INICIALES,
   NOTICIAS_INICIALES,
   IMAGENES_STORAGE_INICIALES,
@@ -63,6 +66,11 @@ import {
   TICKETS_INICIALES,
   TEMA_CARRERA,
 } from "@/app/data/portalInitialData";
+import {
+  AREAS_UNMSM_INICIALES,
+  FACULTADES_UNMSM_INICIALES,
+  fusionarCarrerasConCatalogoUnmsm,
+} from "@/app/data/unmsmEstructuraData";
 import {
   CALENDARIO_SEMESTRAL_INICIAL,
   ASISTENTE_IA_INICIAL,
@@ -131,6 +139,8 @@ export default function PortalFacultadCienciasMatematicas() {
     });
   }, []);
 
+  const [areasAcademicas, setAreasAcademicas] = useState<AreaAcademica[]>(AREAS_UNMSM_INICIALES);
+  const [facultades, setFacultades] = useState<FacultadUnmsm[]>(FACULTADES_UNMSM_INICIALES);
   const [noticias, setNoticias] = useState<Noticia[]>(NOTICIAS_INICIALES);
   const [carreras, setCarreras] = useState<Carrera[]>(() =>
     CARRERAS_INICIALES.map((c) => {
@@ -458,9 +468,8 @@ export default function PortalFacultadCienciasMatematicas() {
       return;
     }
     if (hash.startsWith("/carreras/")) {
-      const id = hash.replace("/carreras/", "").trim() as CarreraId;
-      const carrerasValidas: CarreraId[] = ["computacion-cientifica", "matematica", "estadistica", "investigacion-operativa"];
-      if (carrerasValidas.includes(id)) {
+      const id = decodeURIComponent(hash.replace("/carreras/", "").trim()) as CarreraId;
+      if (id) {
         setCarreraSeleccionadaId(id);
       }
       setVistaActual("/carreras/[id]");
@@ -481,9 +490,8 @@ export default function PortalFacultadCienciasMatematicas() {
       return;
     }
     if (hash === "/docentes" || hash.startsWith("/docentes/")) {
-      const idCar = hash.replace("/docentes/", "").replace("/docentes", "").trim();
-      const carrerasValidas: CarreraId[] = ["computacion-cientifica", "matematica", "estadistica", "investigacion-operativa"];
-      if (idCar && (idCar === "TODAS" || carrerasValidas.includes(idCar as CarreraId))) {
+      const idCar = decodeURIComponent(hash.replace("/docentes/", "").replace("/docentes", "").trim());
+      if (idCar) {
         setFiltroDocenteCarrera(idCar as "TODAS" | CarreraId);
       }
       setVistaActual("/docentes");
@@ -679,9 +687,34 @@ export default function PortalFacultadCienciasMatematicas() {
           if (localHeroColor && activo) {
             setHeroOverlayColor(localHeroColor);
           }
+          const localAccesibilidad = window.localStorage.getItem("fcm_accesibilidad_data");
+          let tieneEstructuraLocal = false;
+          if (localAccesibilidad && activo) {
+            try {
+              const parsedAcc = JSON.parse(localAccesibilidad);
+              if (parsedAcc?.estructura_unmsm) {
+                tieneEstructuraLocal = Boolean(parsedAcc.estructura_unmsm.version);
+                if (Array.isArray(parsedAcc.estructura_unmsm.areas) && parsedAcc.estructura_unmsm.areas.length > 0) {
+                  setAreasAcademicas(parsedAcc.estructura_unmsm.areas);
+                }
+                if (Array.isArray(parsedAcc.estructura_unmsm.facultades) && parsedAcc.estructura_unmsm.facultades.length > 0) {
+                  setFacultades(parsedAcc.estructura_unmsm.facultades);
+                }
+              }
+            } catch {}
+          }
           if (localCarreras && activo) {
-            const parsed = JSON.parse(localCarreras);
-            if (Array.isArray(parsed) && parsed.length > 0) setCarreras(normalizarCarrerasConBento(parsed));
+            try {
+              const parsed = JSON.parse(localCarreras);
+              if (Array.isArray(parsed) && parsed.length > 0) {
+                const combinadas = fusionarCarrerasConCatalogoUnmsm(
+                  CARRERAS_FCM_INICIALES,
+                  parsed,
+                  tieneEstructuraLocal
+                );
+                setCarreras(normalizarCarrerasConBento(combinadas));
+              }
+            } catch {}
           }
           const localCalendario = window.localStorage.getItem("fcm_calendario_data");
           if (localCalendario && activo) {
@@ -697,7 +730,6 @@ export default function PortalFacultadCienciasMatematicas() {
               if (parsedAsist && Array.isArray(parsedAsist.faqs)) setAsistenteConfig(parsedAsist);
             } catch {}
           }
-          const localAccesibilidad = window.localStorage.getItem("fcm_accesibilidad_data");
           if (localAccesibilidad && activo) {
             try {
               const parsedAcc = JSON.parse(localAccesibilidad);
@@ -834,8 +866,26 @@ export default function PortalFacultadCienciasMatematicas() {
             setHeroOverlayColor(data.hero_overlay_color);
             if (typeof window !== "undefined") window.localStorage.setItem("fcm_hero_overlay_color", data.hero_overlay_color);
           }
+          const estructuraRemotaPrevia =
+            data.accesibilidad_data?.estructura_unmsm ||
+            (Array.isArray(data.storage_data)
+              ? data.storage_data.find((x: { id?: string; accesibilidad_config?: AccesibilidadConfig }) => x && x.id === "__fcm_accesibilidad_config__")?.accesibilidad_config?.estructura_unmsm
+              : undefined);
+          if (estructuraRemotaPrevia) {
+            if (Array.isArray(estructuraRemotaPrevia.areas) && estructuraRemotaPrevia.areas.length > 0) {
+              setAreasAcademicas(estructuraRemotaPrevia.areas);
+            }
+            if (Array.isArray(estructuraRemotaPrevia.facultades) && estructuraRemotaPrevia.facultades.length > 0) {
+              setFacultades(estructuraRemotaPrevia.facultades);
+            }
+          }
           if (Array.isArray(data.carreras_data) && data.carreras_data.length > 0) {
-            const carrerasNorm = normalizarCarrerasConBento(data.carreras_data);
+            const combinadasRemotas = fusionarCarrerasConCatalogoUnmsm(
+              CARRERAS_FCM_INICIALES,
+              data.carreras_data,
+              Boolean(estructuraRemotaPrevia?.version)
+            );
+            const carrerasNorm = normalizarCarrerasConBento(combinadasRemotas);
             setCarreras(carrerasNorm);
             const inicial = carrerasNorm.find((c: Carrera) => c.id === "computacion-cientifica") || carrerasNorm[0];
             if (inicial) {
@@ -1734,14 +1784,105 @@ export default function PortalFacultadCienciasMatematicas() {
     lanzarToast(`✅ Recursos multimedia de ${carreraAdminSeleccionada.nombre} guardados en Supabase.`);
   };
 
+  const handleGuardarEstructuraUnmsm = async (
+    nuevasAreas: AreaAcademica[],
+    nuevasFacultades: FacultadUnmsm[]
+  ) => {
+    setAreasAcademicas(nuevasAreas);
+    setFacultades(nuevasFacultades);
+    const nuevaAcc: AccesibilidadConfig = {
+      ...accesibilidadConfig,
+      estructura_unmsm: {
+        version: 1,
+        areas: nuevasAreas,
+        facultades: nuevasFacultades,
+      },
+    };
+    setAccesibilidadConfig(nuevaAcc);
+    await sincronizarPortalConfigSupabase({
+      accesibilidad_data: nuevaAcc,
+      carreras_data: carreras,
+    });
+    lanzarToast("🏛️ Estructura de Áreas Académicas y Facultades UNMSM guardada en Supabase.");
+  };
+
+  const handleCrearNuevaCarrera = async (nuevaCarrera: Carrera) => {
+    const [normalizada] = normalizarCarrerasConBento([nuevaCarrera]);
+    const nuevasCarreras = [...carreras, normalizada];
+    const nuevaAcc: AccesibilidadConfig = {
+      ...accesibilidadConfig,
+      estructura_unmsm: {
+        version: 1,
+        areas: areasAcademicas,
+        facultades,
+      },
+    };
+    setCarreras(nuevasCarreras);
+    setAccesibilidadConfig(nuevaAcc);
+    setAdminCarreraEditId(normalizada.id);
+    setUrlImagenCarreraInput(normalizada.imagen_referencial_url);
+    setUrlTripticoCarreraInput(normalizada.triptico_pdf_url);
+    setUrlPosterCarreraInput(normalizada.poster_pdf_url || "");
+    await sincronizarPortalConfigSupabase({
+      carreras_data: nuevasCarreras,
+      accesibilidad_data: nuevaAcc,
+    });
+    lanzarToast(`✅ Escuela Profesional "${normalizada.nombre}" creada y sincronizada en Supabase.`);
+  };
+
+  const handleEliminarCarrera = async (carreraId: CarreraId) => {
+    if (carreras.length <= 1) {
+      lanzarToast("⚠️ Debe quedar al menos una Escuela Profesional registrada.");
+      return;
+    }
+    const objetivo = carreras.find((c) => c.id === carreraId);
+    const filtradas = carreras.filter((c) => c.id !== carreraId);
+    const nuevaAcc: AccesibilidadConfig = {
+      ...accesibilidadConfig,
+      estructura_unmsm: {
+        version: 1,
+        areas: areasAcademicas,
+        facultades,
+      },
+    };
+    setCarreras(filtradas);
+    setAccesibilidadConfig(nuevaAcc);
+    if (adminCarreraEditId === carreraId && filtradas[0]) {
+      setAdminCarreraEditId(filtradas[0].id);
+      setUrlImagenCarreraInput(filtradas[0].imagen_referencial_url);
+      setUrlTripticoCarreraInput(filtradas[0].triptico_pdf_url);
+      setUrlPosterCarreraInput(filtradas[0].poster_pdf_url || "");
+    }
+    if (carreraSeleccionadaId === carreraId && filtradas[0]) {
+      setCarreraSeleccionadaId(filtradas[0].id);
+    }
+    await sincronizarPortalConfigSupabase({
+      carreras_data: filtradas,
+      accesibilidad_data: nuevaAcc,
+    });
+    lanzarToast(`🗑️ Escuela "${objetivo?.nombre || carreraId}" eliminada de Supabase.`);
+  };
+
   const handleActualizarCarreraCompleta = async (carreraActualizada: Carrera) => {
     const nuevasCarreras = carreras.map((c) => (c.id === carreraActualizada.id ? carreraActualizada : c));
+    const nuevaAcc: AccesibilidadConfig = {
+      ...accesibilidadConfig,
+      estructura_unmsm: {
+        version: 1,
+        areas: areasAcademicas,
+        facultades,
+      },
+    };
     setCarreras(nuevasCarreras);
+    setAccesibilidadConfig(nuevaAcc);
     setUrlImagenCarreraInput(carreraActualizada.imagen_referencial_url);
     setUrlTripticoCarreraInput(carreraActualizada.triptico_pdf_url);
     setUrlPosterCarreraInput(carreraActualizada.poster_pdf_url || "");
-    await sincronizarPortalConfigSupabase({ carreras_data: nuevasCarreras });
-    lanzarToast(`✅ Tarjeta Bento, píldoras de especialización y ficha de ${carreraActualizada.nombre} guardadas en Supabase.`);
+    await sincronizarPortalConfigSupabase({
+      carreras_data: nuevasCarreras,
+      accesibilidad_data: nuevaAcc,
+    });
+    lanzarToast(`✅ Tarjeta, área/facultad y ficha de ${carreraActualizada.nombre} guardadas en Supabase.`);
   };
 
   const handleSubirImagenPortadaNoticia = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -2877,13 +3018,13 @@ Universidad Nacional Mayor de San Marcos`;
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <span className="font-semibold tracking-wide">
             {disenoPortadaActivo === "harvard_editorial"
-              ? "UNIVERSITAS NATIONALIS MAIOR SANCTI MARCI • FACULTAD DE CIENCIAS MATEMÁTICAS"
+              ? "UNIVERSITAS NATIONALIS MAIOR SANCTI MARCI • DECANA DE AMÉRICA (1551)"
               : disenoPortadaActivo === "academico_moderno"
-              ? "CAMPUS ACADÉMICO E INVESTIGACIÓN • FACULTAD DE CIENCIAS MATEMÁTICAS UNMSM"
-              : "UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS • FACULTAD DE CIENCIAS MATEMÁTICAS"}
+              ? "CAMPUS DIGITAL UNIVERSITARIO • UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS"
+              : "UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS • DECANA DE AMÉRICA"}
           </span>
           <span className="hidden sm:inline font-mono">
-            COMPUTACIÓN CIENTÍFICA • MATEMÁTICA • ESTADÍSTICA • INVESTIGACIÓN OPERATIVA
+            ÁREAS A • B • C • D • E — {facultades.length} FACULTADES • {carreras.length} ESCUELAS PROFESIONALES
           </span>
         </div>
       </div>
@@ -2902,7 +3043,7 @@ Universidad Nacional Mayor de San Marcos`;
           <div onClick={() => navegar("/")} className="flex items-center gap-3 cursor-pointer shrink-0">
             <img
               src={logoUrl}
-              alt="Escudo UNMSM - Facultad de Ciencias Matemáticas"
+              alt="Escudo Universidad Nacional Mayor de San Marcos"
               className={`h-11 w-auto object-contain transition-opacity duration-200 ${cargandoConfig ? "opacity-90" : "opacity-100"}`}
             />
             <div>
@@ -2912,7 +3053,7 @@ Universidad Nacional Mayor de San Marcos`;
                     disenoPortadaActivo === "harvard_editorial" ? "font-harvard-serif" : ""
                   }`}
                 >
-                  FCM <span className="text-red-400">UNMSM</span>
+                  <span className="text-white">UNMSM</span>
                 </span>
                 <span
                   className={`hidden xl:inline-block text-[10px] font-bold uppercase px-2 py-0.5 text-white ${
@@ -2925,12 +3066,10 @@ Universidad Nacional Mayor de San Marcos`;
                 >
                   {disenoPortadaActivo === "harvard_editorial"
                     ? "Edición Académica"
-                    : disenoPortadaActivo === "academico_moderno"
-                    ? "Campus 2026"
-                    : "Plan 2026"}
+                    : "Campus 2026"}
                 </span>
               </div>
-              <p className="text-[11px] text-blue-200 hidden md:block">Facultad de Ciencias Matemáticas</p>
+              <p className="text-[11px] text-blue-200 hidden md:block">Universidad Nacional Mayor de San Marcos</p>
             </div>
           </div>
 
@@ -2969,7 +3108,7 @@ Universidad Nacional Mayor de San Marcos`;
                         <GraduationCap className="w-4 h-4 text-red-400" />
                         Formación Profesional e Investigación
                       </span>
-                      <span className="text-[10px] font-mono text-red-300">FCM • UNMSM</span>
+                      <span className="text-[10px] font-mono text-red-300">UNMSM • 1551</span>
                     </div>
 
                     <div className="p-3 space-y-3 max-h-[75vh] overflow-y-auto">
@@ -2979,10 +3118,12 @@ Universidad Nacional Mayor de San Marcos`;
                           <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 dark:bg-blue-950 text-[#002855] dark:text-blue-200 uppercase">
                             Pregrado
                           </span>
-                          <span className="text-[11px] font-bold text-slate-400">4 Escuelas Profesionales</span>
+                          <span className="text-[11px] font-bold text-slate-400">
+                            {areasAcademicas.length} Áreas • {facultades.length} Facultades
+                          </span>
                         </div>
 
-                        {/* Item 1: Escuelas y Mallas */}
+                        {/* Item 1: Áreas, Facultades y Escuelas */}
                         <button
                           type="button"
                           onClick={() => {
@@ -2996,10 +3137,10 @@ Universidad Nacional Mayor de San Marcos`;
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="text-xs font-bold text-[#002855] dark:text-slate-100 group-hover:text-red-700 transition-colors">
-                              Escuelas Profesionales y Planes 2026
+                              Áreas, Facultades y Escuelas UNMSM
                             </div>
                             <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
-                              Computación Científica, Matemática, Estadística e I.O.
+                              Áreas A–E, {facultades.length} Facultades y {carreras.length} Escuelas Profesionales
                             </div>
                           </div>
                           <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0 self-center" />
@@ -3094,7 +3235,7 @@ Universidad Nacional Mayor de San Marcos`;
                         </div>
 
                         <a
-                          href="https://matematicas.unmsm.edu.pe/posgrado26.html"
+                          href="https://posgrado.unmsm.edu.pe/"
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => setDropdownFormacionAbierto(false)}
@@ -3105,11 +3246,11 @@ Universidad Nacional Mayor de San Marcos`;
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="text-xs font-bold text-[#002855] dark:text-slate-100 group-hover:text-red-700 transition-colors flex items-center gap-1.5">
-                              <span>Unidad de Posgrado FCM (UPG)</span>
+                              <span>Escuela de Posgrado UNMSM (EPG)</span>
                               <ExternalLink className="w-3 h-3 text-slate-400" />
                             </div>
                             <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
-                              Maestrías, Doctorados y Diplomados de Posgrado
+                              Maestrías, Doctorados y Segundas Especialidades UNMSM
                             </div>
                           </div>
                           <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0 self-center" />
@@ -3142,10 +3283,10 @@ Universidad Nacional Mayor de San Marcos`;
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="text-xs font-bold text-[#002855] dark:text-slate-100 group-hover:text-red-700 transition-colors">
-                              Docentes e Investigadores FCM
+                              Docentes e Investigadores UNMSM
                             </div>
                             <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
-                              Directorio oficial, horarios de asesoría y líneas de investigación
+                              Directorio por Área, Facultad y Escuela Profesional
                             </div>
                           </div>
                           <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0 self-center" />
@@ -3509,16 +3650,19 @@ Universidad Nacional Mayor de San Marcos`;
                   <ChevronRight className="w-4 h-4 text-slate-400" />
                 </button>
                 <div className="grid grid-cols-2 gap-1.5 pl-3 pt-1.5 pb-2">
-                  {carreras.map((car) => (
+                  {areasAcademicas.map((area) => (
                     <button
-                      key={car.id}
+                      key={area.id}
                       onClick={() => {
-                        navegar("/carreras/[id]", { carreraId: car.id });
+                        navegar("/");
                         setMenuMovilAbierto(false);
+                        setTimeout(() => {
+                          document.getElementById("oferta-academica")?.scrollIntoView({ behavior: "smooth" });
+                        }, 120);
                       }}
                       className="text-left px-2.5 py-2 rounded-lg bg-blue-950/60 hover:bg-blue-900 text-[11px] font-semibold text-blue-200 border border-blue-800/60"
                     >
-                      {car.nombre}
+                      <span className="font-mono text-amber-300 font-bold">Área {area.letra}:</span> {area.nombre_corto}
                     </button>
                   ))}
                 </div>
@@ -3720,6 +3864,8 @@ Universidad Nacional Mayor de San Marcos`;
               ? { cursos: resultadosBusquedaHero.cursos, materiales: [] }
               : resultadosBusquedaHero
           }
+          areasAcademicas={areasAcademicas}
+          facultades={facultades}
           carreras={carreras}
           malla={malla}
           noticias={noticias}
@@ -3772,6 +3918,8 @@ Universidad Nacional Mayor de San Marcos`;
       {vistaActual === "/docentes" && (
         <DocentesView
           disenoActivo={disenoPortadaActivo}
+          areasAcademicas={areasAcademicas}
+          facultades={facultades}
           carreras={carreras}
           docentes={docentes}
           docentesFiltradosHome={docentesFiltradosHome}
@@ -3828,6 +3976,8 @@ Universidad Nacional Mayor de San Marcos`;
       {vistaActual === "/carreras/[id]" && (
         <CarreraMallaView
           disenoActivo={disenoPortadaActivo}
+          areasAcademicas={areasAcademicas}
+          facultades={facultades}
           carreras={carreras}
           carreraSeleccionadaId={carreraSeleccionadaId}
           carreraActiva={carreraActiva}
@@ -3963,7 +4113,7 @@ Universidad Nacional Mayor de San Marcos`;
                 <Lock className="w-6 h-6 text-red-700 dark:text-red-400" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-[#002855] dark:text-white">Acceso Restringido • Administración FCM</h2>
+                <h2 className="text-xl font-bold text-[#002855] dark:text-white">Acceso Restringido • Administración UNMSM</h2>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Ingresa la contraseña maestra de administrador para gestionar el portal institucional.
                 </p>
@@ -4053,6 +4203,8 @@ Universidad Nacional Mayor de San Marcos`;
               {(tabAdmin === "carreras_cms" || tabAdmin === "malla") && (
                 <AdminMallaTab
                   mode={tabAdmin}
+                  areasAcademicas={areasAcademicas}
+                  facultades={facultades}
                   carreras={carreras}
                   malla={malla}
                   adminCarreraEditId={adminCarreraEditId}
@@ -4079,6 +4231,9 @@ Universidad Nacional Mayor de San Marcos`;
                   adminFiltroCarreraMalla={adminFiltroCarreraMalla}
                   setAdminFiltroCarreraMalla={setAdminFiltroCarreraMalla}
                   onActualizarCarreraCompleta={handleActualizarCarreraCompleta}
+                  onGuardarEstructuraUnmsm={handleGuardarEstructuraUnmsm}
+                  onCrearNuevaCarrera={handleCrearNuevaCarrera}
+                  onEliminarCarrera={handleEliminarCarrera}
                 />
               )}
 
@@ -4163,7 +4318,9 @@ Universidad Nacional Mayor de San Marcos`;
                   onExportarBackupJson={() => {
                     const backupObj = {
                       fecha_backup: new Date().toISOString(),
-                      institucion: "Facultad de Ciencias Matemáticas - UNMSM",
+                      institucion: "Universidad Nacional Mayor de San Marcos - Campus Digital",
+                      areasAcademicas,
+                      facultades,
                       carreras,
                       malla,
                       noticias,
@@ -4214,6 +4371,8 @@ Universidad Nacional Mayor de San Marcos`;
 
               {tabAdmin === "docentes_cms" && (
                 <AdminDocentesTab
+                  areasAcademicas={areasAcademicas}
+                  facultades={facultades}
                   carreras={carreras}
                   docentes={docentes}
                   formDocente={formDocente}

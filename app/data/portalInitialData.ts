@@ -12,6 +12,11 @@ import {
   TicketSoporte,
   TemaCarreraConfig,
 } from "@/app/types/portal";
+import {
+  OTRAS_CARRERAS_UNMSM,
+  TEMAS_POR_COLOR,
+  obtenerTemaPorColor,
+} from "@/app/data/unmsmEstructuraData";
 
 export const DOCUMENTOS_TRANSPARENCIA_INICIALES: DocumentoTransparencia[] = [
   {
@@ -166,11 +171,14 @@ export const LOGO_UNMSM_TRANSPARENTE_DEFAULT =
 export const HERO_BG_DEFAULT =
   "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=80";
 
-export const CARRERAS_INICIALES: Carrera[] = [
+export const CARRERAS_FCM_INICIALES: Carrera[] = [
   {
     id: "computacion-cientifica",
     codigo_escuela: "E.P. 14.5",
     nombre: "Computación Científica",
+    area_id: "area-b",
+    facultad_id: "fac-ciencias-matematicas",
+    color_tema: "blue",
     descripcion:
       "Forma profesionales e investigadores en Computación Científica e ingeniería de software con rigurosa base matemática, capaces de diseñar algoritmos de alto rendimiento, sistemas de inteligencia artificial, aprendizaje profundo y computación paralela.",
     perfil_egreso:
@@ -194,6 +202,9 @@ export const CARRERAS_INICIALES: Carrera[] = [
     id: "matematica",
     codigo_escuela: "E.P. 14.1",
     nombre: "Matemática",
+    area_id: "area-b",
+    facultad_id: "fac-ciencias-matematicas",
+    color_tema: "red",
     descripcion:
       "Pilar fundamental de la investigación científica formal en el Perú. Desarrolla el razonamiento deductivo riguroso en análisis funcional, ecuaciones diferenciales parciales, álgebra abstracta, topología y geometría diferencial.",
     perfil_egreso:
@@ -217,6 +228,9 @@ export const CARRERAS_INICIALES: Carrera[] = [
     id: "estadistica",
     codigo_escuela: "E.P. 14.2",
     nombre: "Estadística",
+    area_id: "area-b",
+    facultad_id: "fac-ciencias-matematicas",
+    color_tema: "orange",
     descripcion:
       "Especializada en teoría de la probabilidad, inferencia estadística paramétrica, no paramétrica y bayesiana, muestreo avanzado, diseño de experimentos, análisis de series temporales y aprendizaje estadístico.",
     perfil_egreso:
@@ -240,6 +254,9 @@ export const CARRERAS_INICIALES: Carrera[] = [
     id: "investigacion-operativa",
     codigo_escuela: "E.P. 14.4",
     nombre: "Investigación Operativa",
+    area_id: "area-b",
+    facultad_id: "fac-ciencias-matematicas",
+    color_tema: "emerald",
     descripcion:
       "Enfocada en la optimización matemática, programación lineal, entera, dinámica y no lineal, teoría de colas, simulación de procesos estocásticos, teoría de juegos y logística cuantitativa para sistemas complejos.",
     perfil_egreso:
@@ -776,61 +793,48 @@ export const TICKETS_INICIALES: TicketSoporte[] = [
   { id: "tck-1", nombre: "Carlos Mendoza Quispe", email: "carlos.mendoza@unmsm.edu.pe", asunto: "Consulta sobre convalidación al Plan de Estudios 2026 (Computación Científica)", mensaje: "Solicito información sobre la tabla de equivalencias automáticas en el SUM para los cursos de tercer ciclo del Plan 2026 de Computación Científica.", fecha: "2026-10-27 10:15", estado_atencion: "pendiente" },
 ];
 
-export const TEMA_CARRERA: Record<CarreraId, TemaCarreraConfig> = {
-  "computacion-cientifica": {
-    headerBg: "bg-gradient-to-r from-[#002855] via-blue-900 to-blue-700",
-    borderAccent: "border-blue-400",
-    cardHoverBorder: "hover:!border-blue-500 dark:hover:!border-blue-400 hover:!shadow-[0_18px_36px_-10px_rgba(37,99,235,0.38)]",
-    badgeSolid: "bg-blue-700 hover:bg-blue-600 text-white border-blue-500",
-    badgeSoft: "bg-blue-50 text-blue-800 border-blue-200",
-    iconWrap: "bg-blue-50 border-blue-200 text-blue-700",
-    textAccent: "text-blue-700",
-    groupHoverText: "group-hover:text-blue-600 dark:group-hover:text-blue-400",
-    tabActive: "bg-[#002855] text-white shadow-md border-b-2 border-blue-400",
-    tabPillActive: "bg-blue-600 text-white",
-    cycleBtn: "bg-[#002855] hover:bg-blue-900",
-    cyclePill: "bg-blue-600 text-white",
-  },
-  "investigacion-operativa": {
-    headerBg: "bg-gradient-to-r from-emerald-900 via-emerald-800 to-emerald-700",
-    borderAccent: "border-emerald-400",
-    cardHoverBorder: "hover:!border-emerald-500 dark:hover:!border-emerald-400 hover:!shadow-[0_18px_36px_-10px_rgba(16,185,129,0.38)]",
-    badgeSolid: "bg-emerald-700 hover:bg-emerald-600 text-white border-emerald-500",
-    badgeSoft: "bg-emerald-50 text-emerald-800 border-emerald-200",
-    iconWrap: "bg-emerald-50 border-emerald-200 text-emerald-700",
-    textAccent: "text-emerald-700",
-    groupHoverText: "group-hover:text-emerald-600 dark:group-hover:text-emerald-400",
-    tabActive: "bg-emerald-800 text-white shadow-md border-b-2 border-emerald-400",
-    tabPillActive: "bg-emerald-600 text-white",
-    cycleBtn: "bg-emerald-800 hover:bg-emerald-700",
-    cyclePill: "bg-emerald-600 text-white",
-  },
-  matematica: {
-    headerBg: "bg-gradient-to-r from-red-900 via-red-800 to-red-700",
-    borderAccent: "border-red-300",
-    cardHoverBorder: "hover:!border-red-600 dark:hover:!border-red-500 hover:!shadow-[0_18px_36px_-10px_rgba(220,38,38,0.38)]",
-    badgeSolid: "bg-red-700 hover:bg-red-600 text-white border-red-500",
-    badgeSoft: "bg-red-50 text-red-800 border-red-200",
-    iconWrap: "bg-red-50 border-red-200 text-red-700",
-    textAccent: "text-red-700",
-    groupHoverText: "group-hover:text-red-600 dark:group-hover:text-red-400",
-    tabActive: "bg-red-800 text-white shadow-md border-b-2 border-red-300",
-    tabPillActive: "bg-red-600 text-white",
-    cycleBtn: "bg-red-800 hover:bg-red-700",
-    cyclePill: "bg-red-600 text-white",
-  },
-  estadistica: {
-    headerBg: "bg-gradient-to-r from-orange-800 via-orange-700 to-amber-600",
-    borderAccent: "border-amber-300",
-    cardHoverBorder: "hover:!border-amber-500 dark:hover:!border-amber-400 hover:!shadow-[0_18px_36px_-10px_rgba(245,158,11,0.38)]",
-    badgeSolid: "bg-orange-600 hover:bg-orange-500 text-white border-orange-400",
-    badgeSoft: "bg-orange-50 text-orange-800 border-orange-200",
-    iconWrap: "bg-orange-50 border-orange-200 text-orange-600",
-    textAccent: "text-orange-600",
-    groupHoverText: "group-hover:text-amber-600 dark:group-hover:text-amber-400",
-    tabActive: "bg-orange-600 text-white shadow-md border-b-2 border-amber-200",
-    tabPillActive: "bg-orange-800 text-white",
-    cycleBtn: "bg-orange-700 hover:bg-orange-600",
-    cyclePill: "bg-orange-900 text-white",
-  },
+const TEMA_CARRERA_BASE: Record<string, TemaCarreraConfig> = {
+  "computacion-cientifica": TEMAS_POR_COLOR.blue,
+  "investigacion-operativa": TEMAS_POR_COLOR.emerald,
+  matematica: TEMAS_POR_COLOR.red,
+  estadistica: TEMAS_POR_COLOR.orange,
 };
+
+for (const esc of OTRAS_CARRERAS_UNMSM) {
+  TEMA_CARRERA_BASE[esc.id] = obtenerTemaPorColor(esc.color_tema);
+}
+
+export const CARRERAS_INICIALES: Carrera[] = [
+  ...CARRERAS_FCM_INICIALES.map((c) => ({
+    ...c,
+    area_id: c.area_id || "area-b",
+    facultad_id: c.facultad_id || "fac-ciencias-matematicas",
+  })),
+  ...OTRAS_CARRERAS_UNMSM,
+];
+
+export function obtenerTemaCarrera(
+  carreraId: string,
+  carreraObj?: Partial<Carrera>
+): TemaCarreraConfig {
+  if (carreraObj?.color_tema) {
+    return obtenerTemaPorColor(carreraObj.color_tema);
+  }
+  if (TEMA_CARRERA_BASE[carreraId]) {
+    return TEMA_CARRERA_BASE[carreraId];
+  }
+  return TEMAS_POR_COLOR.blue;
+}
+
+// Proxy seguro: nunca devuelve undefined incluso para carreras nuevas creadas en /admin
+export const TEMA_CARRERA: Record<string, TemaCarreraConfig> = new Proxy(
+  TEMA_CARRERA_BASE,
+  {
+    get(target, prop) {
+      if (typeof prop === "string") {
+        return target[prop] || TEMAS_POR_COLOR.blue;
+      }
+      return TEMAS_POR_COLOR.blue;
+    },
+  }
+);

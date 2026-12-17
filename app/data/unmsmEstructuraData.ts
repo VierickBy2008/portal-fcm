@@ -1,0 +1,1489 @@
+import type {
+  AreaAcademica,
+  Carrera,
+  ColorTemaUnmsm,
+  FacultadUnmsm,
+  TemaCarreraConfig,
+} from "@/app/types/portal";
+
+// ============================================================================
+// PALETA DE TEMAS REUTILIZABLES POR COLOR (COMPATIBLE CON TODAS LAS CARRERAS)
+// ============================================================================
+export const TEMAS_POR_COLOR: Record<ColorTemaUnmsm, TemaCarreraConfig> = {
+  blue: {
+    headerBg: "bg-gradient-to-r from-[#002855] via-blue-900 to-blue-700",
+    borderAccent: "border-blue-400",
+    cardHoverBorder:
+      "hover:!border-blue-500 dark:hover:!border-blue-400 hover:!shadow-[0_18px_36px_-10px_rgba(37,99,235,0.38)]",
+    badgeSolid: "bg-blue-700 hover:bg-blue-600 text-white border-blue-500",
+    badgeSoft: "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-200 dark:border-blue-800",
+    iconWrap: "bg-blue-50 border-blue-200 text-blue-700",
+    textAccent: "text-blue-700 dark:text-blue-400",
+    groupHoverText: "group-hover:text-blue-600 dark:group-hover:text-blue-400",
+    tabActive: "bg-[#002855] text-white shadow-md border-b-2 border-blue-400",
+    tabPillActive: "bg-blue-600 text-white",
+    cycleBtn: "bg-[#002855] hover:bg-blue-900",
+    cyclePill: "bg-blue-600 text-white",
+  },
+  red: {
+    headerBg: "bg-gradient-to-r from-red-900 via-red-800 to-red-700",
+    borderAccent: "border-red-300",
+    cardHoverBorder:
+      "hover:!border-red-600 dark:hover:!border-red-500 hover:!shadow-[0_18px_36px_-10px_rgba(220,38,38,0.38)]",
+    badgeSolid: "bg-red-700 hover:bg-red-600 text-white border-red-500",
+    badgeSoft: "bg-red-50 text-red-800 border-red-200 dark:bg-red-950/60 dark:text-red-200 dark:border-red-800",
+    iconWrap: "bg-red-50 border-red-200 text-red-700",
+    textAccent: "text-red-700 dark:text-red-400",
+    groupHoverText: "group-hover:text-red-600 dark:group-hover:text-red-400",
+    tabActive: "bg-red-800 text-white shadow-md border-b-2 border-red-300",
+    tabPillActive: "bg-red-600 text-white",
+    cycleBtn: "bg-red-800 hover:bg-red-700",
+    cyclePill: "bg-red-600 text-white",
+  },
+  orange: {
+    headerBg: "bg-gradient-to-r from-orange-800 via-orange-700 to-amber-600",
+    borderAccent: "border-amber-300",
+    cardHoverBorder:
+      "hover:!border-amber-500 dark:hover:!border-amber-400 hover:!shadow-[0_18px_36px_-10px_rgba(245,158,11,0.38)]",
+    badgeSolid: "bg-orange-600 hover:bg-orange-500 text-white border-orange-400",
+    badgeSoft: "bg-orange-50 text-orange-800 border-orange-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800",
+    iconWrap: "bg-orange-50 border-orange-200 text-orange-600",
+    textAccent: "text-orange-600 dark:text-amber-400",
+    groupHoverText: "group-hover:text-amber-600 dark:group-hover:text-amber-400",
+    tabActive: "bg-orange-600 text-white shadow-md border-b-2 border-amber-200",
+    tabPillActive: "bg-orange-800 text-white",
+    cycleBtn: "bg-orange-700 hover:bg-orange-600",
+    cyclePill: "bg-orange-900 text-white",
+  },
+  emerald: {
+    headerBg: "bg-gradient-to-r from-emerald-900 via-emerald-800 to-emerald-700",
+    borderAccent: "border-emerald-400",
+    cardHoverBorder:
+      "hover:!border-emerald-500 dark:hover:!border-emerald-400 hover:!shadow-[0_18px_36px_-10px_rgba(16,185,129,0.38)]",
+    badgeSolid: "bg-emerald-700 hover:bg-emerald-600 text-white border-emerald-500",
+    badgeSoft: "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800",
+    iconWrap: "bg-emerald-50 border-emerald-200 text-emerald-700",
+    textAccent: "text-emerald-700 dark:text-emerald-400",
+    groupHoverText: "group-hover:text-emerald-600 dark:group-hover:text-emerald-400",
+    tabActive: "bg-emerald-800 text-white shadow-md border-b-2 border-emerald-400",
+    tabPillActive: "bg-emerald-600 text-white",
+    cycleBtn: "bg-emerald-800 hover:bg-emerald-700",
+    cyclePill: "bg-emerald-600 text-white",
+  },
+  purple: {
+    headerBg: "bg-gradient-to-r from-purple-950 via-purple-800 to-fuchsia-800",
+    borderAccent: "border-purple-400",
+    cardHoverBorder:
+      "hover:!border-purple-500 dark:hover:!border-purple-400 hover:!shadow-[0_18px_36px_-10px_rgba(147,51,234,0.38)]",
+    badgeSolid: "bg-purple-700 hover:bg-purple-600 text-white border-purple-500",
+    badgeSoft: "bg-purple-50 text-purple-800 border-purple-200 dark:bg-purple-950/60 dark:text-purple-200 dark:border-purple-800",
+    iconWrap: "bg-purple-50 border-purple-200 text-purple-700",
+    textAccent: "text-purple-700 dark:text-purple-400",
+    groupHoverText: "group-hover:text-purple-600 dark:group-hover:text-purple-400",
+    tabActive: "bg-purple-800 text-white shadow-md border-b-2 border-purple-300",
+    tabPillActive: "bg-purple-600 text-white",
+    cycleBtn: "bg-purple-800 hover:bg-purple-700",
+    cyclePill: "bg-purple-600 text-white",
+  },
+  teal: {
+    headerBg: "bg-gradient-to-r from-teal-900 via-teal-800 to-cyan-700",
+    borderAccent: "border-teal-400",
+    cardHoverBorder:
+      "hover:!border-teal-500 dark:hover:!border-teal-400 hover:!shadow-[0_18px_36px_-10px_rgba(20,184,166,0.38)]",
+    badgeSolid: "bg-teal-700 hover:bg-teal-600 text-white border-teal-500",
+    badgeSoft: "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800",
+    iconWrap: "bg-teal-50 border-teal-200 text-teal-700",
+    textAccent: "text-teal-700 dark:text-teal-400",
+    groupHoverText: "group-hover:text-teal-600 dark:group-hover:text-teal-400",
+    tabActive: "bg-teal-800 text-white shadow-md border-b-2 border-teal-300",
+    tabPillActive: "bg-teal-600 text-white",
+    cycleBtn: "bg-teal-800 hover:bg-teal-700",
+    cyclePill: "bg-teal-600 text-white",
+  },
+  indigo: {
+    headerBg: "bg-gradient-to-r from-indigo-950 via-indigo-800 to-blue-800",
+    borderAccent: "border-indigo-400",
+    cardHoverBorder:
+      "hover:!border-indigo-500 dark:hover:!border-indigo-400 hover:!shadow-[0_18px_36px_-10px_rgba(99,102,241,0.38)]",
+    badgeSolid: "bg-indigo-700 hover:bg-indigo-600 text-white border-indigo-500",
+    badgeSoft: "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-200 dark:border-indigo-800",
+    iconWrap: "bg-indigo-50 border-indigo-200 text-indigo-700",
+    textAccent: "text-indigo-700 dark:text-indigo-400",
+    groupHoverText: "group-hover:text-indigo-600 dark:group-hover:text-indigo-400",
+    tabActive: "bg-indigo-800 text-white shadow-md border-b-2 border-indigo-300",
+    tabPillActive: "bg-indigo-600 text-white",
+    cycleBtn: "bg-indigo-800 hover:bg-indigo-700",
+    cyclePill: "bg-indigo-600 text-white",
+  },
+};
+
+export const IMAGENES_AREA_DEFAULT: Record<string, string> = {
+  "area-a":
+    "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1100&q=80",
+  "area-b":
+    "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1100&q=80",
+  "area-c":
+    "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1100&q=80",
+  "area-d":
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=80",
+  "area-e":
+    "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1100&q=80",
+};
+
+// ============================================================================
+// 5 ÁREAS ACADÉMICAS OFICIALES DE LA UNMSM (A, B, C, D y E)
+// ============================================================================
+export const AREAS_UNMSM_INICIALES: AreaAcademica[] = [
+  {
+    id: "area-a",
+    letra: "A",
+    nombre: "Área A: Ciencias de la Salud",
+    nombre_corto: "Ciencias de la Salud",
+    descripcion:
+      "Facultades y escuelas dedicadas a la medicina humana, investigación biomédica, farmacia, odontología, veterinaria y psicología clínica.",
+    color_tema: "emerald",
+    imagen_url: IMAGENES_AREA_DEFAULT["area-a"],
+  },
+  {
+    id: "area-b",
+    letra: "B",
+    nombre: "Área B: Ciencias Básicas",
+    nombre_corto: "Ciencias Básicas",
+    descripcion:
+      "Núcleo científico de la Decana de América: Ciencias Matemáticas, Ciencias Físicas, Ciencias Biológicas y Química.",
+    color_tema: "blue",
+    imagen_url: IMAGENES_AREA_DEFAULT["area-b"],
+  },
+  {
+    id: "area-c",
+    letra: "C",
+    nombre: "Área C: Ingeniería",
+    nombre_corto: "Ingeniería",
+    descripcion:
+      "Innovación tecnológica, infraestructura, sistemas computacionales, electrónica, ingeniería industrial, minas, civil, química y agroindustria.",
+    color_tema: "red",
+    imagen_url: IMAGENES_AREA_DEFAULT["area-c"],
+  },
+  {
+    id: "area-d",
+    letra: "D",
+    nombre: "Área D: Ciencias Económicas y de la Gestión",
+    nombre_corto: "Ciencias Económicas y de la Gestión",
+    descripcion:
+      "Formación de líderes en economía, finanzas públicas e internacionales, contabilidad, auditoría, administración y negocios globales.",
+    color_tema: "orange",
+    imagen_url: IMAGENES_AREA_DEFAULT["area-d"],
+  },
+  {
+    id: "area-e",
+    letra: "E",
+    nombre: "Área E: Humanidades y Ciencias Jurídicas y Sociales",
+    nombre_corto: "Humanidades y Ciencias Jurídicas y Sociales",
+    descripcion:
+      "Derecho, ciencia política, letras, comunicación, filosofía, educación, historia, sociología, antropología y arqueología.",
+    color_tema: "purple",
+    imagen_url: IMAGENES_AREA_DEFAULT["area-e"],
+  },
+];
+
+// ============================================================================
+// 20 FACULTADES OFICIALES DE LA UNMSM AGRUPADAS EN SU ÁREA RESPECTIVA
+// ============================================================================
+export const FACULTADES_UNMSM_INICIALES: FacultadUnmsm[] = [
+  // ÁREA A — CIENCIAS DE LA SALUD (5 Facultades)
+  {
+    id: "fac-medicina-humana",
+    codigo: "FMH",
+    nombre: "Facultad de Medicina",
+    area_id: "area-a",
+    descripcion: "San Fernando — Formación médica, obstetricia, enfermería, tecnología médica y nutrición.",
+    color_tema: "emerald",
+  },
+  {
+    id: "fac-farmacia-bioquimica",
+    codigo: "FFB",
+    nombre: "Facultad de Farmacia y Bioquímica",
+    area_id: "area-a",
+    descripcion: "Ciencias farmacéuticas, bioquímica clínica, toxicología y ciencia de los alimentos.",
+    color_tema: "teal",
+  },
+  {
+    id: "fac-odontologia",
+    codigo: "FO",
+    nombre: "Facultad de Odontología",
+    area_id: "area-a",
+    descripcion: "Salud estomatológica, rehabilitación oral, cirugía bucomaxilofacial e investigación clínica.",
+    color_tema: "emerald",
+  },
+  {
+    id: "fac-medicina-veterinaria",
+    codigo: "FMV",
+    nombre: "Facultad de Medicina Veterinaria",
+    area_id: "area-a",
+    descripcion: "Salud animal, sanidad pecuaria, salud pública veterinaria y conservación de fauna.",
+    color_tema: "teal",
+  },
+  {
+    id: "fac-psicologia",
+    codigo: "FPSI",
+    nombre: "Facultad de Psicología",
+    area_id: "area-a",
+    descripcion: "Psicología clínica, educativa, social, organizacional y neurociencias del comportamiento.",
+    color_tema: "indigo",
+  },
+
+  // ÁREA B — CIENCIAS BÁSICAS (4 Facultades — Incluye la FCM con sus 4 escuelas completas)
+  {
+    id: "fac-ciencias-matematicas",
+    codigo: "FCM",
+    nombre: "Facultad de Ciencias Matemáticas",
+    area_id: "area-b",
+    descripcion: "Computación Científica, Matemática, Estadística e Investigación Operativa.",
+    color_tema: "blue",
+  },
+  {
+    id: "fac-ciencias-fisicas",
+    codigo: "FCF",
+    nombre: "Facultad de Ciencias Físicas",
+    area_id: "area-b",
+    descripcion: "Investigación en física teórica y experimental e ingeniería mecánica de fluidos.",
+    color_tema: "indigo",
+  },
+  {
+    id: "fac-ciencias-biologicas",
+    codigo: "FCB",
+    nombre: "Facultad de Ciencias Biológicas",
+    area_id: "area-b",
+    descripcion: "Ciencias biológicas, genética, biotecnología, microbiología y biodiversidad peruana.",
+    color_tema: "emerald",
+  },
+  {
+    id: "fac-quimica-ing-quimica",
+    codigo: "FQIQ",
+    nombre: "Facultad de Química e Ingeniería Química",
+    area_id: "area-b",
+    descripcion: "Química pura, ingeniería química e ingeniería agroindustrial.",
+    color_tema: "teal",
+  },
+
+  // ÁREA C — INGENIERÍA (4 Facultades)
+  {
+    id: "fac-ing-sistemas-informatica",
+    codigo: "FISI",
+    nombre: "Facultad de Ingeniería de Sistemas e Informática",
+    area_id: "area-c",
+    descripcion: "Ingeniería de Sistemas, Ingeniería de Software y Ciencia de Datos aplicados a la industria.",
+    color_tema: "blue",
+  },
+  {
+    id: "fac-ing-electronica-electrica",
+    codigo: "FIEE",
+    nombre: "Facultad de Ingeniería Electrónica y Eléctrica",
+    area_id: "area-c",
+    descripcion: "Electrónica, energía eléctrica, telecomunicaciones e ingeniería biomédica.",
+    color_tema: "red",
+  },
+  {
+    id: "fac-ing-industrial",
+    codigo: "FII",
+    nombre: "Facultad de Ingeniería Industrial",
+    area_id: "area-c",
+    descripcion: "Procesos industriales, manufactura textil y seguridad y salud en el trabajo.",
+    color_tema: "orange",
+  },
+  {
+    id: "fac-figmmg",
+    codigo: "FIGMMG",
+    nombre: "Facultad de Ingeniería Geológica, Minera, Metalúrgica y Geográfica",
+    area_id: "area-c",
+    descripcion: "Ingeniería Geológica, Geográfica, Minas, Metalúrgica, Civil, Ambiental y Arquitectura.",
+    color_tema: "red",
+  },
+
+  // ÁREA D — CIENCIAS ECONÓMICAS Y DE LA GESTIÓN (3 Facultades)
+  {
+    id: "fac-ciencias-administrativas",
+    codigo: "FCA",
+    nombre: "Facultad de Ciencias Administrativas",
+    area_id: "area-d",
+    descripcion: "Administración, Turismo, Negocios Internacionales, Marketing y Gestión Pública.",
+    color_tema: "orange",
+  },
+  {
+    id: "fac-ciencias-contables",
+    codigo: "FCC",
+    nombre: "Facultad de Ciencias Contables",
+    area_id: "area-d",
+    descripcion: "Contabilidad, Gestión Tributaria, Auditoría Empresarial y Presupuesto Público.",
+    color_tema: "orange",
+  },
+  {
+    id: "fac-ciencias-economicas",
+    codigo: "FCE",
+    nombre: "Facultad de Ciencias Económicas",
+    area_id: "area-d",
+    descripcion: "Economía, Economía Pública y Economía Internacional.",
+    color_tema: "blue",
+  },
+
+  // ÁREA E — HUMANIDADES Y CIENCIAS JURÍDICAS Y SOCIALES (4 Facultades)
+  {
+    id: "fac-derecho-ciencia-politica",
+    codigo: "FDCP",
+    nombre: "Facultad de Derecho y Ciencia Política",
+    area_id: "area-e",
+    descripcion: "Formación jurídica de excelencia y ciencia política en la Decana de América.",
+    color_tema: "red",
+  },
+  {
+    id: "fac-letras-ciencias-humanas",
+    codigo: "FLCH",
+    nombre: "Facultad de Letras y Ciencias Humanas",
+    area_id: "area-e",
+    descripcion: "Literatura, Filosofía, Lingüística, Comunicación Social, Arte, Bibliotecología y Danza.",
+    color_tema: "purple",
+  },
+  {
+    id: "fac-ciencias-sociales",
+    codigo: "FCS",
+    nombre: "Facultad de Ciencias Sociales",
+    area_id: "area-e",
+    descripcion: "Historia, Sociología, Antropología, Arqueología, Trabajo Social y Geografía.",
+    color_tema: "indigo",
+  },
+  {
+    id: "fac-educacion",
+    codigo: "FE",
+    nombre: "Facultad de Educación",
+    area_id: "area-e",
+    descripcion: "Educación Inicial, Primaria, Secundaria y Educación Física.",
+    color_tema: "purple",
+  },
+];
+
+// ============================================================================
+// GENERADOR DE FICHAS COMPLETAS PARA TODAS LAS ESCUELAS DE LA UNMSM
+// (MISMA ESTRUCTURA EXACTA QUE LAS 4 ESCUELAS DE LA FCM)
+// ============================================================================
+interface EscuelaSeedSpec {
+  id: string;
+  codigo: string;
+  nombre: string;
+  area_id: string;
+  facultad_id: string;
+  color_tema: ColorTemaUnmsm;
+  subtitulo: string;
+  pilares: [string, string, string];
+  grado: string;
+  titulo: string;
+  duracion?: string;
+  creditos?: number;
+  descripcion: string;
+}
+
+function buildCarreraUnmsm(s: EscuelaSeedSpec): Carrera {
+  return {
+    id: s.id,
+    codigo_escuela: s.codigo,
+    nombre: s.nombre,
+    area_id: s.area_id,
+    facultad_id: s.facultad_id,
+    color_tema: s.color_tema,
+    descripcion: s.descripcion,
+    perfil_egreso: `El egresado de ${s.nombre} de la UNMSM integra rigurosa formación científica, ética profesional y dominio técnico para liderar proyectos e investigación en el ámbito nacional e internacional.`,
+    grado_academico: s.grado,
+    titulo_profesional: s.titulo,
+    vision_carrera: `Consolidarse como escuela referente en Latinoamérica en la formación de profesionales e investigadores de alto impacto en ${s.nombre}.`,
+    campo_laboral: `Instituciones públicas y privadas, centros de investigación científica, docencia universitaria, consultoría especializada y organismos internacionales vinculados a ${s.nombre}.`,
+    por_que_estudiar: `La UNMSM, Decana de América, ofrece plana docente con investigadores RENACYT, tradición académica de excelencia, laboratorios especializados y sólida inserción profesional.`,
+    imagen_referencial_url: IMAGENES_AREA_DEFAULT[s.area_id] || IMAGENES_AREA_DEFAULT["area-b"],
+    triptico_pdf_url: "",
+    subtitulo_bento: s.subtitulo,
+    pilares_bento: s.pilares,
+    creditos_bento: s.creditos || 210,
+    duracion_bento: s.duracion || "5 años • 10 ciclos",
+  };
+}
+
+const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
+  // ==================== ÁREA A: CIENCIAS DE LA SALUD ====================
+  {
+    id: "medicina-humana",
+    codigo: "E.P. 01.1",
+    nombre: "Medicina Humana",
+    area_id: "area-a",
+    facultad_id: "fac-medicina-humana",
+    color_tema: "emerald",
+    subtitulo: "Ciencias Clínicas, Cirugía & Salud Pública — San Fernando",
+    pilares: ["Medicina Clínica", "Investigación Biomédica", "Salud Pública"],
+    grado: "Bachiller en Medicina",
+    titulo: "Médico Cirujano",
+    duracion: "7 años • 14 ciclos",
+    creditos: 280,
+    descripcion:
+      "Forma médicos cirujanos de excelencia científica y humanística en la histórica Facultad de Medicina San Fernando, con rotaciones hospitalarias e investigación clínica.",
+  },
+  {
+    id: "obstetricia",
+    codigo: "E.P. 01.2",
+    nombre: "Obstetricia",
+    area_id: "area-a",
+    facultad_id: "fac-medicina-humana",
+    color_tema: "emerald",
+    subtitulo: "Salud Sexual, Reproductiva & Atención Materno-Perinatal",
+    pilares: ["Salud Materno-Perinatal", "Salud Sexual y Reproductiva", "Gestión Sanitaria"],
+    grado: "Bachiller en Obstetricia",
+    titulo: "Licenciado(a) en Obstetricia",
+    descripcion:
+      "Forma profesionales dedicados al cuidado integral de la salud sexual, reproductiva y materno-perinatal con enfoque preventivo y clínico.",
+  },
+  {
+    id: "enfermeria",
+    codigo: "E.P. 01.3",
+    nombre: "Enfermería",
+    area_id: "area-a",
+    facultad_id: "fac-medicina-humana",
+    color_tema: "teal",
+    subtitulo: "Cuidado Integral de la Salud, Cuidados Críticos & Comunidad",
+    pilares: ["Cuidados Críticos", "Enfermería Comunitaria", "Gestión del Cuidado"],
+    grado: "Bachiller en Enfermería",
+    titulo: "Licenciado(a) en Enfermería",
+    descripcion:
+      "Capacita profesionales en el cuidado holístico del paciente, prevención de enfermedades, gestión hospitalaria e investigación en ciencias de la enfermería.",
+  },
+  {
+    id: "tecnologia-medica",
+    codigo: "E.P. 01.4",
+    nombre: "Tecnología Médica",
+    area_id: "area-a",
+    facultad_id: "fac-medicina-humana",
+    color_tema: "teal",
+    subtitulo: "Laboratorio Clínico, Radiología, Terapia Física & Ocupacional",
+    pilares: ["Laboratorio Clínico", "Radiología Diagnóstica", "Terapia Física y Rehabilitación"],
+    grado: "Bachiller en Tecnología Médica",
+    titulo: "Licenciado en Tecnología Médica",
+    descripcion:
+      "Forma especialistas en diagnóstico de laboratorio clínico, anatomía patológica, radiología, terapia física y rehabilitación y terapia ocupacional.",
+  },
+  {
+    id: "nutricion",
+    codigo: "E.P. 01.5",
+    nombre: "Nutrición",
+    area_id: "area-a",
+    facultad_id: "fac-medicina-humana",
+    color_tema: "emerald",
+    subtitulo: "Nutrición Clínica, Alimentación Colectiva & Salud Pública",
+    pilares: ["Nutrición Clínica", "Seguridad Alimentaria", "Dietoterapia"],
+    grado: "Bachiller en Nutrición",
+    titulo: "Licenciado en Nutrición",
+    descripcion:
+      "Forma profesionales expertos en dietoterapia clínica, seguridad alimentaria, nutrición comunitaria e investigación en metabolismo humano.",
+  },
+  {
+    id: "farmacia-y-bioquimica",
+    codigo: "E.P. 04.1",
+    nombre: "Farmacia y Bioquímica",
+    area_id: "area-a",
+    facultad_id: "fac-farmacia-bioquimica",
+    color_tema: "teal",
+    subtitulo: "Diseño de Fármacos, Bioquímica Clínica & Industria Farmacéutica",
+    pilares: ["Farmacología Clínica", "Industria Farmacéutica", "Análisis Bioquímico"],
+    grado: "Bachiller en Farmacia y Bioquímica",
+    titulo: "Químico Farmacéutico",
+    duracion: "6 años • 12 ciclos",
+    creditos: 240,
+    descripcion:
+      "Especializa en el desarrollo, control de calidad y uso racional de medicamentos, bioquímica clínica y biotecnología farmacéutica.",
+  },
+  {
+    id: "ciencia-de-los-alimentos",
+    codigo: "E.P. 04.2",
+    nombre: "Ciencia de los Alimentos",
+    area_id: "area-a",
+    facultad_id: "fac-farmacia-bioquimica",
+    color_tema: "teal",
+    subtitulo: "Bromatología, Inocuidad & Tecnología Alimentaria",
+    pilares: ["Inocuidad Alimentaria", "Bromatología", "Innovación Nutracéutica"],
+    grado: "Bachiller en Ciencia de los Alimentos",
+    titulo: "Licenciado en Ciencia de los Alimentos",
+    descripcion:
+      "Forma especialistas en composición química, control de calidad, inocuidad y desarrollo de alimentos funcionales.",
+  },
+  {
+    id: "toxicologia",
+    codigo: "E.P. 04.3",
+    nombre: "Toxicología",
+    area_id: "area-a",
+    facultad_id: "fac-farmacia-bioquimica",
+    color_tema: "emerald",
+    subtitulo: "Toxicología Forense, Ambiental & Evaluación de Riesgos",
+    pilares: ["Toxicología Forense", "Toxicología Ambiental", "Química Analítica"],
+    grado: "Bachiller en Toxicología",
+    titulo: "Licenciado en Toxicología",
+    descripcion:
+      "Capacita profesionales en la identificación, prevención y manejo de sustancias tóxicas en salud pública, ambiente y ámbito forense.",
+  },
+  {
+    id: "odontologia",
+    codigo: "E.P. 05.1",
+    nombre: "Odontología",
+    area_id: "area-a",
+    facultad_id: "fac-odontologia",
+    color_tema: "emerald",
+    subtitulo: "Estomatología Integral, Cirugía Oral & Rehabilitación",
+    pilares: ["Rehabilitación Oral", "Cirugía Bucomaxilofacial", "Ortodoncia y Prevención"],
+    grado: "Bachiller en Odontología",
+    titulo: "Cirujano Dentista",
+    duracion: "6 años • 12 ciclos",
+    creditos: 240,
+    descripcion:
+      "Forma cirujanos dentistas con sólida preparación clínica, preventiva y quirúrgica en salud estomatológica.",
+  },
+  {
+    id: "medicina-veterinaria",
+    codigo: "E.P. 08.1",
+    nombre: "Medicina Veterinaria",
+    area_id: "area-a",
+    facultad_id: "fac-medicina-veterinaria",
+    color_tema: "teal",
+    subtitulo: "Clínica Veterinaria, Sanidad Animal & Salud Pública",
+    pilares: ["Medicina Animal", "Producción Pecuaria", "Salud Pública y Zoonosis"],
+    grado: "Bachiller en Medicina Veterinaria",
+    titulo: "Médico Veterinario",
+    duracion: "6 años • 12 ciclos",
+    creditos: 240,
+    descripcion:
+      "Forma médicos veterinarios líderes en clínica de animales mayores y menores, epidemiología veterinaria, sanidad e investigación pecuaria.",
+  },
+  {
+    id: "psicologia",
+    codigo: "E.P. 18.1",
+    nombre: "Psicología",
+    area_id: "area-a",
+    facultad_id: "fac-psicologia",
+    color_tema: "indigo",
+    subtitulo: "Psicología Clínica, Educativa, Social & Neuropsicología",
+    pilares: ["Psicología Clínica", "Psicometría e Investigación", "Psicología Educativa"],
+    grado: "Bachiller en Psicología",
+    titulo: "Licenciado en Psicología",
+    duracion: "6 años • 12 ciclos",
+    creditos: 230,
+    descripcion:
+      "Estudia los procesos cognitivos, emocionales y conductuales para la evaluación, diagnóstico e intervención en salud mental y desarrollo humano.",
+  },
+  {
+    id: "psicologia-organizacional",
+    codigo: "E.P. 18.2",
+    nombre: "Psicología Organizacional y de la Gestión Humana",
+    area_id: "area-a",
+    facultad_id: "fac-psicologia",
+    color_tema: "indigo",
+    subtitulo: "Talento Humano, Comportamiento Organizacional & Cultura",
+    pilares: ["Gestión del Talento", "Clima y Cultura Laboral", "Desarrollo Organizacional"],
+    grado: "Bachiller en Psicología Organizacional y de la Gestión Humana",
+    titulo: "Licenciado en Psicología Organizacional y de la Gestión Humana",
+    descripcion:
+      "Integra psicología aplicada y estrategia organizacional para liderar procesos de talento humano, bienestar laboral y cambio institucional.",
+  },
+
+  // ==================== ÁREA B: CIENCIAS BÁSICAS ====================
+  // (Las 4 escuelas de FCM se mantienen intactas desde CARRERAS_INICIALES)
+  {
+    id: "ciencias-biologicas",
+    codigo: "E.P. 10.1",
+    nombre: "Ciencias Biológicas",
+    area_id: "area-b",
+    facultad_id: "fac-ciencias-biologicas",
+    color_tema: "emerald",
+    subtitulo: "Biodiversidad, Ecología, Hidrobiología & Biología Celular",
+    pilares: ["Ecología y Conservación", "Biología Celular y Molecular", "Hidrobiología"],
+    grado: "Bachiller en Ciencias Biológicas",
+    titulo: "Biólogo",
+    descripcion:
+      "Forma investigadores en biología molecular, botánica, zoología, hidrobiología y conservación de ecosistemas peruanos.",
+  },
+  {
+    id: "genetica-y-biotecnologia",
+    codigo: "E.P. 10.2",
+    nombre: "Genética y Biotecnología",
+    area_id: "area-b",
+    facultad_id: "fac-ciencias-biologicas",
+    color_tema: "emerald",
+    subtitulo: "Genómica, Bioinformática & Ingeniería Genética",
+    pilares: ["Genómica y Bioinformática", "Biotecnología Industrial", "Biología Molecular"],
+    grado: "Bachiller en Genética y Biotecnología",
+    titulo: "Biólogo Genetista Biotecnólogo",
+    descripcion:
+      "Combina genética molecular, bioinformática e ingeniería biotecnológica para soluciones en salud, agricultura y medio ambiente.",
+  },
+  {
+    id: "microbiologia-y-parasitologia",
+    codigo: "E.P. 10.3",
+    nombre: "Microbiología y Parasitología",
+    area_id: "area-b",
+    facultad_id: "fac-ciencias-biologicas",
+    color_tema: "teal",
+    subtitulo: "Microbiología Clínica, Ambiental & Control Biológico",
+    pilares: ["Microbiología Clínica", "Parasitología", "Biotecnología Microbiana"],
+    grado: "Bachiller en Microbiología y Parasitología",
+    titulo: "Biólogo Microbiólogo Parasitólogo",
+    descripcion:
+      "Forma especialistas en microorganismos, diagnóstico microbiológico, parasitología e investigación biomédica y ambiental.",
+  },
+  {
+    id: "fisica",
+    codigo: "E.P. 13.1",
+    nombre: "Física",
+    area_id: "area-b",
+    facultad_id: "fac-ciencias-fisicas",
+    color_tema: "indigo",
+    subtitulo: "Física Teórica, Materia Condensada, Óptica & Astrofísica",
+    pilares: ["Física Teórica y Cuántica", "Estado Sólido y Materiales", "Física Computacional"],
+    grado: "Bachiller en Física",
+    titulo: "Licenciado en Física",
+    descripcion:
+      "Forma físicos investigadores con profundo dominio de mecánica cuántica, electromagnetismo, física de materiales y modelamiento computacional.",
+  },
+  {
+    id: "ingenieria-mecanica-de-fluidos",
+    codigo: "E.P. 13.2",
+    nombre: "Ingeniería Mecánica de Fluidos",
+    area_id: "area-b",
+    facultad_id: "fac-ciencias-fisicas",
+    color_tema: "blue",
+    subtitulo: "Hidráulica, Aerodinámica, Oceanografía & Simulación CFD",
+    pilares: ["Dinámica de Fluidos (CFD)", "Recursos Hídricos", "Energías Renovables"],
+    grado: "Bachiller en Ingeniería Mecánica de Fluidos",
+    titulo: "Ingeniero Mecánico de Fluidos",
+    descripcion:
+      "Aplica la física de fluidos y simulación numérica a obras hidráulicas, recursos hídricos, energía eólica e hidroeléctrica y aerodinámica.",
+  },
+  {
+    id: "quimica",
+    codigo: "E.P. 07.1",
+    nombre: "Química",
+    area_id: "area-b",
+    facultad_id: "fac-quimica-ing-quimica",
+    color_tema: "teal",
+    subtitulo: "Síntesis Química, Espectroscopía & Ciencia de Materiales",
+    pilares: ["Química Analítica", "Química Orgánica e Inorgánica", "Nanomateriales"],
+    grado: "Bachiller en Química",
+    titulo: "Químico",
+    descripcion:
+      "Forma científicos especializados en química pura, análisis instrumental, síntesis molecular, catálisis y desarrollo de nuevos materiales.",
+  },
+  {
+    id: "ingenieria-quimica",
+    codigo: "E.P. 07.2",
+    nombre: "Ingeniería Química",
+    area_id: "area-b",
+    facultad_id: "fac-quimica-ing-quimica",
+    color_tema: "teal",
+    subtitulo: "Procesos Industriales, Petroquímica & Sostenibilidad",
+    pilares: ["Diseño de Procesos", "Ingeniería Ambiental", "Control de Calidad"],
+    grado: "Bachiller en Ingeniería Química",
+    titulo: "Ingeniero Químico",
+    descripcion:
+      "Diseña, optimiza y gestiona plantas de procesos químicos, petroquímicos, ambientales y de transformación de materias primas.",
+  },
+  {
+    id: "ingenieria-agroindustrial",
+    codigo: "E.P. 07.3",
+    nombre: "Ingeniería Agroindustrial",
+    area_id: "area-b",
+    facultad_id: "fac-quimica-ing-quimica",
+    color_tema: "emerald",
+    subtitulo: "Transformación Agroalimentaria, Bioprocesos & Agroexportación",
+    pilares: ["Bioprocesos Alimentarios", "Gestión Agroexportadora", "Calidad e Inocuidad"],
+    grado: "Bachiller en Ingeniería Agroindustrial",
+    titulo: "Ingeniero Agroindustrial",
+    descripcion:
+      "Integra ingeniería de procesos y biotecnología para agregar valor a la cadena agroalimentaria y agroexportadora del país.",
+  },
+
+  // ==================== ÁREA C: INGENIERÍA ====================
+  {
+    id: "ingenieria-de-sistemas",
+    codigo: "E.P. 20.1",
+    nombre: "Ingeniería de Sistemas",
+    area_id: "area-c",
+    facultad_id: "fac-ing-sistemas-informatica",
+    color_tema: "blue",
+    subtitulo: "Arquitectura Empresarial, Inteligencia de Negocios & TI",
+    pilares: ["Sistemas de Información", "Inteligencia Artificial", "Gestión de TI y Cloud"],
+    grado: "Bachiller en Ingeniería de Sistemas",
+    titulo: "Ingeniero de Sistemas",
+    descripcion:
+      "Forma ingenieros capaces de diseñar, integrar y gobernar ecosistemas tecnológicos, arquitectura empresarial, analítica y transformación digital.",
+  },
+  {
+    id: "ingenieria-de-software",
+    codigo: "E.P. 20.2",
+    nombre: "Ingeniería de Software",
+    area_id: "area-c",
+    facultad_id: "fac-ing-sistemas-informatica",
+    color_tema: "indigo",
+    subtitulo: "Arquitectura de Software, DevOps, Seguridad & Productos Digitales",
+    pilares: ["Arquitectura de Software", "Calidad y Testing", "DevOps y Ciberseguridad"],
+    grado: "Bachiller en Ingeniería de Software",
+    titulo: "Ingeniero de Software",
+    descripcion:
+      "Especializa en el ciclo de vida completo de sistemas de software escalables, ingeniería de requisitos, arquitectura distribuida y seguridad.",
+  },
+  {
+    id: "ciencia-de-la-computacion-fisi",
+    codigo: "E.P. 20.3",
+    nombre: "Ciencia de la Computación",
+    area_id: "area-c",
+    facultad_id: "fac-ing-sistemas-informatica",
+    color_tema: "blue",
+    subtitulo: "Algoritmos, Inteligencia Artificial & Computación Distribuida",
+    pilares: ["Algoritmos Avanzados", "Machine Learning", "Sistemas Distribuidos"],
+    grado: "Bachiller en Ciencia de la Computación",
+    titulo: "Licenciado en Ciencia de la Computación",
+    descripcion:
+      "Enfocada en fundamentos teóricos de computación, inteligencia artificial, gráficos, sistemas distribuidos e innovación tecnológica.",
+  },
+  {
+    id: "ingenieria-electronica",
+    codigo: "E.P. 19.1",
+    nombre: "Ingeniería Electrónica",
+    area_id: "area-c",
+    facultad_id: "fac-ing-electronica-electrica",
+    color_tema: "red",
+    subtitulo: "Sistemas Embebidos, Robótica, Automatización & Microelectrónica",
+    pilares: ["Sistemas Embebidos e IoT", "Robótica y Control", "Procesamiento de Señales"],
+    grado: "Bachiller en Ingeniería Electrónica",
+    titulo: "Ingeniero Electrónico",
+    descripcion:
+      "Diseña circuitos, sistemas embebidos, automatización industrial, robótica e instrumentación electrónica de alta precisión.",
+  },
+  {
+    id: "ingenieria-electrica",
+    codigo: "E.P. 19.2",
+    nombre: "Ingeniería Eléctrica",
+    area_id: "area-c",
+    facultad_id: "fac-ing-electronica-electrica",
+    color_tema: "red",
+    subtitulo: "Sistemas de Potencia, Energías Renovables & Redes Inteligentes",
+    pilares: ["Sistemas de Potencia", "Energías Renovables", "Smart Grids"],
+    grado: "Bachiller en Ingeniería Eléctrica",
+    titulo: "Ingeniero Electricista",
+    descripcion:
+      "Forma especialistas en generación, transmisión, distribución de energía eléctrica, centrales renovables y eficiencia energética.",
+  },
+  {
+    id: "ingenieria-de-telecomunicaciones",
+    codigo: "E.P. 19.3",
+    nombre: "Ingeniería de Telecomunicaciones",
+    area_id: "area-c",
+    facultad_id: "fac-ing-electronica-electrica",
+    color_tema: "indigo",
+    subtitulo: "Redes 5G, Fibra Óptica, Comunicaciones Satelitales & Seguridad",
+    pilares: ["Redes y 5G", "Fibra Óptica y RF", "Seguridad de Redes"],
+    grado: "Bachiller en Ingeniería de Telecomunicaciones",
+    titulo: "Ingeniero de Telecomunicaciones",
+    descripcion:
+      "Diseña y opera infraestructuras de conectividad de alta velocidad, redes móviles, satélites y ciberseguridad en telecomunicaciones.",
+  },
+  {
+    id: "ingenieria-biomedica",
+    codigo: "E.P. 19.4",
+    nombre: "Ingeniería Biomédica",
+    area_id: "area-c",
+    facultad_id: "fac-ing-electronica-electrica",
+    color_tema: "teal",
+    subtitulo: "Bioinstrumentación, Imágenes Médicas & Ingeniería Clínica",
+    pilares: ["Bioinstrumentación", "Procesamiento de Imágenes Médicas", "Biomecánica"],
+    grado: "Bachiller en Ingeniería Biomédica",
+    titulo: "Ingeniero Biomédico",
+    descripcion:
+      "Une ingeniería electrónica y ciencias de la salud para diseñar equipamiento médico, prótesis inteligentes y sistemas de diagnóstico clínico.",
+  },
+  {
+    id: "ingenieria-industrial",
+    codigo: "E.P. 17.1",
+    nombre: "Ingeniería Industrial",
+    area_id: "area-c",
+    facultad_id: "fac-ing-industrial",
+    color_tema: "orange",
+    subtitulo: "Operaciones, Cadena de Suministro, Calidad & Manufactura 4.0",
+    pilares: ["Gestión de Operaciones", "Supply Chain & Lean", "Manufactura 4.0"],
+    grado: "Bachiller en Ingeniería Industrial",
+    titulo: "Ingeniero Industrial",
+    descripcion:
+      "Optimiza sistemas productivos, cadenas logísticas, calidad total y rentabilidad en empresas manufactureras y de servicios.",
+  },
+  {
+    id: "ingenieria-textil-y-confecciones",
+    codigo: "E.P. 17.2",
+    nombre: "Ingeniería Textil y Confecciones",
+    area_id: "area-c",
+    facultad_id: "fac-ing-industrial",
+    color_tema: "orange",
+    subtitulo: "Procesos Textiles, Materiales Técnicos & Industria de la Moda",
+    pilares: ["Tecnología Textil", "Gestión de Confecciones", "Textiles Sostenibles"],
+    grado: "Bachiller en Ingeniería Textil y Confecciones",
+    titulo: "Ingeniero Textil y de Confecciones",
+    descripcion:
+      "Especializa en diseño de procesos textiles, fibras técnicas, control de calidad e innovación sostenible en el sector textil-exportador.",
+  },
+  {
+    id: "ingenieria-seguridad-salud-trabajo",
+    codigo: "E.P. 17.3",
+    nombre: "Ingeniería de Seguridad y Salud en el Trabajo",
+    area_id: "area-c",
+    facultad_id: "fac-ing-industrial",
+    color_tema: "red",
+    subtitulo: "Prevención de Riesgos, Ergonomía & Sistemas ISO 45001",
+    pilares: ["Prevención de Riesgos", "Higiene Ocupacional", "Normativa ISO 45001"],
+    grado: "Bachiller en Ingeniería de Seguridad y Salud en el Trabajo",
+    titulo: "Ingeniero de Seguridad y Salud en el Trabajo",
+    descripcion:
+      "Diseña e implementa sistemas integrados de prevención de riesgos laborales, higiene industrial y ergonomía en todos los sectores productivos.",
+  },
+  {
+    id: "ingenieria-civil",
+    codigo: "E.P. 16.5",
+    nombre: "Ingeniería Civil",
+    area_id: "area-c",
+    facultad_id: "fac-figmmg",
+    color_tema: "red",
+    subtitulo: "Estructuras Sismorresistentes, Geotecnia, Hidráulica & BIM",
+    pilares: ["Ingeniería Estructural", "Gestión BIM y Construcción", "Geotecnia e Hidráulica"],
+    grado: "Bachiller en Ingeniería Civil",
+    titulo: "Ingeniero Civil",
+    descripcion:
+      "Planifica, diseña y construye edificaciones sismorresistentes, puentes, carreteras y obras de infraestructura sostenible.",
+  },
+  {
+    id: "ingenieria-geologica",
+    codigo: "E.P. 16.1",
+    nombre: "Ingeniería Geológica",
+    area_id: "area-c",
+    facultad_id: "fac-figmmg",
+    color_tema: "orange",
+    subtitulo: "Exploración Geológica, Geotecnia & Gestión de Riesgos",
+    pilares: ["Geología Aplicada", "Geotecnia", "Exploración de Recursos"],
+    grado: "Bachiller en Ingeniería Geológica",
+    titulo: "Ingeniero Geólogo",
+    descripcion:
+      "Investiga la corteza terrestre, exploración de recursos minerales e hídricos y mitigación de peligros geológicos.",
+  },
+  {
+    id: "ingenieria-geografica",
+    codigo: "E.P. 16.2",
+    nombre: "Ingeniería Geográfica",
+    area_id: "area-c",
+    facultad_id: "fac-figmmg",
+    color_tema: "emerald",
+    subtitulo: "Geomática, Teledetección, SIG & Ordenamiento Territorial",
+    pilares: ["Sistemas GIS y Teledetección", "Ordenamiento Territorial", "Gestión Ambiental"],
+    grado: "Bachiller en Ingeniería Geográfica",
+    titulo: "Ingeniero Geógrafo",
+    descripcion:
+      "Integra geomática, imágenes satelitales, cartografía digital y planificación territorial sostenible.",
+  },
+  {
+    id: "ingenieria-de-minas",
+    codigo: "E.P. 16.3",
+    nombre: "Ingeniería de Minas",
+    area_id: "area-c",
+    facultad_id: "fac-figmmg",
+    color_tema: "red",
+    subtitulo: "Minería Sostenible, Planeamiento Minero & Geomecánica",
+    pilares: ["Planeamiento Minero", "Geomecánica", "Minería Sostenible 4.0"],
+    grado: "Bachiller en Ingeniería de Minas",
+    titulo: "Ingeniero de Minas",
+    descripcion:
+      "Lidera proyectos de explotación minera responsables, planeamiento subterráneo y a tajo abierto con tecnología moderna.",
+  },
+  {
+    id: "ingenieria-metalurgica",
+    codigo: "E.P. 16.4",
+    nombre: "Ingeniería Metalúrgica",
+    area_id: "area-c",
+    facultad_id: "fac-figmmg",
+    color_tema: "orange",
+    subtitulo: "Metalurgia Extractiva, Materiales Avanzados & Siderurgia",
+    pilares: ["Procesamiento de Minerales", "Ciencia de Materiales", "Hidrometalurgia"],
+    grado: "Bachiller en Ingeniería Metalúrgica",
+    titulo: "Ingeniero Metalúrgico",
+    descripcion:
+      "Optimiza procesos de transformación mineral, aleaciones y materiales industriales bajo estándares ambientales modernos.",
+  },
+  {
+    id: "ingenieria-ambiental",
+    codigo: "E.P. 16.6",
+    nombre: "Ingeniería Ambiental",
+    area_id: "area-c",
+    facultad_id: "fac-figmmg",
+    color_tema: "emerald",
+    subtitulo: "Tratamiento de Aguas, Cambio Climático & Economía Circular",
+    pilares: ["Gestión Ambiental", "Tratamiento de Aguas y Residuos", "Cambio Climático"],
+    grado: "Bachiller en Ingeniería Ambiental",
+    titulo: "Ingeniero Ambiental",
+    descripcion:
+      "Diseña soluciones tecnológicas para el monitoreo, remediación ambiental, tratamiento de efluentes y desarrollo sostenible.",
+  },
+  {
+    id: "arquitectura-y-urbanismo",
+    codigo: "E.P. 16.7",
+    nombre: "Arquitectura y Urbanismo",
+    area_id: "area-c",
+    facultad_id: "fac-figmmg",
+    color_tema: "indigo",
+    subtitulo: "Diseño Arquitectónico, Urbanismo Sostenible & Patrimonio",
+    pilares: ["Diseño Arquitectónico", "Planificación Urbana", "Arquitectura Bioclimática"],
+    grado: "Bachiller en Arquitectura y Urbanismo",
+    titulo: "Arquitecto",
+    descripcion:
+      "Forma arquitectos comprometidos con el diseño habitable, sostenibilidad bioclimática, planificación urbana y preservación patrimonial.",
+  },
+
+  // ==================== ÁREA D: CIENCIAS ECONÓMICAS Y DE LA GESTIÓN ====================
+  {
+    id: "administracion",
+    codigo: "E.P. 09.1",
+    nombre: "Administración",
+    area_id: "area-d",
+    facultad_id: "fac-ciencias-administrativas",
+    color_tema: "orange",
+    subtitulo: "Dirección Estratégica, Innovación Empresarial & Finanzas",
+    pilares: ["Estrategia Empresarial", "Gestión de Proyectos", "Emprendimiento"],
+    grado: "Bachiller en Administración",
+    titulo: "Licenciado en Administración",
+    descripcion:
+      "Forma gestores y directivos con visión estratégica para conducir organizaciones competitivas, proyectos de inversión e innovación empresarial.",
+  },
+  {
+    id: "administracion-de-turismo",
+    codigo: "E.P. 09.2",
+    nombre: "Administración de Turismo",
+    area_id: "area-d",
+    facultad_id: "fac-ciencias-administrativas",
+    color_tema: "teal",
+    subtitulo: "Gestión de Destinos, Hotelería & Turismo Sostenible",
+    pilares: ["Turismo Sostenible", "Gestión Hotelera", "Patrimonio y Destinos"],
+    grado: "Bachiller en Administración de Turismo",
+    titulo: "Licenciado en Administración de Turismo",
+    descripcion:
+      "Prepara líderes en planificación turística sostenible, gestión hotelera y puesta en valor del patrimonio cultural y natural.",
+  },
+  {
+    id: "administracion-negocios-internacionales",
+    codigo: "E.P. 09.3",
+    nombre: "Administración de Negocios Internacionales",
+    area_id: "area-d",
+    facultad_id: "fac-ciencias-administrativas",
+    color_tema: "blue",
+    subtitulo: "Comercio Exterior, Logística Global & Mercados Internacionales",
+    pilares: ["Comercio Exterior", "Logística Internacional", "Finanzas Globales"],
+    grado: "Bachiller en Administración de Negocios Internacionales",
+    titulo: "Licenciado en Administración de Negocios Internacionales",
+    descripcion:
+      "Forma especialistas en importaciones, exportaciones, acuerdos comerciales y expansión de empresas peruanas en mercados globales.",
+  },
+  {
+    id: "marketing",
+    codigo: "E.P. 09.4",
+    nombre: "Marketing",
+    area_id: "area-d",
+    facultad_id: "fac-ciencias-administrativas",
+    color_tema: "orange",
+    subtitulo: "Analítica de Mercados, Branding & Marketing Digital",
+    pilares: ["Marketing Digital", "Investigación de Mercados", "Estrategia de Marca"],
+    grado: "Bachiller en Marketing",
+    titulo: "Licenciado en Marketing",
+    descripcion:
+      "Combina comportamiento del consumidor, analítica de datos y estrategia comercial para posicionar productos y marcas.",
+  },
+  {
+    id: "contabilidad",
+    codigo: "E.P. 11.1",
+    nombre: "Contabilidad",
+    area_id: "area-d",
+    facultad_id: "fac-ciencias-contables",
+    color_tema: "orange",
+    subtitulo: "Normas NIIF, Finanzas Corporativas & Control Financiero",
+    pilares: ["Normas Internacionales NIIF", "Finanzas y Costos", "Control Interno"],
+    grado: "Bachiller en Contabilidad",
+    titulo: "Contador Público",
+    descripcion:
+      "Forma contadores públicos con dominio de NIIF, finanzas corporativas, costos estratégicos y transparencia financiera.",
+  },
+  {
+    id: "gestion-tributaria",
+    codigo: "E.P. 11.2",
+    nombre: "Gestión Tributaria",
+    area_id: "area-d",
+    facultad_id: "fac-ciencias-contables",
+    color_tema: "red",
+    subtitulo: "Derecho Tributario, Planeamiento Fiscal & Aduanas",
+    pilares: ["Tributación Empresarial", "Fiscalidad Internacional", "Gestión Aduanera"],
+    grado: "Bachiller en Gestión Tributaria",
+    titulo: "Contador Público con mención en Gestión Tributaria",
+    descripcion:
+      "Especializa en planeamiento tributario ético, legislación fiscal nacional e internacional y cumplimiento ante administraciones tributarias.",
+  },
+  {
+    id: "auditoria-empresarial-sector-publico",
+    codigo: "E.P. 11.3",
+    nombre: "Auditoría Empresarial y del Sector Público",
+    area_id: "area-d",
+    facultad_id: "fac-ciencias-contables",
+    color_tema: "indigo",
+    subtitulo: "Auditoría Financiera, Control Gubernamental & Forense",
+    pilares: ["Auditoría Financiera", "Control Gubernamental", "Gestión de Riesgos"],
+    grado: "Bachiller en Auditoría Empresarial y del Sector Público",
+    titulo: "Licenciado en Auditoría Empresarial y del Sector Público",
+    descripcion:
+      "Prepara auditores especializados en control interno, auditoría de cumplimiento, aseguramiento financiero y lucha anticorrupción.",
+  },
+  {
+    id: "presupuesto-finanzas-publicas",
+    codigo: "E.P. 11.4",
+    nombre: "Presupuesto y Finanzas Públicas",
+    area_id: "area-d",
+    facultad_id: "fac-ciencias-contables",
+    color_tema: "blue",
+    subtitulo: "Gestión Presupuestal del Estado, Inversión Pública & Tesorería",
+    pilares: ["Presupuesto por Resultados", "Inversión Pública", "Finanzas del Estado"],
+    grado: "Bachiller en Presupuesto y Finanzas Públicas",
+    titulo: "Licenciado en Presupuesto y Finanzas Públicas",
+    descripcion:
+      "Forma expertos en administración financiera estatal, presupuesto por resultados y evaluación de proyectos públicos.",
+  },
+  {
+    id: "economia",
+    codigo: "E.P. 12.1",
+    nombre: "Economía",
+    area_id: "area-d",
+    facultad_id: "fac-ciencias-economicas",
+    color_tema: "blue",
+    subtitulo: "Macroeconomía, Econometría, Finanzas & Políticas Económicas",
+    pilares: ["Teoría Económica", "Econometría Aplicada", "Finanzas y Mercados"],
+    grado: "Bachiller en Economía",
+    titulo: "Economista",
+    descripcion:
+      "Forma economistas con sólido rigor cuantitativo, econometría y análisis macro y microeconómico para el sector público y financiero.",
+  },
+  {
+    id: "economia-publica",
+    codigo: "E.P. 12.2",
+    nombre: "Economía Pública",
+    area_id: "area-d",
+    facultad_id: "fac-ciencias-economicas",
+    color_tema: "indigo",
+    subtitulo: "Políticas Públicas, Regulación Económica & Desarrollo Regional",
+    pilares: ["Políticas Públicas", "Regulación Económica", "Evaluación de Impacto"],
+    grado: "Bachiller en Economía Pública",
+    titulo: "Economista Público",
+    descripcion:
+      "Especializa en finanzas públicas, regulación de mercados, economía social y evaluación de impacto de políticas estatales.",
+  },
+  {
+    id: "economia-internacional",
+    codigo: "E.P. 12.3",
+    nombre: "Economía Internacional",
+    area_id: "area-d",
+    facultad_id: "fac-ciencias-economicas",
+    color_tema: "teal",
+    subtitulo: "Comercio Mundial, Finanzas Internacionales & Integración",
+    pilares: ["Comercio Internacional", "Finanzas Globales", "Política Cambiaria"],
+    grado: "Bachiller en Economía Internacional",
+    titulo: "Economista Internacional",
+    descripcion:
+      "Analiza los flujos financieros globales, balanza de pagos, integración económica y competitividad internacional.",
+  },
+
+  // ==================== ÁREA E: HUMANIDADES Y CIENCIAS JURÍDICAS Y SOCIALES ====================
+  {
+    id: "derecho",
+    codigo: "E.P. 02.1",
+    nombre: "Derecho",
+    area_id: "area-e",
+    facultad_id: "fac-derecho-ciencia-politica",
+    color_tema: "red",
+    subtitulo: "Ciencias Jurídicas, Derecho Constitucional, Civil, Penal & Corporativo",
+    pilares: ["Derecho Constitucional y Penal", "Derecho Civil y Corporativo", "Litigación y Arbitraje"],
+    grado: "Bachiller en Derecho",
+    titulo: "Abogado",
+    duracion: "6 años • 12 ciclos",
+    creditos: 240,
+    descripcion:
+      "La facultad de derecho más antigua de América forma juristas, magistrados y abogados con sólido pensamiento crítico y rigor legal.",
+  },
+  {
+    id: "ciencia-politica",
+    codigo: "E.P. 02.2",
+    nombre: "Ciencia Política",
+    area_id: "area-e",
+    facultad_id: "fac-derecho-ciencia-politica",
+    color_tema: "indigo",
+    subtitulo: "Gobernabilidad, Relaciones Internacionales & Análisis Político",
+    pilares: ["Políticas Públicas", "Relaciones Internacionales", "Teoría Política"],
+    grado: "Bachiller en Ciencia Política",
+    titulo: "Licenciado en Ciencia Política",
+    descripcion:
+      "Forma politólogos expertos en instituciones democráticas, gestión pública, geopolítica y análisis electoral.",
+  },
+  {
+    id: "literatura",
+    codigo: "E.P. 03.1",
+    nombre: "Literatura",
+    area_id: "area-e",
+    facultad_id: "fac-letras-ciencias-humanas",
+    color_tema: "purple",
+    subtitulo: "Crítica Literaria, Estudios Culturales & Edición",
+    pilares: ["Literatura Peruana e Hispanoamericana", "Teoría Literaria", "Gestión Editorial"],
+    grado: "Bachiller en Literatura",
+    titulo: "Licenciado en Literatura",
+    descripcion:
+      "Forma investigadores, críticos literarios y editores en literatura peruana, latinoamericana y universal.",
+  },
+  {
+    id: "filosofia",
+    codigo: "E.P. 03.2",
+    nombre: "Filosofía",
+    area_id: "area-e",
+    facultad_id: "fac-letras-ciencias-humanas",
+    color_tema: "purple",
+    subtitulo: "Epistemología, Lógica, Ética & Pensamiento Contemporáneo",
+    pilares: ["Epistemología y Lógica", "Ética y Filosofía Política", "Historia de la Filosofía"],
+    grado: "Bachiller en Filosofía",
+    titulo: "Licenciado en Filosofía",
+    descripcion:
+      "Desarrolla investigación rigurosa en lógica, filosofía de la ciencia, ética aplicada y pensamiento crítico.",
+  },
+  {
+    id: "linguistica",
+    codigo: "E.P. 03.3",
+    nombre: "Lingüística",
+    area_id: "area-e",
+    facultad_id: "fac-letras-ciencias-humanas",
+    color_tema: "indigo",
+    subtitulo: "Lenguas Originarias, Fonología, Semántica & Lingüística Computacional",
+    pilares: ["Lenguas Andinas y Amazónicas", "Teoría Lingüística", "Procesamiento del Lenguaje"],
+    grado: "Bachiller en Lingüística",
+    titulo: "Licenciado en Lingüística",
+    descripcion:
+      "Estudia científicamente el lenguaje humano, revitalización de lenguas originarias del Perú y lingüística aplicada.",
+  },
+  {
+    id: "comunicacion-social",
+    codigo: "E.P. 03.4",
+    nombre: "Comunicación Social",
+    area_id: "area-e",
+    facultad_id: "fac-letras-ciencias-humanas",
+    color_tema: "red",
+    subtitulo: "Periodismo, Producción Audiovisual & Comunicación Estratégica",
+    pilares: ["Periodismo Investigativo", "Producción Audiovisual", "Comunicación Organizacional"],
+    grado: "Bachiller en Comunicación Social",
+    titulo: "Licenciado en Comunicación Social",
+    descripcion:
+      "Forma comunicadores integrales en periodismo, narrativa transmedia, producción audiovisual y comunicación institucional.",
+  },
+  {
+    id: "arte",
+    codigo: "E.P. 03.5",
+    nombre: "Arte",
+    area_id: "area-e",
+    facultad_id: "fac-letras-ciencias-humanas",
+    color_tema: "purple",
+    subtitulo: "Historia del Arte, Curaduría & Gestión Cultural",
+    pilares: ["Historia del Arte Peruano", "Curaduría y Museología", "Crítica de Arte"],
+    grado: "Bachiller en Arte",
+    titulo: "Licenciado en Arte",
+    descripcion:
+      "Forma historiadores, críticos de arte, curadores y gestores del patrimonio artístico peruano y universal.",
+  },
+  {
+    id: "bibliotecologia-ciencias-informacion",
+    codigo: "E.P. 03.6",
+    nombre: "Bibliotecología y Ciencias de la Información",
+    area_id: "area-e",
+    facultad_id: "fac-letras-ciencias-humanas",
+    color_tema: "blue",
+    subtitulo: "Repositorios Digitales, Gestión Documental & Ciencia Abierta",
+    pilares: ["Repositorios Digitales", "Arquitectura de Información", "Gestión Documental"],
+    grado: "Bachiller en Bibliotecología y Ciencias de la Información",
+    titulo: "Licenciado en Bibliotecología y Ciencias de la Información",
+    descripcion:
+      "Especializa en organización del conocimiento, bibliotecas digitales, ciencia abierta, bibliometría y gestión de archivos.",
+  },
+  {
+    id: "danza",
+    codigo: "E.P. 03.7",
+    nombre: "Danza",
+    area_id: "area-e",
+    facultad_id: "fac-letras-ciencias-humanas",
+    color_tema: "purple",
+    subtitulo: "Danza Contemporánea, Folklore & Coreografía",
+    pilares: ["Interpretación Escénica", "Investigación Coreográfica", "Pedagogía de la Danza"],
+    grado: "Bachiller en Danza",
+    titulo: "Licenciado en Danza",
+    descripcion:
+      "Integra formación escénica, teoría estética e investigación de las expresiones dancísticas peruanas y contemporáneas.",
+  },
+  {
+    id: "conservacion-y-restauracion",
+    codigo: "E.P. 03.8",
+    nombre: "Conservación y Restauración",
+    area_id: "area-e",
+    facultad_id: "fac-letras-ciencias-humanas",
+    color_tema: "orange",
+    subtitulo: "Patrimonio Cultural Mueble, Arqueometría & Conservación Preventiva",
+    pilares: ["Conservación de Bienes Culturales", "Restauración Científica", "Gestión Patrimonial"],
+    grado: "Bachiller en Conservación y Restauración",
+    titulo: "Licenciado en Conservación y Restauración",
+    descripcion:
+      "Forma especialistas en conservación científica y restauración de bienes culturales, obras de arte y patrimonio histórico.",
+  },
+  {
+    id: "historia",
+    codigo: "E.P. 15.1",
+    nombre: "Historia",
+    area_id: "area-e",
+    facultad_id: "fac-ciencias-sociales",
+    color_tema: "orange",
+    subtitulo: "Investigación Histórica, Archivos & Patrimonio Documental",
+    pilares: ["Historia del Perú y América", "Investigación de Archivos", "Docencia e Historiografía"],
+    grado: "Bachiller en Historia",
+    titulo: "Licenciado en Historia",
+    descripcion:
+      "Forma historiadores investigadores con rigor documental para analizar procesos políticos, económicos y culturales.",
+  },
+  {
+    id: "sociologia",
+    codigo: "E.P. 15.2",
+    nombre: "Sociología",
+    area_id: "area-e",
+    facultad_id: "fac-ciencias-sociales",
+    color_tema: "indigo",
+    subtitulo: "Análisis Social, Políticas Públicas & Investigación Cuantitativa",
+    pilares: ["Teoría Sociológica", "Metodología Social", "Desarrollo y Políticas Públicas"],
+    grado: "Bachiller en Sociología",
+    titulo: "Licenciado en Sociología",
+    descripcion:
+      "Analiza la estructura social, dinámicas urbanas, movimientos sociales y diseño de programas de desarrollo.",
+  },
+  {
+    id: "antropologia",
+    codigo: "E.P. 15.3",
+    nombre: "Antropología",
+    area_id: "area-e",
+    facultad_id: "fac-ciencias-sociales",
+    color_tema: "teal",
+    subtitulo: "Etnografía, Interculturalidad & Antropología Social",
+    pilares: ["Etnografía e Interculturalidad", "Antropología Urbana", "Gestión Comunitaria"],
+    grado: "Bachiller en Antropología",
+    titulo: "Licenciado en Antropología",
+    descripcion:
+      "Estudia la diversidad cultural, relaciones interculturales y procesos comunitarios del Perú y América Latina.",
+  },
+  {
+    id: "arqueologia",
+    codigo: "E.P. 15.4",
+    nombre: "Arqueología",
+    area_id: "area-e",
+    facultad_id: "fac-ciencias-sociales",
+    color_tema: "orange",
+    subtitulo: "Arqueología Andina, Gestión Patrimonial & Excavación",
+    pilares: ["Arqueología Andina", "Gestión del Patrimonio", "Bioarqueología"],
+    grado: "Bachiller en Arqueología",
+    titulo: "Licenciado en Arqueología",
+    descripcion:
+      "Investiga y protege el legado arqueológico prehispánico e histórico mediante técnicas modernas de excavación y análisis.",
+  },
+  {
+    id: "trabajo-social",
+    codigo: "E.P. 15.5",
+    nombre: "Trabajo Social",
+    area_id: "area-e",
+    facultad_id: "fac-ciencias-sociales",
+    color_tema: "purple",
+    subtitulo: "Bienestar Social, Gestión de Programas & Derechos Humanos",
+    pilares: ["Bienestar y Familia", "Gestión Social", "Responsabilidad Social"],
+    grado: "Bachiller en Trabajo Social",
+    titulo: "Licenciado en Trabajo Social",
+    descripcion:
+      "Forma profesionales en intervención social, bienestar laboral, derechos humanos y gerencia de proyectos sociales.",
+  },
+  {
+    id: "geografia",
+    codigo: "E.P. 15.6",
+    nombre: "Geografía",
+    area_id: "area-e",
+    facultad_id: "fac-ciencias-sociales",
+    color_tema: "emerald",
+    subtitulo: "Geografía Humana, Análisis Espacial & Territorio",
+    pilares: ["Análisis Territorial", "Cartografía y SIG", "Geografía Ambiental"],
+    grado: "Bachiller en Geografía",
+    titulo: "Licenciado en Geografía",
+    descripcion:
+      "Analiza la relación sociedad-territorio, planificación regional, gestión de riesgos y cartografía temática.",
+  },
+  {
+    id: "educacion-inicial",
+    codigo: "E.P. 06.1",
+    nombre: "Educación Inicial",
+    area_id: "area-e",
+    facultad_id: "fac-educacion",
+    color_tema: "purple",
+    subtitulo: "Primera Infancia, Didáctica & Estimulación Temprana",
+    pilares: ["Pedagogía Infantil", "Neuroeducación", "Gestión Educativa"],
+    grado: "Bachiller en Educación",
+    titulo: "Licenciado en Educación Inicial",
+    descripcion:
+      "Forma docentes especializados en el desarrollo cognitivo, afectivo y psicomotor de la primera infancia.",
+  },
+  {
+    id: "educacion-primaria",
+    codigo: "E.P. 06.2",
+    nombre: "Educación Primaria",
+    area_id: "area-e",
+    facultad_id: "fac-educacion",
+    color_tema: "purple",
+    subtitulo: "Didáctica Integral, Innovación Pedagógica & Currículo",
+    pilares: ["Didáctica General", "Innovación Curricular", "Evaluación Educativa"],
+    grado: "Bachiller en Educación",
+    titulo: "Licenciado en Educación Primaria",
+    descripcion:
+      "Prepara educadores líderes en enseñanza básica, inclusión educativa e innovación pedagógica.",
+  },
+  {
+    id: "educacion-secundaria",
+    codigo: "E.P. 06.3",
+    nombre: "Educación Secundaria",
+    area_id: "area-e",
+    facultad_id: "fac-educacion",
+    color_tema: "indigo",
+    subtitulo: "Especialidades en Ciencias, Matemática, Lengua, Historia e Idiomas",
+    pilares: ["Didáctica por Especialidad", "Tecnología Educativa", "Investigación Pedagógica"],
+    grado: "Bachiller en Educación",
+    titulo: "Licenciado en Educación Secundaria",
+    descripcion:
+      "Forma docentes especialistas en ciencias exactas, humanidades, idiomas y tecnologías digitales para educación media.",
+  },
+  {
+    id: "educacion-fisica",
+    codigo: "E.P. 06.4",
+    nombre: "Educación Física",
+    area_id: "area-e",
+    facultad_id: "fac-educacion",
+    color_tema: "emerald",
+    subtitulo: "Ciencias del Deporte, Entrenamiento & Actividad Física Saludable",
+    pilares: ["Entrenamiento Deportivo", "Biomecánica y Fisiología", "Gestión Deportiva"],
+    grado: "Bachiller en Educación Física",
+    titulo: "Licenciado en Educación Física",
+    descripcion:
+      "Integra ciencias del movimiento, fisiología del ejercicio, pedagogía deportiva y promoción de la salud física.",
+  },
+];
+
+export const OTRAS_CARRERAS_UNMSM: Carrera[] =
+  OTRAS_ESCUELAS_UNMSM_SPEC.map(buildCarreraUnmsm);
+
+export function obtenerTemaPorColor(color?: ColorTemaUnmsm): TemaCarreraConfig {
+  return TEMAS_POR_COLOR[color || "blue"] || TEMAS_POR_COLOR.blue;
+}
+
+export function resolverAreaIdDeCarrera(
+  carrera: Partial<Carrera>,
+  facultades: FacultadUnmsm[] = FACULTADES_UNMSM_INICIALES
+): string {
+  if (carrera.area_id) return carrera.area_id;
+  if (carrera.facultad_id) {
+    const fac = facultades.find((f) => f.id === carrera.facultad_id);
+    if (fac) return fac.area_id;
+  }
+  const fcmIds = new Set([
+    "computacion-cientifica",
+    "matematica",
+    "estadistica",
+    "investigacion-operativa",
+  ]);
+  if (carrera.id && fcmIds.has(carrera.id)) return "area-b";
+  const match = OTRAS_CARRERAS_UNMSM.find((c) => c.id === carrera.id);
+  return match?.area_id || "area-b";
+}
+
+export function resolverFacultadIdDeCarrera(carrera: Partial<Carrera>): string {
+  if (carrera.facultad_id) return carrera.facultad_id;
+  const fcmIds = new Set([
+    "computacion-cientifica",
+    "matematica",
+    "estadistica",
+    "investigacion-operativa",
+  ]);
+  if (carrera.id && fcmIds.has(carrera.id)) return "fac-ciencias-matematicas";
+  const match = OTRAS_CARRERAS_UNMSM.find((c) => c.id === carrera.id);
+  return match?.facultad_id || "fac-ciencias-matematicas";
+}
+
+/**
+ * Fusiona las carreras guardadas en Supabase/localStorage con el catálogo completo UNMSM:
+ * - Mantiene intactas las personalizaciones de las 4 escuelas de la FCM y de cualquier carrera editada.
+ * - Agrega automáticamente las demás escuelas oficiales de la UNMSM cuando el storage aún tenía solo las 4 de FCM.
+ */
+export function fusionarCarrerasConCatalogoUnmsm(
+  carrerasFcmBase: Carrera[],
+  carrerasGuardadas?: Carrera[] | null,
+  respetarEliminaciones = false
+): Carrera[] {
+  const catalogoBase: Carrera[] = [
+    ...carrerasFcmBase.map((c) => ({
+      ...c,
+      area_id: c.area_id || "area-b",
+      facultad_id: c.facultad_id || "fac-ciencias-matematicas",
+    })),
+    ...OTRAS_CARRERAS_UNMSM,
+  ];
+
+  if (!Array.isArray(carrerasGuardadas) || carrerasGuardadas.length === 0) {
+    return catalogoBase;
+  }
+
+  // Si el admin ya guardó conscientemente una lista ampliada (> 10 carreras) o eliminaciones explícitas,
+  // respetamos exactamente su lista normalizando area_id y facultad_id.
+  if (respetarEliminaciones || carrerasGuardadas.length > 10) {
+    return carrerasGuardadas.map((c) => ({
+      ...c,
+      area_id: resolverAreaIdDeCarrera(c),
+      facultad_id: resolverFacultadIdDeCarrera(c),
+    }));
+  }
+
+  // Si en Supabase todavía estaban solo las 4 escuelas legadas de la FCM, conservamos sus ediciones exactas
+  // y añadimos todas las demás escuelas oficiales de la UNMSM.
+  const guardadasMap = new Map(carrerasGuardadas.map((c) => [c.id, c]));
+  const resultado: Carrera[] = [];
+
+  for (const base of catalogoBase) {
+    const custom = guardadasMap.get(base.id);
+    if (custom) {
+      resultado.push({
+        ...base,
+        ...custom,
+        area_id: custom.area_id || base.area_id,
+        facultad_id: custom.facultad_id || base.facultad_id,
+        color_tema: custom.color_tema || base.color_tema,
+      });
+      guardadasMap.delete(base.id);
+    } else {
+      resultado.push(base);
+    }
+  }
+
+  // Incluir cualquier carrera extra creada manualmente por el admin
+  for (const extra of guardadasMap.values()) {
+    resultado.push({
+      ...extra,
+      area_id: resolverAreaIdDeCarrera(extra),
+      facultad_id: resolverFacultadIdDeCarrera(extra),
+    });
+  }
+
+  return resultado;
+}

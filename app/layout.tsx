@@ -44,28 +44,28 @@ const atkinsonSans = Atkinson_Hyperlegible({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://matematicas.unmsm.edu.pe"),
+  metadataBase: new URL("https://portal-fcm.vercel.app"),
   title: {
-    default: "Facultad de Ciencias Matemáticas | UNMSM - Portal Oficial",
-    template: "%s | FCM - UNMSM",
+    default: "UNMSM | Universidad Nacional Mayor de San Marcos — Campus Digital 2026",
+    template: "%s | UNMSM",
   },
   description:
-    "Portal Académico Oficial de la Facultad de Ciencias Matemáticas de la Universidad Nacional Mayor de San Marcos (UNMSM). Escuelas de Computación Científica, Matemática, Estadística e Investigación Operativa.",
+    "Campus Digital Universitario de la Universidad Nacional Mayor de San Marcos (UNMSM): 5 Áreas Académicas (A, B, C, D y E), 20 Facultades, Escuelas Profesionales, Plana Docente y Repositorio de Tesis IA.",
   keywords: [
-    "FCM UNMSM",
-    "Facultad de Ciencias Matemáticas",
     "UNMSM",
-    "Computación Científica",
-    "Matemática UNMSM",
-    "Estadística UNMSM",
-    "Investigación Operativa UNMSM",
+    "Universidad Nacional Mayor de San Marcos",
+    "Decana de América",
+    "Áreas Académicas UNMSM",
+    "Facultades UNMSM",
+    "Mallas Curriculares UNMSM",
+    "Repositorio de Tesis IA",
     "San Marcos",
   ],
   openGraph: {
-    title: "Facultad de Ciencias Matemáticas | UNMSM - Portal Oficial",
+    title: "UNMSM | Universidad Nacional Mayor de San Marcos — Campus Digital 2026",
     description:
-      "Formando líderes científicos e investigadores en Computación Científica, Matemática, Estadística e Investigación Operativa en la Decana de América.",
-    siteName: "Facultad de Ciencias Matemáticas - UNMSM",
+      "Ecosistema digital de la Decana de América con las 5 áreas académicas, 20 facultades, escuelas profesionales, plana docente e investigación científica.",
+    siteName: "Universidad Nacional Mayor de San Marcos - UNMSM",
     locale: "es_PE",
     type: "website",
     images: [
@@ -73,15 +73,15 @@ export const metadata: Metadata = {
         url: "/icon.png",
         width: 512,
         height: 512,
-        alt: "Escudo Facultad de Ciencias Matemáticas - UNMSM",
+        alt: "Escudo Universidad Nacional Mayor de San Marcos - UNMSM",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Facultad de Ciencias Matemáticas | UNMSM",
+    title: "UNMSM | Universidad Nacional Mayor de San Marcos",
     description:
-      "Portal Académico Oficial de la FCM - UNMSM: Mallas Curriculares 2026, Plana Docente, Repositorio Académico y Transparencia.",
+      "Campus Digital UNMSM: Áreas A–E, 20 Facultades, Escuelas Profesionales, Plana Docente, Repositorio Académico y Tesis IA.",
     images: ["/icon.png"],
   },
   icons: {

@@ -1,9 +1,15 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Upload, Edit3, Trash2 } from "lucide-react";
-import { Carrera, CarreraId, Docente } from "../../types/portal";
-import { TEMA_CARRERA } from "../../data/portalInitialData";
+import { AreaAcademica, Carrera, CarreraId, Docente, FacultadUnmsm } from "../../types/portal";
+import { obtenerTemaCarrera } from "../../data/portalInitialData";
+import {
+  AREAS_UNMSM_INICIALES,
+  FACULTADES_UNMSM_INICIALES,
+  resolverAreaIdDeCarrera,
+  resolverFacultadIdDeCarrera,
+} from "../../data/unmsmEstructuraData";
 import { obtenerInicialesDocente } from "../../utils/portalFormatters";
 
 export interface FormDocenteState {
@@ -26,6 +32,8 @@ export interface FormDocenteState {
 }
 
 interface AdminDocentesTabProps {
+  areasAcademicas?: AreaAcademica[];
+  facultades?: FacultadUnmsm[];
   carreras: Carrera[];
   docentes: Docente[];
   formDocente: FormDocenteState;
@@ -41,6 +49,8 @@ interface AdminDocentesTabProps {
 }
 
 export function AdminDocentesTab({
+  areasAcademicas = AREAS_UNMSM_INICIALES,
+  facultades = FACULTADES_UNMSM_INICIALES,
   carreras,
   docentes,
   formDocente,
@@ -54,6 +64,44 @@ export function AdminDocentesTab({
   handleEditarDocenteEnAdmin,
   handleEliminarDocenteEnAdmin,
 }: AdminDocentesTabProps) {
+  // Selectores en cascada para el formulario de Docente (Área -> Facultad -> Carrera)
+  const carreraFormObj = carreras.find((c) => c.id === formDocente.carrera_id);
+  const [formAreaId, setFormAreaId] = useState<string>(() =>
+    carreraFormObj ? resolverAreaIdDeCarrera(carreraFormObj, facultades) : "area-b"
+  );
+  const [formFacId, setFormFacId] = useState<string>(() =>
+    carreraFormObj ? resolverFacultadIdDeCarrera(carreraFormObj) : "fac-ciencias-matematicas"
+  );
+
+  // Selectores en cascada para el listado de Docentes
+  const [listAreaId, setListAreaId] = useState<string>("TODAS");
+  const [listFacId, setListFacId] = useState<string>("TODAS");
+
+  useEffect(() => {
+    if (carreraFormObj) {
+      setFormAreaId(resolverAreaIdDeCarrera(carreraFormObj, facultades));
+      setFormFacId(resolverFacultadIdDeCarrera(carreraFormObj));
+    }
+  }, [carreraFormObj, facultades]);
+
+  const facsDelFormArea = facultades.filter((f) => f.area_id === formAreaId);
+  const carsDeLaFormFac = carreras.filter((c) => resolverFacultadIdDeCarrera(c) === formFacId);
+  const facsDelListArea =
+    listAreaId === "TODAS" ? facultades : facultades.filter((f) => f.area_id === listAreaId);
+  const carsDeLaListFac = carreras.filter((c) => {
+    if (listFacId !== "TODAS") return resolverFacultadIdDeCarrera(c) === listFacId;
+    if (listAreaId !== "TODAS") return resolverAreaIdDeCarrera(c, facultades) === listAreaId;
+    return true;
+  });
+
+  const docentesFiltradosLista = docentes.filter((d) => {
+    if (adminFiltroCarreraDocentes !== "TODAS") return d.carrera_id === adminFiltroCarreraDocentes;
+    const car = carreras.find((c) => c.id === d.carrera_id);
+    if (!car) return listAreaId === "TODAS" && listFacId === "TODAS";
+    if (listFacId !== "TODAS") return resolverFacultadIdDeCarrera(car) === listFacId;
+    if (listAreaId !== "TODAS") return resolverAreaIdDeCarrera(car, facultades) === listAreaId;
+    return true;
+  });
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start view-transition-gpu">
       <form
@@ -62,7 +110,7 @@ export function AdminDocentesTab({
       >
         <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
           <h3 className="font-bold text-base text-[#002855] dark:text-white">
-            {formDocente.id ? "✏️ Editar Ficha de Docente" : "👨‍🏫 Registrar Docente en la Facultad"}
+            {formDocente.id ? "✏️ Editar Ficha de Docente" : "👨‍🏫 Registrar Docente UNMSM"}
           </h3>
           {formDocente.id && (
             <button
@@ -120,20 +168,62 @@ export function AdminDocentesTab({
           />
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
+        {/* Selector jerárquico Área -> Facultad -> Escuela Profesional */}
+        <div className="space-y-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+          <div className="grid grid-cols-2 gap-2">
+            <select
+              value={formAreaId}
+              onChange={(e) => {
+                const aId = e.target.value;
+                setFormAreaId(aId);
+                const firstFac = facultades.find((f) => f.area_id === aId);
+                if (firstFac) {
+                  setFormFacId(firstFac.id);
+                  const firstCar = carreras.find((c) => resolverFacultadIdDeCarrera(c) === firstFac.id);
+                  if (firstCar) setFormDocente({ ...formDocente, carrera_id: firstCar.id });
+                }
+              }}
+              className="rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-2.5 py-2 text-xs font-semibold"
+            >
+              {areasAcademicas.map((a) => (
+                <option key={a.id} value={a.id}>
+                  Área {a.letra}: {a.nombre_corto}
+                </option>
+              ))}
+            </select>
+            <select
+              value={formFacId}
+              onChange={(e) => {
+                const fId = e.target.value;
+                setFormFacId(fId);
+                const firstCar = carreras.find((c) => resolverFacultadIdDeCarrera(c) === fId);
+                if (firstCar) setFormDocente({ ...formDocente, carrera_id: firstCar.id });
+              }}
+              className="rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-2.5 py-2 text-xs font-semibold"
+            >
+              {facsDelFormArea.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.nombre} ({f.codigo})
+                </option>
+              ))}
+            </select>
+          </div>
           <select
             value={formDocente.carrera_id}
             onChange={(e) =>
               setFormDocente({ ...formDocente, carrera_id: e.target.value as CarreraId })
             }
-            className="rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-2.5 py-2 text-xs font-semibold focus:outline-none focus:border-red-600 dark:focus:border-red-500"
+            className="w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-2.5 py-2 text-xs font-bold focus:outline-none focus:border-red-600 dark:focus:border-red-500"
           >
-            {carreras.map((c) => (
+            {carsDeLaFormFac.map((c) => (
               <option key={c.id} value={c.id}>
-                {c.nombre}
+                E.P. de {c.nombre} ({c.codigo_escuela})
               </option>
             ))}
           </select>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
           <select
             value={formDocente.categoria_docente}
             onChange={(e) =>
@@ -278,43 +368,58 @@ export function AdminDocentesTab({
       </form>
 
       <div className="lg:col-span-7 space-y-4">
-        <div className="flex flex-wrap gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-2xl">
-          <button
-            type="button"
-            onClick={() => setAdminFiltroCarreraDocentes("TODAS")}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-              adminFiltroCarreraDocentes === "TODAS"
-                ? "bg-[#002855] text-white"
-                : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
-            }`}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-2xl text-xs">
+          <select
+            value={listAreaId}
+            onChange={(e) => {
+              setListAreaId(e.target.value);
+              setListFacId("TODAS");
+              setAdminFiltroCarreraDocentes("TODAS");
+            }}
+            className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
           >
-            Todas ({docentes.length})
-          </button>
-          {carreras.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => setAdminFiltroCarreraDocentes(c.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                adminFiltroCarreraDocentes === c.id
-                  ? TEMA_CARRERA[c.id].badgeSolid
-                  : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
-              }`}
-            >
-              {c.nombre} ({docentes.filter((d) => d.carrera_id === c.id).length})
-            </button>
-          ))}
+            <option value="TODAS">Todas las Áreas ({docentes.length})</option>
+            {areasAcademicas.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.nombre}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={listFacId}
+            onChange={(e) => {
+              setListFacId(e.target.value);
+              setAdminFiltroCarreraDocentes("TODAS");
+            }}
+            className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+          >
+            <option value="TODAS">Todas las Facultades</option>
+            {facsDelListArea.map((f) => (
+              <option key={f.id} value={f.id}>
+                {f.nombre} ({f.codigo})
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={adminFiltroCarreraDocentes}
+            onChange={(e) => setAdminFiltroCarreraDocentes(e.target.value as "TODAS" | CarreraId)}
+            className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
+          >
+            <option value="TODAS">Todas las Escuelas ({docentesFiltradosLista.length})</option>
+            {carsDeLaListFac.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.nombre} ({docentes.filter((d) => d.carrera_id === c.id).length})
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          {docentes
-            .filter(
-              (d) =>
-                adminFiltroCarreraDocentes === "TODAS" ||
-                d.carrera_id === adminFiltroCarreraDocentes
-            )
-            .map((doc) => {
-              const temaD = TEMA_CARRERA[doc.carrera_id];
+          {docentesFiltradosLista.map((doc) => {
+              const carDoc = carreras.find((c) => c.id === doc.carrera_id);
+              const temaD = obtenerTemaCarrera(doc.carrera_id, carDoc);
               return (
                 <div
                   key={doc.id}

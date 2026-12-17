@@ -36,15 +36,15 @@ export function Footer({ logoUrl, onOpenAdmin, disenoActivo = "bento_moderno" }:
                     esHarvard ? "font-harvard-serif text-base" : ""
                   }`}
                 >
-                  FACULTAD DE CIENCIAS MATEMÁTICAS
+                  UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS
                 </p>
                 <p className="text-xs text-blue-200">
-                  Universidad Nacional Mayor de San Marcos • Decana de América
+                  Decana de América • Fundada el 12 de mayo de 1551
                 </p>
               </div>
             </div>
             <p className="text-xs text-blue-200/90 leading-relaxed">
-              Formando líderes científicos e investigadores en Computación Científica, Matemática, Estadística e Investigación Operativa.
+              Campus digital universitario que reúne las 5 áreas académicas (A, B, C, D y E), sus 20 facultades, escuelas profesionales, plana docente e investigación científica de San Marcos.
             </p>
           </div>
 
@@ -52,50 +52,50 @@ export function Footer({ logoUrl, onOpenAdmin, disenoActivo = "bento_moderno" }:
             <p className="font-bold uppercase tracking-wider text-white mb-2">Contacto Institucional</p>
             <p className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-red-400 shrink-0" />
-              <span>Ciudad Universitaria UNMSM - Av. Venezuela cdra. 34, Lima</span>
+              <span>Ciudad Universitaria UNMSM — Av. Carlos Germán Amezaga #375, Lima</span>
             </p>
             <p className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-red-400 shrink-0" />
-              <span>Central Telefónica: (01) 619-7000 Anexo 1401</span>
+              <span>Central Telefónica: (01) 619-7000</span>
             </p>
             <p className="flex items-center gap-2">
               <Mail className="w-4 h-4 text-red-400 shrink-0" />
-              <span>decanato.matematicas@unmsm.edu.pe</span>
+              <span>informes@unmsm.edu.pe</span>
             </p>
           </div>
 
           <div className="space-y-3">
             <p className="font-bold uppercase tracking-wider text-xs text-white">Redes Sociales Oficiales</p>
             <p className="text-xs text-blue-200">
-              Conéctate con las transmisiones, eventos y comunicados de la facultad:
+              Conéctate con las transmisiones, eventos académicos y comunicados oficiales de la UNMSM:
             </p>
             <div className="flex items-center gap-3 pt-1">
               <a
-                href="https://www.facebook.com/FacultadDeCienciasMatematicasOficial"
+                href="https://www.facebook.com/1551UNMSM"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Facebook Oficial FCM UNMSM"
-                title="Facebook Oficial FCM UNMSM"
+                aria-label="Facebook Oficial UNMSM"
+                title="Facebook Oficial UNMSM"
                 className="w-10 h-10 rounded-xl bg-blue-950 hover:bg-[#1877F2] border border-blue-800 flex items-center justify-center transition-all hover:scale-105 shadow-xs"
               >
                 <Facebook className="w-4 h-4 text-white" />
               </a>
               <a
-                href="https://www.instagram.com/facultaddecienciasmatematicas/"
+                href="https://www.instagram.com/unmsm_/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram Oficial FCM UNMSM"
-                title="Instagram Oficial FCM UNMSM"
+                aria-label="Instagram Oficial UNMSM"
+                title="Instagram Oficial UNMSM"
                 className="w-10 h-10 rounded-xl bg-blue-950 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 border border-blue-800 flex items-center justify-center transition-all hover:scale-105 shadow-xs"
               >
                 <Instagram className="w-4 h-4 text-white" />
               </a>
               <a
-                href="https://www.youtube.com/@fcmunmsm/videos"
+                href="https://www.youtube.com/@UNMSMOficial"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="YouTube Oficial FCM UNMSM"
-                title="Canal Oficial de YouTube FCM UNMSM"
+                aria-label="YouTube Oficial UNMSM"
+                title="Canal Oficial de YouTube UNMSM"
                 className="w-10 h-10 rounded-xl bg-blue-950 hover:bg-[#FF0000] border border-blue-800 flex items-center justify-center transition-all hover:scale-105 shadow-xs"
               >
                 <Youtube className="w-4 h-4 text-white" />
@@ -117,7 +117,7 @@ export function Footer({ logoUrl, onOpenAdmin, disenoActivo = "bento_moderno" }:
         <div className="pt-6 border-t border-blue-900/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-300">
           <div className="flex items-center gap-2">
             <GraduationCap className="w-4 h-4 text-red-400" />
-            <span>© 2026 Facultad de Ciencias Matemáticas - UNMSM. Todos los derechos reservados.</span>
+            <span>© 2026 Universidad Nacional Mayor de San Marcos (UNMSM). Todos los derechos reservados.</span>
             <button
               type="button"
               onClick={onOpenAdmin}
@@ -130,12 +130,12 @@ export function Footer({ logoUrl, onOpenAdmin, disenoActivo = "bento_moderno" }:
           </div>
           <div className="flex flex-wrap gap-4 text-[11px]">
             <a
-              href="https://matematicas.unmsm.edu.pe/posgrado26.html"
+              href="https://posgrado.unmsm.edu.pe/"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white underline decoration-red-500"
             >
-              Posgrado FCM
+              Posgrado UNMSM
             </a>
             <a
               href="https://sum.unmsm.edu.pe/alumnoWebSum/login"
@@ -154,12 +154,12 @@ export function Footer({ logoUrl, onOpenAdmin, disenoActivo = "bento_moderno" }:
               Módulo MAT
             </a>
             <a
-              href="https://sanmarket.unmsm.edu.pe/#/"
+              href="https://cybertesis.unmsm.edu.pe/"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white underline decoration-red-500"
             >
-              San Market
+              Cybertesis UNMSM
             </a>
           </div>
         </div>

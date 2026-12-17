@@ -15,9 +15,9 @@ export const HERO_CONFIG_BENTO_INICIAL: HeroBentoConfig = {
   hero_blur: 1,
   hero_overlay_opacity: 45,
   hero_overlay_color: "#0f172a",
-  subtitulo_superior: "Facultad de Ciencias Matemáticas • UNMSM",
+  subtitulo_superior: "Universidad Nacional Mayor de San Marcos • Decana de América",
   titulo_principal:
-    "Portal Académico e Investigación en Ciencias Exactas y Computación Científica",
+    "Campus Digital Universitario — Áreas Académicas, Facultades y Escuelas Profesionales",
 };
 
 export const HERO_CONFIG_HARVARD_INICIAL: HeroHarvardConfig = {
@@ -27,11 +27,11 @@ export const HERO_CONFIG_HARVARD_INICIAL: HeroHarvardConfig = {
   hero_overlay_opacity: 72,
   hero_overlay_color: "#1a0508",
   lema_institucional: "VERITAS ET SCIENTIA • DECANA DE AMÉRICA • FUNDADA EN 1551",
-  subtitulo_escuela: "Facultad de Ciencias Matemáticas • UNMSM",
+  subtitulo_escuela: "Universidad Nacional Mayor de San Marcos • UNMSM",
   titulo_editorial:
-    "Excelencia en Ciencias Exactas, Estadística y Computación Científica",
+    "Excelencia Académica e Investigación en las 5 Áreas y 20 Facultades de San Marcos",
   cita_decanato:
-    "Formando investigadores, matemáticos y científicos de datos con rigor demostrativo y compromiso con el desarrollo científico del Perú y del mundo.",
+    "Formando profesionales, científicos y humanistas con rigor académico y compromiso con el desarrollo del Perú y del mundo.",
 };
 
 export const HERO_CONFIG_ACADEMICO_INICIAL: HeroAcademicoConfig = {
@@ -40,34 +40,41 @@ export const HERO_CONFIG_ACADEMICO_INICIAL: HeroAcademicoConfig = {
   hero_overlay_opacity: 55,
   hero_overlay_color: "#001833",
   color_acento_principal: "#8B1515",
-  etiqueta_campus: "CAMPUS DIGITAL E INVESTIGACIÓN CIENTÍFICA • FCM UNMSM",
+  etiqueta_campus: "CAMPUS DIGITAL E INVESTIGACIÓN CIENTÍFICA • UNMSM",
   titulo_principal:
-    "Educación Superior de Excelencia en Ciencias Exactas y Computación",
+    "Universidad Nacional Mayor de San Marcos — Campus Académico 2026",
   descripcion_campus:
-    "Ecosistema universitario que integra formación rigurosa en pregrado y posgrado, laboratorios de cómputo de alto rendimiento y acceso abierto al conocimiento.",
-  titulo_tablero: "Estructura Académica FCM",
+    "Ecosistema universitario que integra las 5 áreas académicas (A, B, C, D y E), sus 20 facultades, escuelas profesionales, plana docente y acceso abierto al conocimiento.",
+  titulo_tablero: "Estructura Académica UNMSM",
   estado_tablero: "Plan Curricular 2026",
   metricas_personalizadas: [
-    { valor: "4", label: "Escuelas Profesionales" },
-    { valor: "240+", label: "Asignaturas Oficiales" },
-    { valor: "120+", label: "Docentes e Investigadores" },
-    { valor: "10 Ciclos", label: "Bachillerato + Licenciatura" },
+    { valor: "5 Áreas", label: "Áreas Académicas (A–E)" },
+    { valor: "20", label: "Facultades Oficiales" },
+    { valor: "65+", label: "Escuelas Profesionales" },
+    { valor: "54,000+", label: "Tesis Indexadas IA" },
   ],
-  metrica_1_valor: "4",
-  metrica_1_label: "Escuelas Profesionales",
-  metrica_2_valor: "240+",
-  metrica_2_label: "Asignaturas Oficiales",
-  metrica_3_valor: "120+",
-  metrica_3_label: "Docentes e Investigadores",
-  metrica_4_valor: "10 Ciclos",
-  metrica_4_label: "Bachillerato + Licenciatura",
+  metrica_1_valor: "5 Áreas",
+  metrica_1_label: "Áreas Académicas (A–E)",
+  metrica_2_valor: "20",
+  metrica_2_label: "Facultades Oficiales",
+  metrica_3_valor: "65+",
+  metrica_3_label: "Escuelas Profesionales",
+  metrica_4_valor: "54,000+",
+  metrica_4_label: "Tesis Indexadas IA",
   noticia_principal_id: "",
   noticia_secundaria_1_id: "",
   noticia_secundaria_2_id: "",
 };
 
-export const BENTO_ESPECIALIZACIONES_DEFAULT: Record<
-  CarreraId,
+const BENTO_FALLBACK_GENERICO = {
+  subtitulo: "Formación Profesional, Investigación & Excelencia Sanmarquina",
+  pilares: ["Investigación Científica", "Formación Profesional", "Impacto Nacional"],
+  creditos: 210,
+  duracion: "5 años • 10 ciclos",
+};
+
+const BENTO_ESPECIALIZACIONES_BASE: Record<
+  string,
   {
     subtitulo: string;
     pilares: string[];
@@ -100,6 +107,23 @@ export const BENTO_ESPECIALIZACIONES_DEFAULT: Record<
     duracion: "5 años • 10 ciclos",
   },
 };
+
+export const BENTO_ESPECIALIZACIONES_DEFAULT: Record<
+  CarreraId,
+  {
+    subtitulo: string;
+    pilares: string[];
+    creditos: number;
+    duracion: string;
+  }
+> = new Proxy(BENTO_ESPECIALIZACIONES_BASE, {
+  get(target, prop) {
+    if (typeof prop === "string") {
+      return target[prop] || BENTO_FALLBACK_GENERICO;
+    }
+    return BENTO_FALLBACK_GENERICO;
+  },
+});
 
 export const CALENDARIO_SEMESTRAL_INICIAL: CalendarioSemestralConfig = {
   titulo: "RÉGIMEN SEMESTRAL — CRONOGRAMA ACADÉMICO OFICIAL 2026",
