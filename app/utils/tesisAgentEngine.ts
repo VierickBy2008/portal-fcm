@@ -511,6 +511,26 @@ export async function interpretNaturalSearchQuery(
   else if (/nacional de colombia/i.test(lower)) universidad = "Colombia";
   else if (/barcelona/i.test(lower)) universidad = "Barcelona";
   else if (/polit[eé]cnica de madrid|\bupm\b/i.test(lower)) universidad = "Madrid";
+  else if (/tokyo|tokio/i.test(lower)) universidad = "Tokyo";
+  else if (/kyoto|kioto/i.test(lower)) universidad = "Kyoto";
+  else if (/edinburgh|edimburgo/i.test(lower)) universidad = "Edinburgh";
+  else if (/\bucl\b|university college london/i.test(lower)) universidad = "University College London";
+  else if (/\blse\b|london school of economics/i.test(lower)) universidad = "London School of Economics";
+  else if (/chicago/i.test(lower)) universidad = "Chicago";
+  else if (/utrecht/i.test(lower)) universidad = "Utrecht";
+  else if (/british columbia|\bubc\b/i.test(lower)) universidad = "British Columbia";
+  else if (/texas.*austin|ut austin/i.test(lower)) universidad = "Texas at Austin";
+  else if (/melbourne/i.test(lower)) universidad = "Melbourne";
+  else if (/australian national|\banu\b/i.test(lower)) universidad = "Australian National";
+  else if (/heidelberg/i.test(lower)) universidad = "Heidelberg";
+  else if (/leuven|lovaina/i.test(lower)) universidad = "KU Leuven";
+  else if (/unicamp|campinas/i.test(lower)) universidad = "UNICAMP";
+  else if (/los andes/i.test(lower)) universidad = "los Andes";
+  else if (/la plata|\bunlp\b/i.test(lower)) universidad = "La Plata";
+  else if (/catalunya|catalu[nñ]a/i.test(lower)) universidad = "Catalunya";
+  else if (/granada/i.test(lower)) universidad = "Granada";
+  else if (/aut[oó]noma de madrid|\buam\b/i.test(lower)) universidad = "Autónoma de Madrid";
+  else if (/georgia tech|georgia institute/i.test(lower)) universidad = "Georgia Institute";
 
   let grado: GradoTesis | undefined;
   if (/doctor/i.test(lower)) grado = "Doctorado";
@@ -522,7 +542,10 @@ export async function interpretNaturalSearchQuery(
     "busco", "buscar", "quiero", "dame", "unmsm", "san", "marcos", "pucp", "uni", "upc", "upch",
     "mit", "harvard", "stanford", "oxford", "cambridge", "eth", "zurich", "caltech", "berkeley",
     "cmu", "carnegie", "mellon", "princeton", "columbia", "yale", "imperial", "epfl", "munich",
-    "tum", "toronto", "unam", "uba", "chile", "barcelona", "madrid", "upm", "del",
+    "tum", "toronto", "unam", "uba", "chile", "barcelona", "madrid", "upm", "tokyo", "tokio",
+    "kyoto", "kioto", "edinburgh", "edimburgo", "ucl", "lse", "chicago", "utrecht", "ubc",
+    "austin", "melbourne", "anu", "heidelberg", "leuven", "unicamp", "andes", "plata", "unlp",
+    "catalunya", "granada", "uam", "georgia", "del",
     "las", "los", "con", "por", "que", "una", "universidad", "maestria", "doctorado", "bachiller",
   ]);
   const fallbackTerms = lower

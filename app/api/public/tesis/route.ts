@@ -62,16 +62,16 @@ async function getSupabaseFacetsAndTotal(
   const areaCounts = new Map<string, number>();
   const temaCounts = new Map<string, number>();
 
-  // Escanear columnas ligeras en lotes paralelos de 1000 (hasta 30,000 filas) con caché de 120s
-  const maxScan = Math.min(totalCatalogo, 60000);
+  // Escanear columnas ligeras en lotes paralelos de 1000 (hasta 80,000 filas) con caché de 10 min
+  const maxScan = Math.min(totalCatalogo, 80000);
   const batchSize = 1000;
   const offsets: number[] = [];
   for (let offset = 0; offset < maxScan; offset += batchSize) {
     offsets.push(offset);
   }
 
-  for (let i = 0; i < offsets.length; i += 6) {
-    const chunkOffsets = offsets.slice(i, i + 6);
+  for (let i = 0; i < offsets.length; i += 10) {
+    const chunkOffsets = offsets.slice(i, i + 10);
     const results = await Promise.all(
       chunkOffsets.map((offset) =>
         supabaseAdmin
@@ -105,7 +105,7 @@ async function getSupabaseFacetsAndTotal(
 
   const universidades = Array.from(uniCounts.entries())
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 150)
+    .slice(0, 200)
     .map(([u]) => u);
 
   const areas = Array.from(areaCounts.entries())
@@ -121,7 +121,7 @@ async function getSupabaseFacetsAndTotal(
     totalCatalogo,
     facets: { universidades, areas, temasPopulares },
   };
-  cachedFacets = { ...result, expiresAt: now + 120_000 };
+  cachedFacets = { ...result, expiresAt: now + 600_000 };
   return result;
 }
 
@@ -247,7 +247,7 @@ export async function GET(req: NextRequest) {
           const normAsesor = normalizeStr(asesor);
           const matchingIds: string[] = [];
           const batchSize = 1000;
-          for (let offset = 0; offset < 60000; offset += batchSize) {
+          for (let offset = 0; offset < 80000; offset += batchSize) {
             const { data: batch, error: bErr } = await buildFilteredQuery("id,autores,asesores")
               .order("anio", { ascending: false })
               .order("created_at", { ascending: false })
