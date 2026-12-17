@@ -128,6 +128,13 @@ function obtenerPlanAnio(carrera: Carrera): string {
       "ingenieria-civil",
       "filosofia",
       "linguistica",
+      "literatura",
+      "arte",
+      "bibliotecologia-ciencias-informacion",
+      "comunicacion-social",
+      "conservacion-y-restauracion",
+      "danza",
+      "lenguas-traduccion-e-interpretacion",
     ].includes(carrera.id)
   ) {
     return "2023";
@@ -141,6 +148,15 @@ function obtenerPlanAnio(carrera: Carrera): string {
     ].includes(carrera.id)
   ) {
     return "2022";
+  }
+  if (
+    [
+      "farmacia-y-bioquimica",
+      "ciencia-de-los-alimentos",
+      "toxicologia",
+    ].includes(carrera.id)
+  ) {
+    return "2018";
   }
   return "2026";
 }
@@ -190,6 +206,16 @@ function obtenerSiglaCarrera(carrera: Carrera): string {
     "ciencia-politica": "CP",
     filosofia: "FIL",
     linguistica: "LIN",
+    literatura: "LIT",
+    arte: "ART",
+    "bibliotecologia-ciencias-informacion": "BIB",
+    "comunicacion-social": "COM",
+    "conservacion-y-restauracion": "CYR",
+    danza: "DNZ",
+    "lenguas-traduccion-e-interpretacion": "LTI",
+    "farmacia-y-bioquimica": "FYB",
+    "ciencia-de-los-alimentos": "CAL",
+    toxicologia: "TOX",
     "ingenieria-de-sistemas": "IS",
     "ingenieria-de-software": "SW",
     "ciencia-de-la-computacion-fisi": "CC",

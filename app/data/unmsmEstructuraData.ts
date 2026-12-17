@@ -340,7 +340,7 @@ export const FACULTADES_UNMSM_INICIALES: FacultadUnmsm[] = [
     codigo: "FLCH",
     nombre: "Facultad de Letras y Ciencias Humanas",
     area_id: "area-e",
-    descripcion: "Literatura, Filosofía, Lingüística, Comunicación Social, Arte, Bibliotecología y Danza.",
+    descripcion: "Literatura, Filosofía, Lingüística, Comunicación Social, Arte, Bibliotecología, Danza, Conservación y Restauración, y Lenguas, Traducción e Interpretación.",
     color_tema: "purple",
   },
   {
@@ -560,14 +560,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-a",
     facultad_id: "fac-farmacia-bioquimica",
     color_tema: "teal",
-    subtitulo: "Diseño de Fármacos, Bioquímica Clínica & Industria Farmacéutica",
-    pilares: ["Farmacología Clínica", "Industria Farmacéutica", "Análisis Bioquímico"],
+    subtitulo: "Diseño de Fármacos, Farmacoterapia Clínica, Bioquímica & Industria Farmacéutica",
+    pilares: ["Química Farmacéutica y Farmacotecnia", "Farmacología Clínica y Atención Farmacéutica", "Bioquímica, Análisis Clínicos y Biotecnología"],
     grado: "Bachiller en Farmacia y Bioquímica",
     titulo: "Químico Farmacéutico",
-    duracion: "6 años • 12 ciclos",
-    creditos: 240,
+    duracion: "6 años • 11 ciclos",
+    creditos: 269,
+    plan_anio: "2018",
+    imagen_url: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Especializa en el desarrollo, control de calidad y uso racional de medicamentos, bioquímica clínica y biotecnología farmacéutica.",
+      "Forma químicos farmacéuticos con sólida preparación científica en química analítica instrumental, química orgánica y farmacéutica, farmacotecnia, farmacología clínica, bioquímica avanzada, genómica funcional, análisis clínicos, dermofarmacia, farmacia hospitalaria y asuntos regulatorios.",
+    vision:
+      "Ser la facultad farmacéutica referente en el Perú y Latinoamérica por su excelencia en investigación de medicamentos, bioquímica clínica, atención farmacéutica e innovación biotecnológica.",
+    perfil_egreso:
+      "El Químico Farmacéutico de la UNMSM diseña, formula y controla la calidad de medicamentos y productos biológicos, lidera la farmacoterapia y atención farmacéutica hospitalaria y comunitaria, dirige análisis clínicos y bromatológicos, y gestiona asuntos regulatorios sanitarios.",
+    campo_laboral:
+      "Industria farmacéutica y biotecnológica (I+D, producción y aseguramiento de calidad), farmacias hospitalarias y comunitarias, laboratorios de análisis clínicos y control de calidad, organismos reguladores (DIGEMID/INS), dermocosmética y docencia universitaria.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2018 articula diez ciclos de formación científica intensiva —desde Química Farmacéutica y Farmacocinética Clínica hasta Genómica Funcional y Biotecnología— coronados por un Internado Farmacéutico integral en el undécimo ciclo.",
   },
   {
     id: "ciencia-de-los-alimentos",
@@ -576,12 +586,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-a",
     facultad_id: "fac-farmacia-bioquimica",
     color_tema: "teal",
-    subtitulo: "Bromatología, Inocuidad & Tecnología Alimentaria",
-    pilares: ["Inocuidad Alimentaria", "Bromatología", "Innovación Nutracéutica"],
+    subtitulo: "Química y Bioquímica Alimentaria, Inocuidad, Biotecnología & Innovación Nutracéutica",
+    pilares: ["Química, Bioquímica y Microbiología de Alimentos", "Tecnología Alimentaria, Procesos e Inocuidad", "Nutrigenética, Calidad Total y Diseño de Alimentos"],
     grado: "Bachiller en Ciencia de los Alimentos",
     titulo: "Licenciado en Ciencia de los Alimentos",
+    duracion: "6 años • 11 ciclos",
+    creditos: 236,
+    plan_anio: "2018",
+    imagen_url: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma especialistas en composición química, control de calidad, inocuidad y desarrollo de alimentos funcionales.",
+      "Forma especialistas en el estudio científico, transformación, conservación, control de calidad e inocuidad de los alimentos, integrando química y bioquímica alimentaria, ingeniería de procesos, gastronomía molecular, microbiología e higiene, biotecnología, nutrigenética y diseño de alimentos funcionales.",
+    vision:
+      "Liderar la investigación alimentaria y la innovación agroindustrial en el Perú, revalorando la biodiversidad nacional mediante alimentos seguros, funcionales y sostenibles.",
+    perfil_egreso:
+      "El Licenciado en Ciencia de los Alimentos de la FFB-UNMSM formula y desarrolla nuevos alimentos y nutracéuticos, audita sistemas de inocuidad y gestión de la calidad total, evalúa toxicología y legislación alimentaria, y lidera proyectos de inversión agroindustrial.",
+    campo_laboral:
+      "Industria alimentaria y de bebidas (I+D, control de calidad e inocuidad HACCP/ISO), laboratorios bromatológicos y microbiológicos, organismos sanitarios (DIGESA/SANIPES/SENASA), agroexportación, consultoría en sistemas integrados de gestión y emprendimiento alimentario.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2018 combina rigurosidad químico-biológica con cursos de frontera como Gastronomía Molecular, Biotecnología Alimentaria, Nutrigenética y Ómicas, culminando con un ciclo exclusivo de Prácticas Pre-Profesionales.",
   },
   {
     id: "toxicologia",
@@ -590,12 +612,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-a",
     facultad_id: "fac-farmacia-bioquimica",
     color_tema: "emerald",
-    subtitulo: "Toxicología Forense, Ambiental & Evaluación de Riesgos",
-    pilares: ["Toxicología Forense", "Toxicología Ambiental", "Química Analítica"],
+    subtitulo: "Toxicología Forense, Clínica, Ambiental, Ocupacional & Evaluación de Riesgos",
+    pilares: ["Toxicología Forense, Criminalística y Química Legal", "Toxicología Clínica, Bioquímica y Toxicogenética", "Ecotoxicología, Salud Ambiental y Seguridad Industrial"],
     grado: "Bachiller en Toxicología",
     titulo: "Licenciado en Toxicología",
+    duracion: "6 años • 11 ciclos",
+    creditos: 246,
+    plan_anio: "2018",
+    imagen_url: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Capacita profesionales en la identificación, prevención y manejo de sustancias tóxicas en salud pública, ambiente y ámbito forense.",
+      "Única escuela profesional especializada en el Perú que forma expertos en la identificación analítica, mecanismos bioquímicos, evaluación de riesgos, prevención y control de agentes tóxicos en los ámbitos clínico, forense, ocupacional, alimentario, cosmético y ambiental.",
+    vision:
+      "Consolidarse como el centro académico de referencia en toxicología científica y forense de Sudamérica, protegiendo la salud humana, laboral y ambiental con evidencia analítica rigurosa.",
+    perfil_egreso:
+      "El Licenciado en Toxicología de la FFB-UNMSM ejecuta peritajes químico-toxicológicos y criminalísticos, diagnostica intoxicaciones clínicas y ocupacionales, evalúa toxicidad cancerígena, teratógena e inmunotoxicológica, y dirige estudios de ecotoxicología e impacto ambiental.",
+    campo_laboral:
+      "Instituto de Medicina Legal y laboratorios criminalísticos, hospitales y centros de información toxicológica, minería e industria (salud ocupacional y gestión ambiental), laboratorios antidoping y regulatorios, industria cosmética y alimentaria, e investigación científica.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2018 abarca todo el espectro de la disciplina —Toxicología Forense, Clínica, Ocupacional, Alimentaria, Cosmética, Ecotoxicología, Toxicogenética e Inmunotoxicología— respaldado por un ciclo íntegro de Prácticas Pre-Profesionales especializadas.",
   },
   {
     id: "odontologia",
@@ -1475,12 +1509,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-letras-ciencias-humanas",
     color_tema: "purple",
-    subtitulo: "Crítica Literaria, Estudios Culturales & Edición",
-    pilares: ["Literatura Peruana e Hispanoamericana", "Teoría Literaria", "Gestión Editorial"],
+    subtitulo: "Teoría y Crítica Literaria, Literaturas Peruana y Quechua, Edición & Gestión Cultural",
+    pilares: ["Teoría, Semiótica e Interpretación Literaria", "Literatura Peruana, Quechua, Oral e Hispanoamericana", "Edición Crítica, Creación y Gestión Cultural"],
     grado: "Bachiller en Literatura",
     titulo: "Licenciado en Literatura",
+    duracion: "5 años • 10 ciclos",
+    creditos: 204,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma investigadores, críticos literarios y editores en literatura peruana, latinoamericana y universal.",
+      "Forma investigadores, críticos literarios, editores y gestores culturales con dominio profundo de la teoría literaria, semiótica, retórica, literatura occidental, española, hispanoamericana y peruana —incluyendo literatura quechua y tradiciones orales y étnicas del Perú.",
+    vision:
+      "Mantener el prestigio internacional de la tradición literaria sanmarquina, impulsando investigación crítica de alto nivel, rescate de literaturas originarias e innovación editorial y cultural.",
+    perfil_egreso:
+      "El Licenciado en Literatura de la FLCH-UNMSM analiza e interpreta discursos literarios y culturales con rigor teórico, dirige proyectos editoriales y ediciones críticas, diseña programas de gestión cultural y desarrolla investigación académica y creación literaria.",
+    campo_laboral:
+      "Investigación y docencia universitaria, industria editorial (edición, corrección y curaduría de catálogos), gestión cultural en instituciones públicas y privadas, crítica literaria y cinematográfica, periodismo cultural y guionismo.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 une una formación clásica en teoría, semiótica y literatura universal con el estudio pionero de Literatura Quechua y Oralidades del Perú, talleres editoriales, práctica preprofesional y electivos en estudios culturales, cine, género y cibernética.",
   },
   {
     id: "filosofia",
@@ -1541,12 +1587,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-letras-ciencias-humanas",
     color_tema: "red",
-    subtitulo: "Periodismo, Producción Audiovisual & Comunicación Estratégica",
-    pilares: ["Periodismo Investigativo", "Producción Audiovisual", "Comunicación Organizacional"],
+    subtitulo: "Periodismo, Producción Audiovisual, Plataformas Digitales & Comunicación Estratégica",
+    pilares: ["Periodismo Informativo, Interpretativo y Redacción", "Producción Audiovisual, Fotografía e Infografía", "Comunicación Organizacional, Digital y Marketing Social"],
     grado: "Bachiller en Comunicación Social",
     titulo: "Licenciado en Comunicación Social",
+    duracion: "5 años • 10 ciclos",
+    creditos: 205,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma comunicadores integrales en periodismo, narrativa transmedia, producción audiovisual y comunicación institucional.",
+      "Forma comunicadores sociales críticos y versátiles con sólida base en epistemología, teorías y semiótica de la comunicación, fotografía, sonido, redacción periodística, gestión de plataformas digitales, comunicación visual, intercultural, educativa y organizacional.",
+    vision:
+      "Liderar la formación en comunicación democrática, periodismo ético y narrativa multimedia en el Perú, combinando pensamiento crítico con dominio tecnológico y compromiso social.",
+    perfil_egreso:
+      "El Licenciado en Comunicación Social de la FLCH-UNMSM produce contenidos periodísticos, sonoros, fotográficos y transmedia de alto impacto, gestiona estrategias de comunicación organizacional y digital, investiga audiencias y combate la desinformación con rigor ético.",
+    campo_laboral:
+      "Medios de comunicación escritos, digitales, radiales y televisivos, agencias de comunicación estratégica y marketing digital, oficinas de prensa y relaciones públicas, productoras audiovisuales, organizaciones sociales, consultoría política e investigación.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 combina competencias digitales contra la desinformación, talleres intensivos de fotografía, periodismo, sonido e infografía, investigación aplicada y rutas especializadas en periodismo, producción audiovisual y comunicación organizacional.",
   },
   {
     id: "arte",
@@ -1555,12 +1613,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-letras-ciencias-humanas",
     color_tema: "purple",
-    subtitulo: "Historia del Arte, Curaduría & Gestión Cultural",
-    pilares: ["Historia del Arte Peruano", "Curaduría y Museología", "Crítica de Arte"],
+    subtitulo: "Historia del Arte Peruano y Universal, Curaduría, Museología & Gestión Cultural",
+    pilares: ["Historia del Arte y Arquitectura del Perú y América", "Teoría, Historiografía y Crítica de Arte", "Gestión Cultural, Curaduría y Museología"],
     grado: "Bachiller en Arte",
     titulo: "Licenciado en Arte",
+    duracion: "5 años • 10 ciclos",
+    creditos: 205,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma historiadores, críticos de arte, curadores y gestores del patrimonio artístico peruano y universal.",
+      "Forma historiadores del arte, curadores, críticos y gestores culturales con dominio del arte universal, latinoamericano y peruano —desde las culturas prehispánicas y el virreinato hasta el arte popular y contemporáneo—, integrando arquitectura, música, historiografía y gestión de galerías.",
+    vision:
+      "Ser la escuela referente en investigación, puesta en valor y difusión del patrimonio artístico peruano y latinoamericano, articulando academia, museos, curaduría y repositorios digitales.",
+    perfil_egreso:
+      "El Licenciado en Arte de la FLCH-UNMSM investiga y cataloga bienes artísticos e históricos, diseña exposiciones curatoriales y proyectos museológicos, ejerce crítica especializada y gestiona instituciones, galerías y políticas del patrimonio cultural.",
+    campo_laboral:
+      "Museos, galerías y centros culturales, Ministerio de Cultura y direcciones de patrimonio, curaduría y mediación cultural, tasación y peritaje de obras de arte, crítica artística y editorial, turismo cultural y docencia universitaria.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 ofrece un recorrido riguroso por toda la historia del arte y arquitectura del Perú, América y el mundo, junto con gestión cultural y de galerías, prácticas preprofesionales y electivos especializados en curaduría, museología, peritaje y repositorios digitales.",
   },
   {
     id: "bibliotecologia-ciencias-informacion",
@@ -1569,12 +1639,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-letras-ciencias-humanas",
     color_tema: "blue",
-    subtitulo: "Repositorios Digitales, Gestión Documental & Ciencia Abierta",
-    pilares: ["Repositorios Digitales", "Arquitectura de Información", "Gestión Documental"],
+    subtitulo: "Arquitectura de Información, Repositorios Digitales, Bibliometría & Analítica de Datos",
+    pilares: ["Arquitectura de Información, Metadatos y Ontologías", "Repositorios Digitales, Archivos y Preservación", "Bibliometría, Ciencia de Datos y Gestión del Conocimiento"],
     grado: "Bachiller en Bibliotecología y Ciencias de la Información",
     titulo: "Licenciado en Bibliotecología y Ciencias de la Información",
+    duracion: "5 años • 10 ciclos",
+    creditos: 205,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Especializa en organización del conocimiento, bibliotecas digitales, ciencia abierta, bibliometría y gestión de archivos.",
+      "Forma especialistas en organización, preservación, gobierno y análisis estratégico de la información y el conocimiento, integrando arquitectura de información, bases de datos, procesos archivísticos, repositorios digitales, taxonomías, ontologías, bibliometría y ciencia de datos.",
+    vision:
+      "Liderar la transformación digital del conocimiento en el Perú, impulsando bibliotecas modernas, ciencia abierta, preservación documental e inteligencia informacional para organizaciones públicas y privadas.",
+    perfil_egreso:
+      "El Licenciado en Bibliotecología y Ciencias de la Información de la FLCH-UNMSM diseña arquitecturas y sistemas de información, dirige repositorios institucionales y archivos digitales, evalúa producción científica mediante bibliometría y gestiona proyectos de conocimiento e innovación.",
+    campo_laboral:
+      "Universidades y centros de investigación (repositorios, revistas indexadas y bibliometría), Biblioteca Nacional y sistemas de archivos, empresas tecnológicas (arquitectura de información, taxonomías y gobierno de datos), banca, sector público y gestión editorial científica.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 moderniza la profesión integrando Bases de Datos, Ciencia y Analítica de Datos, Preservación Digital, Taxonomías y Ontologías, Propiedad Intelectual, Humanidades Digitales y una sólida formación práctica.",
   },
   {
     id: "danza",
@@ -1583,12 +1665,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-letras-ciencias-humanas",
     color_tema: "purple",
-    subtitulo: "Danza Contemporánea, Folklore & Coreografía",
-    pilares: ["Interpretación Escénica", "Investigación Coreográfica", "Pedagogía de la Danza"],
+    subtitulo: "Danza Clásica, Contemporánea, Tradiciones del Perú, Coreografía & Investigación Escénica",
+    pilares: ["Técnica Escénica: Danza Clásica y Contemporánea", "Danzas Tradicionales del Perú e Historia Escénica", "Improvisación, Composición Coreográfica y Gestión"],
     grado: "Bachiller en Danza",
     titulo: "Licenciado en Danza",
+    duracion: "5 años • 10 ciclos",
+    creditos: 205,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Integra formación escénica, teoría estética e investigación de las expresiones dancísticas peruanas y contemporáneas.",
+      "Integra entrenamiento corporal profesional en ocho niveles de Danza Clásica y ocho niveles de Danza Contemporánea con anatomía y kinesiología aplicada, danzas tradicionales del Perú, música, improvisación, composición coreográfica, metodología pedagógica y gestión escénica.",
+    vision:
+      "Consolidar una escuela universitaria de excelencia en artes del movimiento que articule creación coreográfica contemporánea, investigación de las danzas tradicionales peruanas y formación pedagógica de alto nivel.",
+    perfil_egreso:
+      "El Licenciado en Danza de la FLCH-UNMSM se desempeña como intérprete profesional, creador coreográfico, investigador del patrimonio dancístico peruano y latinoamericano, docente especializado y productor de proyectos escénicos y culturales.",
+    campo_laboral:
+      "Compañías y elencos de danza clásica, contemporánea y folklórica, dirección y composición coreográfica, centros culturales y teatros, producción y gestión de espectáculos, investigación cultural, danza comunitaria y docencia artística.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 combina progresión técnica continua en danza clásica y contemporánea con Kinesiología del Movimiento, Composición Coreográfica I–III, Danzas Tradicionales del Perú, Gestión y Producción Escénica y prácticas preprofesionales.",
   },
   {
     id: "conservacion-y-restauracion",
@@ -1597,12 +1691,50 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-e",
     facultad_id: "fac-letras-ciencias-humanas",
     color_tema: "orange",
-    subtitulo: "Patrimonio Cultural Mueble, Arqueometría & Conservación Preventiva",
-    pilares: ["Conservación de Bienes Culturales", "Restauración Científica", "Gestión Patrimonial"],
+    subtitulo: "Restauración Científica de Bienes Culturales, Química Aplicada & Conservación Preventiva",
+    pilares: ["Talleres de Restauración: Cerámica, Textiles, Metales y Papel", "Pintura Mural, Caballete, Escultura Policromada y Pétreos", "Química, Física, Técnicas Analíticas y Conservación Preventiva"],
     grado: "Bachiller en Conservación y Restauración",
     titulo: "Licenciado en Conservación y Restauración",
+    duracion: "5 años • 10 ciclos",
+    creditos: 205,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1577083552431-6e5fd01988ec?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma especialistas en conservación científica y restauración de bienes culturales, obras de arte y patrimonio histórico.",
+      "Carrera interdisciplinaria que une las ciencias naturales (química, física, biología y técnicas analíticas) con las humanidades y talleres especializados para diagnosticar, conservar preventivamente y restaurar científicamente cerámica, textiles, metales, papel, pintura mural, pintura de caballete y escultura policromada.",
+    vision:
+      "Ser el referente nacional en conservación científica y salvaguarda del patrimonio cultural mueble e histórico del Perú, aplicando estándares internacionales de intervención y arqueometría.",
+    perfil_egreso:
+      "El Licenciado en Conservación y Restauración de la FLCH-UNMSM diagnostica el deterioro material de bienes patrimoniales mediante análisis físico-químicos y herramientas digitales, ejecuta intervenciones éticas de restauración y diseña planes integrales de conservación preventiva.",
+    campo_laboral:
+      "Museos nacionales y privados, sitios arqueológicos e históricos, Ministerio de Cultura, archivos y bibliotecas patrimoniales, iglesias y colecciones de arte virreinal, laboratorios de conservación científica y consultoría patrimonial.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 integra laboratorios de Química y Física aplicadas con ocho talleres especializados en materiales reales del patrimonio peruano y tres niveles progresivos de Prácticas Pre-Profesionales.",
+  },
+  {
+    id: "lenguas-traduccion-e-interpretacion",
+    codigo: "E.P. 03.9",
+    nombre: "Lenguas, Traducción e Interpretación",
+    area_id: "area-e",
+    facultad_id: "fac-letras-ciencias-humanas",
+    color_tema: "indigo",
+    subtitulo: "Traducción Especializada, Interpretación, Lenguas Extranjeras & Lenguas Originarias",
+    pilares: ["Talleres de Traducción General, Técnica y Jurídica", "Interpretación Profesional e Interculturalidad", "Lenguas Extranjeras (Inglés/Francés/Portugués) y Originarias (Quechua/Asháninka)"],
+    grado: "Bachiller en Lenguas, Traducción e Interpretación",
+    titulo: "Licenciado en Lenguas, Traducción e Interpretación",
+    duracion: "5 años • 10 ciclos",
+    creditos: 214,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=80",
+    descripcion:
+      "Forma traductores e intérpretes interculturales con dominio avanzado de lenguas extranjeras (inglés, portugués o francés) y lenguas originarias del Perú (quechua o asháninka), gramática contrastiva, semántica aplicada, herramientas digitales de traducción, traducción técnica, jurídica y mediación orientada a la solución de conflictos.",
+    vision:
+      "Formar profesionales plurilingües líderes en mediación lingüística e intercultural, conectando al Perú con el mundo y garantizando derechos lingüísticos en el país mediante excelencia técnica y tecnológica.",
+    perfil_egreso:
+      "El Licenciado en Lenguas, Traducción e Interpretación de la FLCH-UNMSM realiza traducciones especializadas (técnicas, jurídicas, culturales y editoriales), conduce interpretación profesional en contextos institucionales y diplomáticos, y domina herramientas CAT y tecnologías digitales del lenguaje.",
+    campo_laboral:
+      "Organismos internacionales, embajadas y ministerios, poder judicial y traducción jurídica o en lenguas originarias, agencias globales de traducción y localización, industria editorial y audiovisual, comercio exterior y enseñanza de idiomas.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 ofrece una propuesta única en el país: seis niveles de lengua extranjera junto con ruta optativa de seis niveles en Quechua o Asháninka, cinco talleres de traducción, cuatro de interpretación, herramientas digitales y dos ciclos de prácticas preprofesionales.",
   },
   {
     id: "historia",
