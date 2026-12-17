@@ -176,7 +176,13 @@ export function HomeViewAcademico({
           <div className="w-full shrink-0 relative min-h-[520px] sm:min-h-[580px] flex flex-col justify-center px-6 sm:px-16 py-12 sm:py-16 overflow-hidden">
             <img
               src={bgUrlAcad}
-              alt="Campus Académico FCM UNMSM"
+              alt="Campus Académico UNMSM"
+              onError={(e) => {
+                const target = e.currentTarget;
+                if (target.src !== heroDefaultBgUrl) {
+                  target.src = heroDefaultBgUrl;
+                }
+              }}
               className="absolute inset-0 w-full h-full object-cover pointer-events-none transition-all duration-500"
               style={{ filter: `blur(${blurAcad}px)` }}
             />

@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { GraduationCap, RotateCcw, X } from "lucide-react";
+import React, { useState, useEffect, useRef } from "react";
+import { AlertTriangle, GraduationCap, Loader2, RotateCcw, Upload, X } from "lucide-react";
+import { HERO_BG_DEFAULT } from "../../data/portalInitialData";
 import { HERO_CONFIG_ACADEMICO_INICIAL } from "../../data/portalExtrasData";
 import type {
   DisenoPortadaId,
@@ -28,6 +29,7 @@ interface AdminHeroTabProps {
     nuevaOpacity?: number,
     nuevoColor?: string
   ) => Promise<void> | void;
+  onSubirFondoHero?: (file: File) => Promise<string | null>;
   disenoPortadaActivo?: DisenoPortadaId;
   heroConfigBento?: HeroBentoConfig;
   heroConfigHarvard?: HeroHarvardConfig;
@@ -42,12 +44,18 @@ interface AdminHeroTabProps {
 
 export function AdminHeroTab({
   noticias = [],
+  onSubirFondoHero,
   heroConfigAcademico,
   onGuardarHeroAcademico,
   isModal = false,
   modalHeroFondoAbierto = false,
   setModalHeroFondoAbierto,
 }: AdminHeroTabProps) {
+  const fileFondoInputRef = useRef<HTMLInputElement | null>(null);
+  const ignorarProximoSyncRef = useRef(false);
+  const [subiendoFondoHero, setSubiendoFondoHero] = useState(false);
+  const [errorPreviewImg, setErrorPreviewImg] = useState(false);
+
   const [formAcademico, setFormAcademico] = useState<HeroAcademicoConfig>(() => ({
     hero_bg_url:
       heroConfigAcademico?.hero_bg_url || HERO_CONFIG_ACADEMICO_INICIAL.hero_bg_url,
@@ -71,57 +79,6 @@ export function AdminHeroTab({
     descripcion_campus:
       heroConfigAcademico?.descripcion_campus ||
       HERO_CONFIG_ACADEMICO_INICIAL.descripcion_campus,
-    titulo_tablero:
-      heroConfigAcademico?.titulo_tablero ||
-      HERO_CONFIG_ACADEMICO_INICIAL.titulo_tablero ||
-      "Indicadores Académicos FCM",
-    estado_tablero:
-      heroConfigAcademico?.estado_tablero ||
-      HERO_CONFIG_ACADEMICO_INICIAL.estado_tablero ||
-      "EN VIVO • 2026",
-    metricas_personalizadas:
-      heroConfigAcademico?.metricas_personalizadas ||
-      HERO_CONFIG_ACADEMICO_INICIAL.metricas_personalizadas,
-    metrica_1_valor:
-      heroConfigAcademico?.metrica_1_valor ||
-      heroConfigAcademico?.metricas_personalizadas?.[0]?.valor ||
-      HERO_CONFIG_ACADEMICO_INICIAL.metrica_1_valor ||
-      "04",
-    metrica_1_label:
-      heroConfigAcademico?.metrica_1_label ||
-      heroConfigAcademico?.metricas_personalizadas?.[0]?.label ||
-      HERO_CONFIG_ACADEMICO_INICIAL.metrica_1_label ||
-      "Escuelas de Pregrado",
-    metrica_2_valor:
-      heroConfigAcademico?.metrica_2_valor ||
-      heroConfigAcademico?.metricas_personalizadas?.[1]?.valor ||
-      HERO_CONFIG_ACADEMICO_INICIAL.metrica_2_valor ||
-      "10",
-    metrica_2_label:
-      heroConfigAcademico?.metrica_2_label ||
-      heroConfigAcademico?.metricas_personalizadas?.[1]?.label ||
-      HERO_CONFIG_ACADEMICO_INICIAL.metrica_2_label ||
-      "Ciclos por Carrera",
-    metrica_3_valor:
-      heroConfigAcademico?.metrica_3_valor ||
-      heroConfigAcademico?.metricas_personalizadas?.[2]?.valor ||
-      HERO_CONFIG_ACADEMICO_INICIAL.metrica_3_valor ||
-      "65+",
-    metrica_3_label:
-      heroConfigAcademico?.metrica_3_label ||
-      heroConfigAcademico?.metricas_personalizadas?.[2]?.label ||
-      HERO_CONFIG_ACADEMICO_INICIAL.metrica_3_label ||
-      "Catedráticos & RENACYT",
-    metrica_4_valor:
-      heroConfigAcademico?.metrica_4_valor ||
-      heroConfigAcademico?.metricas_personalizadas?.[3]?.valor ||
-      HERO_CONFIG_ACADEMICO_INICIAL.metrica_4_valor ||
-      "120+",
-    metrica_4_label:
-      heroConfigAcademico?.metrica_4_label ||
-      heroConfigAcademico?.metricas_personalizadas?.[3]?.label ||
-      HERO_CONFIG_ACADEMICO_INICIAL.metrica_4_label ||
-      "Sílabos y Libros PDF",
     noticia_principal_id: heroConfigAcademico?.noticia_principal_id || "",
     noticia_secundaria_1_id: heroConfigAcademico?.noticia_secundaria_1_id || "",
     noticia_secundaria_2_id: heroConfigAcademico?.noticia_secundaria_2_id || "",
@@ -129,9 +86,39 @@ export function AdminHeroTab({
 
   useEffect(() => {
     if (heroConfigAcademico) {
+      if (ignorarProximoSyncRef.current) {
+        ignorarProximoSyncRef.current = false;
+        setFormAcademico((prev) => ({
+          ...prev,
+          hero_bg_url: heroConfigAcademico.hero_bg_url || prev.hero_bg_url,
+        }));
+        return;
+      }
       setFormAcademico(heroConfigAcademico);
+      setErrorPreviewImg(false);
     }
   }, [heroConfigAcademico]);
+
+  const handleArchivoFondoSeleccionado = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file || !onSubirFondoHero) return;
+    setSubiendoFondoHero(true);
+    ignorarProximoSyncRef.current = true;
+    try {
+      const publicUrl = await onSubirFondoHero(file);
+      if (publicUrl) {
+        setErrorPreviewImg(false);
+        setFormAcademico((p) => ({ ...p, hero_bg_url: publicUrl }));
+      } else {
+        ignorarProximoSyncRef.current = false;
+      }
+    } finally {
+      setSubiendoFondoHero(false);
+      if (fileFondoInputRef.current) fileFondoInputRef.current.value = "";
+    }
+  };
 
   const renderControls = (onSaveDone?: () => void) => (
     <div className="space-y-4">
@@ -144,7 +131,7 @@ export function AdminHeroTab({
               Arquitectura Definitiva Activa: Campus Académico Moderno UNMSM
             </span>
             <span className="text-[10px] text-blue-100/90 block">
-              Edita el Hero, las 4 métricas oficiales y la jerarquía de Noticias en Portada
+              Edita el Hero, imagen de fondo, colores y jerarquía de Noticias en Portada
             </span>
           </div>
         </div>
@@ -157,20 +144,37 @@ export function AdminHeroTab({
           <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 text-[11px]">
             <span className="font-bold text-[#002855] dark:text-blue-200 flex items-center gap-1.5">
               <GraduationCap className="w-3.5 h-3.5 text-[#8B1515] dark:text-amber-400" />
-              Editando configuración exclusiva de:{" "}
-              <strong>Campus Académico Moderno (Paleta Oficial San Marcos)</strong>
+              Editando portada oficial:{" "}
+              <strong>Campus Académico Moderno — UNMSM</strong>
             </span>
             <span className="text-[10px] font-mono text-slate-500">100% Editable</span>
           </div>
 
-          {/* Vista Previa en Tiempo Real - CAMPUS ACADÉMICO MODERNO */}
+          {/* Vista Previa en Tiempo Real - CAMPUS ACADÉMICO MODERNO (CENTRADO SIN TABLERO) */}
           <div
-            className="relative h-48 rounded-2xl border-2 border-[#002855] dark:border-blue-800 border-t-4 border-t-[#8B1515] overflow-hidden transition-colors"
+            className="relative h-52 rounded-2xl border-2 border-[#002855] dark:border-blue-800 border-t-4 border-t-[#8B1515] overflow-hidden transition-colors"
             style={{ backgroundColor: formAcademico.hero_overlay_color || "#001833" }}
           >
             <img
-              src={formAcademico.hero_bg_url || HERO_CONFIG_ACADEMICO_INICIAL.hero_bg_url}
-              alt="Vista previa Campus Académico"
+              src={
+                errorPreviewImg
+                  ? HERO_BG_DEFAULT
+                  : formAcademico.hero_bg_url ||
+                    HERO_CONFIG_ACADEMICO_INICIAL.hero_bg_url ||
+                    HERO_BG_DEFAULT
+              }
+              alt="Vista previa Campus Académico UNMSM"
+              onLoad={() => {
+                if (
+                  formAcademico.hero_bg_url &&
+                  formAcademico.hero_bg_url !== HERO_BG_DEFAULT
+                ) {
+                  setErrorPreviewImg(false);
+                }
+              }}
+              onError={() => {
+                if (!errorPreviewImg) setErrorPreviewImg(true);
+              }}
               className="w-full h-full object-cover transition-all duration-300"
               style={{ filter: `blur(${formAcademico.hero_blur}px)` }}
             />
@@ -181,65 +185,36 @@ export function AdminHeroTab({
                 opacity: Math.min(0.95, Math.max(0.2, formAcademico.hero_overlay_opacity / 100)),
               }}
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#001833]/92 via-[#002855]/75 to-slate-950/85 grid grid-cols-1 sm:grid-cols-12 items-center gap-3 p-4 text-left text-white">
-              <div className="sm:col-span-7 flex flex-col justify-center">
-                <span
-                  className="inline-block self-start px-2.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider text-white mb-1 truncate"
-                  style={{
-                    backgroundColor: formAcademico.color_acento_principal || "#8B1515",
-                  }}
-                >
-                  {formAcademico.etiqueta_campus}
-                </span>
-                <span className="text-sm sm:text-base font-extrabold text-white leading-snug line-clamp-2">
-                  {formAcademico.titulo_principal}
-                </span>
-                <span className="text-[10px] text-slate-200 line-clamp-1 mt-1">
-                  {formAcademico.descripcion_campus}
-                </span>
-                <span className="mt-2 self-start px-2.5 py-0.5 bg-black/60 text-[9px] font-mono text-amber-300 border border-amber-400/30 rounded">
-                  San Marcos • Blur: {formAcademico.hero_blur}px • Opacidad:{" "}
-                  {formAcademico.hero_overlay_opacity}%
-                </span>
-              </div>
-
-              {/* Mini preview de las 4 métricas editables */}
-              <div className="hidden sm:grid sm:col-span-5 grid-cols-2 gap-1.5 bg-slate-950/75 p-2 rounded-xl border border-white/15">
-                <div className="p-1.5 rounded bg-blue-950/60 border border-blue-500/30">
-                  <span className="block text-xs font-black text-white">
-                    {formAcademico.metrica_1_valor || "04"}
-                  </span>
-                  <span className="block text-[8px] text-blue-200 truncate">
-                    {formAcademico.metrica_1_label || "Escuelas"}
-                  </span>
-                </div>
-                <div className="p-1.5 rounded bg-rose-950/60 border border-red-500/30">
-                  <span className="block text-xs font-black text-white">
-                    {formAcademico.metrica_2_valor || "10"}
-                  </span>
-                  <span className="block text-[8px] text-rose-200 truncate">
-                    {formAcademico.metrica_2_label || "Ciclos"}
-                  </span>
-                </div>
-                <div className="p-1.5 rounded bg-amber-950/60 border border-amber-500/30">
-                  <span className="block text-xs font-black text-white">
-                    {formAcademico.metrica_3_valor || "65+"}
-                  </span>
-                  <span className="block text-[8px] text-amber-200 truncate">
-                    {formAcademico.metrica_3_label || "Catedráticos"}
-                  </span>
-                </div>
-                <div className="p-1.5 rounded bg-emerald-950/60 border border-emerald-500/30">
-                  <span className="block text-xs font-black text-white">
-                    {formAcademico.metrica_4_valor || "120+"}
-                  </span>
-                  <span className="block text-[8px] text-emerald-200 truncate">
-                    {formAcademico.metrica_4_label || "Sílabos PDF"}
-                  </span>
-                </div>
-              </div>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#00132b]/88 via-[#002855]/65 to-[#2b070c]/75 flex flex-col items-center justify-center p-5 text-center text-white">
+              <span
+                className="inline-block px-3 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider text-white mb-1.5 border border-white/25 max-w-full truncate"
+                style={{
+                  backgroundColor: formAcademico.color_acento_principal || "#8B1515",
+                }}
+              >
+                {formAcademico.etiqueta_campus}
+              </span>
+              <span className="text-sm sm:text-base font-extrabold text-white leading-snug line-clamp-2 max-w-lg">
+                {formAcademico.titulo_principal}
+              </span>
+              <span className="text-[10px] text-blue-100 line-clamp-2 mt-1 max-w-md">
+                {formAcademico.descripcion_campus}
+              </span>
+              <span className="mt-2.5 px-3 py-0.5 bg-black/60 text-[9px] font-mono text-amber-300 border border-amber-400/30 rounded">
+                San Marcos • Blur: {formAcademico.hero_blur}px • Opacidad:{" "}
+                {formAcademico.hero_overlay_opacity}%
+              </span>
             </div>
           </div>
+
+          {errorPreviewImg && (
+            <div className="flex items-start gap-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 px-3 py-2 text-[11px] text-amber-900 dark:text-amber-200">
+              <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+              <span>
+                El enlace actual no devolvió una imagen directa válida (por ejemplo, una página web normal no sirve como imagen). Sube una imagen desde tu PC con el botón <strong>Subir Imagen</strong> o usa una URL directa (.jpg, .png, .webp).
+              </span>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
@@ -257,17 +232,50 @@ export function AdminHeroTab({
             </div>
             <div className="space-y-1">
               <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300">
-                URL de Imagen de Fondo (Campus):
+                Imagen de Fondo del Hero (Subir PC o URL):
               </label>
-              <input
-                type="url"
-                value={formAcademico.hero_bg_url}
-                onChange={(e) =>
-                  setFormAcademico((p) => ({ ...p, hero_bg_url: e.target.value }))
-                }
-                placeholder="https://..."
-                className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-3 py-2 text-xs focus:outline-none focus:border-[#002855]"
-              />
+              <div className="flex items-center gap-2">
+                <input
+                  type="url"
+                  value={formAcademico.hero_bg_url}
+                  onChange={(e) => {
+                    setErrorPreviewImg(false);
+                    setFormAcademico((p) => ({ ...p, hero_bg_url: e.target.value }));
+                  }}
+                  placeholder="https://... o sube desde tu PC"
+                  className="flex-1 min-w-0 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-3 py-2 text-xs focus:outline-none focus:border-[#002855]"
+                />
+                {onSubirFondoHero && (
+                  <>
+                    <button
+                      type="button"
+                      disabled={subiendoFondoHero}
+                      onClick={() => fileFondoInputRef.current?.click()}
+                      className="px-3 py-2 rounded-xl bg-[#002855] hover:bg-blue-900 disabled:opacity-60 text-white text-xs font-bold flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer shadow-xs"
+                      title="Subir imagen desde tu computadora a Supabase Storage"
+                    >
+                      {subiendoFondoHero ? (
+                        <>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          <span>Subiendo...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>Subir Imagen</span>
+                        </>
+                      )}
+                    </button>
+                    <input
+                      ref={fileFondoInputRef}
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/avif"
+                      onChange={handleArchivoFondoSeleccionado}
+                      className="hidden"
+                    />
+                  </>
+                )}
+              </div>
             </div>
           </div>
 
@@ -297,159 +305,6 @@ export function AdminHeroTab({
               }
               className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-3 py-2 text-xs focus:outline-none focus:border-[#002855]"
             />
-          </div>
-
-          {/* Editor de las 4 Métricas del Tablero Lateral en Vivo */}
-          <div className="space-y-3 bg-slate-50 dark:bg-slate-950/60 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
-              <span className="text-xs font-extrabold text-[#002855] dark:text-amber-300">
-                📊 Tablero Lateral de Indicadores (4 Métricas Editables):
-              </span>
-              <span className="text-[10px] font-mono text-slate-500">
-                Colores de las 4 Escuelas FCM
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label className="text-[10px] font-bold text-slate-600 dark:text-slate-400">
-                  Título del Tablero:
-                </label>
-                <input
-                  type="text"
-                  value={formAcademico.titulo_tablero || ""}
-                  onChange={(e) =>
-                    setFormAcademico((p) => ({ ...p, titulo_tablero: e.target.value }))
-                  }
-                  placeholder="Indicadores Académicos FCM"
-                  className="w-full mt-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-2.5 py-1.5 text-xs"
-                />
-              </div>
-              <div>
-                <label className="text-[10px] font-bold text-slate-600 dark:text-slate-400">
-                  Insignia Estado en Vivo:
-                </label>
-                <input
-                  type="text"
-                  value={formAcademico.estado_tablero || ""}
-                  onChange={(e) =>
-                    setFormAcademico((p) => ({ ...p, estado_tablero: e.target.value }))
-                  }
-                  placeholder="EN VIVO • 2026"
-                  className="w-full mt-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-2.5 py-1.5 text-xs"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {/* Métrica 1 - Azul Computación */}
-              <div className="p-2.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 space-y-1.5">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-300 block">
-                  Métrica 1 (Azul Computación)
-                </span>
-                <div className="grid grid-cols-3 gap-1.5">
-                  <input
-                    type="text"
-                    value={formAcademico.metrica_1_valor || ""}
-                    onChange={(e) =>
-                      setFormAcademico((p) => ({ ...p, metrica_1_valor: e.target.value }))
-                    }
-                    placeholder="04"
-                    className="col-span-1 rounded-lg bg-white dark:bg-slate-900 border border-blue-300 dark:border-blue-800 px-2 py-1 text-xs font-extrabold text-slate-900 dark:text-white"
-                  />
-                  <input
-                    type="text"
-                    value={formAcademico.metrica_1_label || ""}
-                    onChange={(e) =>
-                      setFormAcademico((p) => ({ ...p, metrica_1_label: e.target.value }))
-                    }
-                    placeholder="Escuelas de Pregrado"
-                    className="col-span-2 rounded-lg bg-white dark:bg-slate-900 border border-blue-300 dark:border-blue-800 px-2 py-1 text-xs text-slate-900 dark:text-white"
-                  />
-                </div>
-              </div>
-
-              {/* Métrica 2 - Granate Matemática */}
-              <div className="p-2.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 space-y-1.5">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#8B1515] dark:text-rose-300 block">
-                  Métrica 2 (Granate Matemática)
-                </span>
-                <div className="grid grid-cols-3 gap-1.5">
-                  <input
-                    type="text"
-                    value={formAcademico.metrica_2_valor || ""}
-                    onChange={(e) =>
-                      setFormAcademico((p) => ({ ...p, metrica_2_valor: e.target.value }))
-                    }
-                    placeholder="10"
-                    className="col-span-1 rounded-lg bg-white dark:bg-slate-900 border border-rose-300 dark:border-rose-800 px-2 py-1 text-xs font-extrabold text-slate-900 dark:text-white"
-                  />
-                  <input
-                    type="text"
-                    value={formAcademico.metrica_2_label || ""}
-                    onChange={(e) =>
-                      setFormAcademico((p) => ({ ...p, metrica_2_label: e.target.value }))
-                    }
-                    placeholder="Ciclos por Carrera"
-                    className="col-span-2 rounded-lg bg-white dark:bg-slate-900 border border-rose-300 dark:border-rose-800 px-2 py-1 text-xs text-slate-900 dark:text-white"
-                  />
-                </div>
-              </div>
-
-              {/* Métrica 3 - Dorado / Ámbar Estadística */}
-              <div className="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 space-y-1.5">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 block">
-                  Métrica 3 (Dorado / Ámbar)
-                </span>
-                <div className="grid grid-cols-3 gap-1.5">
-                  <input
-                    type="text"
-                    value={formAcademico.metrica_3_valor || ""}
-                    onChange={(e) =>
-                      setFormAcademico((p) => ({ ...p, metrica_3_valor: e.target.value }))
-                    }
-                    placeholder="65+"
-                    className="col-span-1 rounded-lg bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-800 px-2 py-1 text-xs font-extrabold text-slate-900 dark:text-white"
-                  />
-                  <input
-                    type="text"
-                    value={formAcademico.metrica_3_label || ""}
-                    onChange={(e) =>
-                      setFormAcademico((p) => ({ ...p, metrica_3_label: e.target.value }))
-                    }
-                    placeholder="Catedráticos & RENACYT"
-                    className="col-span-2 rounded-lg bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-800 px-2 py-1 text-xs text-slate-900 dark:text-white"
-                  />
-                </div>
-              </div>
-
-              {/* Métrica 4 - Esmeralda Investigación Operativa */}
-              <div className="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 space-y-1.5">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 block">
-                  Métrica 4 (Esmeralda I.O.)
-                </span>
-                <div className="grid grid-cols-3 gap-1.5">
-                  <input
-                    type="text"
-                    value={formAcademico.metrica_4_valor || ""}
-                    onChange={(e) =>
-                      setFormAcademico((p) => ({ ...p, metrica_4_valor: e.target.value }))
-                    }
-                    placeholder="120+"
-                    className="col-span-1 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-800 px-2 py-1 text-xs font-extrabold text-slate-900 dark:text-white"
-                  />
-                  <input
-                    type="text"
-                    value={formAcademico.metrica_4_label || ""}
-                    onChange={(e) =>
-                      setFormAcademico((p) => ({ ...p, metrica_4_label: e.target.value }))
-                    }
-                    placeholder="Sílabos y Libros PDF"
-                    className="col-span-2 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-800 px-2 py-1 text-xs text-slate-900 dark:text-white"
-                  />
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Selector de las 3 Noticias en Portada (1 Principal + 2 Laterales) */}
@@ -604,7 +459,7 @@ export function AdminHeroTab({
               <div className="grid grid-cols-2 gap-1.5">
                 {[
                   { label: "Ébano Marino (#001833)", hex: "#001833" },
-                  { label: "Azul FCM (#002855)", hex: "#002855" },
+                  { label: "Azul UNMSM (#002855)", hex: "#002855" },
                   { label: "Granate (#8B1515)", hex: "#8B1515" },
                   { label: "Pizarra (#0f172a)", hex: "#0f172a" },
                 ].map((preset) => (
@@ -682,24 +537,10 @@ export function AdminHeroTab({
               onClick={async () => {
                 const payload: HeroAcademicoConfig = {
                   ...formAcademico,
-                  metricas_personalizadas: [
-                    {
-                      valor: formAcademico.metrica_1_valor || "04",
-                      label: formAcademico.metrica_1_label || "Escuelas de Pregrado",
-                    },
-                    {
-                      valor: formAcademico.metrica_2_valor || "10",
-                      label: formAcademico.metrica_2_label || "Ciclos por Carrera",
-                    },
-                    {
-                      valor: formAcademico.metrica_3_valor || "65+",
-                      label: formAcademico.metrica_3_label || "Catedráticos & RENACYT",
-                    },
-                    {
-                      valor: formAcademico.metrica_4_valor || "120+",
-                      label: formAcademico.metrica_4_label || "Sílabos y Libros PDF",
-                    },
-                  ],
+                  hero_bg_url:
+                    (formAcademico.hero_bg_url || "").trim() ||
+                    HERO_CONFIG_ACADEMICO_INICIAL.hero_bg_url ||
+                    HERO_BG_DEFAULT,
                 };
                 setFormAcademico(payload);
                 if (onGuardarHeroAcademico) {
@@ -714,6 +555,7 @@ export function AdminHeroTab({
             <button
               type="button"
               onClick={async () => {
+                setErrorPreviewImg(false);
                 setFormAcademico(HERO_CONFIG_ACADEMICO_INICIAL);
                 if (onGuardarHeroAcademico) {
                   await onGuardarHeroAcademico(HERO_CONFIG_ACADEMICO_INICIAL);
@@ -745,7 +587,7 @@ export function AdminHeroTab({
                 🖼️ Editor de Portada y Hero — Campus Académico Moderno
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Personaliza fondo, desenfoque, opacidad, métricas y jerarquía de noticias de la portada oficial.
+                Personaliza imagen de fondo, desenfoque, opacidad, colores y noticias de la portada oficial.
               </p>
             </div>
             <button
@@ -769,7 +611,7 @@ export function AdminHeroTab({
           🖼️ Editor de Portada y Hero — Campus Académico Moderno
         </h3>
         <p className="text-[11px] text-slate-500 dark:text-slate-400">
-          Personaliza la imagen de fondo, colores, métricas editables y noticias destacadas de la portada oficial.
+          Sube o enlaza la imagen de fondo, ajusta los colores, textos y noticias destacadas de la portada oficial.
         </p>
       </div>
       {renderControls()}

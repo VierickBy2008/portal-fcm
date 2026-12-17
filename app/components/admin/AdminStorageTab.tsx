@@ -48,6 +48,7 @@ interface AdminStorageTabProps {
   onGuardarHeroBento?: (cfg: HeroBentoConfig) => Promise<void> | void;
   onGuardarHeroHarvard?: (cfg: HeroHarvardConfig) => Promise<void> | void;
   onGuardarHeroAcademico?: (cfg: HeroAcademicoConfig) => Promise<void> | void;
+  onSubirFondoHero?: (file: File) => Promise<string | null>;
 }
 
 export function AdminStorageTab({
@@ -81,6 +82,7 @@ export function AdminStorageTab({
   onGuardarHeroBento,
   onGuardarHeroHarvard,
   onGuardarHeroAcademico,
+  onSubirFondoHero,
 }: AdminStorageTabProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 view-transition-gpu">
@@ -149,6 +151,7 @@ export function AdminStorageTab({
           onGuardarHeroBento={onGuardarHeroBento}
           onGuardarHeroHarvard={onGuardarHeroHarvard}
           onGuardarHeroAcademico={onGuardarHeroAcademico}
+          onSubirFondoHero={onSubirFondoHero}
         />
       </div>
 

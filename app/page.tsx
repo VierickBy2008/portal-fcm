@@ -149,6 +149,48 @@ export default function PortalFacultadCienciasMatematicas() {
     });
   }, []);
 
+  const normalizarHeroAcademico = useCallback(
+    (raw?: Partial<HeroAcademicoConfig> | null): HeroAcademicoConfig => {
+      const merged: HeroAcademicoConfig = {
+        ...HERO_CONFIG_ACADEMICO_INICIAL,
+        ...(raw || {}),
+      };
+      const rawUrl = (merged.hero_bg_url || "").trim();
+      const lowerUrl = rawUrl.toLowerCase();
+      const esUrlValidaImagen =
+        Boolean(rawUrl) &&
+        (rawUrl.startsWith("/") ||
+          rawUrl.startsWith("data:image/") ||
+          lowerUrl.includes("/storage/v1/object/public/") ||
+          lowerUrl.includes("images.unsplash.com") ||
+          lowerUrl.includes("upload.wikimedia.org") ||
+          /\.(png|jpe?g|webp|avif|gif|svg)(\?|#|$)/i.test(rawUrl));
+      merged.hero_bg_url = esUrlValidaImagen ? rawUrl : HERO_BG_DEFAULT;
+
+      if (
+        !merged.etiqueta_campus ||
+        merged.etiqueta_campus.includes("FCM UNMSM")
+      ) {
+        merged.etiqueta_campus = HERO_CONFIG_ACADEMICO_INICIAL.etiqueta_campus;
+      }
+      if (
+        !merged.titulo_principal ||
+        merged.titulo_principal ===
+          "Educación Superior de Excelencia en Ciencias Exactas y Computación"
+      ) {
+        merged.titulo_principal = HERO_CONFIG_ACADEMICO_INICIAL.titulo_principal;
+      }
+      if (
+        !merged.descripcion_campus ||
+        merged.descripcion_campus.toLowerCase().includes("computación científica, matemática pura")
+      ) {
+        merged.descripcion_campus = HERO_CONFIG_ACADEMICO_INICIAL.descripcion_campus;
+      }
+      return merged;
+    },
+    []
+  );
+
   const [areasAcademicas, setAreasAcademicas] = useState<AreaAcademica[]>(AREAS_UNMSM_INICIALES);
   const [facultades, setFacultades] = useState<FacultadUnmsm[]>(FACULTADES_UNMSM_INICIALES);
   const [noticias, setNoticias] = useState<Noticia[]>(NOTICIAS_INICIALES);
@@ -788,7 +830,7 @@ export default function PortalFacultadCienciasMatematicas() {
                   setHeroConfigHarvard(parsedAcc.hero_config_harvard);
                 }
                 if (parsedAcc.hero_config_academico && parsedAcc.hero_config_academico.hero_bg_url) {
-                  setHeroConfigAcademico(parsedAcc.hero_config_academico);
+                  setHeroConfigAcademico(normalizarHeroAcademico(parsedAcc.hero_config_academico));
                 }
               }
             } catch {}
@@ -816,7 +858,7 @@ export default function PortalFacultadCienciasMatematicas() {
             try {
               const parsedAcademico = JSON.parse(localHeroAcademico);
               if (parsedAcademico && typeof parsedAcademico.hero_bg_url === "string") {
-                setHeroConfigAcademico(parsedAcademico);
+                setHeroConfigAcademico(normalizarHeroAcademico(parsedAcademico));
               }
             } catch {}
           }
@@ -1077,9 +1119,10 @@ export default function PortalFacultadCienciasMatematicas() {
           const remoteHeroAcademico =
             data.hero_config_academico || data.accesibilidad_data?.hero_config_academico;
           if (remoteHeroAcademico && typeof remoteHeroAcademico.hero_bg_url === "string") {
-            setHeroConfigAcademico(remoteHeroAcademico);
+            const heroNormalizado = normalizarHeroAcademico(remoteHeroAcademico);
+            setHeroConfigAcademico(heroNormalizado);
             if (typeof window !== "undefined")
-              window.localStorage.setItem("fcm_hero_config_academico", JSON.stringify(remoteHeroAcademico));
+              window.localStorage.setItem("fcm_hero_config_academico", JSON.stringify(heroNormalizado));
           }
         }
       } catch {
@@ -1311,14 +1354,76 @@ export default function PortalFacultadCienciasMatematicas() {
     setHeroOverlayOpacity(opFinal);
     setHeroOverlayColor(colFinal);
 
+    const nuevoHeroAcad: HeroAcademicoConfig = {
+      ...heroConfigAcademico,
+      hero_bg_url: limpia,
+      hero_blur: bFinal,
+      hero_overlay_opacity: opFinal,
+      hero_overlay_color: colFinal,
+    };
+    setHeroConfigAcademico(nuevoHeroAcad);
+    const nuevaAcc: AccesibilidadConfig = {
+      ...accesibilidadConfig,
+      hero_config_academico: nuevoHeroAcad,
+    };
+    setAccesibilidadConfig(nuevaAcc);
+
     const urlConConfig = `${limpia}#fcm_cfg=${bFinal}|${opFinal}|${encodeURIComponent(colFinal)}`;
     await sincronizarPortalConfigSupabase({
       hero_bg_url: urlConConfig,
       hero_blur: bFinal,
       hero_overlay_opacity: opFinal,
       hero_overlay_color: colFinal,
+      hero_config_academico: nuevoHeroAcad,
+      accesibilidad_data: nuevaAcc,
     });
     lanzarToast("🖼️ Personalización del Hero (imagen, difuminado y color) guardada en Supabase.");
+  };
+
+  const handleSubirFondoHeroAcademico = async (file: File): Promise<string | null> => {
+    const publicUrl = await subirArchivoASupabaseStorage(file, "hero");
+    if (!publicUrl) {
+      lanzarToast("⚠️ No se pudo subir la imagen de fondo (revisa tamaño <= 5 MB o formato PNG/JPG/WEBP).");
+      return null;
+    }
+
+    const nuevaImagen: ImagenStorage = {
+      id: `img-${Date.now()}`,
+      nombre_archivo: file.name,
+      categoria: "Fondo Hero Home",
+      url_publica: publicUrl,
+      tamano_kb: `${Math.max(1, Math.round(file.size / 1024))} KB`,
+      fecha_subida: new Date().toISOString().split("T")[0],
+    };
+    const nuevaListaStorage = [nuevaImagen, ...imagenesStorage];
+    setImagenesStorage(nuevaListaStorage);
+    setHeroBgUrl(publicUrl);
+    setHeroBgInputUrl(publicUrl);
+
+    const nuevoHeroAcad: HeroAcademicoConfig = {
+      ...heroConfigAcademico,
+      hero_bg_url: publicUrl,
+    };
+    setHeroConfigAcademico(nuevoHeroAcad);
+    const nuevaAcc: AccesibilidadConfig = {
+      ...accesibilidadConfig,
+      hero_config_academico: nuevoHeroAcad,
+    };
+    setAccesibilidadConfig(nuevaAcc);
+
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem("fcm_storage_data", JSON.stringify(nuevaListaStorage));
+      window.localStorage.setItem("fcm_hero_config_academico", JSON.stringify(nuevoHeroAcad));
+    }
+
+    await sincronizarPortalConfigSupabase({
+      hero_bg_url: publicUrl,
+      hero_config_academico: nuevoHeroAcad,
+      storage_data: nuevaListaStorage,
+      accesibilidad_data: nuevaAcc,
+    });
+    lanzarToast(`🖼️ Imagen "${file.name}" subida a Supabase Storage y aplicada como fondo del Hero.`);
+    return publicUrl;
   };
 
   const abrirMenuServicioConHover = () => {
@@ -2176,7 +2281,16 @@ export default function PortalFacultadCienciasMatematicas() {
       } else if (categoriaNuevaImagen === "Fondo Hero Home") {
         setHeroBgUrl(publicUrl);
         setHeroBgInputUrl(publicUrl);
-        await sincronizarPortalConfigSupabase({ hero_bg_url: publicUrl, storage_data: nuevaListaStorage });
+        const nuevoHeroAcad: HeroAcademicoConfig = {
+          ...heroConfigAcademico,
+          hero_bg_url: publicUrl,
+        };
+        setHeroConfigAcademico(nuevoHeroAcad);
+        await sincronizarPortalConfigSupabase({
+          hero_bg_url: publicUrl,
+          hero_config_academico: nuevoHeroAcad,
+          storage_data: nuevaListaStorage,
+        });
         lanzarToast("🖼️ Imagen subida y establecida como Fondo Difuminado del Hero en Supabase.");
       } else {
         await sincronizarPortalConfigSupabase({ storage_data: nuevaListaStorage });
@@ -4367,6 +4481,7 @@ Universidad Nacional Mayor de San Marcos`;
                   onGuardarHeroBento={handleGuardarHeroBento}
                   onGuardarHeroHarvard={handleGuardarHeroHarvard}
                   onGuardarHeroAcademico={handleGuardarHeroAcademico}
+                  onSubirFondoHero={handleSubirFondoHeroAcademico}
                 />
               )}
 
@@ -4476,6 +4591,7 @@ Universidad Nacional Mayor de San Marcos`;
         onGuardarHeroBento={handleGuardarHeroBento}
         onGuardarHeroHarvard={handleGuardarHeroHarvard}
         onGuardarHeroAcademico={handleGuardarHeroAcademico}
+        onSubirFondoHero={handleSubirFondoHeroAcademico}
       />
 
       <DocenteModal
