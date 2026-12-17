@@ -713,12 +713,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-b",
     facultad_id: "fac-ciencias-biologicas",
     color_tema: "emerald",
-    subtitulo: "Biodiversidad, Ecología, Hidrobiología & Biología Celular",
-    pilares: ["Ecología y Conservación", "Biología Celular y Molecular", "Hidrobiología"],
+    subtitulo: "Biodiversidad, Botánica, Zoología, Hidrobiología, Bioinformática & Conservación",
+    pilares: ["Biología Molecular, Bioinformática y Evolución", "Botánica, Zoología, Hidrobiología y Pesquería", "Ecología, Conservación y Restauración de Ecosistemas"],
     grado: "Bachiller en Ciencias Biológicas",
     titulo: "Biólogo",
+    duracion: "5 años • 10 ciclos",
+    creditos: 210,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma investigadores en biología molecular, botánica, zoología, hidrobiología y conservación de ecosistemas peruanos.",
+      "Forma biólogos investigadores con sólido núcleo en biología celular, molecular, bioquímica, genética, diversidad animal y vegetal, hidrobiología, ecología, evolución, sistemática y bioinformática, complementado por una vasta oferta electiva en Botánica, Zoología, Hidrobiología, Biología Forense, SIG e Internado.",
+    vision:
+      "Liderar el estudio científico, la conservación y el aprovechamiento sostenible de la megadiversidad biológica del Perú desde la investigación básica, molecular y ecosistémica.",
+    perfil_egreso:
+      "El Biólogo de la FCB-UNMSM investiga la diversidad y dinámica de especies terrestres y acuáticas, diseña planes de conservación y restauración ecológica, ejecuta estudios de impacto ambiental, curatoría científica y análisis bioinformáticos y forenses.",
+    campo_laboral:
+      "Centros de investigación y Museo de Historia Natural, entidades ambientales y pesqueras (IMARPE, SERNANP, SERFOR, MINAM), consultoras de evaluación de impacto ambiental, laboratorios de biología molecular y forense, acuicultura, bionegocios y docencia universitaria.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2024 articula seis ciclos de formación científica integral con decenas de electivos de especialidad —desde Ecofisiología Vegetal y Plancton Marino hasta Ecología Molecular, Fitorremediación, Biomatemáticas e Internado.",
   },
   {
     id: "genetica-y-biotecnologia",
@@ -727,12 +739,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-b",
     facultad_id: "fac-ciencias-biologicas",
     color_tema: "emerald",
-    subtitulo: "Genómica, Bioinformática & Ingeniería Genética",
-    pilares: ["Genómica y Bioinformática", "Biotecnología Industrial", "Biología Molecular"],
+    subtitulo: "Genómica, Transcriptómica, Proteómica, Ingeniería Genética & Biotecnología",
+    pilares: ["Genética Molecular, Humana, Microbiana y Citogenética", "Bioinformática, Genómica, Transcriptómica y Proteómica", "Ingeniería Genética y Biotecnología Microbiana, Vegetal y Animal"],
     grado: "Bachiller en Genética y Biotecnología",
     titulo: "Biólogo Genetista Biotecnólogo",
+    duracion: "5 años • 10 ciclos",
+    creditos: 215,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Combina genética molecular, bioinformática e ingeniería biotecnológica para soluciones en salud, agricultura y medio ambiente.",
+      "Pionera en el Perú en ciencias ómicas y biotecnología moderna: integra biología molecular, genética humana y de poblaciones, citogenética, programación para ciencias de la vida, bioinformática, ingeniería genética, genómica, transcriptómica, proteómica e ingeniería bioquímica aplicada a sistemas microbianos, vegetales y animales.",
+    vision:
+      "Consolidarse como referente sudamericano en investigación genómica, medicina de precisión, mejoramiento genético sostenible e innovación biotecnológica.",
+    perfil_egreso:
+      "El Biólogo Genetista Biotecnólogo de la FCB-UNMSM diseña y modifica sistemas biológicos mediante ingeniería genética, analiza grandes volúmenes de datos genómicos y proteómicos, realiza diagnóstico citogenético y forense y lidera proyectos de bioprocesos y bionegocios.",
+    campo_laboral:
+      "Laboratorios de medicina genómica, farmacogenómica y genética forense, centros de biotecnología agropecuaria y farmacéutica, industria de bioprocesos, institutos de investigación biomédica y genómica (INS, INIA), startups biotech y posgrado internacional.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2024 incorpora Programación para Ciencias de la Vida, Bioinformática, Genómica y Transcriptómica, Proteómica, Recombinación del ADN y las tres biotecnologías (Microbiana, Vegetal y Animal), además de Internado o Prácticas Preprofesionales.",
   },
   {
     id: "microbiologia-y-parasitologia",
@@ -741,12 +765,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-b",
     facultad_id: "fac-ciencias-biologicas",
     color_tema: "teal",
-    subtitulo: "Microbiología Clínica, Ambiental & Control Biológico",
-    pilares: ["Microbiología Clínica", "Parasitología", "Biotecnología Microbiana"],
+    subtitulo: "Bacteriología, Virología, Micología, Parasitología, Clínica & Biotecnología Microbiana",
+    pilares: ["Bacteriología, Virología, Micología y Parasitología I–III", "Microbiología Clínica, de Alimentos, Agrícola y Ambiental", "Microbiología Molecular, Bioinformática e Internado"],
     grado: "Bachiller en Microbiología y Parasitología",
     titulo: "Biólogo Microbiólogo Parasitólogo",
+    duracion: "5 años • 10 ciclos",
+    creditos: 215,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma especialistas en microorganismos, diagnóstico microbiológico, parasitología e investigación biomédica y ambiental.",
+      "Forma especialistas en el estudio integral de bacterias, virus, hongos, parásitos y vectores, articulando fisiología microbiana, inmunología, ecología y microbiología molecular, bioinformática, microbiología clínica, de alimentos, agrícola, ambiental e industrial, y biotecnología microbiana.",
+    vision:
+      "Ser la escuela líder en microbiología y parasitología del país, contribuyendo a la vigilancia epidemiológica, la bioseguridad, la inocuidad alimentaria y la innovación biotecnológica.",
+    perfil_egreso:
+      "El Biólogo Microbiólogo Parasitólogo de la FCB-UNMSM ejecuta diagnósticos microbiológicos, virológicos, micológicos y parasitológicos de alta complejidad, implementa sistemas de gestión de calidad y bioseguridad, y desarrolla bioprocesos industriales y ambientales.",
+    campo_laboral:
+      "Hospitales, clínicas y laboratorios de análisis biomédico y salud pública (INS, MINSA), industria alimentaria, farmacéutica y agrícola, control de calidad y bioseguridad, remediación ambiental, control de plagas y centros de investigación biomédica.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2024 cubre a profundidad todas las ramas —Bacteriología, Micología, Virología, tres niveles de Parasitología, Artrópodos Vectores y Bioinformática— con opción a Internado I y II, Prácticas Preprofesionales y transferencia tecnológica.",
   },
   {
     id: "fisica",
@@ -755,12 +791,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-b",
     facultad_id: "fac-ciencias-fisicas",
     color_tema: "indigo",
-    subtitulo: "Física Teórica, Materia Condensada, Óptica & Astrofísica",
-    pilares: ["Física Teórica y Cuántica", "Estado Sólido y Materiales", "Física Computacional"],
+    subtitulo: "Mecánica Cuántica, Electromagnetismo, Física del Estado Sólido, Nuclear & Astrofísica",
+    pilares: ["Mecánica Clásica, Electromagnetismo y Óptica", "Mecánica Cuántica, Física Estadística y Física Computacional", "Estado Sólido, Física Nuclear, Geofísica y Astrofísica"],
     grado: "Bachiller en Física",
     titulo: "Licenciado en Física",
+    duracion: "5 años • 10 ciclos",
+    creditos: 208,
+    plan_anio: "2018",
+    imagen_url: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma físicos investigadores con profundo dominio de mecánica cuántica, electromagnetismo, física de materiales y modelamiento computacional.",
+      "Forma físicos científicos con dominio riguroso de la física matemática, física computacional, mecánica clásica, electricidad y magnetismo, óptica, electromagnetismo, termodinámica, física estadística, mecánica cuántica, física electrónica, física del estado sólido, física nuclear, geofísica y astrofísica.",
+    vision:
+      "Consolidarse como el núcleo nacional de investigación en física fundamental y aplicada, impulsando la ciencia de materiales, la física médica y nuclear, la geofísica y la astronomía en el Perú.",
+    perfil_egreso:
+      "El Licenciado en Física de la FCF-UNMSM formula y resuelve modelos teóricos y computacionales de fenómenos físicos complejos, diseña experimentos e instrumentación electrónica, investiga nuevos materiales y fenómenos nucleares o astrofísicos y ejerce cátedra superior.",
+    campo_laboral:
+      "Institutos científicos (IGP, IPEN, CONIDA, INICTEL), laboratorios de física de materiales y nanotecnología, física médica y protección radiológica, ciencia de datos y modelamiento computacional, industria tecnológica, docencia universitaria y doctorados internacionales.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2018 ofrece formación teórica, experimental y computacional profunda en todas las columnas de la física moderna —tres niveles de Física Matemática, dos de Mecánica Cuántica, Electromagnetismo, Física Electrónica, Estado Sólido, Nuclear, Geofísica y Astrofísica.",
   },
   {
     id: "ingenieria-mecanica-de-fluidos",
@@ -769,12 +817,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-b",
     facultad_id: "fac-ciencias-fisicas",
     color_tema: "blue",
-    subtitulo: "Hidráulica, Aerodinámica, Oceanografía & Simulación CFD",
-    pilares: ["Dinámica de Fluidos (CFD)", "Recursos Hídricos", "Energías Renovables"],
+    subtitulo: "Dinámica de Fluidos (CFD), Hidráulica, Turbomáquinas, Aerodinámica & Recursos Hídricos",
+    pilares: ["Mecánica de Fluidos, Capa Límite, Aerodinámica y CFD", "Hidráulica Fluvial, Marítima, Hidrología y Recursos Hídricos", "Turbomáquinas, Centrales Hidroeléctricas, Piping y Energía"],
     grado: "Bachiller en Ingeniería Mecánica de Fluidos",
     titulo: "Ingeniero Mecánico de Fluidos",
+    duracion: "5 años • 10 ciclos",
+    creditos: 214,
+    plan_anio: "2018",
+    imagen_url: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Aplica la física de fluidos y simulación numérica a obras hidráulicas, recursos hídricos, energía eólica e hidroeléctrica y aerodinámica.",
+      "Única escuela profesional de su especialidad en Sudamérica: forma ingenieros con dominio de la mecánica de medios continuos, flujo laminar, turbulento, compresible y transitorio, aerodinámica, transferencia de calor y masa, turbomáquinas, piping, hidráulica fluvial y marítima, centrales hidroeléctricas y dinámica de fluidos computacional (CFD).",
+    vision:
+      "Ser referente latinoamericano en ingeniería de fluidos, simulación CFD, gestión integral de recursos hídricos y sistemas energéticos sostenibles.",
+    perfil_egreso:
+      "El Ingeniero Mecánico de Fluidos de la FCF-UNMSM diseña y modela estructuras hidráulicas, sistemas de bombeo, redes de tuberías y centrales hidroeléctricas, simula flujos complejos mediante CFD y lidera proyectos en recursos hídricos, oceanografía costera y energía.",
+    campo_laboral:
+      "Empresas de saneamiento y recursos hídricos (ANA, SEDAPAL, proyectos de irrigación y presas), centrales hidroeléctricas y térmicas, minería y petróleo (piping, bombeo y ventilación), ingeniería portuaria y costera, climatización HVAC y simulación CFD.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2018 une física matemática avanzada con ingeniería aplicada de alto nivel —Flujo Turbulento, Turbomáquinas, Ingeniería de Piping, Hidráulica Marítima, Dinámica de Fluidos Computacional— y tres menciones electivas en Energía, Recursos Hídricos y Gestión.",
   },
   {
     id: "quimica",
@@ -1425,12 +1485,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-d",
     facultad_id: "fac-ciencias-administrativas",
     color_tema: "orange",
-    subtitulo: "Analítica de Mercados, Branding & Marketing Digital",
-    pilares: ["Marketing Digital", "Investigación de Mercados", "Estrategia de Marca"],
+    subtitulo: "Analítica Big Data, Branding, Neuromarketing, Marketing Digital & Inteligencia de Mercados",
+    pilares: ["Investigación de Mercados, Big Data y Consumer Insight", "Branding, Neuromarketing, Product Management y Precios", "Especialidades en Marketing Digital/E-Commerce e Inteligencia de Mercados"],
     grado: "Bachiller en Marketing",
     titulo: "Licenciado en Marketing",
+    duracion: "5 años • 10 ciclos",
+    creditos: 221,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Combina comportamiento del consumidor, analítica de datos y estrategia comercial para posicionar productos y marcas.",
+      "Combina ciencias del comportamiento (antropología, sociología y psicología cognitiva aplicadas), inteligencia artificial, Big Data, Business Intelligence, CRM, neuromarketing, branding, product management, estrategia de precios y dirección comercial con dos especialidades de vanguardia: Marketing Digital y Comercio Electrónico e Inteligencia de Mercados.",
+    vision:
+      "Liderar la formación en marketing estratégico y analítico del Perú, graduando profesionales capaces de crear marcas globales, liderar negocios digitales y transformar datos en decisiones comerciales de alto impacto.",
+    perfil_egreso:
+      "El Licenciado en Marketing de la FCA-UNMSM diseña planes integrales de marketing y modelos de negocio, dirige estrategias de marca y posicionamiento, ejecuta investigación cuantitativa y cualitativa con analítica de datos y lidera equipos de ventas y comercio electrónico.",
+    campo_laboral:
+      "Gerencias de marketing, producto y marca en consumo masivo, retail, banca y tecnología, agencias digitales (SEO/SEM, Inbound, Content Marketing), consultoras de inteligencia de mercados y consumer insight, comercio electrónico y emprendimiento digital.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 integra IA aplicada a los negocios, Big Data, Business Intelligence, Neuromarketing, CRM y SEO/SEM, ofreciendo en los cuatro últimos ciclos dos menciones especializadas en Marketing Digital y Comercio Electrónico o Inteligencia de Mercados.",
   },
   {
     id: "contabilidad",
@@ -1481,12 +1553,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-d",
     facultad_id: "fac-ciencias-contables",
     color_tema: "blue",
-    subtitulo: "Gestión Presupuestal del Estado, Inversión Pública & Tesorería",
-    pilares: ["Presupuesto por Resultados", "Inversión Pública", "Finanzas del Estado"],
+    subtitulo: "Presupuesto por Resultados, Contabilidad Gubernamental, Contrataciones & Control del Estado",
+    pilares: ["Presupuesto del Sector Público, Finanzas y Gobiernos Regionales", "Contabilidad Gubernamental, Control Interno y Sistema Nacional de Control", "Contrataciones del Estado, Auditoría Pública y Gobierno Digital"],
     grado: "Bachiller en Presupuesto y Finanzas Públicas",
     titulo: "Licenciado en Presupuesto y Finanzas Públicas",
+    duracion: "5 años • 10 ciclos",
+    creditos: 228,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma expertos en administración financiera estatal, presupuesto por resultados y evaluación de proyectos públicos.",
+      "Forma especialistas en administración financiera estatal sobre una sólida base contable, tributaria y financiera, profundizando en presupuesto del sector público, normas contables gubernamentales, auditoría del sector público, sistema nacional de control, contrataciones del Estado, modernización y gobierno digital, presupuesto participativo y evaluación del presupuesto por resultados.",
+    vision:
+      "Ser la escuela líder en finanzas públicas y gestión presupuestal del Perú, formando profesionales íntegros que impulsen la eficiencia, transparencia y rendición de cuentas en todo el aparato estatal.",
+    perfil_egreso:
+      "El Licenciado en Presupuesto y Finanzas Públicas de la FCC-UNMSM formula, ejecuta y evalúa presupuestos públicos bajo el enfoque por resultados, audita contrataciones y proyectos de inversión estatal, aplica normas contables gubernamentales y dirige finanzas en gobiernos locales, regionales y ministerios.",
+    campo_laboral:
+      "Ministerio de Economía y Finanzas (MEF), Contraloría General de la República y Órganos de Control Institucional (OCI), gobiernos regionales y municipalidades, ministerios y organismos autónomos, oficinas de planeamiento y presupuesto, contrataciones públicas y consultoría estatal.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 de la FCC une contabilidad financiera, costos y auditoría con dos años finales enteramente especializados en Planeamiento Estatal, Sistema Nacional de Control, Contrataciones del Estado, Gobierno Digital y Evaluaciones al Presupuesto por Resultados.",
   },
   {
     id: "economia",
@@ -1495,12 +1579,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-d",
     facultad_id: "fac-ciencias-economicas",
     color_tema: "blue",
-    subtitulo: "Macroeconomía, Econometría, Finanzas & Políticas Económicas",
-    pilares: ["Teoría Económica", "Econometría Aplicada", "Finanzas y Mercados"],
+    subtitulo: "Teoría Económica, Econometría, Machine Learning, Análisis Económico & Finanzas",
+    pilares: ["Microeconomía, Macroeconomía, Juegos e Información y Econometría I–III", "Python, R, Big Data y Machine Learning para Economistas", "Especialidades en Análisis Económico y Finanzas Corporativas"],
     grado: "Bachiller en Economía",
     titulo: "Economista",
+    duracion: "5 años • 10 ciclos",
+    creditos: 215,
+    plan_anio: "2025",
+    imagen_url: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma economistas con sólido rigor cuantitativo, econometría y análisis macro y microeconómico para el sector público y financiero.",
+      "Forma economistas de alto rigor analítico y cuantitativo con cuatro niveles de Matemática para Economía, tres de Estadística, tres de Microeconomía y Macroeconomía, tres de Econometría, Juegos e Información, Programación con Python y R, y Big Data y Machine Learning, con rutas de especialidad en Análisis Económico y en Finanzas.",
+    vision:
+      "Mantener el liderazgo histórico de San Marcos en ciencia económica, combinando teoría rigurosa, ciencia de datos y compromiso ético para el desarrollo sostenible del Perú y América Latina.",
+    perfil_egreso:
+      "El Economista de la FCE-UNMSM modela mercados y políticas macroeconómicas con técnicas econométricas y de aprendizaje automático, valoriza activos y proyectos de inversión privados y sociales, gestiona riesgos financieros y diseña estrategias basadas en evidencia empírica.",
+    campo_laboral:
+      "Banco Central de Reserva del Perú (BCRP), SBS, MEF, organismos reguladores (OSIPTEL, OSINERGMIN, INDECOPI), banca de inversión, mercado de capitales y AFP, consultoras económicas, centros de investigación, organismos multilaterales y ciencia de datos económicos.",
+    por_que_estudiar:
+      "Porque el renovado Plan de Estudios 2025 incorpora Programación en Python y R, Big Data y Machine Learning para Economistas e Inteligencia Artificial para Economía, junto con dos especialidades completas: Análisis Económico y Finanzas (Renta Fija, Renta Variable, Derivados y Valorización).",
   },
   {
     id: "economia-publica",
@@ -1509,12 +1605,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-d",
     facultad_id: "fac-ciencias-economicas",
     color_tema: "indigo",
-    subtitulo: "Políticas Públicas, Regulación Económica & Desarrollo Regional",
-    pilares: ["Políticas Públicas", "Regulación Económica", "Evaluación de Impacto"],
+    subtitulo: "Políticas Públicas, Regulación Económica, Finanzas Públicas & Proyectos Estatales",
+    pilares: ["Economía Pública, Política Fiscal, Tributaria y Regulación Económica", "Econometría I–III, Programación y Evaluación de Impacto", "Proyectos Públicos, Contratación Estatal y Prospectiva Estratégica"],
     grado: "Bachiller en Economía Pública",
     titulo: "Economista Público",
+    duracion: "5 años • 10 ciclos",
+    creditos: 216,
+    plan_anio: "2025",
+    imagen_url: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Especializa en finanzas públicas, regulación de mercados, economía social y evaluación de impacto de políticas estatales.",
+      "Combina el núcleo cuantitativo completo de la ciencia económica (cuatro matemáticas, microeconomía, macroeconomía y econometría I–III) con formación especializada en economía pública, teoría de la regulación, finanzas públicas, política fiscal y tributaria, rol del Estado, contratación pública, proyectos de inversión pública y ética en la gestión estatal.",
+    vision:
+      "Ser la escuela referente en diseño, regulación y evaluación rigurosa de políticas públicas en el Perú, promoviendo un Estado moderno, eficiente, descentralizado y orientado al bienestar ciudadano.",
+    perfil_egreso:
+      "El Economista Público de la FCE-UNMSM diseña instrumentos de política económica y fiscal, evalúa el impacto de programas sociales y proyectos de inversión pública, regula mercados y servicios públicos y lidera planeamiento estratégico y presupuestos estatales.",
+    campo_laboral:
+      "Ministerios (MEF, MIDIS, MINSA, MINEDU), organismos reguladores de servicios públicos e infraestructura, gobiernos regionales y locales, agencias de inversión pública (Invierte.pe, ProInversión), organismos internacionales (BID, Banco Mundial) y consultoría en políticas públicas.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2025 une Econometría avanzada y Programación con cursos clave del sector público —Regulación Económica, Política Fiscal y Tributaria, Proyectos Públicos, Contratación Pública y más de veinte electivos en impacto de políticas, pensiones, gobierno electrónico y finanzas.",
   },
   {
     id: "economia-internacional",
@@ -1523,12 +1631,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-d",
     facultad_id: "fac-ciencias-economicas",
     color_tema: "teal",
-    subtitulo: "Comercio Mundial, Finanzas Internacionales & Integración",
-    pilares: ["Comercio Internacional", "Finanzas Globales", "Política Cambiaria"],
+    subtitulo: "Comercio Mundial, Finanzas Internacionales, Integración Económica & Ciencia de Datos",
+    pilares: ["Comercio Internacional, Política Comercial e Integración Económica", "Finanzas Internacionales, Derivados y Gestión Financiera Global", "Econometría I–III, Python/R y Big Data para Economistas"],
     grado: "Bachiller en Economía Internacional",
     titulo: "Economista Internacional",
+    duracion: "5 años • 10 ciclos",
+    creditos: 212,
+    plan_anio: "2025",
+    imagen_url: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Analiza los flujos financieros globales, balanza de pagos, integración económica y competitividad internacional.",
+      "Integra rigurosa formación en microeconomía, macroeconomía, econometría I–III, programación en Python y R, y Big Data con dominio avanzado de la teoría del comercio internacional, finanzas internacionales, relaciones internacionales, desarrollo de productos globales, contratos, derivados financieros y política económica internacional.",
+    vision:
+      "Formar economistas internacionales de excelencia capaces de liderar la integración comercial, la estrategia financiera global y la competitividad exportadora del Perú en la economía mundial.",
+    perfil_egreso:
+      "El Economista Internacional de la FCE-UNMSM analiza coyuntura global, tipos de cambio y balanza de pagos, formula estrategias de internacionalización y política comercial, gestiona portafolios y financiamiento internacional y negocia acuerdos de integración económica.",
+    campo_laboral:
+      "Banca internacional y tesorería corporativa, Ministerio de Comercio Exterior y Turismo (MINCETUR), Cancillería y organismos multilaterales (OMC, BID, CAF, FMI), empresas multinacionales y exportadoras, consultoría de comercio exterior y mercados financieros globales.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2025 combina la solidez cuantitativa de San Marcos (Econometría I–III, Python/R, Big Data y Machine Learning) con especialización integral en Finanzas Internacionales, Relaciones Internacionales, Derivados Financieros, Integración Económica y Política Comercial.",
   },
 
   // ==================== ÁREA E: HUMANIDADES Y CIENCIAS JURÍDICAS Y SOCIALES ====================

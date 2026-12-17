@@ -102,7 +102,15 @@ function obtenerPlanAnio(carrera: Carrera): string {
   if (carrera.plan_estudios_anio && carrera.plan_estudios_anio.trim()) {
     return carrera.plan_estudios_anio.trim();
   }
-  if (["educacion-fisica", "educacion-primaria"].includes(carrera.id)) {
+  if (
+    [
+      "educacion-fisica",
+      "educacion-primaria",
+      "economia",
+      "economia-publica",
+      "economia-internacional",
+    ].includes(carrera.id)
+  ) {
     return "2025";
   }
   if (
@@ -113,6 +121,9 @@ function obtenerPlanAnio(carrera: Carrera): string {
       "obstetricia",
       "tecnologia-medica",
       "odontologia",
+      "ciencias-biologicas",
+      "genetica-y-biotecnologia",
+      "microbiologia-y-parasitologia",
       "ciencia-politica",
       "derecho",
     ].includes(carrera.id)
@@ -133,6 +144,8 @@ function obtenerPlanAnio(carrera: Carrera): string {
       "administracion",
       "administracion-de-turismo",
       "administracion-negocios-internacionales",
+      "marketing",
+      "presupuesto-finanzas-publicas",
       "educacion-inicial",
       "filosofia",
       "linguistica",
@@ -165,6 +178,8 @@ function obtenerPlanAnio(carrera: Carrera): string {
       "quimica",
       "ingenieria-quimica",
       "ingenieria-agroindustrial",
+      "fisica",
+      "ingenieria-mecanica-de-fluidos",
     ].includes(carrera.id)
   ) {
     return "2018";
@@ -237,6 +252,16 @@ function obtenerSiglaCarrera(carrera: Carrera): string {
     "educacion-inicial": "EDI",
     "educacion-primaria": "EDP",
     "educacion-fisica": "EDF",
+    marketing: "MKT",
+    "ciencias-biologicas": "BIO",
+    "genetica-y-biotecnologia": "GYB",
+    "microbiologia-y-parasitologia": "MYP",
+    fisica: "FIS",
+    "ingenieria-mecanica-de-fluidos": "IMF",
+    economia: "ECO",
+    "economia-publica": "ECP",
+    "economia-internacional": "ECI",
+    "presupuesto-finanzas-publicas": "PFP",
     "ingenieria-de-sistemas": "IS",
     "ingenieria-de-software": "SW",
     "ciencia-de-la-computacion-fisi": "CC",
