@@ -102,8 +102,31 @@ function obtenerPlanAnio(carrera: Carrera): string {
   if (carrera.plan_estudios_anio && carrera.plan_estudios_anio.trim()) {
     return carrera.plan_estudios_anio.trim();
   }
-  if (["ingenieria-de-sistemas", "ingenieria-de-software"].includes(carrera.id)) return "2023";
-  if (["ingenieria-electrica", "ingenieria-electronica", "ingenieria-de-telecomunicaciones"].includes(carrera.id)) return "2022";
+  if (
+    [
+      "ingenieria-de-sistemas",
+      "ingenieria-de-software",
+      "ciencia-de-la-computacion-fisi",
+      "ingenieria-metalurgica",
+      "ingenieria-geografica",
+      "ingenieria-geologica",
+      "ingenieria-de-minas",
+      "ingenieria-ambiental",
+      "ingenieria-civil",
+    ].includes(carrera.id)
+  ) {
+    return "2023";
+  }
+  if (
+    [
+      "ingenieria-electrica",
+      "ingenieria-electronica",
+      "ingenieria-de-telecomunicaciones",
+      "ingenieria-biomedica",
+    ].includes(carrera.id)
+  ) {
+    return "2022";
+  }
   return "2026";
 }
 
@@ -115,13 +138,22 @@ function obtenerSiglaCarrera(carrera: Carrera): string {
     "investigacion-operativa": "IO",
     "ingenieria-de-sistemas": "IS",
     "ingenieria-de-software": "SW",
+    "ciencia-de-la-computacion-fisi": "CC",
     "ingenieria-industrial": "IND",
     "ingenieria-electrica": "ELE",
     "ingenieria-electronica": "ELN",
+    "ingenieria-biomedica": "IB",
     "ingenieria-seguridad-salud-trabajo": "SST",
     "ingenieria-de-transportes-y-sistemas-ferroviarios": "TSF",
+    "ingenieria-en-logistica-y-cadena-de-suministros-digital": "ILC",
     "ingenieria-textil-y-confecciones": "TXT",
     "ingenieria-de-telecomunicaciones": "TEL",
+    "ingenieria-metalurgica": "MET",
+    "ingenieria-geografica": "GEO",
+    "ingenieria-geologica": "IGL",
+    "ingenieria-de-minas": "MIN",
+    "ingenieria-ambiental": "AMB",
+    "ingenieria-civil": "CIV",
   };
   if (mapa[carrera.id]) return mapa[carrera.id];
   const palabras = carrera.nombre
@@ -886,25 +918,84 @@ export function generarHtmlPosterOficial(params: {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Póster Curricular Oficial — ${nombreEsc} (${sigla}-UNMSM • Plan ${planAnio})</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700;800&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap');
+    @font-face {
+      font-family: 'Computer Modern Serif';
+      src: url('${originUrl}/fonts/cmu/cmunrm.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Computer Modern Serif';
+      src: url('${originUrl}/fonts/cmu/cmunbx.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Computer Modern Serif';
+      src: url('${originUrl}/fonts/cmu/cmunti.woff') format('woff');
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Computer Modern Serif';
+      src: url('${originUrl}/fonts/cmu/cmunbi.woff') format('woff');
+      font-weight: 700;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Computer Modern Typewriter';
+      src: url('${originUrl}/fonts/cmu/cmuntt.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Computer Modern Typewriter';
+      src: url('${originUrl}/fonts/cmu/cmuntb.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Computer Modern Sans';
+      src: url('${originUrl}/fonts/cmu/cmunss.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Computer Modern Sans';
+      src: url('${originUrl}/fonts/cmu/cmunsx.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     @page { size: A3 landscape; margin: 5mm; }
     body {
-      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      font-family: 'Computer Modern Serif', 'CMU Serif', 'Latin Modern Roman', Georgia, serif;
       background: #1e293b;
       color: #0f172a;
       padding: 58px 14px 28px 14px;
+    }
+    svg text {
+      font-family: 'Computer Modern Serif', 'CMU Serif', 'Latin Modern Roman', Georgia, serif;
     }
     .toolbar-no-print {
       position: fixed; top: 0; left: 0; right: 0; height: 48px;
       background: #002855; border-bottom: 3px solid #8B1515;
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 22px; z-index: 9999; color: #ffffff;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Computer Modern Sans', 'Computer Modern Serif', sans-serif;
     }
     .toolbar-btn {
       background: #8B1515; color: #fff; border: 1px solid rgba(255,255,255,0.3);
-      padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+      padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+      font-family: 'Computer Modern Sans', 'Computer Modern Serif', sans-serif;
     }
     .poster-page {
       max-width: 1740px;
@@ -926,15 +1017,15 @@ export function generarHtmlPosterOficial(params: {
     .top-left-block { display: flex; flex-direction: column; gap: 6px; }
     .brand-title-bar { display: flex; align-items: center; gap: 12px; }
     .brand-title-bar img { width: 52px; height: 52px; object-fit: contain; }
-    .brand-title-bar h1 { font-size: 21px; font-weight: 800; color: #0f172a; line-height: 1.1; }
-    .brand-title-bar .url { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #1d4ed8; font-weight: 700; margin-left: 8px; }
-    .brand-title-bar .fac-sub { font-size: 11px; color: #8B1515; font-weight: 700; font-family: 'Inter', sans-serif; margin-top: 2px; }
+    .brand-title-bar h1 { font-size: 22px; font-weight: 700; color: #0f172a; line-height: 1.1; }
+    .brand-title-bar .url { font-family: 'Computer Modern Typewriter', monospace; font-size: 11px; color: #1d4ed8; font-weight: 700; margin-left: 8px; }
+    .brand-title-bar .fac-sub { font-size: 11.5px; color: #8B1515; font-weight: 700; font-family: 'Computer Modern Serif', serif; margin-top: 2px; }
     .mission-def-grid { display: grid; grid-template-columns: 44% 56%; gap: 8px; }
     .acad-box {
-      border: 1.2px solid #1e293b; padding: 6px 9px; font-size: 9.2px; line-height: 1.35;
+      border: 1.2px solid #1e293b; padding: 6px 9px; font-size: 9.8px; line-height: 1.35;
       background: #ffffff; text-align: justify;
     }
-    .acad-box strong.bhead { font-size: 10.5px; color: #0f172a; }
+    .acad-box strong.bhead { font-size: 10.8px; color: #0f172a; }
 
     /* CUERPO CENTRAL: 73% GRAFO CURRICULAR + 27% ANALÍTICA DERECHA */
     .main-grid {
@@ -956,12 +1047,12 @@ export function generarHtmlPosterOficial(params: {
       margin-bottom: 8px; padding-left: 84px;
     }
     .oval-badge {
-      background: #0f172a; color: #ffffff; font-weight: 800; font-size: 11px;
+      background: #0f172a; color: #ffffff; font-weight: 700; font-size: 11.5px;
       padding: 4px 20px; border-radius: 999px; letter-spacing: 0.6px;
-      font-family: 'Source Serif 4', serif;
+      font-family: 'Computer Modern Serif', serif;
     }
     .graph-legend {
-      display: flex; flex-wrap: wrap; gap: 8px; font-family: 'Inter', sans-serif; font-size: 8.5px; font-weight: 700;
+      display: flex; flex-wrap: wrap; gap: 8px; font-family: 'Computer Modern Serif', serif; font-size: 9px; font-weight: 700;
     }
     .gl-item { display: flex; align-items: center; gap: 4px; }
     .gl-sw { width: 10px; height: 10px; border: 1px solid #334155; display: inline-block; }
@@ -1011,12 +1102,12 @@ export function generarHtmlPosterOficial(params: {
       border-radius: 7px;
       padding: 5px 4px;
       text-align: center;
-      font-size: 8.5px;
+      font-size: 9px;
       line-height: 1.2;
       box-shadow: 0 1px 2px rgba(0,0,0,0.08);
     }
-    .sem-pill strong { display: block; font-weight: 800; color: #0f172a; }
-    .sem-pill span { font-family: 'Inter', sans-serif; font-size: 7.5px; color: #475569; font-weight: 700; }
+    .sem-pill strong { display: block; font-weight: 700; color: #0f172a; }
+    .sem-pill span { font-family: 'Computer Modern Serif', serif; font-size: 8px; color: #475569; font-weight: 700; }
 
     .sem-courses {
       display: grid;
@@ -1028,7 +1119,7 @@ export function generarHtmlPosterOficial(params: {
       border: 1.3px solid #334155;
       border-radius: 3px;
       overflow: visible;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Computer Modern Serif', serif;
       box-shadow: 0 1px 2px rgba(15,23,42,0.08);
       background: #ffffff;
     }
@@ -1042,8 +1133,9 @@ export function generarHtmlPosterOficial(params: {
       right: 3px;
       background: #dc2626;
       color: #ffffff;
-      font-size: 6px;
-      font-weight: 800;
+      font-family: 'Computer Modern Sans', 'Computer Modern Serif', sans-serif;
+      font-size: 6.2px;
+      font-weight: 700;
       padding: 1px 4px;
       border-radius: 2px;
       letter-spacing: 0.2px;
@@ -1055,15 +1147,15 @@ export function generarHtmlPosterOficial(params: {
     }
     .cn-code {
       display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 6.8px;
-      font-weight: 800;
+      font-family: 'Computer Modern Typewriter', monospace;
+      font-size: 7.2px;
+      font-weight: 700;
       color: #0f172a;
     }
     .cn-title {
       display: block;
-      font-size: 7.2px;
-      font-weight: 800;
+      font-size: 7.8px;
+      font-weight: 700;
       color: #0f172a;
       line-height: 1.15;
       margin-top: 1px;
@@ -1073,16 +1165,16 @@ export function generarHtmlPosterOficial(params: {
       justify-content: space-between;
       align-items: center;
       padding: 2px 4px;
-      font-size: 6.6px;
+      font-size: 7.1px;
       color: #334155;
       border-bottom: 1px dotted #cbd5e1;
       background: rgba(255,255,255,0.65);
     }
-    .cn-meta strong { color: #0f172a; font-family: 'JetBrains Mono', monospace; }
+    .cn-meta strong { color: #0f172a; font-family: 'Computer Modern Typewriter', monospace; }
     .cn-req {
       padding: 1.5px 4px;
-      font-size: 6px;
-      font-family: 'JetBrains Mono', monospace;
+      font-size: 6.5px;
+      font-family: 'Computer Modern Typewriter', monospace;
       color: #475569;
       white-space: nowrap;
       overflow: hidden;
@@ -1090,7 +1182,7 @@ export function generarHtmlPosterOficial(params: {
       background: rgba(255,255,255,0.85);
     }
     .course-empty-row {
-      font-size: 9px; color: #64748b; font-style: italic; padding: 6px 10px;
+      font-size: 9.5px; color: #64748b; font-style: italic; padding: 6px 10px;
       border: 1px dashed #cbd5e1; border-radius: 4px;
     }
 
@@ -1099,7 +1191,7 @@ export function generarHtmlPosterOficial(params: {
       display: flex;
       flex-direction: column;
       gap: 7px;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Computer Modern Serif', serif;
     }
     .elec-spec-box {
       border: 1.2px solid #1e293b;
@@ -1110,12 +1202,12 @@ export function generarHtmlPosterOficial(params: {
     .elec-spec-head {
       padding: 4px 6px;
       color: #ffffff;
-      font-size: 7.5px;
-      font-weight: 800;
+      font-size: 8px;
+      font-weight: 700;
       text-align: center;
     }
     .elec-spec-sub {
-      font-size: 6.5px;
+      font-size: 7px;
       text-align: center;
       padding: 2px 4px;
       background: #f8fafc;
@@ -1128,8 +1220,8 @@ export function generarHtmlPosterOficial(params: {
       border: 1px solid #cbd5e1; border-left: 3px solid #7c3aed; border-radius: 2px;
       padding: 2.5px 4px; background: #faf5ff;
     }
-    .elec-mini .ec { font-family: 'JetBrains Mono', monospace; font-size: 6.2px; font-weight: 800; color: #5b21b6; display: flex; justify-content: space-between; }
-    .elec-mini .en { font-size: 6.6px; font-weight: 700; color: #1e293b; line-height: 1.15; }
+    .elec-mini .ec { font-family: 'Computer Modern Typewriter', monospace; font-size: 6.6px; font-weight: 700; color: #5b21b6; display: flex; justify-content: space-between; }
+    .elec-mini .en { font-size: 7.2px; font-weight: 700; color: #1e293b; line-height: 1.15; }
 
     /* PANEL ANALÍTICO DERECHO (IDÉNTICO A MAT-UNMSM-poster-ES) */
     .analytics-col {
@@ -1139,12 +1231,12 @@ export function generarHtmlPosterOficial(params: {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Computer Modern Serif', serif;
     }
     .an-section-title {
-      font-family: 'Source Serif 4', Georgia, serif;
-      font-size: 10px;
-      font-weight: 800;
+      font-family: 'Computer Modern Serif', 'CMU Serif', Georgia, serif;
+      font-size: 10.5px;
+      font-weight: 700;
       text-align: center;
       color: #0f172a;
       border-bottom: 1px solid #cbd5e1;
@@ -1154,7 +1246,7 @@ export function generarHtmlPosterOficial(params: {
     .code-explain {
       border: 1px solid #94a3b8;
       padding: 5px 6px;
-      font-size: 7.2px;
+      font-size: 7.8px;
       line-height: 1.35;
       color: #334155;
       background: #f8fafc;
@@ -1165,21 +1257,21 @@ export function generarHtmlPosterOficial(params: {
     .code-box-char {
       width: 19px; height: 19px; border: 1.3px solid #0f172a; background: #ffffff;
       display: flex; align-items: center; justify-content: center;
-      font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 800; color: #002855;
+      font-family: 'Computer Modern Typewriter', monospace; font-size: 9.5px; font-weight: 700; color: #002855;
     }
 
     .pies-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .pie-card { text-align: center; }
-    .pie-card h5 { font-size: 7.5px; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
-    .pie-legend { text-align: left; margin-top: 3px; display: flex; flex-direction: column; gap: 1.5px; font-size: 6.5px; }
+    .pie-card h5 { font-size: 8.2px; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+    .pie-legend { text-align: left; margin-top: 3px; display: flex; flex-direction: column; gap: 1.5px; font-size: 7px; }
     .pie-leg-row { display: flex; align-items: center; gap: 4px; }
     .pie-dot { width: 7px; height: 7px; border-radius: 1px; flex-shrink: 0; }
 
-    .dist-table { width: 100%; border-collapse: collapse; font-size: 6.8px; }
-    .dist-table th { background: #e2e8f0; color: #0f172a; padding: 2.5px 3px; border: 1px solid #94a3b8; text-align: center; font-weight: 800; }
+    .dist-table { width: 100%; border-collapse: collapse; font-size: 7.3px; }
+    .dist-table th { background: #e2e8f0; color: #0f172a; padding: 2.5px 3px; border: 1px solid #94a3b8; text-align: center; font-weight: 700; }
     .dist-table td { padding: 2px 3px; border: 1px solid #cbd5e1; text-align: center; }
     .dist-table td:first-child { text-align: left; font-weight: 700; }
-    .dist-table tr.tot-row td { background: #f1f5f9; font-weight: 800; border-top: 1.5px solid #0f172a; }
+    .dist-table tr.tot-row td { background: #f1f5f9; font-weight: 700; border-top: 1.5px solid #0f172a; }
 
     /* ZONA INFERIOR: MATRIZ ABET + OBJETIVOS EDUCACIONALES + LEARNING OUTCOMES */
     .bottom-grid {
@@ -1194,17 +1286,17 @@ export function generarHtmlPosterOficial(params: {
       overflow: hidden;
       background: #ffffff;
     }
-    .abet-table { width: 100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 6.5px; }
+    .abet-table { width: 100%; border-collapse: collapse; font-family: 'Computer Modern Serif', serif; font-size: 7px; }
     .abet-table th, .abet-table td { border: 1px solid #94a3b8; }
-    .abet-corner { background: #f1f5f9; font-weight: 800; padding: 4px 6px; text-align: left; font-size: 7.5px; min-width: 195px; }
+    .abet-corner { background: #f1f5f9; font-weight: 700; padding: 4px 6px; text-align: left; font-size: 8px; min-width: 195px; }
     .abet-code-th { color: #ffffff; padding: 2px 0; vertical-align: bottom; width: 15px; }
     .abet-code-th div {
       writing-mode: vertical-rl; transform: rotate(180deg);
-      font-family: 'JetBrains Mono', monospace; font-size: 5.5px; font-weight: 700;
+      font-family: 'Computer Modern Typewriter', monospace; font-size: 6px; font-weight: 700;
       margin: 0 auto; white-space: nowrap; max-height: 46px; overflow: hidden;
     }
-    .abet-label { padding: 2.5px 5px; font-size: 6.3px; line-height: 1.2; color: #0f172a; background: #ffffff; }
-    .abet-cell { text-align: center; font-weight: 800; font-size: 6.5px; padding: 1.5px 0; }
+    .abet-label { padding: 2.5px 5px; font-size: 6.9px; line-height: 1.2; color: #0f172a; background: #ffffff; }
+    .abet-cell { text-align: center; font-weight: 700; font-size: 7px; padding: 1.5px 0; }
     .abet-cell.lvl-1 { background: #f8fafc; color: #475569; }
     .abet-cell.lvl-2 { background: #eff6ff; color: #1d4ed8; }
     .abet-cell.lvl-3 { background: #dbeafe; color: #002855; }
@@ -1212,27 +1304,27 @@ export function generarHtmlPosterOficial(params: {
     .obj-box {
       border: 1.2px solid #0f172a;
       padding: 7px 10px;
-      font-size: 8.5px;
+      font-size: 9px;
       line-height: 1.4;
       background: #ffffff;
     }
-    .obj-box h4 { font-size: 10px; font-weight: 800; text-decoration: underline; margin-bottom: 4px; color: #0f172a; }
+    .obj-box h4 { font-size: 10.5px; font-weight: 700; text-decoration: underline; margin-bottom: 4px; color: #0f172a; }
     .obj-box ol { padding-left: 14px; display: flex; flex-direction: column; gap: 2.5px; }
 
     .outcomes-footer {
       margin-top: 8px;
       border: 1.2px solid #0f172a;
       padding: 6px 10px;
-      font-size: 8px;
+      font-size: 8.6px;
       line-height: 1.4;
       background: #ffffff;
     }
-    .outcomes-footer h5 { font-size: 9px; font-weight: 800; margin-bottom: 2px; }
+    .outcomes-footer h5 { font-size: 9.6px; font-weight: 700; margin-bottom: 2px; }
     .poster-credit-line {
       margin-top: 4px;
       padding-top: 4px;
       border-top: 1px solid #cbd5e1;
-      font-size: 8px;
+      font-size: 8.5px;
       font-style: italic;
       color: #334155;
       display: flex;
@@ -1541,6 +1633,11 @@ export function generarHtmlPosterOficial(params: {
     }
     window.addEventListener('load', function() {
       setTimeout(dibujarFlechasPrerrequisitos, 120);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function() {
+          setTimeout(dibujarFlechasPrerrequisitos, 60);
+        });
+      }
     });
     window.addEventListener('resize', dibujarFlechasPrerrequisitos);
   </script>

@@ -272,7 +272,7 @@ export const FACULTADES_UNMSM_INICIALES: FacultadUnmsm[] = [
     codigo: "FISI",
     nombre: "Facultad de Ingeniería de Sistemas e Informática",
     area_id: "area-c",
-    descripcion: "Ingeniería de Sistemas, Ingeniería de Software y Ciencia de Datos aplicados a la industria.",
+    descripcion: "Ingeniería de Sistemas, Ingeniería de Software y Ciencia de la Computación aplicados a la industria y la investigación.",
     color_tema: "blue",
   },
   {
@@ -288,7 +288,7 @@ export const FACULTADES_UNMSM_INICIALES: FacultadUnmsm[] = [
     codigo: "FII",
     nombre: "Facultad de Ingeniería Industrial",
     area_id: "area-c",
-    descripcion: "Ingeniería Industrial, Textil y Confecciones, Seguridad y Salud en el Trabajo, y Transportes y Sistemas Ferroviarios.",
+    descripcion: "Ingeniería Industrial, Textil y Confecciones, Seguridad y Salud en el Trabajo, Transportes y Sistemas Ferroviarios, y Logística y Cadena de Suministros Digital.",
     color_tema: "orange",
   },
   {
@@ -777,12 +777,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-c",
     facultad_id: "fac-ing-sistemas-informatica",
     color_tema: "blue",
-    subtitulo: "Algoritmos, Inteligencia Artificial & Computación Distribuida",
-    pilares: ["Algoritmos Avanzados", "Machine Learning", "Sistemas Distribuidos"],
+    subtitulo: "Teoría de la Computación, Compiladores, Gráficos, IA & Paralelismo",
+    pilares: ["Algoritmos, Teoría y Compiladores", "Inteligencia Artificial y Ciencia de Datos", "Computación Paralela, Gráfica y Seguridad"],
     grado: "Bachiller en Ciencia de la Computación",
     titulo: "Licenciado en Ciencia de la Computación",
+    duracion: "5 años • 10 ciclos",
+    creditos: 218,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Enfocada en fundamentos teóricos de computación, inteligencia artificial, gráficos, sistemas distribuidos e innovación tecnológica.",
+      "Forma científicos de la computación en teoría de la computación, algorítmica y estructuras de datos avanzadas, compiladores, sistemas operativos, computación paralela y distribuida, computación gráfica, seguridad, ciencia de datos, inteligencia artificial y bioinformática.",
+    vision:
+      "Consolidarse como referente en investigación y desarrollo computacional de frontera en el Perú y Latinoamérica, formando profesionales capaces de crear nueva tecnología de software y algoritmos.",
+    perfil_egreso:
+      "El egresado de Ciencia de la Computación de la FISI-UNMSM diseña algoritmos de alta complejidad, compiladores, motores gráficos, sistemas distribuidos y seguros, modelos de inteligencia artificial, metaheurísticas y soluciones de bioinformática con rigor teórico y práctica preprofesional intensiva.",
+    campo_laboral:
+      "Centros de I+D y Big Tech, ingeniería de inteligencia artificial y ciencia de datos, desarrollo de compiladores y sistemas distribuidos, ciberseguridad, gráficos por computadora, videojuegos, bioinformática y posgrado científico internacional.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 combina fundamentos profundos en teoría de la computación, compiladores, paralelismo, gráficos e inteligencia artificial con dos ciclos intensivos de práctica preprofesional y tres seminarios de Proyecto Final de Carrera.",
   },
   {
     id: "ingenieria-electronica",
@@ -869,12 +881,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-c",
     facultad_id: "fac-ing-electronica-electrica",
     color_tema: "teal",
-    subtitulo: "Bioinstrumentación, Imágenes Médicas & Ingeniería Clínica",
-    pilares: ["Bioinstrumentación", "Procesamiento de Imágenes Médicas", "Biomecánica"],
+    subtitulo: "Bioinstrumentación, Bioseñales, Imágenes Médicas & Ingeniería Clínica",
+    pilares: ["Instrumentación Biomédica y Bioseñales", "Imágenes Médicas y Salud Digital", "Ingeniería Clínica, Biomecánica y Biomateriales"],
     grado: "Bachiller en Ingeniería Biomédica",
     titulo: "Ingeniero Biomédico",
+    duracion: "5 años • 10 ciclos",
+    creditos: 216,
+    plan_anio: "2022",
+    imagen_url: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Une ingeniería electrónica y ciencias de la salud para diseñar equipamiento médico, prótesis inteligentes y sistemas de diagnóstico clínico.",
+      "Integra ingeniería electrónica, física médica y ciencias biomédicas para diseñar sensores y transductores, instrumentación biomédica, procesamiento digital de bioseñales, imágenes médicas, biomecánica, biomateriales, rehabilitación, ingeniería clínica y salud digital.",
+    vision:
+      "Liderar la innovación tecnológica en salud en el Perú, formando ingenieros biomédicos capaces de desarrollar dispositivos médicos, gestionar tecnología hospitalaria y elevar la calidad del diagnóstico y tratamiento clínico.",
+    perfil_egreso:
+      "El Ingeniero Biomédico de la FIEE-UNMSM diseña, calibra y gestiona equipos biomédicos, procesa bioseñales e imágenes médicas, implementa sistemas de ingeniería hospitalaria y clínica, desarrolla soluciones de rehabilitación y prótesis, y formula proyectos de inversión en salud.",
+    campo_laboral:
+      "Hospitales y clínicas de alta complejidad (ingeniería clínica y hospitalaria), fabricantes y proveedores de dispositivos médicos, laboratorios de I+D en biónica y biomateriales, salud digital, metrología biomédica, regulación sanitaria y sector público de salud.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2022 integra formación científica en anatomía, fisiología y física médica con instrumentación biomédica, imágenes médicas, ingeniería clínica y electivos avanzados en biónica, ingeniería de tejidos, bioinformática y órganos artificiales.",
   },
   {
     id: "ingenieria-industrial",
@@ -981,18 +1005,56 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
       "Porque la Malla Curricular 2026 ofrece un enfoque ferroviario y multimodal único en el país, alineado con los grandes proyectos de metros, trenes y corredores logísticos del Perú, incorporando estándares RAM, SMS, ITS e Inteligencia Artificial.",
   },
   {
+    id: "ingenieria-en-logistica-y-cadena-de-suministros-digital",
+    codigo: "E.P. 17.5",
+    nombre: "Ingeniería en Logística y Cadena de Suministros Digital",
+    area_id: "area-c",
+    facultad_id: "fac-ing-industrial",
+    color_tema: "blue",
+    subtitulo: "Supply Chain Digital, Puertos, Carga Aérea, IA & Comercio Global",
+    pilares: ["Redes de Suministro Digitales e IA", "Operación Portuaria, Marítima y Aérea", "Analítica, Simulación y Comercio Global"],
+    grado: "Bachiller en Ingeniería en Logística y Cadena de Suministros Digital",
+    titulo: "Ingeniero en Logística y Cadena de Suministros Digital",
+    duracion: "5 años • 10 ciclos",
+    creditos: 219,
+    plan_anio: "2026",
+    imagen_url: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80",
+    descripcion:
+      "Carrera moderna orientada a la transformación digital de cadenas globales de suministro: analítica de datos, Machine Learning, Deep Learning, IA generativa, operación portuaria y aeroportuaria, transporte marítimo, aéreo e intermodal, comercio electrónico y logística sostenible.",
+    vision:
+      "Convertirse en la escuela pionera del Pacífico Sur en ingeniería logística digital, formando líderes preparados para los hubs portuarios, aeroportuarios y corredores intermodales de América Latina.",
+    perfil_egreso:
+      "El Ingeniero en Logística y Cadena de Suministros Digital de la FII-UNMSM diseña y simula redes digitales de suministro, pronostica demanda con minería de datos e IA, dirige operaciones portuarias, aeroportuarias, almacenes, contenedores y comercio internacional con inglés de negocios.",
+    campo_laboral:
+      "Terminales portuarios (hubs marítimos) y aeropuertos, operadores logísticos globales y agencias de carga, e-commerce y retail multicanal, industria manufacturera y energética, consultoría SCM digital y startups logísticas.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2026 integra Inteligencia Artificial, Aprendizaje Automático y Profundo, Simulación SCM, operación portuaria y de carga aérea, cuatro ciclos de inglés especializado y logística verde para los grandes hubs comerciales del Perú.",
+  },
+  {
     id: "ingenieria-civil",
     codigo: "E.P. 16.5",
     nombre: "Ingeniería Civil",
     area_id: "area-c",
     facultad_id: "fac-figmmg",
     color_tema: "red",
-    subtitulo: "Estructuras Sismorresistentes, Geotecnia, Hidráulica & BIM",
-    pilares: ["Ingeniería Estructural", "Gestión BIM y Construcción", "Geotecnia e Hidráulica"],
+    subtitulo: "Estructuras Sismorresistentes, Geotecnia, Hidráulica, Vías & BIM",
+    pilares: ["Estructuras, Concreto y Sismorresistencia", "Geotecnia, Hidráulica y Saneamiento", "Construcción, Infraestructura Vial y BIM"],
     grado: "Bachiller en Ingeniería Civil",
     titulo: "Ingeniero Civil",
+    duracion: "5 años • 10 ciclos",
+    creditos: 230,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Planifica, diseña y construye edificaciones sismorresistentes, puentes, carreteras y obras de infraestructura sostenible.",
+      "Forma ingenieros especialistas en análisis estructural, concreto armado, ingeniería sismorresistente, puentes, geotecnia de suelos y rocas, hidráulica, obras hidráulicas, ingeniería vial, pavimentos, saneamiento básico y modelamiento BIM y SIG.",
+    vision:
+      "Ser referente nacional en ingeniería estructural sismorresistente, infraestructura resiliente y gestión moderna de proyectos constructivos sostenibles al servicio del desarrollo del país.",
+    perfil_egreso:
+      "El Ingeniero Civil de la FIGMMG-UNMSM proyecta, calcula, construye y supervisa edificaciones sismorresistentes, puentes, carreteras, presas, obras hidráulicas y redes de saneamiento utilizando herramientas BIM, SIG, análisis de elementos finitos y gestión de riesgos de desastres.",
+    campo_laboral:
+      "Empresas constructoras e inmobiliarias, consultoras de ingeniería estructural, vial e hidráulica, supervisión y gerencia de obras públicas y concesiones, ministerios y gobiernos regionales, laboratorios de materiales y geotecnia.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 articula formación rigurosa en estructuras sismorresistentes, concreto armado, puentes, obras hidráulicas y geotecnia con cursos obligatorios de BIM, SIG y electivos en túneles, presas, puertos, aeropuertos y elementos finitos.",
   },
   {
     id: "ingenieria-geologica",
@@ -1001,12 +1063,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-c",
     facultad_id: "fac-figmmg",
     color_tema: "orange",
-    subtitulo: "Exploración Geológica, Geotecnia & Gestión de Riesgos",
-    pilares: ["Geología Aplicada", "Geotecnia", "Exploración de Recursos"],
+    subtitulo: "Yacimientos Minerales, Hidrocarburos, Geotecnia & Geología del Perú",
+    pilares: ["Exploración, Yacimientos y Geoquímica", "Geología Estructural, Campo y Teledetección", "Geotecnia, Hidrogeología e Hidrocarburos"],
     grado: "Bachiller en Ingeniería Geológica",
     titulo: "Ingeniero Geólogo",
+    duracion: "5 años • 10 ciclos",
+    creditos: 218,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Investiga la corteza terrestre, exploración de recursos minerales e hídricos y mitigación de peligros geológicos.",
+      "Escuela histórica y referente en geociencias aplicadas: mineralogía óptica, petrología ígnea, sedimentología, estratigrafía, tectónica, yacimientos minerales metálicos e industriales, prospección geofísica y geoquímica, hidrogeología, geotecnia e hidrocarburos.",
+    vision:
+      "Mantener el liderazgo académico y científico del Perú en investigación geológica andina, exploración responsable de recursos minerales y energéticos, y prevención de riesgos geológicos.",
+    perfil_egreso:
+      "El Ingeniero Geólogo de la FIGMMG-UNMSM caracteriza formaciones rocosas y cuencas sedimentarias, ejecuta cartografiado de campo, teledetección y prospección geofísica/geoquímica, evalúa yacimientos y reservorios, y diseña estudios geotécnicos e hidrogeológicos.",
+    campo_laboral:
+      "Compañías mineras y de exploración geológica, industria de petróleo, gas y energía geotérmica, consultoras de geotecnia y obras civiles, instituciones geocientíficas (INGEMMET/IGP), gestión de riesgos de desastres y recursos hídricos subterráneos.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 ofrece formación integral de campo y laboratorio en mineralogía, geología estructural, geología del Perú, geoestadística y yacimientos, con electivos en vulcanología, estabilidad de taludes, modelamiento geológico y logeo.",
   },
   {
     id: "ingenieria-geografica",
@@ -1015,12 +1089,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-c",
     facultad_id: "fac-figmmg",
     color_tema: "emerald",
-    subtitulo: "Geomática, Teledetección, SIG & Ordenamiento Territorial",
-    pilares: ["Sistemas GIS y Teledetección", "Ordenamiento Territorial", "Gestión Ambiental"],
+    subtitulo: "Geomática, Teledetección, SIG, Geodesia & Ordenamiento Territorial",
+    pilares: ["Geomática, Cartografía, SIG y Geodesia", "Ordenamiento Territorial y Catastro", "Cuencas, Riesgos de Desastres y Ambiente"],
     grado: "Bachiller en Ingeniería Geográfica",
     titulo: "Ingeniero Geógrafo",
+    duracion: "5 años • 10 ciclos",
+    creditos: 222,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Integra geomática, imágenes satelitales, cartografía digital y planificación territorial sostenible.",
+      "Integra topografía, fotogrametría, teledetección satelital, cartografía digital, geodesia, sistemas de información geográfica (SIG), hidrología, gestión integral de cuencas, catastro, saneamiento físico legal, ordenamiento territorial y gestión de riesgos de desastres.",
+    vision:
+      "Consolidarse como la escuela líder en geomática y planificación territorial sostenible del país, aportando inteligencia geoespacial para el desarrollo equilibrado de ciudades y regiones.",
+    perfil_egreso:
+      "El Ingeniero Geógrafo de la FIGMMG-UNMSM desarrolla proyectos de cartografía aplicada, procesamiento de imágenes satelitales, modelamiento espacial SIG, zonificación ecológica y económica, gestión de cuencas hidrográficas, catastro y reducción de riesgos climáticos.",
+    campo_laboral:
+      "Consultoras de geomática, drones y teledetección, gobiernos regionales y municipalidades (catastro y ordenamiento territorial), ministerios (MINAM, Vivienda, CENEPRED, ANA, IGN), consultoría ambiental y proyectos de infraestructura.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 une ciencia geoespacial de vanguardia (SIG, teledetección, geodesia, fotogrametría y prospectiva territorial) con gestión de cuencas, catastro y práctica preprofesional integrada.",
   },
   {
     id: "ingenieria-de-minas",
@@ -1029,12 +1115,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-c",
     facultad_id: "fac-figmmg",
     color_tema: "red",
-    subtitulo: "Minería Sostenible, Planeamiento Minero & Geomecánica",
-    pilares: ["Planeamiento Minero", "Geomecánica", "Minería Sostenible 4.0"],
+    subtitulo: "Minado Subterráneo y Superficial, Geomecánica, Voladura & Planeamiento",
+    pilares: ["Minado Subterráneo, Superficial y Tunelería", "Geomecánica, Perforación y Voladura", "Planeamiento, Software Minero y Gestión Social"],
     grado: "Bachiller en Ingeniería de Minas",
     titulo: "Ingeniero de Minas",
+    duracion: "5 años • 10 ciclos",
+    creditos: 232,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1578319439584-104c94d37305?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Lidera proyectos de explotación minera responsables, planeamiento subterráneo y a tajo abierto con tecnología moderna.",
+      "Forma ingenieros especialistas en diseño y operación de minas subterráneas y a tajo abierto, mecánica de rocas, perforación y voladura, ventilación, tunelería, geoestadística, software minero, economía minera, gestión ambiental y relaciones comunitarias.",
+    vision:
+      "Liderar la formación de ingenieros de minas innovadores y éticos que impulsen una minería moderna, segura, digitalizada y ambiental y socialmente responsable en el Perú y el mundo.",
+    perfil_egreso:
+      "El Ingeniero de Minas de la FIGMMG-UNMSM planifica, diseña, simula y gerencia operaciones mineras subterráneas y superficiales, gestiona estabilidad geomecánica, costos, seguridad laboral, comercialización de minerales, fiscalización y cierre de minas.",
+    campo_laboral:
+      "Gran, mediana y pequeña minería metálica y no metálica, contratistas mineros y de tunelería, consultoras de planeamiento y geomecánica, proveedores de explosivos y maquinaria pesada, banca de inversión minera y organismos reguladores.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 ofrece cobertura integral de toda la cadena minera: perforación y voladura, mecánica de rocas, ventilación, tunelería, software minero I y II, análisis computacional, gerencia minera y gestión social y ambiental.",
   },
   {
     id: "ingenieria-metalurgica",
@@ -1043,12 +1141,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-c",
     facultad_id: "fac-figmmg",
     color_tema: "orange",
-    subtitulo: "Metalurgia Extractiva, Materiales Avanzados & Siderurgia",
-    pilares: ["Procesamiento de Minerales", "Ciencia de Materiales", "Hidrometalurgia"],
+    subtitulo: "Concentración de Minerales, Hidro/Pirometalurgia & Ciencia de Materiales",
+    pilares: ["Procesamiento y Concentración de Minerales", "Hidro, Piro y Electrometalurgia", "Siderurgia, Materiales, Soldadura y Corrosión"],
     grado: "Bachiller en Ingeniería Metalúrgica",
     titulo: "Ingeniero Metalúrgico",
+    duracion: "5 años • 10 ciclos",
+    creditos: 215,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Optimiza procesos de transformación mineral, aleaciones y materiales industriales bajo estándares ambientales modernos.",
+      "Forma ingenieros expertos en transformación de minerales y ciencia de materiales: geometalurgia, preparación mecánica y concentración de minerales, termodinámica metalúrgica, hidrometalurgia, pirometalurgia, electrometalurgia, siderurgia, fundición, soldadura y corrosión.",
+    vision:
+      "Posicionarse como escuela referente en metalurgia extractiva sostenible, optimización de plantas concentradoras e innovación en materiales metálicos y aleaciones de alto desempeño.",
+    perfil_egreso:
+      "El Ingeniero Metalúrgico de la FIGMMG-UNMSM diseña, modela y optimiza plantas concentradoras y refinerías, ejecuta ensayos no destructivos y tratamientos térmicos, selecciona aleaciones, previene la corrosión y evalúa proyectos metalúrgicos bajo estándares ambientales.",
+    campo_laboral:
+      "Plantas concentradoras, fundiciones y refinerías mineras, industria siderúrgica y metalmecánica, laboratorios de ensayos no destructivos y control de calidad, ingeniería de soldadura y corrosión, comercialización de concentrados y consultoría de procesos.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 integra geometalurgia, hidrometalurgia, pirometalurgia, electrometalurgia, diseño de planta y optimización de procesos junto a ciencia de materiales, ensayos no destructivos y electivos en biometalurgia y automatización.",
   },
   {
     id: "ingenieria-ambiental",
@@ -1057,12 +1167,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-c",
     facultad_id: "fac-figmmg",
     color_tema: "emerald",
-    subtitulo: "Tratamiento de Aguas, Cambio Climático & Economía Circular",
-    pilares: ["Gestión Ambiental", "Tratamiento de Aguas y Residuos", "Cambio Climático"],
+    subtitulo: "Calidad de Agua, Aire y Suelos, Modelamiento, Economía Circular & EIA",
+    pilares: ["Calidad Ambiental y Aguas Residuales", "Modelamiento, Riesgos y Cambio Climático", "EIA, Auditoría, Biotecnología y Economía Circular"],
     grado: "Bachiller en Ingeniería Ambiental",
     titulo: "Ingeniero Ambiental",
+    duracion: "5 años • 10 ciclos",
+    creditos: 228,
+    plan_anio: "2023",
+    imagen_url: "https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Diseña soluciones tecnológicas para el monitoreo, remediación ambiental, tratamiento de efluentes y desarrollo sostenible.",
+      "Forma ingenieros en diagnóstico, prevención y remediación ambiental: química y microbiología ambiental, geomática, calidad de agua, aire y suelos, gestión de residuos municipales y no municipales, ingeniería de aguas residuales, biotecnología ambiental, economía circular y auditoría.",
+    vision:
+      "Liderar la transición ecológica y la sostenibilidad en el Perú mediante ciencia e ingeniería ambiental de excelencia, formando profesionales comprometidos con ecosistemas resilientes y comunidades sostenibles.",
+    perfil_egreso:
+      "El Ingeniero Ambiental de la FIGMMG-UNMSM diseña plantas y tecnologías de tratamiento de aguas y residuos, elabora Estudios de Impacto Ambiental (EIA), ejecuta modelamiento ambiental y restauración de ecosistemas, y dirige auditorías y Sistemas Integrados de Gestión.",
+    campo_laboral:
+      "Consultoras de Estudios de Impacto Ambiental y monitoreo, gerencias ambientales en minería, energía, industria e infraestructura, entidades públicas (MINAM, OEFA, SENACE, ANA), plantas de saneamiento y tratamiento, ONG ambientales y organismos internacionales.",
+    por_que_estudiar:
+      "Porque el Plan de Estudios 2023 combina química, física, microbiología y modelamiento ambiental con soluciones basadas en la naturaleza, economía circular, biotecnología ambiental, evaluación de impacto y fiscalización ambiental.",
   },
   {
     id: "arquitectura-y-urbanismo",

@@ -18,6 +18,7 @@ import {
   obtenerTemaPorColor,
 } from "@/app/data/unmsmEstructuraData";
 import { MALLAS_INGENIERIA_UNMSM } from "@/app/data/mallasIngenieriaData";
+import { MALLAS_INGENIERIA_BATCH2_UNMSM } from "@/app/data/mallasIngenieriaBatch2Data";
 
 export const DOCUMENTOS_TRANSPARENCIA_INICIALES: DocumentoTransparencia[] = [
   {
@@ -638,6 +639,7 @@ const MALLA_FCM_INICIAL: CursoMalla[] = (Object.entries(MALLA_POR_CICLO) as [Car
 export const MALLA_INICIAL: CursoMalla[] = [
   ...MALLA_FCM_INICIAL,
   ...MALLAS_INGENIERIA_UNMSM,
+  ...MALLAS_INGENIERIA_BATCH2_UNMSM,
 ];
 
 export const NOTICIAS_INICIALES: Noticia[] = [
