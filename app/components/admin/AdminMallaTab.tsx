@@ -163,6 +163,9 @@ export function AdminMallaTab({
   const [duracionBento, setDuracionBento] = useState(
     carreraAdminSeleccionada.duracion_bento || defaultsBento.duracion
   );
+  const [planAnioEdit, setPlanAnioEdit] = useState(
+    carreraAdminSeleccionada.plan_estudios_anio || "2026"
+  );
   const [gradoAcademico, setGradoAcademico] = useState(carreraAdminSeleccionada.grado_academico || "");
   const [tituloProfesional, setTituloProfesional] = useState(
     carreraAdminSeleccionada.titulo_profesional || ""
@@ -192,6 +195,7 @@ export function AdminMallaTab({
     setPilar3(carreraAdminSeleccionada.pilares_bento?.[2] || def.pilares[2] || "");
     setCreditosBento(carreraAdminSeleccionada.creditos_bento || def.creditos);
     setDuracionBento(carreraAdminSeleccionada.duracion_bento || def.duracion);
+    setPlanAnioEdit(carreraAdminSeleccionada.plan_estudios_anio || "2026");
     setGradoAcademico(carreraAdminSeleccionada.grado_academico || "");
     setTituloProfesional(carreraAdminSeleccionada.titulo_profesional || "");
     setPerfilEgreso(carreraAdminSeleccionada.perfil_egreso || "");
@@ -226,6 +230,7 @@ export function AdminMallaTab({
         pilares_bento: pilaresLimpios.length > 0 ? pilaresLimpios : defaultsBento.pilares,
         creditos_bento: Number(creditosBento) || defaultsBento.creditos,
         duracion_bento: duracionBento.trim() || "5 años • 10 ciclos",
+        plan_estudios_anio: planAnioEdit.trim() || "2026",
         grado_academico: gradoAcademico.trim() || carreraAdminSeleccionada.grado_academico,
         titulo_profesional: tituloProfesional.trim() || carreraAdminSeleccionada.titulo_profesional,
         perfil_egreso: perfilEgreso.trim() || carreraAdminSeleccionada.perfil_egreso,
@@ -600,7 +605,7 @@ export function AdminMallaTab({
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
                   <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">
                     Código Oficial Escuela
@@ -610,6 +615,18 @@ export function AdminMallaTab({
                     value={codigoEscuela}
                     onChange={(e) => setCodigoEscuela(e.target.value)}
                     placeholder="Ej. E.P. 14.1"
+                    className="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-mono font-bold text-slate-900 dark:text-white"
+                  />
+                </div>
+                <div>
+                  <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">
+                    Año del Plan / Malla
+                  </label>
+                  <input
+                    type="text"
+                    value={planAnioEdit}
+                    onChange={(e) => setPlanAnioEdit(e.target.value)}
+                    placeholder="Ej. 2026, 2023 o 2022"
                     className="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-mono font-bold text-slate-900 dark:text-white"
                   />
                 </div>
@@ -959,6 +976,7 @@ export function AdminMallaTab({
                     pilares_bento: [pilar1, pilar2, pilar3].map((p) => p.trim()).filter(Boolean),
                     creditos_bento: Number(creditosBento) || 210,
                     duracion_bento: duracionBento.trim() || "5 años • 10 ciclos",
+                    plan_estudios_anio: planAnioEdit.trim() || "2026",
                     grado_academico: gradoAcademico.trim(),
                     titulo_profesional: tituloProfesional.trim(),
                     perfil_egreso: perfilEgreso.trim(),
@@ -1002,6 +1020,7 @@ export function AdminMallaTab({
                     pilares_bento: [pilar1, pilar2, pilar3].map((p) => p.trim()).filter(Boolean),
                     creditos_bento: Number(creditosBento) || 210,
                     duracion_bento: duracionBento.trim() || "5 años • 10 ciclos",
+                    plan_estudios_anio: planAnioEdit.trim() || "2026",
                     grado_academico: gradoAcademico.trim(),
                     titulo_profesional: tituloProfesional.trim(),
                     perfil_egreso: perfilEgreso.trim(),

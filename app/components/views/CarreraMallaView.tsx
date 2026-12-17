@@ -273,9 +273,12 @@ export function CarreraMallaView({
           } text-white px-6 sm:px-8 py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6`}
         >
           <div className="space-y-2 max-w-3xl">
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               <span className="px-3 py-1 rounded bg-black/25 text-white text-xs font-mono font-bold border border-white/20">
                 {carreraActiva.codigo_escuela}
+              </span>
+              <span className="px-2.5 py-1 rounded bg-white/15 text-amber-200 text-[11px] font-bold border border-white/20">
+                Plan de Estudios {carreraActiva.plan_estudios_anio || "2026"}
               </span>
               <span className="text-xs text-white/90 font-medium">
                 10 Ciclos Académicos • {cursosDeCarreraActiva.length} Asignaturas Registradas
@@ -459,7 +462,9 @@ export function CarreraMallaView({
                   esHarvard ? "font-harvard-serif text-2xl" : ""
                 }`}
               >
-                <span>Malla Curricular de {carreraActiva.nombre} (Ciclo 1 al Ciclo 10)</span>
+                <span>
+                  Malla Curricular de {carreraActiva.nombre} — Plan {carreraActiva.plan_estudios_anio || "2026"} (Ciclo 1 al Ciclo 10)
+                </span>
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-400">
                 Pasa el cursor o haz clic sobre cualquier asignatura para iluminar su cadena de prerrequisitos y los cursos futuros que desbloquea.

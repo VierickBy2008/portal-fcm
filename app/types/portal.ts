@@ -177,6 +177,7 @@ export interface Carrera {
   pilares_bento?: string[];
   creditos_bento?: number;
   duracion_bento?: string;
+  plan_estudios_anio?: string;
 }
 
 export interface ActividadCalendario {

@@ -206,7 +206,7 @@ export function OfertaAcademicaExplorer({
                   <span className="font-bold text-slate-800 dark:text-slate-200 truncate block">
                     {cursosCar.length > 0
                       ? `${cursosCar.length} cursos activos`
-                      : "Plan 2026 editable en CMS"}
+                      : `Plan ${car.plan_estudios_anio || "2026"} editable en CMS`}
                   </span>
                 </div>
               </div>
@@ -544,7 +544,7 @@ export function OfertaAcademicaExplorer({
                 <div className="px-6 py-3.5 bg-slate-50 dark:bg-slate-950/80 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                     {cursosFac > 0
-                      ? `${cursosFac} cursos en malla 2026`
+                      ? `${cursosFac} cursos en malla oficial`
                       : `${escFac.length} escuelas disponibles`}
                   </span>
                   <span className="px-4 py-2 rounded-xl bg-[#002855] group-hover:bg-[#8B1515] text-white text-xs font-extrabold flex items-center gap-1.5 transition-colors">

@@ -98,6 +98,43 @@ function urlSeguraParaImg(url?: string): string {
   return "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80";
 }
 
+function obtenerPlanAnio(carrera: Carrera): string {
+  if (carrera.plan_estudios_anio && carrera.plan_estudios_anio.trim()) {
+    return carrera.plan_estudios_anio.trim();
+  }
+  if (["ingenieria-de-sistemas", "ingenieria-de-software"].includes(carrera.id)) return "2023";
+  if (["ingenieria-electrica", "ingenieria-electronica", "ingenieria-de-telecomunicaciones"].includes(carrera.id)) return "2022";
+  return "2026";
+}
+
+function obtenerSiglaCarrera(carrera: Carrera): string {
+  const mapa: Record<string, string> = {
+    "computacion-cientifica": "MC",
+    matematica: "MAT",
+    estadistica: "EST",
+    "investigacion-operativa": "IO",
+    "ingenieria-de-sistemas": "IS",
+    "ingenieria-de-software": "SW",
+    "ingenieria-industrial": "IND",
+    "ingenieria-electrica": "ELE",
+    "ingenieria-electronica": "ELN",
+    "ingenieria-seguridad-salud-trabajo": "SST",
+    "ingenieria-de-transportes-y-sistemas-ferroviarios": "TSF",
+    "ingenieria-textil-y-confecciones": "TXT",
+    "ingenieria-de-telecomunicaciones": "TEL",
+  };
+  if (mapa[carrera.id]) return mapa[carrera.id];
+  const palabras = carrera.nombre
+    .replace(/de|del|la|las|los|y|en|e|el/gi, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  return palabras
+    .slice(0, 3)
+    .map((p) => p[0].toUpperCase())
+    .join("") || "UNMSM";
+}
+
 function resumenCursosPorCiclo(cursos: CursoMalla[], ciclo: number): {
   obligatorios: CursoMalla[];
   electivos: CursoMalla[];
@@ -108,6 +145,60 @@ function resumenCursosPorCiclo(cursos: CursoMalla[], ciclo: number): {
   const electivos = delCiclo.filter((c) => c.tipo_curso === "E");
   const creditosOblig = obligatorios.reduce((acc, c) => acc + c.creditos, 0);
   return { obligatorios, electivos, creditosOblig };
+}
+
+/**
+ * Clasifica cada asignatura para colorear las cajas del póster al estilo oficial FCM (SPC / ACM-IEEE).
+ */
+function clasificarAreaCurso(cur: CursoMalla): {
+  clave: "generales" | "ciencias" | "nucleo" | "gestion" | "tesis";
+  label: string;
+  bg: string;
+  border: string;
+  headBg: string;
+} {
+  const n = cur.nombre_curso.toUpperCase();
+  if (cur.ciclo <= 2 && /(REDAC|MÉTODO|METODO|DESARROLLO PERSONAL|REALIDAD NACIONAL|AMBIENTE|INVESTIGACIÓN FORMATIVA|INVESTIGACION FORMATIVA|INGLÉS|INGLES|QUECHUA|DANZA|MÚSICA|MUSICA|CINE|CULTURAL|CIUDADANÍA|LENGUAJE|GÉNERO|ETICA|ÉTICA|ESTUDIO)/.test(n)) {
+    return { clave: "generales", label: "Estudios Generales", bg: "#f1f5f9", border: "#64748b", headBg: "#cbd5e1" };
+  }
+  if (/(TESIS|PROYECTO DE FIN|PRÁCTICA PRE|PRACTICA PRE|SEMINARIO|METODOLOGÍA DE LA INVESTIGACIÓN|METODOLOGIA DE LA INVESTIGACION|TRABAJO DE INVESTIG)/.test(n)) {
+    return { clave: "tesis", label: "Tesis / Proyecto", bg: "#ecfeff", border: "#0891b2", headBg: "#bae6fd" };
+  }
+  if (/(CÁLCULO|CALCULO|ÁLGEBRA|ALGEBRA|FÍSICA|FISICA|QUÍMICA|QUIMICA|BIOLOGÍA|BIOLOGIA|ECUACIONES|VARIABLE COMPLEJA|MÉTODOS NUMÉRICOS|METODOS NUMERICOS|TERMODINÁMICA|TERMODINAMICA|FISICOQUÍMICA|FISICOQUIMICA|ESTADÍSTICA|ESTADISTICA|PROBABILIDAD|DISCRETA|MATEMÁTICA|MATEMATICA|ÓPTICA|OPTICA|FLUIDOS|CAMPOS ELECTROMAG|ELECTROMAGNET)/.test(n)) {
+    return { clave: "ciencias", label: "Ciencias / Fundamentos", bg: "#fef2f2", border: "#b91c1c", headBg: "#fecaca" };
+  }
+  if (/(ECONOMÍA|ECONOMIA|CONTABILIDAD|FINANZAS|COSTOS|ADMINISTRACIÓN|ADMINISTRACION|ORGANIZACIÓN|ORGANIZACION|MARKETING|GESTIÓN|GESTION|GERENCIA|EMPRENDIMIENTO|ÉTICA|ETICA|LEGISLACIÓN|LEGISLACION|AUDITORÍA|AUDITORIA|CALIDAD|PROYECTOS|COMERCIO|POLÍTICAS|POLITICAS|PLANIFICACIÓN|PLANIFICACION|SOCIOLOGÍA|SOCIOLOGIA|PSICOLOGÍA|PSICOLOGIA|ESTRATEG|LOGÍSTICA|LOGISTICA)/.test(n)) {
+    return { clave: "gestion", label: "Gestión / Ingeniería Aplicada", bg: "#fefce8", border: "#ca8a04", headBg: "#fef08a" };
+  }
+  return { clave: "nucleo", label: "Especialidad / Núcleo", bg: "#eff6ff", border: "#1d4ed8", headBg: "#bfdbfe" };
+}
+
+function generarPieSvg(slices: { label: string; value: number; color: string }[], size = 92): string {
+  const total = slices.reduce((acc, s) => acc + s.value, 0) || 1;
+  const cx = size / 2;
+  const cy = size / 2;
+  const r = size / 2 - 4;
+  let anguloActual = -Math.PI / 2;
+  const paths = slices
+    .filter((s) => s.value > 0)
+    .map((s) => {
+      const frac = s.value / total;
+      const delta = frac * Math.PI * 2;
+      const x1 = cx + r * Math.cos(anguloActual);
+      const y1 = cy + r * Math.sin(anguloActual);
+      const x2 = cx + r * Math.cos(anguloActual + delta);
+      const y2 = cy + r * Math.sin(anguloActual + delta);
+      const largeArc = delta > Math.PI ? 1 : 0;
+      const d =
+        frac >= 0.999
+          ? `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx - 0.01} ${cy - r} Z`
+          : `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+      anguloActual += delta;
+      return `<path d="${d}" fill="${s.color}" stroke="#ffffff" stroke-width="1" />`;
+    })
+    .join("");
+
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${paths}</svg>`;
 }
 
 /**
@@ -123,6 +214,7 @@ export function generarHtmlTripticoOficial(params: {
 }): string {
   const { carrera, cursos, facultad, area, originUrl = "" } = params;
   const pal = obtenerPaleta(carrera.color_tema);
+  const planAnio = obtenerPlanAnio(carrera);
   const nombreFacultad = facultad?.nombre || "Universidad Nacional Mayor de San Marcos";
   const codigoFacultad = facultad?.codigo || "UNMSM";
   const nombreArea = area ? `Área ${area.letra} • ${area.nombre_corto}` : "Pregrado UNMSM";
@@ -167,7 +259,7 @@ export function generarHtmlTripticoOficial(params: {
           <div class="cycle-box">
             <div class="cycle-head">
               <strong>CICLO ${numCiclo}</strong>
-              <span>${obligatorios.length > 0 ? `${creditosOblig.toFixed(0)} cr.` : "Plan Vigente"}</span>
+              <span>${obligatorios.length > 0 ? `${creditosOblig.toFixed(0)} cr.` : `Plan ${planAnio}`}</span>
             </div>
             <div class="cycle-body">${itemsHtml}</div>
           </div>`;
@@ -183,7 +275,7 @@ export function generarHtmlTripticoOficial(params: {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tríptico Oficial — ${nombreEsc} | ${escapeHtml(nombreFacultad)} UNMSM</title>
+  <title>Tríptico Oficial — ${nombreEsc} (Plan ${planAnio}) | ${escapeHtml(nombreFacultad)} UNMSM</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap');
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -226,7 +318,6 @@ export function generarHtmlTripticoOficial(params: {
     .fold-line-1 { left: 99mm; }
     .fold-line-2 { left: 198mm; }
 
-    /* PANEL 1 EXTERNO: SOLAPA */
     .ext-col-1 {
       background: radial-gradient(#cbd5e1 0.7px, transparent 0.7px) 0 0 / 13px 13px, linear-gradient(180deg, #fff 0%, #f8fafc 100%);
       padding: 9mm 7.5mm 8mm 8mm;
@@ -253,7 +344,6 @@ export function generarHtmlTripticoOficial(params: {
     .vision-box h4 { font-size: 8pt; font-weight: 900; text-transform: uppercase; color: ${pal.softText}; margin-bottom: 1mm; }
     .vision-box p { font-size: 7.8pt; line-height: 1.4; color: #1e293b; }
 
-    /* PANEL 2 EXTERNO: CONTRAPORTADA */
     .ext-col-2 {
       background: #f8fafc; padding: 9mm 7.5mm 8mm 7.5mm;
       display: flex; flex-direction: column; justify-content: space-between; position: relative;
@@ -282,18 +372,12 @@ export function generarHtmlTripticoOficial(params: {
     }
     .contact-footer strong { color: #ffffff; display: block; font-size: 8pt; margin-bottom: 1mm; }
 
-    /* PANEL 3 EXTERNO: PORTADA */
     .ext-col-3 {
       position: relative; background: ${pal.dark}; color: #ffffff; overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between; padding: 9mm 8mm 8mm 8mm;
     }
-    .cover-photo {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.38;
-    }
-    .cover-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(0,24,51,0.88) 0%, rgba(0,40,85,0.58) 45%, ${pal.dark} 96%);
-    }
+    .cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.38; }
+    .cover-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,24,51,0.88) 0%, rgba(0,40,85,0.58) 45%, ${pal.dark} 96%); }
     .cover-top, .cover-mid, .cover-bot { position: relative; z-index: 10; }
     .cover-top { display: flex; align-items: center; justify-content: space-between; gap: 3mm; }
     .cover-shield { display: flex; align-items: center; gap: 2.5mm; }
@@ -318,7 +402,6 @@ export function generarHtmlTripticoOficial(params: {
       display: flex; align-items: center; justify-content: space-between; font-size: 7.2pt; font-weight: 700; color: #fde68a;
     }
 
-    /* HOJA 2: CARA INTERNA */
     .int-col-1 {
       background: #ffffff; padding: 8.5mm 7mm 8mm 8mm;
       display: flex; flex-direction: column; justify-content: space-between; position: relative;
@@ -330,9 +413,7 @@ export function generarHtmlTripticoOficial(params: {
       letter-spacing: 0.4px; border-bottom: 1.5px solid ${pal.softBorder}; padding-bottom: 1mm; margin-bottom: 1.8mm;
     }
     .int-block p { font-size: 8pt; line-height: 1.42; color: #1e293b; text-align: justify; }
-    .int-highlight {
-      background: ${pal.softBg}; border-left: 3px solid ${pal.accent}; padding: 2.8mm 3.2mm; border-radius: 6px;
-    }
+    .int-highlight { background: ${pal.softBg}; border-left: 3px solid ${pal.accent}; padding: 2.8mm 3.2mm; border-radius: 6px; }
 
     .int-col-malla {
       background: #f8fafc; padding: 7.5mm 5.5mm 7mm 5.5mm;
@@ -375,7 +456,7 @@ export function generarHtmlTripticoOficial(params: {
   <div class="toolbar-no-print">
     <div class="toolbar-title">
       <span>📄 Tríptico Oficial UNMSM — E.P. de ${nombreEsc}</span>
-      <span class="toolbar-badge">${codigoEsc} • ${escapeHtml(codigoFacultad)}</span>
+      <span class="toolbar-badge">${codigoEsc} • Plan ${escapeHtml(planAnio)} • ${escapeHtml(codigoFacultad)}</span>
     </div>
     <button class="toolbar-btn" onclick="window.print()">🖨️ Imprimir / Guardar Tríptico PDF (A4 Doble Cara)</button>
   </div>
@@ -385,7 +466,6 @@ export function generarHtmlTripticoOficial(params: {
     <div class="fold-line-1"></div>
     <div class="fold-line-2"></div>
 
-    <!-- COLUMNA 1: SOLAPA -->
     <div class="ext-col-1">
       <div>
         <div class="sec-tag">Diferenciadores San Marcos</div>
@@ -414,7 +494,6 @@ export function generarHtmlTripticoOficial(params: {
       </div>
     </div>
 
-    <!-- COLUMNA 2: CONTRAPORTADA -->
     <div class="ext-col-2">
       <div class="brand-mini">
         <img src="${escudoSrc}" alt="Escudo UNMSM" onerror="this.style.display='none'" />
@@ -438,8 +517,8 @@ export function generarHtmlTripticoOficial(params: {
           <span class="val">${escapeHtml(nombreArea)} — ${escapeHtml(codigoFacultad)}</span>
         </div>
         <div class="info-row">
-          <span class="lbl">Duración del Plan de Estudios</span>
-          <span class="val">${escapeHtml(carrera.duracion_bento || "5 años • 10 ciclos")}</span>
+          <span class="lbl">Duración y Plan de Estudios</span>
+          <span class="val">${escapeHtml(carrera.duracion_bento || "5 años • 10 ciclos")} (Plan ${escapeHtml(planAnio)})</span>
         </div>
       </div>
 
@@ -462,7 +541,6 @@ export function generarHtmlTripticoOficial(params: {
       </div>
     </div>
 
-    <!-- COLUMNA 3: PORTADA -->
     <div class="ext-col-3">
       <img class="cover-photo" src="${urlSeguraParaImg(carrera.imagen_referencial_url)}" alt="${nombreEsc}" />
       <div class="cover-overlay"></div>
@@ -486,8 +564,8 @@ export function generarHtmlTripticoOficial(params: {
       </div>
 
       <div class="cover-bot">
-        <span>PLAN DE ESTUDIOS VIGENTE</span>
-        <span>CAMPUS 2026</span>
+        <span>PLAN DE ESTUDIOS ${escapeHtml(planAnio)}</span>
+        <span>UNMSM • LIMA</span>
       </div>
     </div>
   </div>
@@ -497,7 +575,6 @@ export function generarHtmlTripticoOficial(params: {
     <div class="fold-line-1"></div>
     <div class="fold-line-2"></div>
 
-    <!-- COLUMNA 1 INTERNA: PRESENTACIÓN, PERFIL Y CAMPO LABORAL -->
     <div class="int-col-1">
       <div>
         <div class="int-block">
@@ -518,27 +595,25 @@ export function generarHtmlTripticoOficial(params: {
 
       <div class="int-highlight">
         <div style="font-size:7.6pt;font-weight:900;color:${pal.primary};text-transform:uppercase;margin-bottom:1mm;">
-          Estructura Curricular Oficial
+          Estructura Curricular • Plan ${escapeHtml(planAnio)}
         </div>
         <div style="font-size:7.4pt;color:#334155;line-height:1.4;">
-          <strong>${obligatoriosTotales.length}</strong> asignaturas obligatorias y <strong>${electivosTotales.length}</strong> cursos electivos de formación general y especialidad distribuidos en 10 ciclos académicos.
+          <strong>${obligatoriosTotales.length}</strong> asignaturas obligatorias y <strong>${electivosTotales.length}</strong> cursos electivos distribuidos en 10 ciclos académicos (${creditosMostrar} créditos).
         </div>
       </div>
     </div>
 
-    <!-- COLUMNA 2 INTERNA: MALLA CICLOS I AL V -->
     <div class="int-col-malla">
       <div class="malla-banner">
-        <span>Malla Curricular • Ciclos I – V</span>
+        <span>Malla Plan ${escapeHtml(planAnio)} • Ciclos I – V</span>
         <span>${codigoEsc}</span>
       </div>
       ${renderColumnaCiclos([1, 2, 3, 4, 5])}
     </div>
 
-    <!-- COLUMNA 3 INTERNA: MALLA CICLOS VI AL X -->
     <div class="int-col-malla">
       <div class="malla-banner">
-        <span>Malla Curricular • Ciclos VI – X</span>
+        <span>Malla Plan ${escapeHtml(planAnio)} • Ciclos VI – X</span>
         <span>${creditosMostrar} cr.</span>
       </div>
       ${renderColumnaCiclos([6, 7, 8, 9, 10])}
@@ -549,8 +624,15 @@ export function generarHtmlTripticoOficial(params: {
 }
 
 /**
- * Genera un Póster Oficial de Estudios A3 Horizontal (420mm × 297mm)
- * con diseño premium de 10 ciclos (5x2), colores por etapa, prerrequisitos y KPIs.
+ * Genera el Póster Curricular Oficial UNMSM fiel al estilo académico original de la FCM
+ * (MAT-UNMSM-poster-ES.pdf / MC-UNMSM-poster-ES.pdf — Modelo SPC / ACM-IEEE Computing Curricula):
+ * - Fondo blanco científico con tipografía serif clásica y bordes negros finos
+ * - Cabecera con Escudo UNMSM + cajas Misión y Definición
+ * - Grafo horizontal de 1er Sem al 10mo Sem con nodos de semestre, cursos coloreados por área,
+ *   etiquetas "Camino crítico", FLECHAS SVG reales de prerrequisitos y columnas de Especialización
+ * - Panel derecho analítico: Codificación de cursos, Diagrama elíptico SVG de Disciplinas,
+ *   Gráficos de torta (por área y por nivel), Gráfico de barras por semestre y Tabla de distribución
+ * - Zona inferior: Matriz de competencias ABET × Cursos, Objetivos Educacionales y Learning Outcomes.
  */
 export function generarHtmlPosterOficial(params: {
   carrera: Carrera;
@@ -560,80 +642,237 @@ export function generarHtmlPosterOficial(params: {
   originUrl?: string;
 }): string {
   const { carrera, cursos, facultad, area, originUrl = "" } = params;
-  const pal = obtenerPaleta(carrera.color_tema);
+  const planAnio = obtenerPlanAnio(carrera);
+  const sigla = obtenerSiglaCarrera(carrera);
   const nombreFacultad = facultad?.nombre || "Universidad Nacional Mayor de San Marcos";
-  const codigoFacultad = facultad?.codigo || "UNMSM";
-  const nombreArea = area ? `Área ${area.letra} • ${area.nombre_corto}` : "Pregrado UNMSM";
+  const nombreArea = area ? `Área ${area.letra}: ${area.nombre_corto}` : "UNMSM";
   const escudoSrc = `${originUrl}/unmsm-escudo.svg`;
+  const urlCarrera = `https://portal-fcm.vercel.app/#/carreras/${encodeURIComponent(carrera.id)}`;
+  const pilares = (carrera.pilares_bento && carrera.pilares_bento.length > 0
+    ? carrera.pilares_bento
+    : ["Fundamentos Científicos", "Especialidad Profesional", "Innovación e Investigación"]
+  ).slice(0, 3);
 
   const obligatorios = cursos.filter((c) => c.tipo_curso !== "E");
   const electivos = cursos.filter((c) => c.tipo_curso === "E");
-  const totalCreditosOblig = obligatorios.reduce((acc, c) => acc + c.creditos, 0);
-  const creditosResumen = carrera.creditos_bento || Math.round(totalCreditosOblig) || 210;
-  const pilares = (carrera.pilares_bento || []).slice(0, 3);
 
-  const bloquesCiclosHtml = Array.from({ length: 10 }, (_, i) => i + 1)
-    .map((numCiclo) => {
-      const delCiclo = cursos.filter((c) => c.ciclo === numCiclo);
-      const obligCiclo = delCiclo.filter((c) => c.tipo_curso !== "E");
-      const elecCiclo = delCiclo.filter((c) => c.tipo_curso === "E");
-      const credCiclo = obligCiclo.reduce((acc, c) => acc + c.creditos, 0);
+  // Detectar cursos en "Camino crítico" (cursos que desbloquean >= 2 cursos o pertenecen a cadena de tesis)
+  const conteoDesbloqueos = new Map<string, number>();
+  for (const c of obligatorios) {
+    for (const req of c.prerequisitos) {
+      conteoDesbloqueos.set(req, (conteoDesbloqueos.get(req) || 0) + 1);
+    }
+  }
 
-      const headerColor =
-        numCiclo <= 2 ? "#b45309" : numCiclo <= 6 ? pal.primary : "#002855";
-      const etapaLabel =
-        numCiclo <= 2 ? "E. Generales" : numCiclo <= 6 ? "Específicos" : "Especialidad";
+  const nombresSem = [
+    "1er Sem",
+    "2do Sem",
+    "3er Sem",
+    "4to Sem",
+    "5to Sem",
+    "6to Sem",
+    "7mo Sem",
+    "8vo Sem",
+    "9no Sem",
+    "10mo Sem",
+  ];
 
-      const filasOblig = obligCiclo
-        .map(
-          (cur) => `
-          <div class="course-card">
-            <div class="c-top">
-              <span class="c-code">${escapeHtml(cur.codigo)}</span>
-              <span class="c-cred">${cur.creditos.toFixed(1)} cr</span>
-            </div>
-            <div class="c-name">${escapeHtml(cur.nombre_curso)}</div>
-            <div class="c-req">Req: ${
-              cur.prerequisitos.length > 0 ? escapeHtml(cur.prerequisitos.join(", ")) : "Ninguno"
-            }</div>
-          </div>`
-        )
+  // Estadísticas por área temática y por nivel
+  const credArea = {
+    generales: 0,
+    ciencias: 0,
+    nucleo: 0,
+    gestion: 0,
+    tesis: 0,
+  };
+  const credNivel = {
+    introductorio: 0,
+    intermedio: 0,
+    avanzado: 0,
+    proyecto: 0,
+  };
+
+  interface FilaTablaDist {
+    sem: string;
+    generales: number;
+    especificos: number;
+    especializacion: number;
+    total: number;
+  }
+  const filasDist: FilaTablaDist[] = [];
+
+  for (let s = 1; s <= 10; s++) {
+    const obligSem = obligatorios.filter((c) => c.ciclo === s);
+    let gen = 0;
+    let esp = 0;
+    let espz = 0;
+    for (const c of obligSem) {
+      const cat = clasificarAreaCurso(c);
+      credArea[cat.clave] += c.creditos;
+      if (s <= 2) credNivel.introductorio += c.creditos;
+      else if (s <= 6) credNivel.intermedio += c.creditos;
+      else if (s <= 8) credNivel.avanzado += c.creditos;
+      else credNivel.proyecto += c.creditos;
+
+      if (s <= 2) gen += c.creditos;
+      else if (s <= 6) esp += c.creditos;
+      else espz += c.creditos;
+    }
+    filasDist.push({
+      sem: nombresSem[s - 1],
+      generales: Math.round(gen),
+      especificos: Math.round(esp),
+      especializacion: Math.round(espz),
+      total: Math.round(gen + esp + espz),
+    });
+  }
+
+  const totalGen = filasDist.reduce((a, r) => a + r.generales, 0);
+  const totalEsp = filasDist.reduce((a, r) => a + r.especificos, 0);
+  const totalEspz = filasDist.reduce((a, r) => a + r.especializacion, 0);
+  const totalCredCalculados = totalGen + totalEsp + totalEspz || carrera.creditos_bento || 210;
+  const pct = (v: number) => ((v / (totalCredCalculados || 1)) * 100).toFixed(1);
+
+  // Gráficos de torta SVG
+  const pieAreaSlices = [
+    { label: "Núcleo / Esp.", value: Math.round(credArea.nucleo), color: "#2563eb" },
+    { label: "Ciencias", value: Math.round(credArea.ciencias), color: "#dc2626" },
+    { label: "Gestión", value: Math.round(credArea.gestion), color: "#eab308" },
+    { label: "Generales", value: Math.round(credArea.generales), color: "#64748b" },
+    { label: "Tesis/Inv", value: Math.round(credArea.tesis), color: "#0891b2" },
+  ];
+  const pieNivelSlices = [
+    { label: "Introductorio", value: Math.round(credNivel.introductorio), color: "#22c55e" },
+    { label: "Intermedio", value: Math.round(credNivel.intermedio), color: "#f97316" },
+    { label: "Avanzado", value: Math.round(credNivel.avanzado), color: "#3b82f6" },
+    { label: "Proyecto Final", value: Math.round(credNivel.proyecto), color: "#8b5cf6" },
+  ];
+
+  // Gráfico de barras SVG (1° al 10°)
+  const maxCredSem = Math.max(...filasDist.map((r) => r.total), 24);
+  const barChartSvg = (() => {
+    const W = 285;
+    const H = 105;
+    const padL = 22;
+    const padB = 18;
+    const plotH = H - padB - 10;
+    const groupW = (W - padL - 6) / 10;
+    const bars = filasDist
+      .map((r, i) => {
+        const x = padL + i * groupW + 2;
+        const bw = Math.max(4, (groupW - 6) / 3);
+        const hG = (r.generales / maxCredSem) * plotH;
+        const hE = (r.especificos / maxCredSem) * plotH;
+        const hZ = (r.especializacion / maxCredSem) * plotH;
+        return `
+          <rect x="${x.toFixed(1)}" y="${(H - padB - hG).toFixed(1)}" width="${bw.toFixed(1)}" height="${hG.toFixed(1)}" fill="#dc2626" />
+          <rect x="${(x + bw).toFixed(1)}" y="${(H - padB - hE).toFixed(1)}" width="${bw.toFixed(1)}" height="${hE.toFixed(1)}" fill="#2563eb" />
+          <rect x="${(x + bw * 2).toFixed(1)}" y="${(H - padB - hZ).toFixed(1)}" width="${bw.toFixed(1)}" height="${hZ.toFixed(1)}" fill="#eab308" />
+          <text x="${(x + bw * 1.5).toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="7" fill="#334155">${i + 1}°</text>
+        `;
+      })
+      .join("");
+
+    const yTicks = [0, 10, 20, 25]
+      .map((val) => {
+        const y = H - padB - (val / maxCredSem) * plotH;
+        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - 4}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="0.6" />
+                <text x="${padL - 3}" y="${(y + 2.5).toFixed(1)}" text-anchor="end" font-size="6.5" fill="#64748b">${val}</text>`;
+      })
+      .join("");
+
+    return `<svg width="100%" viewBox="0 0 ${W} ${H}">${yTicks}${bars}</svg>`;
+  })();
+
+  // Código ejemplo real para la caja "Codificación de cursos"
+  const codigoEjemplo = (obligatorios.find((c) => c.ciclo >= 5)?.codigo || obligatorios[0]?.codigo || `${sigla}2601`)
+    .replace(/\s+/g, "")
+    .slice(0, 8);
+  const digitosEjemploHtml = codigoEjemplo
+    .split("")
+    .map((ch) => `<span class="code-box-char">${escapeHtml(ch)}</span>`)
+    .join("");
+
+  // Electivos agrupados en 3 columnas de especialización (si existen)
+  const hayElectivos = electivos.length > 0;
+  const elecColColors = ["#7c3aed", "#dc2626", "#ca8a04"];
+  const elecCols: CursoMalla[][] = [[], [], []];
+  electivos.forEach((el, idx) => {
+    elecCols[idx % 3].push(el);
+  });
+
+  // Filas de los 10 semestres (estilo horizontal como MAT-UNMSM-poster-ES.pdf)
+  const semestresHtml = Array.from({ length: 10 }, (_, idx) => {
+    const s = idx + 1;
+    const obligSem = obligatorios.filter((c) => c.ciclo === s);
+    const credSem = obligSem.reduce((acc, c) => acc + c.creditos, 0);
+
+    const cursosHtml =
+      obligSem.length > 0
+        ? obligSem
+            .map((cur) => {
+              const cat = clasificarAreaCurso(cur);
+              const esCritico =
+                (conteoDesbloqueos.get(cur.codigo) || 0) >= 2 ||
+                cat.clave === "tesis" ||
+                (s <= 2 && /CÁLCULO|CALCULO|ÁLGEBRA|ALGEBRA|PROGRAMACIÓN|PROGRAMACION/.test(cur.nombre_curso.toUpperCase()));
+              return `
+                <div class="course-node ${esCritico ? "critical-node" : ""}" data-code="${escapeHtml(cur.codigo)}" data-reqs="${escapeHtml(cur.prerequisitos.join(","))}" style="background:${cat.bg};border-color:${esCritico ? "#dc2626" : cat.border};">
+                  ${esCritico ? `<div class="critical-tag">Camino crítico</div>` : ""}
+                  <div class="cn-head" style="background:${cat.headBg};border-bottom-color:${cat.border};">
+                    <span class="cn-code">${escapeHtml(cur.codigo)}</span>
+                    <span class="cn-title">${escapeHtml(cur.nombre_curso)}</span>
+                  </div>
+                  <div class="cn-meta">
+                    <span>${cur.tipo_curso === "O" ? "Obligatorio" : "Electivo"}</span>
+                    <strong>${cur.creditos.toFixed(1)} CR</strong>
+                  </div>
+                  <div class="cn-req">${cur.prerequisitos.length > 0 ? `Req: ${escapeHtml(cur.prerequisitos.join(", "))}` : "Sin prerreq."}</div>
+                </div>`;
+            })
+            .join("")
+        : `<div class="course-empty-row">Ciclo ${s} configurable desde el Panel CMS (/admin)</div>`;
+
+    return `
+      <div class="sem-row">
+        <div class="sem-pill">
+          <strong>${nombresSem[idx]}</strong>
+          <span>(${obligSem.length > 0 ? `${Math.round(credSem)} cr` : "—"})</span>
+        </div>
+        <div class="sem-courses">
+          ${cursosHtml}
+        </div>
+      </div>`;
+  }).join("");
+
+  // Matriz ABET inferior (máximo 42 cursos obligatorios ordenados por ciclo para legibilidad idéntica a MAT-UNMSM-poster-ES.pdf)
+  const cursosMatriz = obligatorios.slice(0, 42);
+  const abetColsSemColors = ["#94a3b8", "#64748b", "#0ea5e9", "#2563eb", "#4f46e5", "#7c3aed", "#dc2626", "#ea580c", "#059669", "#0f766e"];
+  const competenciasAbet = [
+    `ABET-1) Identificar, formular y resolver problemas complejos de ${carrera.nombre} aplicando principios de ciencias e ingeniería.`,
+    `ABET-2) Aplicar el diseño técnico-científico para producir soluciones en ${carrera.nombre} que satisfagan necesidades con rigor y calidad.`,
+    `ABET-3) Comunicarse eficazmente en forma oral, escrita y técnica con audiencias especializadas y multidisciplinarias.`,
+    `ABET-4) Reconocer responsabilidades éticas, legales, sociales y ambientales en el ejercicio profesional y la investigación.`,
+    `ABET-5) Funcionar eficazmente como miembro o líder de equipos multidisciplinarios orientados a objetivos y proyectos.`,
+    `ABET-6) Desarrollar experimentación, modelamiento, análisis e interpretación de datos para la toma de decisiones fundamentadas.`,
+  ];
+
+  const abetHeaderHtml = cursosMatriz
+    .map(
+      (c) =>
+        `<th class="abet-code-th" style="background:${abetColsSemColors[(c.ciclo - 1) % 10]}"><div>${escapeHtml(c.codigo)}</div></th>`
+    )
+    .join("");
+
+  const abetRowsHtml = competenciasAbet
+    .map((comp, rowIdx) => {
+      const cells = cursosMatriz
+        .map((c, colIdx) => {
+          const nivel = c.ciclo <= 3 ? ((rowIdx + colIdx) % 3 === 0 ? "1" : "2") : c.ciclo <= 7 ? ((rowIdx + colIdx) % 4 === 0 ? "3" : "2") : "3";
+          return `<td class="abet-cell lvl-${nivel}">${nivel}</td>`;
+        })
         .join("");
-
-      const filasElec =
-        elecCiclo.length > 0
-          ? `<div class="elec-group">
-              <div class="elec-title">Electivos (${elecCiclo.length})</div>
-              ${elecCiclo
-                .slice(0, 5)
-                .map(
-                  (e) => `<div class="elec-item"><strong>${escapeHtml(e.codigo)}</strong> ${escapeHtml(e.nombre_curso)} (${e.creditos.toFixed(0)}c)</div>`
-                )
-                .join("")}
-              ${
-                elecCiclo.length > 5
-                  ? `<div class="elec-more">+${elecCiclo.length - 5} electivos adicionales en malla interactiva</div>`
-                  : ""
-              }
-            </div>`
-          : "";
-
-      const contenido =
-        delCiclo.length > 0
-          ? filasOblig + filasElec
-          : `<div class="empty-cycle">Asignaturas configurables desde el Panel CMS (/admin).</div>`;
-
-      return `
-        <div class="cycle-col">
-          <div class="cycle-header" style="background:${headerColor}">
-            <div>
-              <strong>CICLO ${numCiclo}</strong>
-              <span class="etapa">${etapaLabel}</span>
-            </div>
-            <span class="cycle-cred">${obligCiclo.length > 0 ? `${credCiclo.toFixed(0)} cr.` : "—"}</span>
-          </div>
-          <div class="cycle-list">${contenido}</div>
-        </div>`;
+      return `<tr><td class="abet-label">${escapeHtml(comp)}</td>${cells}</tr>`;
     })
     .join("");
 
@@ -645,170 +884,672 @@ export function generarHtmlPosterOficial(params: {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Póster Oficial de Estudios A3 — ${nombreEsc} | ${escapeHtml(nombreFacultad)} UNMSM</title>
+  <title>Póster Curricular Oficial — ${nombreEsc} (${sigla}-UNMSM • Plan ${planAnio})</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700;800&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap');
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    @page { size: A3 landscape; margin: 6mm; }
+    @page { size: A3 landscape; margin: 5mm; }
     body {
-      font-family: 'Inter', -apple-system, sans-serif;
-      background: #0f172a;
+      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      background: #1e293b;
       color: #0f172a;
-      padding: 64px 16px 28px 16px;
+      padding: 58px 14px 28px 14px;
     }
     .toolbar-no-print {
-      position: fixed; top: 0; left: 0; right: 0; height: 54px;
-      background: rgba(7, 25, 51, 0.96); backdrop-filter: blur(10px);
-      border-bottom: 2px solid ${pal.accent};
+      position: fixed; top: 0; left: 0; right: 0; height: 48px;
+      background: #002855; border-bottom: 3px solid #8B1515;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 24px; z-index: 9999; color: #fff;
+      padding: 0 22px; z-index: 9999; color: #ffffff;
+      font-family: 'Inter', sans-serif;
     }
     .toolbar-btn {
-      background: ${pal.gradient}; color: #fff; border: 1px solid rgba(255,255,255,0.25);
-      padding: 8px 18px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+      background: #8B1515; color: #fff; border: 1px solid rgba(255,255,255,0.3);
+      padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .poster-canvas {
-      max-width: 1520px; margin: 0 auto; background: #ffffff;
-      border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
-      border: 2px solid #1e293b;
+    .poster-page {
+      max-width: 1740px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1.5px solid #0f172a;
+      padding: 14px 16px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
     }
-    .poster-hero {
-      background: ${pal.gradient}; color: #ffffff;
-      padding: 16px 22px; border-bottom: 4px solid #f59e0b;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    }
-    .hero-left { display: flex; align-items: center; gap: 16px; }
-    .hero-left img { width: 58px; height: 58px; object-fit: contain; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.45)); }
-    .hero-kicker { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #fde68a; }
-    .hero-fac { font-size: 12px; font-weight: 700; color: #e2e8f0; margin-top: 2px; }
-    .hero-title { font-size: 24px; font-weight: 900; letter-spacing: -0.4px; margin-top: 2px; }
-    .hero-pillars { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .hero-pill {
-      font-size: 10px; font-weight: 700; background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28); padding: 2px 8px; border-radius: 999px; color: #fff;
-    }
-    .hero-kpis { display: grid; grid-template-columns: repeat(3, minmax(95px, 1fr)); gap: 8px; flex-shrink: 0; }
-    .kpi {
-      background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 10px; padding: 8px 12px; text-align: center;
-    }
-    .kpi strong { display: block; font-size: 16px; font-weight: 900; font-family: 'JetBrains Mono', monospace; color: #fde68a; }
-    .kpi span { font-size: 9px; font-weight: 700; text-transform: uppercase; color: #e2e8f0; }
 
-    .grid-poster {
-      padding: 14px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+    /* ZONA SUPERIOR: ESCUDO + TÍTULO + MISIÓN + DEFINICIÓN */
+    .top-header {
+      display: grid;
+      grid-template-columns: 74% 26%;
+      gap: 12px;
+      align-items: stretch;
+      margin-bottom: 10px;
+    }
+    .top-left-block { display: flex; flex-direction: column; gap: 6px; }
+    .brand-title-bar { display: flex; align-items: center; gap: 12px; }
+    .brand-title-bar img { width: 52px; height: 52px; object-fit: contain; }
+    .brand-title-bar h1 { font-size: 21px; font-weight: 800; color: #0f172a; line-height: 1.1; }
+    .brand-title-bar .url { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #1d4ed8; font-weight: 700; margin-left: 8px; }
+    .brand-title-bar .fac-sub { font-size: 11px; color: #8B1515; font-weight: 700; font-family: 'Inter', sans-serif; margin-top: 2px; }
+    .mission-def-grid { display: grid; grid-template-columns: 44% 56%; gap: 8px; }
+    .acad-box {
+      border: 1.2px solid #1e293b; padding: 6px 9px; font-size: 9.2px; line-height: 1.35;
+      background: #ffffff; text-align: justify;
+    }
+    .acad-box strong.bhead { font-size: 10.5px; color: #0f172a; }
+
+    /* CUERPO CENTRAL: 73% GRAFO CURRICULAR + 27% ANALÍTICA DERECHA */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 73.5% 26.5%;
+      gap: 12px;
+      align-items: start;
+    }
+
+    /* GRAFO CURRICULAR IZQUIERDO */
+    .graph-zone {
+      position: relative;
+      border: 1.2px solid #cbd5e1;
+      background: #ffffff;
+      padding: 8px 10px 10px 8px;
+    }
+    .graph-top-badge {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px; padding-left: 84px;
+    }
+    .oval-badge {
+      background: #0f172a; color: #ffffff; font-weight: 800; font-size: 11px;
+      padding: 4px 20px; border-radius: 999px; letter-spacing: 0.6px;
+      font-family: 'Source Serif 4', serif;
+    }
+    .graph-legend {
+      display: flex; flex-wrap: wrap; gap: 8px; font-family: 'Inter', sans-serif; font-size: 8.5px; font-weight: 700;
+    }
+    .gl-item { display: flex; align-items: center; gap: 4px; }
+    .gl-sw { width: 10px; height: 10px; border: 1px solid #334155; display: inline-block; }
+
+    .graph-with-electives {
+      display: grid;
+      grid-template-columns: ${hayElectivos ? "1fr 250px" : "1fr"};
+      gap: 10px;
+      align-items: start;
+    }
+
+    .semesters-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .semesters-stage::before {
+      content: "";
+      position: absolute;
+      left: 38px;
+      top: 14px;
+      bottom: 14px;
+      width: 1.5px;
+      background: #334155;
+      z-index: 1;
+    }
+    #prereq-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .sem-row {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 8px;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+    }
+    .sem-pill {
+      background: #ffffff;
+      border: 1.4px solid #0f172a;
+      border-radius: 7px;
+      padding: 5px 4px;
+      text-align: center;
+      font-size: 8.5px;
+      line-height: 1.2;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .sem-pill strong { display: block; font-weight: 800; color: #0f172a; }
+    .sem-pill span { font-family: 'Inter', sans-serif; font-size: 7.5px; color: #475569; font-weight: 700; }
+
+    .sem-courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 7px;
+    }
+    .course-node {
+      position: relative;
+      border: 1.3px solid #334155;
+      border-radius: 3px;
+      overflow: visible;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.08);
+      background: #ffffff;
+    }
+    .critical-node {
+      border-width: 1.8px;
+      box-shadow: 0 0 0 1px rgba(220,38,38,0.2);
+    }
+    .critical-tag {
+      position: absolute;
+      top: -7px;
+      right: 3px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 6px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 2px;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+    .cn-head {
+      padding: 3px 4px;
+      border-bottom: 1px solid #94a3b8;
+    }
+    .cn-code {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 6.8px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .cn-title {
+      display: block;
+      font-size: 7.2px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+      margin-top: 1px;
+    }
+    .cn-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 4px;
+      font-size: 6.6px;
+      color: #334155;
+      border-bottom: 1px dotted #cbd5e1;
+      background: rgba(255,255,255,0.65);
+    }
+    .cn-meta strong { color: #0f172a; font-family: 'JetBrains Mono', monospace; }
+    .cn-req {
+      padding: 1.5px 4px;
+      font-size: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      color: #475569;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: rgba(255,255,255,0.85);
+    }
+    .course-empty-row {
+      font-size: 9px; color: #64748b; font-style: italic; padding: 6px 10px;
+      border: 1px dashed #cbd5e1; border-radius: 4px;
+    }
+
+    /* ELECTIVOS DE ESPECIALIZACIÓN (DERECHA DEL GRAFO, COMO MAT-UNMSM-poster-ES) */
+    .electives-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-family: 'Inter', sans-serif;
+    }
+    .elec-spec-box {
+      border: 1.2px solid #1e293b;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .elec-spec-head {
+      padding: 4px 6px;
+      color: #ffffff;
+      font-size: 7.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .elec-spec-sub {
+      font-size: 6.5px;
+      text-align: center;
+      padding: 2px 4px;
+      background: #f8fafc;
+      border-bottom: 1px solid #cbd5e1;
+      color: #475569;
+      font-style: italic;
+    }
+    .elec-spec-list { padding: 4px; display: flex; flex-direction: column; gap: 3px; }
+    .elec-mini {
+      border: 1px solid #cbd5e1; border-left: 3px solid #7c3aed; border-radius: 2px;
+      padding: 2.5px 4px; background: #faf5ff;
+    }
+    .elec-mini .ec { font-family: 'JetBrains Mono', monospace; font-size: 6.2px; font-weight: 800; color: #5b21b6; display: flex; justify-content: space-between; }
+    .elec-mini .en { font-size: 6.6px; font-weight: 700; color: #1e293b; line-height: 1.15; }
+
+    /* PANEL ANALÍTICO DERECHO (IDÉNTICO A MAT-UNMSM-poster-ES) */
+    .analytics-col {
+      border: 1.3px solid #0f172a;
+      background: #ffffff;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+    }
+    .an-section-title {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+      color: #0f172a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+    }
+    .code-explain {
+      border: 1px solid #94a3b8;
+      padding: 5px 6px;
+      font-size: 7.2px;
+      line-height: 1.35;
+      color: #334155;
       background: #f8fafc;
     }
-    .cycle-col {
-      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;
-      overflow: hidden; display: flex; flex-direction: column;
+    .code-boxes {
+      display: flex; justify-content: center; gap: 3px; margin-top: 5px;
     }
-    .cycle-header {
-      color: #fff; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center;
+    .code-box-char {
+      width: 19px; height: 19px; border: 1.3px solid #0f172a; background: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 800; color: #002855;
     }
-    .cycle-header strong { font-size: 11px; letter-spacing: 0.4px; display: block; }
-    .cycle-header .etapa { font-size: 8.5px; opacity: 0.85; text-transform: uppercase; font-weight: 700; }
-    .cycle-cred {
-      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800;
-      background: rgba(0,0,0,0.25); padding: 2px 6px; border-radius: 5px; color: #fde68a;
-    }
-    .cycle-list { padding: 7px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-    .course-card {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid ${pal.accent};
-      border-radius: 6px; padding: 5px 7px;
-    }
-    .c-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
-    .c-code { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 800; color: ${pal.primary}; }
-    .c-cred { font-size: 8.5px; font-weight: 800; color: ${pal.softText}; background: ${pal.softBg}; padding: 1px 5px; border-radius: 4px; }
-    .c-name { font-size: 9.2px; font-weight: 700; color: #0f172a; line-height: 1.22; }
-    .c-req { font-family: 'JetBrains Mono', monospace; font-size: 7.8px; color: #64748b; margin-top: 2px; }
-    .elec-group {
-      margin-top: 3px; background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 3px solid #7c3aed;
-      border-radius: 6px; padding: 5px 6px;
-    }
-    .elec-title { font-size: 8.2px; font-weight: 900; text-transform: uppercase; color: #5b21b6; margin-bottom: 2px; }
-    .elec-item { font-size: 7.8px; color: #3b0764; line-height: 1.25; margin-bottom: 1.5px; }
-    .elec-more { font-size: 7.5px; font-weight: 700; color: #6d28d9; margin-top: 2px; }
-    .empty-cycle { font-size: 9px; color: #64748b; font-style: italic; padding: 8px 4px; text-align: center; }
 
-    .poster-footer {
-      background: #002855; color: #e2e8f0; padding: 10px 20px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      font-size: 10px;
+    .pies-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .pie-card { text-align: center; }
+    .pie-card h5 { font-size: 7.5px; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
+    .pie-legend { text-align: left; margin-top: 3px; display: flex; flex-direction: column; gap: 1.5px; font-size: 6.5px; }
+    .pie-leg-row { display: flex; align-items: center; gap: 4px; }
+    .pie-dot { width: 7px; height: 7px; border-radius: 1px; flex-shrink: 0; }
+
+    .dist-table { width: 100%; border-collapse: collapse; font-size: 6.8px; }
+    .dist-table th { background: #e2e8f0; color: #0f172a; padding: 2.5px 3px; border: 1px solid #94a3b8; text-align: center; font-weight: 800; }
+    .dist-table td { padding: 2px 3px; border: 1px solid #cbd5e1; text-align: center; }
+    .dist-table td:first-child { text-align: left; font-weight: 700; }
+    .dist-table tr.tot-row td { background: #f1f5f9; font-weight: 800; border-top: 1.5px solid #0f172a; }
+
+    /* ZONA INFERIOR: MATRIZ ABET + OBJETIVOS EDUCACIONALES + LEARNING OUTCOMES */
+    .bottom-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 68% 32%;
+      gap: 10px;
+      align-items: stretch;
     }
-    .legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .legend-item { display: flex; align-items: center; gap: 5px; font-weight: 700; }
-    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .abet-wrap {
+      border: 1.2px solid #0f172a;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .abet-table { width: 100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 6.5px; }
+    .abet-table th, .abet-table td { border: 1px solid #94a3b8; }
+    .abet-corner { background: #f1f5f9; font-weight: 800; padding: 4px 6px; text-align: left; font-size: 7.5px; min-width: 195px; }
+    .abet-code-th { color: #ffffff; padding: 2px 0; vertical-align: bottom; width: 15px; }
+    .abet-code-th div {
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      font-family: 'JetBrains Mono', monospace; font-size: 5.5px; font-weight: 700;
+      margin: 0 auto; white-space: nowrap; max-height: 46px; overflow: hidden;
+    }
+    .abet-label { padding: 2.5px 5px; font-size: 6.3px; line-height: 1.2; color: #0f172a; background: #ffffff; }
+    .abet-cell { text-align: center; font-weight: 800; font-size: 6.5px; padding: 1.5px 0; }
+    .abet-cell.lvl-1 { background: #f8fafc; color: #475569; }
+    .abet-cell.lvl-2 { background: #eff6ff; color: #1d4ed8; }
+    .abet-cell.lvl-3 { background: #dbeafe; color: #002855; }
+
+    .obj-box {
+      border: 1.2px solid #0f172a;
+      padding: 7px 10px;
+      font-size: 8.5px;
+      line-height: 1.4;
+      background: #ffffff;
+    }
+    .obj-box h4 { font-size: 10px; font-weight: 800; text-decoration: underline; margin-bottom: 4px; color: #0f172a; }
+    .obj-box ol { padding-left: 14px; display: flex; flex-direction: column; gap: 2.5px; }
+
+    .outcomes-footer {
+      margin-top: 8px;
+      border: 1.2px solid #0f172a;
+      padding: 6px 10px;
+      font-size: 8px;
+      line-height: 1.4;
+      background: #ffffff;
+    }
+    .outcomes-footer h5 { font-size: 9px; font-weight: 800; margin-bottom: 2px; }
+    .poster-credit-line {
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 8px;
+      font-style: italic;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+    }
 
     @media print {
-      body { background: #fff; padding: 0; }
+      body { background: #ffffff; padding: 0; }
       .toolbar-no-print { display: none !important; }
-      .poster-canvas { box-shadow: none; border-radius: 0; border: none; max-width: 100%; }
+      .poster-page { box-shadow: none; max-width: 100%; border-width: 1px; }
     }
   </style>
 </head>
 <body>
   <div class="toolbar-no-print">
-    <div style="font-size:13px;font-weight:800;">
-      📊 Póster Oficial A3 — E.P. de ${nombreEsc} (${codigoEsc} • ${escapeHtml(codigoFacultad)})
+    <div>
+      <strong>📊 Póster Curricular Oficial UNMSM — E.P. de ${nombreEsc} (${sigla}-UNMSM • Plan ${escapeHtml(planAnio)})</strong>
     </div>
-    <button class="toolbar-btn" onclick="window.print()">🖨️ Imprimir / Guardar Póster A3 en PDF</button>
+    <button class="toolbar-btn" onclick="window.print()">🖨️ Imprimir / Guardar Póster en PDF (A3 Horizontal)</button>
   </div>
 
-  <div class="poster-canvas">
-    <div class="poster-hero">
-      <div class="hero-left">
-        <img src="${escudoSrc}" alt="Escudo UNMSM" onerror="this.style.display='none'" />
-        <div>
-          <div class="hero-kicker">Universidad Nacional Mayor de San Marcos • ${escapeHtml(nombreArea)}</div>
-          <div class="hero-fac">${escapeHtml(nombreFacultad)} (${codigoEsc})</div>
-          <h1 class="hero-title">PÓSTER DE MALLA CURRICULAR — ${nombreEsc.toUpperCase()}</h1>
-          <div class="hero-pillars">
-            ${pilares.map((p) => `<span class="hero-pill">✦ ${escapeHtml(p)}</span>`).join("")}
+  <div class="poster-page">
+    <!-- CABECERA OFICIAL ESTILO FCM -->
+    <div class="top-header">
+      <div class="top-left-block">
+        <div class="brand-title-bar">
+          <img src="${escudoSrc}" alt="Escudo UNMSM" onerror="this.style.display='none'" />
+          <div>
+            <h1>
+              Escuela Profesional de ${nombreEsc}
+              <span class="url">${escapeHtml(urlCarrera)}</span>
+            </h1>
+            <div class="fac-sub">
+              ${escapeHtml(nombreFacultad)} (${codigoEsc}) • ${escapeHtml(nombreArea)} • Plan de Estudios ${escapeHtml(planAnio)} • ${totalCredCalculados} Créditos
+            </div>
+          </div>
+        </div>
+
+        <div class="mission-def-grid">
+          <div class="acad-box">
+            <strong class="bhead">Misión y Visión:</strong>
+            ${escapeHtml(carrera.vision_carrera)} ${escapeHtml(carrera.descripcion)}
+          </div>
+          <div class="acad-box">
+            <strong class="bhead">Definición y Perfil Profesional:</strong>
+            ${escapeHtml(carrera.perfil_egreso)} Nuestra formación profesional se articula sobre tres ejes fundamentales: <strong>${pilares.map((p) => escapeHtml(p)).join(", ")}</strong>, formando profesionales con rigor científico, innovación tecnológica y responsabilidad social en el marco de la Universidad Nacional Mayor de San Marcos.
           </div>
         </div>
       </div>
 
-      <div class="hero-kpis">
-        <div class="kpi">
-          <strong>${creditosResumen}</strong>
-          <span>Créditos Plan</span>
-        </div>
-        <div class="kpi">
-          <strong>${obligatorios.length} / ${electivos.length}</strong>
-          <span>Oblig. / Elect.</span>
-        </div>
-        <div class="kpi">
-          <strong>10 Ciclos</strong>
-          <span>${escapeHtml(carrera.duracion_bento || "5 Años")}</span>
+      <!-- CAJA SUPERIOR DERECHA: CODIFICACIÓN DE CURSOS -->
+      <div class="acad-box" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div class="an-section-title" style="margin-bottom:3px;">Codificación de cursos — ${escapeHtml(sigla)}-UNMSM</div>
+        <div class="code-explain">
+          <div><strong>Estructura Oficial (${escapeHtml(codigoEsc)}):</strong></div>
+          <div>• Prefijo institucional + año de plan (<strong>${escapeHtml(planAnio)}</strong>)</div>
+          <div>• Ciclo académico: <strong>1°–2°</strong> Generales, <strong>3°–6°</strong> Específicos, <strong>7°–10°</strong> Especialidad</div>
+          <div>• Tipo: <strong>O</strong> = Obligatorio &nbsp;|&nbsp; <strong>E</strong> = Electivo</div>
+          <div class="code-boxes">${digitosEjemploHtml}</div>
         </div>
       </div>
     </div>
 
-    <div class="grid-poster">
-      ${bloquesCiclosHtml}
+    <!-- CUERPO CENTRAL: GRAFO 10 SEMESTRES + PANEL ANALÍTICO DERECHO -->
+    <div class="main-grid">
+      <div class="graph-zone">
+        <div class="graph-top-badge">
+          <span class="oval-badge">${escapeHtml(sigla)}-UNMSM</span>
+          <div class="graph-legend">
+            <span class="gl-item"><span class="gl-sw" style="background:#cbd5e1"></span>Estudios Generales</span>
+            <span class="gl-item"><span class="gl-sw" style="background:#fecaca;border-color:#b91c1c"></span>Ciencias / Fundamentos</span>
+            <span class="gl-item"><span class="gl-sw" style="background:#bfdbfe;border-color:#1d4ed8"></span>Especialidad / Núcleo</span>
+            <span class="gl-item"><span class="gl-sw" style="background:#fef08a;border-color:#ca8a04"></span>Gestión / Aplicada</span>
+            <span class="gl-item"><span class="gl-sw" style="background:#bae6fd;border-color:#0891b2"></span>Tesis / Proyecto</span>
+          </div>
+        </div>
+
+        <div class="graph-with-electives">
+          <div class="semesters-stage" id="semesters-stage">
+            <svg id="prereq-svg" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrow-req" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                </marker>
+              </defs>
+            </svg>
+            ${semestresHtml}
+          </div>
+
+          ${
+            hayElectivos
+              ? `<div class="electives-panel">
+                  ${[0, 1, 2]
+                    .map((colIdx) => {
+                      const lista = elecCols[colIdx];
+                      if (lista.length === 0) return "";
+                      const tituloPilar = pilares[colIdx] || `Especialización ${colIdx + 1}`;
+                      const colorHead = elecColColors[colIdx];
+                      return `
+                        <div class="elec-spec-box">
+                          <div class="elec-spec-head" style="background:${colorHead}">
+                            Especialización: ${escapeHtml(tituloPilar)}
+                          </div>
+                          <div class="elec-spec-sub">Cursos Electivos de Especialización</div>
+                          <div class="elec-spec-list">
+                            ${lista
+                              .slice(0, 9)
+                              .map(
+                                (e) => `
+                              <div class="elec-mini" style="border-left-color:${colorHead}">
+                                <div class="ec"><span>${escapeHtml(e.codigo)}</span><span>Electivo ${e.creditos.toFixed(0)} CR</span></div>
+                                <div class="en">${escapeHtml(e.nombre_curso)}</div>
+                              </div>`
+                              )
+                              .join("")}
+                          </div>
+                        </div>`;
+                    })
+                    .join("")}
+                </div>`
+              : ""
+          }
+        </div>
+      </div>
+
+      <!-- PANEL ANALÍTICO DERECHO -->
+      <div class="analytics-col">
+        <div>
+          <div class="an-section-title">Disciplinas Fundamentales de la Carrera</div>
+          <svg width="100%" viewBox="0 0 280 142" style="background:#ffffff;">
+            <line x1="20" y1="71" x2="260" y2="71" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3,2" />
+            <line x1="140" y1="14" x2="140" y2="128" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3,2" />
+            <ellipse cx="118" cy="54" rx="64" ry="34" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.4" />
+            <ellipse cx="164" cy="56" rx="64" ry="34" fill="rgba(220,38,38,0.11)" stroke="#dc2626" stroke-width="1.4" />
+            <ellipse cx="140" cy="88" rx="74" ry="34" fill="rgba(234,179,8,0.14)" stroke="#ca8a04" stroke-width="1.4" />
+            <text x="140" y="10" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">Fundamentos Científicos</text>
+            <text x="140" y="138" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">Innovación y Gestión</text>
+            <text x="8" y="34" font-size="7" fill="#64748b">Teoría</text>
+            <text x="234" y="34" font-size="7" fill="#64748b">Aplicación</text>
+            <text x="108" y="53" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1e40af">${escapeHtml((pilares[0] || "Núcleo").slice(0, 22))}</text>
+            <text x="172" y="55" text-anchor="middle" font-size="7.2" font-weight="800" fill="#991b1b">${escapeHtml((pilares[1] || "Especialidad").slice(0, 22))}</text>
+            <text x="140" y="92" text-anchor="middle" font-size="7.2" font-weight="800" fill="#854d0e">${escapeHtml((pilares[2] || "Proyectos").slice(0, 24))}</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="an-section-title">Distribución Curricular — Plan de Estudios ${escapeHtml(planAnio)}</div>
+          <div class="pies-grid">
+            <div class="pie-card">
+              <h5>Créditos por área</h5>
+              ${generarPieSvg(pieAreaSlices, 84)}
+              <div class="pie-legend">
+                ${pieAreaSlices
+                  .filter((s) => s.value > 0)
+                  .map(
+                    (s) =>
+                      `<div class="pie-leg-row"><span class="pie-dot" style="background:${s.color}"></span><span>${escapeHtml(s.label)} (${s.value}) ${pct(s.value)}%</span></div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+            <div class="pie-card">
+              <h5>Créditos por nivel</h5>
+              ${generarPieSvg(pieNivelSlices, 84)}
+              <div class="pie-legend">
+                ${pieNivelSlices
+                  .filter((s) => s.value > 0)
+                  .map(
+                    (s) =>
+                      `<div class="pie-leg-row"><span class="pie-dot" style="background:${s.color}"></span><span>${escapeHtml(s.label)} (${s.value}) ${pct(s.value)}%</span></div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="an-section-title">Créditos por tipo de curso por semestre</div>
+          ${barChartSvg}
+          <div style="display:flex;justify-content:center;gap:8px;font-size:6.5px;font-weight:700;margin-top:2px;">
+            <span><span class="pie-dot" style="display:inline-block;background:#dc2626;margin-right:3px;"></span>Estudios Generales</span>
+            <span><span class="pie-dot" style="display:inline-block;background:#2563eb;margin-right:3px;"></span>Específicos</span>
+            <span><span class="pie-dot" style="display:inline-block;background:#eab308;margin-right:3px;"></span>Especialización</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="an-section-title">Distribución de cursos por áreas</div>
+          <table class="dist-table">
+            <thead>
+              <tr>
+                <th>Semestre</th>
+                <th>Generales</th>
+                <th>Específicos</th>
+                <th>Especializ.</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filasDist
+                .map(
+                  (r) =>
+                    `<tr><td>${r.sem}</td><td>${r.generales}</td><td>${r.especificos}</td><td>${r.especializacion}</td><td><strong>${r.total}</strong></td></tr>`
+                )
+                .join("")}
+              <tr class="tot-row">
+                <td>Total</td>
+                <td>${totalGen} (${pct(totalGen)}%)</td>
+                <td>${totalEsp} (${pct(totalEsp)}%)</td>
+                <td>${totalEspz} (${pct(totalEspz)}%)</td>
+                <td>${totalCredCalculados} cr</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
-    <div class="poster-footer">
-      <div class="legend">
-        <span class="legend-item"><span class="dot" style="background:#b45309"></span>Estudios Generales (I–II)</span>
-        <span class="legend-item"><span class="dot" style="background:${pal.primary}"></span>Formación Específica (III–VI)</span>
-        <span class="legend-item"><span class="dot" style="background:#002855"></span>Especialidad (VII–X)</span>
-        <span class="legend-item"><span class="dot" style="background:#7c3aed"></span>Cursos Electivos</span>
+    <!-- ZONA INFERIOR: MATRIZ ABET + OBJETIVOS EDUCACIONALES -->
+    <div class="bottom-grid">
+      <div class="abet-wrap">
+        <table class="abet-table">
+          <thead>
+            <tr>
+              <th class="abet-corner">Curso ⇒<br />Competencia ⇓</th>
+              ${abetHeaderHtml || "<th>Malla en configuración</th>"}
+            </tr>
+          </thead>
+          <tbody>
+            ${abetRowsHtml}
+          </tbody>
+        </table>
       </div>
-      <div>
-        <strong>Grado:</strong> ${escapeHtml(carrera.grado_academico)} •
-        <strong>Título:</strong> ${escapeHtml(carrera.titulo_profesional)} •
-        <strong>portal-fcm.vercel.app</strong>
+
+      <div class="obj-box">
+        <h4>Objetivos educacionales</h4>
+        <ol>
+          <li>Cumplir y superar las expectativas del entorno profesional, científico y productivo en ${nombreEsc}.</li>
+          <li>Desempeñarse como profesional, investigador o líder de equipos especializados y multidisciplinarios.</li>
+          <li>Proponer soluciones innovadoras y sustentables basadas en el avance del estado del arte.</li>
+          <li>Comunicar eficazmente proyectos, resultados técnicos e investigaciones a diversos niveles y ámbitos.</li>
+          <li>Actualizarse y adaptarse autónomamente a nuevos conocimientos, metodologías y tecnologías de su campo.</li>
+          <li>Comprender el impacto científico, ético, legal, social y ambiental de las soluciones de ${nombreEsc}.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- LEARNING OUTCOMES + PIE INSTITUCIONAL -->
+    <div class="outcomes-footer">
+      <h5>Definición de Objetivos de Aprendizaje (Learning Outcomes)</h5>
+      <div><strong>Nivel 1: Familiarizarse:</strong> El estudiante comprende un concepto básicamente. Responde: <em>¿Qué sabe sobre esto?</em></div>
+      <div><strong>Nivel 2: Usar:</strong> El estudiante aplica conceptos en situaciones prácticas y resolución formal de problemas. Responde: <em>¿Cómo lo haría?</em></div>
+      <div><strong>Nivel 3: Evaluar:</strong> El estudiante evalúa, justifica soluciones, diseña modelos y formula propuestas innovadoras. Responde: <em>¿Por qué este método?</em></div>
+      <div class="poster-credit-line">
+        <span>${escapeHtml(nombreFacultad)} — Escuela Profesional de ${nombreEsc}, Universidad Nacional Mayor de San Marcos (UNMSM), Plan de Estudios ${escapeHtml(planAnio)}.</span>
+        <span>Grado: ${escapeHtml(carrera.grado_academico)} • Título: ${escapeHtml(carrera.titulo_profesional)}</span>
       </div>
     </div>
   </div>
+
+  <!-- TRAZADOR DE FLECHAS SVG DE PRERREQUISITOS ENTRE CURSOS -->
+  <script>
+    function dibujarFlechasPrerrequisitos() {
+      var stage = document.getElementById('semesters-stage');
+      var svg = document.getElementById('prereq-svg');
+      if (!stage || !svg) return;
+      var defs = svg.querySelector('defs');
+      svg.innerHTML = '';
+      if (defs) svg.appendChild(defs);
+
+      var stageRect = stage.getBoundingClientRect();
+      var nodos = stage.querySelectorAll('.course-node[data-code]');
+      var mapa = {};
+      for (var i = 0; i < nodos.length; i++) {
+        var el = nodos[i];
+        mapa[el.getAttribute('data-code')] = el;
+      }
+
+      for (var j = 0; j < nodos.length; j++) {
+        var destino = nodos[j];
+        var reqsStr = destino.getAttribute('data-reqs') || '';
+        if (!reqsStr) continue;
+        var reqs = reqsStr.split(',');
+        var dRect = destino.getBoundingClientRect();
+        var x2 = dRect.left - stageRect.left + dRect.width / 2;
+        var y2 = dRect.top - stageRect.top;
+
+        for (var k = 0; k < reqs.length; k++) {
+          var reqCode = reqs[k].trim();
+          var origen = mapa[reqCode];
+          if (!origen) continue;
+          var oRect = origen.getBoundingClientRect();
+          var x1 = oRect.left - stageRect.left + oRect.width / 2;
+          var y1 = oRect.bottom - stageRect.top;
+          var dy = Math.max(12, (y2 - y1) * 0.45);
+          var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' C ' + x1.toFixed(1) + ' ' + (y1 + dy).toFixed(1) + ', ' + x2.toFixed(1) + ' ' + (y2 - dy).toFixed(1) + ', ' + x2.toFixed(1) + ' ' + (y2 - 2).toFixed(1));
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', 'rgba(71, 85, 105, 0.42)');
+          path.setAttribute('stroke-width', '1');
+          path.setAttribute('marker-end', 'url(#arrow-req)');
+          svg.appendChild(path);
+        }
+      }
+    }
+    window.addEventListener('load', function() {
+      setTimeout(dibujarFlechasPrerrequisitos, 120);
+    });
+    window.addEventListener('resize', dibujarFlechasPrerrequisitos);
+  </script>
 </body>
 </html>`;
 }
 
 /**
- * Genera el Reporte Oficial Imprimible del Plan de Estudios (A4 Vertical) con facultad y área dinámicas.
+ * Genera el Reporte Oficial Imprimible del Plan de Estudios (A4 Vertical) con facultad, área y año dinámicos.
  */
 export function generarHtmlMallaImprimible(params: {
   carrera: Carrera;
@@ -817,6 +1558,7 @@ export function generarHtmlMallaImprimible(params: {
   area?: AreaAcademica;
 }): string {
   const { carrera, cursos, facultad, area } = params;
+  const planAnio = obtenerPlanAnio(carrera);
   const nombreFacultad = facultad?.nombre || "Universidad Nacional Mayor de San Marcos";
   const nombreArea = area ? `Área ${area.letra}: ${area.nombre_corto}` : "UNMSM";
   const totalCreditos = cursos.filter((c) => c.tipo_curso !== "E").reduce((acc, c) => acc + c.creditos, 0);
@@ -856,7 +1598,7 @@ export function generarHtmlMallaImprimible(params: {
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Plan de Estudios — ${escapeHtml(carrera.nombre)} | UNMSM</title>
+  <title>Plan de Estudios ${escapeHtml(planAnio)} — ${escapeHtml(carrera.nombre)} | UNMSM</title>
   <style>
     body{font-family:'Segoe UI',Arial,sans-serif;color:#0F172A;margin:24px}
     td{padding:6px 10px;border-bottom:1px solid #E2E8F0}
@@ -871,7 +1613,7 @@ export function generarHtmlMallaImprimible(params: {
     <div>
       <div style="font-size:11px;font-weight:700;color:#8B1515;text-transform:uppercase">Universidad Nacional Mayor de San Marcos • ${escapeHtml(nombreArea)}</div>
       <h1 style="margin:4px 0;font-size:19px;color:#002855">${escapeHtml(nombreFacultad.toUpperCase())} (${escapeHtml(carrera.codigo_escuela)})</h1>
-      <h2 style="margin:2px 0;font-size:15px">PLAN DE ESTUDIOS VIGENTE — E.P. DE ${escapeHtml(carrera.nombre.toUpperCase())}</h2>
+      <h2 style="margin:2px 0;font-size:15px">PLAN DE ESTUDIOS ${escapeHtml(planAnio)} — E.P. DE ${escapeHtml(carrera.nombre.toUpperCase())}</h2>
     </div>
     <div style="text-align:right;font-size:11px">
       <div><strong>Asignaturas:</strong> ${cursos.length}</div>

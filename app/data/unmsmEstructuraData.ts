@@ -378,6 +378,7 @@ interface EscuelaSeedSpec {
   titulo: string;
   duracion?: string;
   creditos?: number;
+  plan_anio?: string;
   descripcion: string;
   vision?: string;
   perfil_egreso?: string;
@@ -416,6 +417,7 @@ function buildCarreraUnmsm(s: EscuelaSeedSpec): Carrera {
     pilares_bento: s.pilares,
     creditos_bento: s.creditos || 210,
     duracion_bento: s.duracion || "5 años • 10 ciclos",
+    plan_estudios_anio: s.plan_anio || "2026",
   };
 }
 
@@ -729,9 +731,10 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     titulo: "Ingeniero de Sistemas",
     duracion: "5 años • 10 ciclos",
     creditos: 213,
+    plan_anio: "2023",
     imagen_url: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Plan de Estudios 2023 (213 créditos). Forma ingenieros capaces de analizar, diseñar, integrar y auditar ecosistemas de información empresarial, sistemas distribuidos, analítica de datos masivos, ciberseguridad e inteligencia artificial.",
+      "Forma ingenieros capaces de analizar, diseñar, integrar y auditar ecosistemas de información empresarial, sistemas distribuidos, analítica de datos masivos, ciberseguridad e inteligencia artificial.",
     vision:
       "Ser la escuela líder en el Perú y referente en América Latina en ingeniería de sistemas, gobierno de TI, transformación digital e investigación aplicada en sistemas inteligentes.",
     perfil_egreso:
@@ -739,7 +742,7 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     campo_laboral:
       "Gerencia y consultoría de TI, arquitectura empresarial y de servicios, ciencia e ingeniería de datos, auditoría y seguridad de la información, banca digital, sector público, startups tecnológicas y centros de I+D.",
     por_que_estudiar:
-      "Cuenta con un plan actualizado (213 créditos obligatorios en 10 ciclos), laboratorios de cómputo y redes de la FISI, convenio con el sector tecnológico y una de las mayores tasas de empleabilidad y liderazgo en el país.",
+      "Porque el Plan de Estudios 2023 integra arquitectura empresarial, sistemas distribuidos, inteligencia artificial y seguridad de la información con laboratorios especializados de la FISI y alta empleabilidad en el sector tecnológico.",
   },
   {
     id: "ingenieria-de-software",
@@ -754,9 +757,10 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     titulo: "Ingeniero de Software",
     duracion: "5 años • 10 ciclos",
     creditos: 226,
+    plan_anio: "2023",
     imagen_url: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Plan de Estudios 2023 (226 créditos). Especializa en el ciclo de vida completo de productos de software críticos y escalables: ingeniería de requisitos, arquitectura, UX, pruebas formales, programación concurrente, ciberseguridad y software inteligente.",
+      "Especializa en el ciclo de vida completo de productos de software críticos y escalables: ingeniería de requisitos, arquitectura, experiencia de usuario, pruebas formales, programación concurrente, ciberseguridad y software inteligente.",
     vision:
       "Posicionarse como escuela de excelencia internacional en ingeniería de software, innovación tecnológica, calidad certificada y creación de empresas de base tecnológica.",
     perfil_egreso:
@@ -764,7 +768,7 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     campo_laboral:
       "Empresas Big Tech y fábricas de software, arquitectura de sistemas distribuidos y cloud, ingeniería QA/DevSecOps, desarrollo full-stack y móvil, liderazgo técnico (CTO/Tech Lead) y emprendimiento de startups SaaS.",
     por_que_estudiar:
-      "Plan de 226 créditos con formación rigurosa en ingeniería de requisitos, arquitectura, pruebas, seguridad del software, práctica preprofesional obligatoria y sólida cultura de programación competitiva e innovación.",
+      "Porque el Plan de Estudios 2023 ofrece formación rigurosa en ingeniería de requisitos, arquitectura, pruebas, seguridad del software y práctica preprofesional, respaldada por una sólida cultura de programación competitiva e innovación.",
   },
   {
     id: "ciencia-de-la-computacion-fisi",
@@ -793,9 +797,10 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     titulo: "Ingeniero Electrónico",
     duracion: "5 años • 10 ciclos",
     creditos: 222,
+    plan_anio: "2022",
     imagen_url: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Plan de Estudios 2022 (FIEE). Forma ingenieros en diseño de circuitos analógicos y digitales, sistemas embebidos, Linux, procesamiento digital de señales, electrónica de potencia, control automático, micro/nanosistemas, IoT e inteligencia artificial.",
+      "Forma ingenieros en diseño de circuitos analógicos y digitales, sistemas embebidos, Linux, procesamiento digital de señales, electrónica de potencia, control automático, micro/nanosistemas, IoT e inteligencia artificial.",
     vision:
       "Ser referente nacional e internacional en investigación y desarrollo de hardware inteligente, automatización industrial, microelectrónica, robótica y transformación digital.",
     perfil_egreso:
@@ -803,7 +808,7 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     campo_laboral:
       "Industria de automatización y robótica, diseño de hardware e IoT, minería e industria 4.0 (SCADA/PLC), telecomunicaciones, laboratorios de I+D, energía y startups de dispositivos inteligentes.",
     por_que_estudiar:
-      "Incluye tres líneas electivas de alta demanda en 9.º y 10.º ciclo: Telecomunicaciones (GET), Inteligencia Artificial Aplicada y Visión Artificial (GEIA), y Automatización, Robótica y SCADA (GEAC).",
+      "Porque el Plan de Estudios 2022 incorpora tres líneas electivas de especialización de alta demanda: Telecomunicaciones (GET), Inteligencia Artificial Aplicada y Visión Artificial (GEIA), y Automatización, Robótica y redes SCADA (GEAC).",
   },
   {
     id: "ingenieria-electrica",
@@ -818,9 +823,10 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     titulo: "Ingeniero Electricista",
     duracion: "5 años • 10 ciclos",
     creditos: 215,
+    plan_anio: "2022",
     imagen_url: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Plan de Estudios 2022 (FIEE). Especializa en máquinas eléctricas, análisis, planificación, estabilidad y protección de sistemas de potencia, centrales eléctricas, líneas de transmisión, subestaciones, energías renovables y redes inteligentes.",
+      "Especializa en máquinas eléctricas, análisis, planificación, estabilidad y protección de sistemas de potencia, centrales eléctricas, líneas de transmisión, subestaciones, energías renovables y redes inteligentes.",
     vision:
       "Liderar la transición energética del Perú mediante ingenieros altamente capacitados en sistemas eléctricos de potencia, energías renovables, alta tensión y redes inteligentes.",
     perfil_egreso:
@@ -828,7 +834,7 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     campo_laboral:
       "Empresas generadoras, transmisoras y distribuidoras de energía, COES, OSINERGMIN, minería e industria pesada, proyectos de energía solar/eólica, consultoría de alta tensión y eficiencia energética.",
     por_que_estudiar:
-      "Sólida base en máquinas eléctricas (I, II y III), análisis de sistemas de potencia (I y II), centrales eléctricas, electrónica de potencia y electivos especializados en alta tensión, calidad de energía, comercialización y PMBOK.",
+      "Porque el Plan de Estudios 2022 combina una sólida formación en máquinas eléctricas, sistemas de potencia y centrales con cursos especializados en energías renovables, alta tensión, calidad de energía y redes inteligentes.",
   },
   {
     id: "ingenieria-de-telecomunicaciones",
@@ -843,9 +849,10 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     titulo: "Ingeniero de Telecomunicaciones",
     duracion: "5 años • 10 ciclos",
     creditos: 216,
+    plan_anio: "2022",
     imagen_url: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Plan de Estudios 2022 (FIEE). Forma especialistas en teoría de la información, redes de computadoras, antenas, comunicaciones inalámbricas, radio definido por software, SDN/NFV, fibra óptica, satélites, comunicaciones móviles, banda ancha y ciberseguridad.",
+      "Forma especialistas en teoría de la información, redes de computadoras, antenas, comunicaciones inalámbricas, radio definido por software, SDN/NFV, fibra óptica, satélites, comunicaciones móviles, banda ancha y ciberseguridad.",
     vision:
       "Impulsar la conectividad nacional e innovación en infraestructura de telecomunicaciones de nueva generación, redes virtuales y seguridad digital desde la Decana de América.",
     perfil_egreso:
@@ -853,7 +860,7 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     campo_laboral:
       "Operadores de telecomunicaciones y proveedores ISP, fabricantes de infraestructura de red, centros de datos y cloud, ciberseguridad, radiodifusión digital, organismos reguladores (OSIPTEL/MTC) y redes industriales.",
     por_que_estudiar:
-      "Combina ingeniería de RF, antenas, microondas y fibra óptica con tecnologías modernas como SDN/NFV, Radio Definida por Software (SDR), IoT, Big Data, Ciberseguridad y electivos en Data Centers y redes submarinas.",
+      "Porque el Plan de Estudios 2022 une ingeniería de RF, antenas, microondas y fibra óptica con tecnologías modernas como SDN/NFV, Radio Definida por Software (SDR), IoT, Big Data, Ciberseguridad y centros de datos.",
   },
   {
     id: "ingenieria-biomedica",
@@ -882,9 +889,10 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     titulo: "Ingeniero Industrial",
     duracion: "5 años • 10 ciclos",
     creditos: 218,
+    plan_anio: "2026",
     imagen_url: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Plan de Estudios 2026 (218 créditos). Integra ingeniería de procesos, investigación operativa, manufactura, diseño 3D/CAD, calidad, logística, cadena de suministros, inteligencia artificial aplicada (Ingeniería de Prompt) e Industria 4.0 y 5.0.",
+      "Integra ingeniería de procesos, investigación operativa, manufactura, diseño 3D/CAD, calidad, logística, cadena de suministros, inteligencia artificial aplicada (Ingeniería de Prompt) e Industria 4.0 y 5.0.",
     vision:
       "Consolidarse como la escuela de Ingeniería Industrial más influyente del país, formando líderes en productividad sostenible, transformación digital industrial y excelencia operacional.",
     perfil_egreso:
@@ -892,7 +900,7 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     campo_laboral:
       "Dirección de operaciones y manufactura, gerencia de supply chain y comercio internacional, consultoría de mejora continua y calidad, banca y finanzas corporativas, emprendimiento industrial y tecnología.",
     por_que_estudiar:
-      "Malla renovada 2026 de 218 créditos que incorpora IA, Ingeniería de Prompt, Modelamiento y Simulación, Industria 4.0, Gestión del Talento e Industria 5.0, y sólida formación en gestión y proyectos.",
+      "Porque la Malla Curricular 2026 incorpora Inteligencia Artificial, Ingeniería de Prompt, Modelamiento y Simulación de Sistemas, Industria 4.0 y Gestión del Talento e Industria 5.0 con sólida formación en operaciones y proyectos.",
   },
   {
     id: "ingenieria-textil-y-confecciones",
@@ -907,17 +915,18 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     titulo: "Ingeniero Textil y de Confecciones",
     duracion: "5 años • 10 ciclos",
     creditos: 216,
+    plan_anio: "2026",
     imagen_url: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Plan de Estudios 2026 (FII). Forma ingenieros expertos en toda la cadena textil-confecciones: fibrología, hilatura, tejido plano y de punto, tintorería, lavandería, acabados, diseño de vestuario, software textil, control de calidad e Industria 4.0/5.0.",
+      "Forma ingenieros expertos en toda la cadena textil-confecciones: fibrología, hilatura, tejido plano y de punto, tintorería, lavandería, acabados, diseño de vestuario, software textil, control de calidad e Industria 4.0/5.0.",
     vision:
       "Impulsar la competitividad global de la industria textil y de la moda peruana mediante innovación en biopolímeros, nanotecnología textil, sostenibilidad y transformación digital.",
     perfil_egreso:
       "El Ingeniero Textil y de Confecciones de la FII-UNMSM gestiona plantas de hilatura, tejeduría, tintorería y confecciones; desarrolla productos textiles técnicos y sostenibles; aplica Lean Manufacturing, ERP textil, e-commerce y comercio internacional.",
     campo_laboral:
-      "Empresas agroexportadoras y textiles de clase mundial, industria de confecciones y retail de moda, laboratorios de tintorería y calidad, consultoría Lean/ERP textil, desarrollo de marcas y comercio exterior.",
+      "Empresas exportadoras y textiles de clase mundial, industria de confecciones y retail de moda, laboratorios de tintorería y calidad, consultoría Lean/ERP textil, desarrollo de marcas y comercio exterior.",
     por_que_estudiar:
-      "Plan 2026 con enfoque integral desde fibras peruanas hasta Industria 5.0, más 15 electivos de vanguardia como Nanotecnología Textil, Biopolímeros Sostenibles, Diseño de Moda Digital, Coolhunting y ERP Textil.",
+      "Porque el Plan de Estudios 2026 integra innovación en fibras peruanas e Industria 5.0 junto a electivos de vanguardia como Nanotecnología Textil, Biopolímeros Sostenibles, Diseño de Moda Digital, Coolhunting y ERP Textil.",
   },
   {
     id: "ingenieria-seguridad-salud-trabajo",
@@ -932,9 +941,10 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     titulo: "Ingeniero de Seguridad y Salud en el Trabajo",
     duracion: "5 años • 10 ciclos",
     creditos: 216,
+    plan_anio: "2026",
     imagen_url: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Plan de Estudios 2026 (FII). Especializa en prevención y control de riesgos laborales y ambientales, higiene y toxicología ocupacional, incendios y explosiones, ergonomía, seguridad minera, construcción, hidrocarburos, auditoría SSOMA y tratamiento ambiental.",
+      "Especializa en prevención y control de riesgos laborales y ambientales, higiene y toxicología ocupacional, incendios y explosiones, ergonomía, seguridad minera, construcción, hidrocarburos, auditoría SSOMA y tratamiento ambiental.",
     vision:
       "Ser la escuela líder en Latinoamérica en ingeniería de seguridad, salud ocupacional y sostenibilidad ambiental, protegiendo la vida humana y la continuidad operativa en todas las industrias.",
     perfil_egreso:
@@ -942,7 +952,7 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     campo_laboral:
       "Gerencia y supervisión SSOMA en minería, hidrocarburos, construcción civil, manufactura y energía; auditoría ISO 45001/14001, aseguradoras de riesgos laborales, consultoría ambiental y fiscalización estatal.",
     por_que_estudiar:
-      "Plan 2026 altamente especializado con formación científica e ingenieril en higiene ocupacional, seguridad eléctrica, contra incendios, hidrocarburos, construcción y minería, además de electivos en seguridad radiológica y patrimonial.",
+      "Porque el Plan de Estudios 2026 brinda formación científica e ingenieril altamente especializada en higiene ocupacional, seguridad eléctrica, contra incendios, hidrocarburos, construcción y minería, además de seguridad radiológica y patrimonial.",
   },
   {
     id: "ingenieria-de-transportes-y-sistemas-ferroviarios",
@@ -957,9 +967,10 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     titulo: "Ingeniero de Transportes y Sistemas Ferroviarios",
     duracion: "5 años • 10 ciclos",
     creditos: 220,
+    plan_anio: "2026",
     imagen_url: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Plan de Estudios 2026 (220 créditos, FII). Pionera en el Perú en formación integral de sistemas ferroviarios, señalización, mantenimiento de vía, confiabilidad RAM, transporte urbano, carga multimodal, transporte aéreo, sistemas inteligentes (ITS), IA y Big Data aplicada al transporte.",
+      "Pionera en el Perú en formación integral de sistemas ferroviarios, señalización, mantenimiento de vía, confiabilidad RAM, transporte urbano, carga multimodal, transporte aéreo, sistemas inteligentes (ITS), IA y Big Data aplicada al transporte.",
     vision:
       "Liderar la modernización del transporte público, redes ferroviarias y logística multimodal en el Perú y América Latina con estándares de seguridad SMS, confiabilidad RAM y sostenibilidad.",
     perfil_egreso:
@@ -967,7 +978,7 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     campo_laboral:
       "Operadores de metros y ferrocarriles de carga y pasajeros, concesionarias de infraestructura vial y portuaria, aerolíneas y terminales, operadores logísticos multimodales, ATU/MTC, consultoría internacional de movilidad y smart cities.",
     por_que_estudiar:
-      "Carrera estratégica de 220 créditos única en su enfoque ferroviario y multimodal, alineada con los grandes proyectos de metros, trenes y corredores logísticos del Perú, incorporando RAM, SMS, ITS e Inteligencia Artificial.",
+      "Porque la Malla Curricular 2026 ofrece un enfoque ferroviario y multimodal único en el país, alineado con los grandes proyectos de metros, trenes y corredores logísticos del Perú, incorporando estándares RAM, SMS, ITS e Inteligencia Artificial.",
   },
   {
     id: "ingenieria-civil",
@@ -1580,9 +1591,14 @@ export function fusionarCarrerasConCatalogoUnmsm(
     const normalizadas: Carrera[] = carrerasGuardadas.map((c) => {
       const base = baseMap.get(c.id);
       const esGenerica =
-        typeof c.perfil_egreso === "string" &&
-        c.perfil_egreso.includes("integra rigurosa formación científica, ética profesional y dominio técnico para liderar proyectos e investigación");
-      if (base && esGenerica && base.perfil_egreso !== c.perfil_egreso) {
+        (typeof c.perfil_egreso === "string" &&
+          c.perfil_egreso.includes("integra rigurosa formación científica, ética profesional y dominio técnico para liderar proyectos e investigación")) ||
+        (typeof c.descripcion === "string" && /^Plan de Estudios 202\d \(/.test(c.descripcion)) ||
+        (typeof c.por_que_estudiar === "string" &&
+          /(Carrera estratégica de 220 créditos|Plan de 226 créditos|Malla renovada 2026 de 218 créditos|Cuenta con un plan actualizado \(213 créditos)/.test(
+            c.por_que_estudiar
+          ));
+      if (base && esGenerica) {
         return {
           ...c,
           descripcion: base.descripcion,
@@ -1594,6 +1610,7 @@ export function fusionarCarrerasConCatalogoUnmsm(
           pilares_bento: base.pilares_bento,
           creditos_bento: base.creditos_bento,
           duracion_bento: base.duracion_bento,
+          plan_estudios_anio: base.plan_estudios_anio,
           imagen_referencial_url:
             !c.imagen_referencial_url || Object.values(IMAGENES_AREA_DEFAULT).includes(c.imagen_referencial_url)
               ? base.imagen_referencial_url
@@ -1604,6 +1621,7 @@ export function fusionarCarrerasConCatalogoUnmsm(
       }
       return {
         ...c,
+        plan_estudios_anio: c.plan_estudios_anio || base?.plan_estudios_anio,
         area_id: resolverAreaIdDeCarrera(c),
         facultad_id: resolverFacultadIdDeCarrera(c),
       };

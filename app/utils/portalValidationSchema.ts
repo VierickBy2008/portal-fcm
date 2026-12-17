@@ -52,6 +52,7 @@ export const carreraSchema = z
     pilares_bento: z.array(z.string().min(1)).optional(),
     creditos_bento: z.number().min(100).max(360).optional(),
     duracion_bento: z.string().optional(),
+    plan_estudios_anio: z.string().optional(),
   })
   .passthrough();
 
