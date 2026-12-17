@@ -1,14 +1,31 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Trophy, Plus, Upload, X } from "lucide-react";
-import { ImagenStorage, OrgulloItem } from "../../types/portal";
+import {
+  AreaAcademica,
+  Carrera,
+  CarreraId,
+  FacultadUnmsm,
+  ImagenStorage,
+  OrgulloItem,
+} from "../../types/portal";
+import { CARRERAS_INICIALES } from "../../data/portalInitialData";
+import {
+  AREAS_UNMSM_INICIALES,
+  FACULTADES_UNMSM_INICIALES,
+  resolverAreaIdDeCarrera,
+  resolverFacultadIdDeCarrera,
+} from "../../data/unmsmEstructuraData";
 
 export type FormOrgulloState = Omit<OrgulloItem, "carrera_nombre"> & {
   carrera_nombre?: string;
 };
 
 interface AdminOrgulloTabProps {
+  areasAcademicas?: AreaAcademica[];
+  facultades?: FacultadUnmsm[];
+  carreras?: Carrera[];
   orgulloItems: OrgulloItem[];
   setOrgulloItems: React.Dispatch<React.SetStateAction<OrgulloItem[]>>;
   formOrgullo: FormOrgulloState;
@@ -26,6 +43,9 @@ interface AdminOrgulloTabProps {
 }
 
 export function AdminOrgulloTab({
+  areasAcademicas = AREAS_UNMSM_INICIALES,
+  facultades = FACULTADES_UNMSM_INICIALES,
+  carreras = CARRERAS_INICIALES,
   orgulloItems,
   setOrgulloItems,
   formOrgullo,
@@ -41,6 +61,32 @@ export function AdminOrgulloTab({
   subirArchivoASupabaseStorage,
   lanzarToast,
 }: AdminOrgulloTabProps) {
+  const esGeneralUnmsm =
+    formOrgullo.carrera_id === "unmsm" || formOrgullo.carrera_id === "fcm";
+  const carreraSeleccionadaObj = esGeneralUnmsm
+    ? undefined
+    : carreras.find((c) => c.id === formOrgullo.carrera_id);
+
+  const [formAreaId, setFormAreaId] = useState<string>(() =>
+    carreraSeleccionadaObj
+      ? resolverAreaIdDeCarrera(carreraSeleccionadaObj, facultades)
+      : areasAcademicas[0]?.id || "area-a"
+  );
+  const [formFacId, setFormFacId] = useState<string>(() =>
+    carreraSeleccionadaObj
+      ? resolverFacultadIdDeCarrera(carreraSeleccionadaObj)
+      : facultades[0]?.id || "fac-ciencias-matematicas"
+  );
+
+  useEffect(() => {
+    if (carreraSeleccionadaObj) {
+      setFormAreaId(resolverAreaIdDeCarrera(carreraSeleccionadaObj, facultades));
+      setFormFacId(resolverFacultadIdDeCarrera(carreraSeleccionadaObj));
+    }
+  }, [carreraSeleccionadaObj, facultades]);
+
+  const facsDelArea = facultades.filter((f) => f.area_id === formAreaId);
+  const carsDeLaFac = carreras.filter((c) => resolverFacultadIdDeCarrera(c) === formFacId);
   return (
     <div className="space-y-6 view-transition-gpu">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
@@ -59,9 +105,9 @@ export function AdminOrgulloTab({
             setFormOrgullo({
               id: "",
               titulo: "",
-              subtitulo_categoria: "SELECCIONADO POR IBRO 2026",
+              subtitulo_categoria: "EXCELENCIA SANMARQUINA 2026",
               estudiante: "",
-              carrera_id: "computacion-cientifica",
+              carrera_id: carreras[0]?.id || "computacion-cientifica",
               descripcion: "",
               foto_url: "",
               tipo_tarjeta: "afiche",
@@ -204,18 +250,20 @@ export function AdminOrgulloTab({
                   return;
                 }
 
-                const carreraNombreMap: Record<string, string> = {
-                  "computacion-cientifica": "Computación Científica",
-                  matematica: "Matemática",
-                  estadistica: "Estadística",
-                  "investigacion-operativa": "Investigación Operativa",
-                  fcm: "Facultad de Ciencias Matemáticas",
-                };
+                const carMatch = carreras.find((c) => c.id === formOrgullo.carrera_id);
+                const resolvedCarreraNombre =
+                  formOrgullo.carrera_id === "unmsm"
+                    ? "Comunidad General UNMSM"
+                    : formOrgullo.carrera_id === "fcm"
+                    ? "Facultad de Ciencias Matemáticas"
+                    : carMatch
+                    ? carMatch.nombre
+                    : "Universidad Nacional Mayor de San Marcos";
 
                 const itemCompleto: OrgulloItem = {
                   ...formOrgullo,
                   id: editandoOrgulloId || `org-${Date.now()}`,
-                  carrera_nombre: carreraNombreMap[formOrgullo.carrera_id] || "FCM UNMSM",
+                  carrera_nombre: resolvedCarreraNombre,
                 };
 
                 let actualizados: OrgulloItem[];
@@ -307,28 +355,109 @@ export function AdminOrgulloTab({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label className="font-bold text-[#002855] dark:text-slate-200 block mb-1">
-                    Escuela Profesional:
+              <div className="space-y-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="font-bold text-[#002855] dark:text-slate-200">
+                    Área, Facultad y Escuela Profesional (UNMSM):
                   </label>
-                  <select
-                    value={formOrgullo.carrera_id}
-                    onChange={(e) =>
-                      setFormOrgullo({
-                        ...formOrgullo,
-                        carrera_id: e.target.value as OrgulloItem["carrera_id"],
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (esGeneralUnmsm) {
+                        const firstCar =
+                          carsDeLaFac[0] ||
+                          carreras.find((c) => resolverAreaIdDeCarrera(c, facultades) === formAreaId) ||
+                          carreras[0];
+                        if (firstCar) {
+                          setFormOrgullo({ ...formOrgullo, carrera_id: firstCar.id });
+                        }
+                      } else {
+                        setFormOrgullo({ ...formOrgullo, carrera_id: "unmsm" });
+                      }
+                    }}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${
+                      esGeneralUnmsm
+                        ? "bg-[#8B1515] text-white border-[#8B1515]"
+                        : "bg-white dark:bg-slate-900 text-[#002855] dark:text-blue-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100"
+                    }`}
                   >
-                    <option value="computacion-cientifica">Computación Científica</option>
-                    <option value="matematica">Matemática</option>
-                    <option value="estadistica">Estadística</option>
-                    <option value="investigacion-operativa">Investigación Operativa</option>
-                    <option value="fcm">Facultad FCM General</option>
-                  </select>
+                    {esGeneralUnmsm
+                      ? "✓ Alcance General UNMSM (Clic para elegir escuela)"
+                      : "Marcar como Delegación / General UNMSM"}
+                  </button>
                 </div>
+
+                {!esGeneralUnmsm && (
+                  <>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <select
+                        value={formAreaId}
+                        onChange={(e) => {
+                          const aId = e.target.value;
+                          setFormAreaId(aId);
+                          const firstFac = facultades.find((f) => f.area_id === aId);
+                          if (firstFac) {
+                            setFormFacId(firstFac.id);
+                            const firstCar = carreras.find(
+                              (c) => resolverFacultadIdDeCarrera(c) === firstFac.id
+                            );
+                            if (firstCar) {
+                              setFormOrgullo({ ...formOrgullo, carrera_id: firstCar.id });
+                            }
+                          }
+                        }}
+                        className="w-full px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold"
+                      >
+                        {areasAcademicas.map((a) => (
+                          <option key={a.id} value={a.id}>
+                            Área {a.letra}: {a.nombre_corto}
+                          </option>
+                        ))}
+                      </select>
+
+                      <select
+                        value={formFacId}
+                        onChange={(e) => {
+                          const fId = e.target.value;
+                          setFormFacId(fId);
+                          const firstCar = carreras.find(
+                            (c) => resolverFacultadIdDeCarrera(c) === fId
+                          );
+                          if (firstCar) {
+                            setFormOrgullo({ ...formOrgullo, carrera_id: firstCar.id });
+                          }
+                        }}
+                        className="w-full px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold"
+                      >
+                        {facsDelArea.map((f) => (
+                          <option key={f.id} value={f.id}>
+                            {f.nombre}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <select
+                      value={formOrgullo.carrera_id}
+                      onChange={(e) =>
+                        setFormOrgullo({
+                          ...formOrgullo,
+                          carrera_id: e.target.value as CarreraId,
+                        })
+                      }
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold"
+                    >
+                      {carsDeLaFac.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          E.P. de {c.nombre} ({c.codigo_escuela})
+                        </option>
+                      ))}
+                    </select>
+                  </>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="font-bold text-[#002855] dark:text-slate-200 block mb-1">
                     Tipo de Tarjeta:

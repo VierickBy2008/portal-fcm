@@ -245,7 +245,7 @@ export default function PortalFacultadCienciasMatematicas() {
   const [formOrgullo, setFormOrgullo] = useState<Omit<OrgulloItem, "carrera_nombre">>({
     id: "",
     titulo: "",
-    subtitulo_categoria: "SELECCIONADO POR IBRO 2026",
+    subtitulo_categoria: "EXCELENCIA SANMARQUINA 2026",
     estudiante: "",
     carrera_id: "computacion-cientifica",
     descripcion: "",
@@ -258,7 +258,7 @@ export default function PortalFacultadCienciasMatematicas() {
   const [subiendoFotoOrgullo, setSubiendoFotoOrgullo] = useState<boolean>(false);
 
   // Filtros de la Galería Completa de Orgullo San Marquino (/orgullo)
-  const [filtroOrgulloCarrera, setFiltroOrgulloCarrera] = useState<"TODAS" | CarreraId | "fcm">("TODAS");
+  const [filtroOrgulloCarrera, setFiltroOrgulloCarrera] = useState<"TODAS" | CarreraId | "fcm" | "unmsm">("TODAS");
   const [busquedaOrgullo, setBusquedaOrgullo] = useState<string>("");
 
   const orgulloFiltrados = useMemo(() => {
@@ -3964,6 +3964,8 @@ Universidad Nacional Mayor de San Marcos`;
       {vistaActual === "/orgullo" && (
         <OrgulloGalleryView
           disenoActivo={disenoPortadaActivo}
+          areasAcademicas={areasAcademicas}
+          facultades={facultades}
           carreras={carreras}
           orgulloItems={orgulloItems}
           orgulloFiltrados={orgulloFiltrados}
@@ -4518,6 +4520,9 @@ Universidad Nacional Mayor de San Marcos`;
 
               {tabAdmin === "orgullo" && (
                 <AdminOrgulloTab
+                  areasAcademicas={areasAcademicas}
+                  facultades={facultades}
+                  carreras={carreras}
                   orgulloItems={orgulloItems}
                   setOrgulloItems={setOrgulloItems}
                   formOrgullo={formOrgullo}

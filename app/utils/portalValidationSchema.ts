@@ -132,11 +132,17 @@ export const materialSchema = z
 export const orgulloSchema = z
   .object({
     id: z.string().min(1),
-    nombre_completo: z.string().min(1),
-    carrera_id: z.string().min(1),
-    logro_titulo: z.string().min(1),
-    resumen: z.string(),
-    imagen_url: urlMultimediaSchema,
+    titulo: z.string().min(1).max(300),
+    subtitulo_categoria: z.string().max(200).optional(),
+    estudiante: z.string().max(240).optional(),
+    carrera_id: z.string().min(1).max(120),
+    carrera_nombre: z.string().max(240).optional(),
+    descripcion: z.string().max(4000).optional(),
+    foto_url: urlMultimediaSchema,
+    tipo_tarjeta: z.enum(["afiche", "estudiante", "delegacion"]).optional(),
+    enlace_nota: urlMultimediaSchema.optional(),
+    anio: z.string().max(20).optional(),
+    destacado: z.boolean().optional(),
   })
   .passthrough();
 

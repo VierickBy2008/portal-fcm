@@ -124,7 +124,7 @@ export function AdminAparienciaSelector({
       <div className="bg-gradient-to-r from-[#002855] via-[#001d3d] to-[#8B1515] p-6 sm:p-7 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5" /> Control de Presentación y Diseño • MATHUB FCM 2026
+            <Sparkles className="w-3.5 h-3.5" /> Control de Presentación y Diseño • MATHUB UNMSM 2026
           </div>
           <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight">
             Modo de Presentación (1er. Avance vs. Proyecto Completo) y Diseño
@@ -261,7 +261,7 @@ export function AdminAparienciaSelector({
                     Mostrar Proyecto Completo (Todos los Módulos)
                   </h5>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Habilita el 100% de la plataforma: Repositorio Colaborativo (PPTs, guías, exámenes), Plana Docente y Reseñas, Hemeroteca de Noticias, Orgullo FCM, Transparencia, Mesa de Ayuda, Asistente Virtual con IA y Accesibilidad WCAG 2.1.
+                    Habilita el 100% de la plataforma: Repositorio Colaborativo (PPTs, guías, exámenes), Plana Docente y Reseñas, Hemeroteca de Noticias, Orgullo San Marquino, Transparencia, Mesa de Ayuda, Asistente Virtual con IA y Accesibilidad WCAG 2.1.
                   </p>
                 </div>
                 <span className="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">

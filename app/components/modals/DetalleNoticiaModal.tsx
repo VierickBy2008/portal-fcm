@@ -94,7 +94,7 @@ export function DetalleNoticiaModal({
                 </span>
                 {noticiaActiva.destacado && (
                   <span className="px-3 py-1 rounded-lg text-xs font-bold bg-red-700 text-white flex items-center gap-1">
-                    <Star className="w-3.5 h-3.5 fill-white" /> Destacado FCM
+                    <Star className="w-3.5 h-3.5 fill-white" /> Destacado
                   </span>
                 )}
                 <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1.5 ml-auto">

@@ -1,18 +1,32 @@
 "use client";
 
-import React from "react";
-import { ArrowLeft, Award, ChevronRight, Search, Trophy } from "lucide-react";
-import type { Carrera, CarreraId, DisenoPortadaId, OrgulloItem } from "@/app/types/portal";
-import { TEMA_CARRERA } from "@/app/data/portalInitialData";
+import React, { useState } from "react";
+import { ArrowLeft, Award, ChevronRight, Filter, Search, Trophy } from "lucide-react";
+import type {
+  AreaAcademica,
+  Carrera,
+  CarreraId,
+  DisenoPortadaId,
+  FacultadUnmsm,
+  OrgulloItem,
+} from "@/app/types/portal";
+import {
+  AREAS_UNMSM_INICIALES,
+  FACULTADES_UNMSM_INICIALES,
+  resolverAreaIdDeCarrera,
+  resolverFacultadIdDeCarrera,
+} from "@/app/data/unmsmEstructuraData";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
 
 interface OrgulloGalleryViewProps {
   disenoActivo?: DisenoPortadaId;
+  areasAcademicas?: AreaAcademica[];
+  facultades?: FacultadUnmsm[];
   carreras: Carrera[];
   orgulloItems: OrgulloItem[];
   orgulloFiltrados: OrgulloItem[];
-  filtroOrgulloCarrera: "TODAS" | CarreraId | "fcm";
-  setFiltroOrgulloCarrera: (v: "TODAS" | CarreraId | "fcm") => void;
+  filtroOrgulloCarrera: "TODAS" | CarreraId | "fcm" | "unmsm";
+  setFiltroOrgulloCarrera: (v: "TODAS" | CarreraId | "fcm" | "unmsm") => void;
   busquedaOrgullo: string;
   setBusquedaOrgullo: (v: string) => void;
   setModalDetalleOrgullo: (item: OrgulloItem) => void;
@@ -20,7 +34,9 @@ interface OrgulloGalleryViewProps {
 }
 
 export function OrgulloGalleryView({
-  disenoActivo = "bento_moderno",
+  disenoActivo = "academico_moderno",
+  areasAcademicas = AREAS_UNMSM_INICIALES,
+  facultades = FACULTADES_UNMSM_INICIALES,
   carreras,
   orgulloItems,
   orgulloFiltrados,
@@ -33,6 +49,44 @@ export function OrgulloGalleryView({
 }: OrgulloGalleryViewProps) {
   const esHarvard = disenoActivo === "harvard_editorial";
   const esAcademico = disenoActivo === "academico_moderno";
+
+  const [filtroAreaId, setFiltroAreaId] = useState<string>("TODAS");
+  const [filtroFacultadId, setFiltroFacultadId] = useState<string>("TODAS");
+
+  const facultadesDisponibles =
+    filtroAreaId === "TODAS"
+      ? facultades
+      : facultades.filter((f) => f.area_id === filtroAreaId);
+
+  const escuelasDisponibles = carreras.filter((c) => {
+    if (filtroFacultadId !== "TODAS") {
+      return resolverFacultadIdDeCarrera(c) === filtroFacultadId;
+    }
+    if (filtroAreaId !== "TODAS") {
+      return resolverAreaIdDeCarrera(c, facultades) === filtroAreaId;
+    }
+    return true;
+  });
+
+  const orgulloVisibles = orgulloFiltrados.filter((item) => {
+    if (filtroOrgulloCarrera !== "TODAS") return true;
+    if (item.carrera_id === "unmsm" || item.carrera_id === "fcm") {
+      if (item.carrera_id === "fcm") {
+        if (filtroFacultadId !== "TODAS") return filtroFacultadId === "fac-ciencias-matematicas";
+        if (filtroAreaId !== "TODAS") return filtroAreaId === "area-b";
+      }
+      return filtroAreaId === "TODAS" && filtroFacultadId === "TODAS";
+    }
+    const car = carreras.find((c) => c.id === item.carrera_id);
+    if (!car) return filtroAreaId === "TODAS" && filtroFacultadId === "TODAS";
+    if (filtroFacultadId !== "TODAS") {
+      return resolverFacultadIdDeCarrera(car) === filtroFacultadId;
+    }
+    if (filtroAreaId !== "TODAS") {
+      return resolverAreaIdDeCarrera(car, facultades) === filtroAreaId;
+    }
+    return true;
+  });
 
   return (
     <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8 view-transition-gpu">
@@ -59,7 +113,7 @@ export function OrgulloGalleryView({
 
         <div className="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
           <Trophy className="w-4 h-4 text-amber-500" />
-          <span>{orgulloFiltrados.length} reconocimientos registrados</span>
+          <span>{orgulloVisibles.length} reconocimientos registrados</span>
         </div>
       </div>
 
@@ -81,7 +135,7 @@ export function OrgulloGalleryView({
               }`}
             >
               <Award className="w-3.5 h-3.5" />
-              <span>EXCELENCIA ESTUDIANTIL E IMPACTO INTERNACIONAL • FCM UNMSM</span>
+              <span>EXCELENCIA ESTUDIANTIL E IMPACTO INTERNACIONAL • UNMSM</span>
             </div>
             <h1
               className={`text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight flex items-center gap-3 ${
@@ -96,7 +150,7 @@ export function OrgulloGalleryView({
               </span>
             </h1>
             <p className="text-xs sm:text-sm text-white/85 max-w-2xl leading-relaxed">
-              Historias de éxito, distinciones internacionales, pasantías y logros destacados de nuestros estudiantes, investigadores y egresados de la Facultad de Ciencias Matemáticas.
+              Historias de éxito, distinciones internacionales, pasantías y logros destacados de nuestros estudiantes, investigadores y egresados de la Universidad Nacional Mayor de San Marcos.
             </p>
           </div>
 
@@ -121,96 +175,116 @@ export function OrgulloGalleryView({
         </div>
       </div>
 
-      {/* Filtros: Pestañas de Escuela + Buscador */}
+      {/* Filtros jerárquicos: Área -> Facultad -> Escuela + Buscador */}
       <div
         className={`bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4 ${
           esHarvard ? "rounded-none border-t-4 border-t-[#8B1515]" : "rounded-2xl"
         }`}
       >
-        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
           <button
             type="button"
-            onClick={() => setFiltroOrgulloCarrera("TODAS")}
-            className={`px-4 py-2 text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
-              esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
-            } ${
-              filtroOrgulloCarrera === "TODAS"
-                ? esHarvard
-                  ? "bg-[#8B1515] text-white shadow-md border-b-2 border-amber-400"
-                  : "bg-[#002855] dark:bg-blue-600 text-white shadow-md border-b-2 border-amber-500"
+            onClick={() => {
+              setFiltroAreaId("TODAS");
+              setFiltroFacultadId("TODAS");
+              setFiltroOrgulloCarrera("TODAS");
+            }}
+            className={`px-3.5 py-2 text-xs font-bold transition-all cursor-pointer flex items-center gap-2 rounded-xl ${
+              filtroAreaId === "TODAS" && filtroFacultadId === "TODAS" && filtroOrgulloCarrera === "TODAS"
+                ? "bg-[#002855] dark:bg-blue-600 text-white shadow-md border-b-2 border-amber-500"
                 : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
             }`}
           >
-            <span>Todas las Escuelas</span>
-            <span
-              className={`px-2 py-0.5 text-[10px] ${esHarvard ? "rounded-none" : "rounded-full"} ${
-                filtroOrgulloCarrera === "TODAS"
-                  ? "bg-amber-500 text-slate-950 font-bold"
-                  : "bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-200"
-              }`}
-            >
+            <span>Toda la UNMSM</span>
+            <span className="px-2 py-0.5 text-[10px] rounded-full bg-amber-500 text-slate-950 font-bold">
               {orgulloItems.length}
             </span>
           </button>
 
-          {carreras.map((car) => {
-            const totalEsc = orgulloItems.filter((i) => i.carrera_id === car.id).length;
-            const activo = filtroOrgulloCarrera === car.id;
-            const temaCar = TEMA_CARRERA[car.id];
+          {areasAcademicas.map((area) => {
+            const activa = filtroAreaId === area.id && filtroOrgulloCarrera === "TODAS";
             return (
               <button
-                key={car.id}
+                key={area.id}
                 type="button"
-                onClick={() => setFiltroOrgulloCarrera(car.id)}
-                className={`px-4 py-2 text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
-                  esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
-                } ${
-                  activo
-                    ? temaCar.tabActive
+                onClick={() => {
+                  setFiltroAreaId(area.id);
+                  setFiltroFacultadId("TODAS");
+                  setFiltroOrgulloCarrera("TODAS");
+                }}
+                className={`px-3.5 py-2 text-xs font-bold transition-all cursor-pointer rounded-xl ${
+                  activa
+                    ? "bg-[#8B1515] text-white shadow-md border-b-2 border-amber-400"
                     : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
                 }`}
               >
-                <span>{car.nombre}</span>
-                <span
-                  className={`px-2 py-0.5 text-[10px] ${esHarvard ? "rounded-none" : "rounded-full"} ${
-                    activo
-                      ? temaCar.tabPillActive
-                      : "bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-200"
-                  }`}
-                >
-                  {totalEsc}
-                </span>
+                Área {area.letra}
               </button>
             );
           })}
         </div>
 
-        {/* Buscador de Logros */}
-        <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-          <input
-            type="text"
-            value={busquedaOrgullo}
-            onChange={(e) => setBusquedaOrgullo(e.target.value)}
-            placeholder="Buscar por estudiante, certamen, conferencia o logro..."
-            className={`w-full pl-10 pr-20 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#002855] dark:focus:border-blue-500 ${
-              esHarvard ? "rounded-none" : "rounded-xl"
-            }`}
-          />
-          {busquedaOrgullo && (
-            <button
-              type="button"
-              onClick={() => setBusquedaOrgullo("")}
-              className="absolute right-2.5 top-2 px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-[11px] font-bold text-slate-700 dark:text-slate-200"
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-center">
+          <div className="flex items-center gap-2">
+            <Filter className="w-4 h-4 text-slate-400 shrink-0" />
+            <select
+              value={filtroFacultadId}
+              onChange={(e) => {
+                setFiltroFacultadId(e.target.value);
+                setFiltroOrgulloCarrera("TODAS");
+              }}
+              className="w-full py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100"
             >
-              Limpiar
-            </button>
-          )}
+              <option value="TODAS">Todas las Facultades ({facultadesDisponibles.length})</option>
+              {facultadesDisponibles.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.nombre}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <select
+            value={filtroOrgulloCarrera}
+            onChange={(e) =>
+              setFiltroOrgulloCarrera(e.target.value as "TODAS" | CarreraId | "fcm" | "unmsm")
+            }
+            className="w-full py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100"
+          >
+            <option value="TODAS">Todas las Escuelas ({escuelasDisponibles.length})</option>
+            <option value="unmsm">Delegaciones y General UNMSM</option>
+            {escuelasDisponibles.map((c) => (
+              <option key={c.id} value={c.id}>
+                E.P. de {c.nombre}
+              </option>
+            ))}
+          </select>
+
+          {/* Buscador de Logros */}
+          <div className="relative">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+            <input
+              type="text"
+              value={busquedaOrgullo}
+              onChange={(e) => setBusquedaOrgullo(e.target.value)}
+              placeholder="Buscar por estudiante, certamen o logro..."
+              className="w-full pl-10 pr-20 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#002855] dark:focus:border-blue-500"
+            />
+            {busquedaOrgullo && (
+              <button
+                type="button"
+                onClick={() => setBusquedaOrgullo("")}
+                className="absolute right-2.5 top-2 px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-[11px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+              >
+                Limpiar
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
       {/* Grid de Logros Completo */}
-      {orgulloFiltrados.length === 0 ? (
+      {orgulloVisibles.length === 0 ? (
         <div
           className={`max-w-xl mx-auto border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-12 text-center space-y-4 shadow-sm ${
             esHarvard ? "rounded-none border-t-4 border-t-[#8B1515]" : "rounded-3xl"
@@ -223,12 +297,14 @@ export function OrgulloGalleryView({
             No se encontraron reconocimientos con esos filtros
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
-            Intenta limpiando el texto del buscador o seleccionando otra escuela profesional.
+            Intenta limpiando el texto del buscador o seleccionando otra área, facultad o escuela.
           </p>
           <button
             type="button"
             onClick={() => {
               setBusquedaOrgullo("");
+              setFiltroAreaId("TODAS");
+              setFiltroFacultadId("TODAS");
               setFiltroOrgulloCarrera("TODAS");
             }}
             className="px-5 py-2.5 rounded-xl bg-[#002855] hover:bg-blue-900 text-white text-xs font-bold cursor-pointer shadow-sm transition-all"
@@ -238,7 +314,7 @@ export function OrgulloGalleryView({
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {orgulloFiltrados.map((item) => (
+          {orgulloVisibles.map((item) => (
             <div
               key={item.id}
               onClick={() => setModalDetalleOrgullo(item)}
@@ -275,7 +351,7 @@ export function OrgulloGalleryView({
 
                 <div className="absolute bottom-3 left-3 right-3 space-y-1 text-white pointer-events-none z-20">
                   <span className="text-[11px] font-semibold text-amber-300 block uppercase tracking-wider">
-                    {item.carrera_nombre || "Facultad de Ciencias Matemáticas"}
+                    {item.carrera_nombre || "Universidad Nacional Mayor de San Marcos"}
                   </span>
                   <h3
                     className={`text-base font-bold leading-tight line-clamp-2 drop-shadow-md ${
@@ -301,7 +377,7 @@ export function OrgulloGalleryView({
                       ? "📜 Afiche Oficial"
                       : item.tipo_tarjeta === "estudiante"
                       ? "⭐ Reconocimiento"
-                      : "🏆 Delegación FCM"}
+                      : "🏆 Delegación UNMSM"}
                   </span>
                   <span className="text-xs font-bold text-[#8B1515] dark:text-red-400 group-hover:text-red-800 dark:group-hover:text-red-300 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                     <span className={esHarvard ? "uppercase tracking-wider" : ""}>Ver Detalle</span>

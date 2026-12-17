@@ -551,7 +551,7 @@ export function HomeViewAcademico({
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="px-3 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-[#8B1515] to-red-700 text-white shadow-md border border-amber-400/40 flex items-center gap-1.5">
                             <Sparkles className="w-3 h-3 text-amber-300" />
-                            Noticia Principal FCM
+                            Noticia Principal
                           </span>
                           <span className="px-3 py-1 rounded-lg text-[11px] font-bold bg-[#002855]/90 backdrop-blur-md text-white shadow-md border border-white/20">
                             {noticiaPrincipal.categoria}
@@ -735,7 +735,7 @@ export function HomeViewAcademico({
 
                     <div className="absolute bottom-3 left-3 right-3 space-y-1 text-white pointer-events-none z-20">
                       <span className="text-[11px] font-semibold text-red-300 block uppercase tracking-wider">
-                        {item.carrera_nombre || "Facultad de Ciencias Matemáticas"}
+                        {item.carrera_nombre || "Universidad Nacional Mayor de San Marcos"}
                       </span>
                       <h3 className="text-base font-bold leading-tight line-clamp-2 drop-shadow-md">
                         {item.titulo}
@@ -757,7 +757,7 @@ export function HomeViewAcademico({
                           ? "📜 Afiche Oficial"
                           : item.tipo_tarjeta === "estudiante"
                           ? "⭐ Reconocimiento"
-                          : "🏆 Delegación FCM"}
+                          : "🏆 Delegación UNMSM"}
                       </span>
                       <span
                         className={`text-xs font-bold ${
@@ -794,14 +794,14 @@ export function HomeViewAcademico({
 
                 <div className="space-y-2 pt-2">
                   <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-amber-300 block">
-                    Reconocimientos FCM
+                    Reconocimientos UNMSM
                   </span>
                   <h3 className="text-xl font-bold text-white leading-snug group-hover:text-amber-200 transition-colors">
                     Galería Completa de Orgullo San Marquino
                   </h3>
                   <p className="text-xs text-blue-100/80 leading-relaxed">
-                    Conoce todas las distinciones, pasantías en neurociencia, premios en hackathones
-                    y congresos mundiales de nuestra facultad.
+                    Conoce todas las distinciones, pasantías internacionales, premios en hackathones
+                    y congresos mundiales de nuestra comunidad sanmarquina.
                   </p>
                 </div>
               </div>
