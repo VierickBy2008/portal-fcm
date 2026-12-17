@@ -706,12 +706,24 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-a",
     facultad_id: "fac-psicologia",
     color_tema: "indigo",
-    subtitulo: "Talento Humano, Comportamiento Organizacional & Cultura",
-    pilares: ["Gestión del Talento", "Clima y Cultura Laboral", "Desarrollo Organizacional"],
+    subtitulo: "Gestión del Talento Humano, Comportamiento Organizacional, Digitalización & Seguridad Conductual",
+    pilares: ["Psicometría, Selección por Competencias y Evaluación de Puestos", "Comportamiento, Cultura, Clima y Cambio Organizacional", "Psicología del Trabajo, Digitalización y Gestión del Talento"],
     grado: "Bachiller en Psicología Organizacional y de la Gestión Humana",
     titulo: "Licenciado en Psicología Organizacional y de la Gestión Humana",
+    duracion: "5 años • 10 ciclos",
+    creditos: 240,
+    plan_anio: "2024",
+    imagen_url: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Integra psicología aplicada y estrategia organizacional para liderar procesos de talento humano, bienestar laboral y cambio institucional.",
+      "Integra sólida formación en psicometría, neurofisiología, estadística aplicada y psicología del trabajo con estrategia organizacional moderna: selección y evaluación del desempeño, gestión por competencias, análisis de puestos, cultura y clima laboral, digitalización en las organizaciones, seguridad basada en el comportamiento, psicología económica y del consumidor.",
+    vision:
+      "Ser la escuela líder en psicología del trabajo y gestión humana en el Perú, formando especialistas capaces de potenciar el talento, el bienestar laboral y la transformación cultural de las organizaciones.",
+    perfil_egreso:
+      "El Licenciado en Psicología Organizacional y de la Gestión Humana diseña procesos de atracción, selección y desarrollo de talento, diagnostica clima y cultura laboral, lidera programas de cambio organizacional y salud ocupacional conductual, y elabora informes diagnósticos de alto nivel estratégico.",
+    campo_laboral:
+      "Gerencias de Gestión Humana, Talento y Desarrollo Organizacional en corporaciones y sector público, consultoras de headhunting, evaluación psicolaboral y cultura empresarial, seguridad y salud ocupacional conductual, experiencia del colaborador y psicología del consumidor.",
+    por_que_estudiar:
+      "Porque el renovado Plan de Estudios 2024 equilibra rigor científico en psicometría e investigación mixta con asignaturas clave para la empresa actual —Digitalización en las Organizaciones, Gestión por Competencias, Salud y Seguridad Basada en el Comportamiento— culminando con un semestre íntegro de Prácticas Preprofesionales.",
   },
 
   // ==================== ÁREA B: CIENCIAS BÁSICAS ====================

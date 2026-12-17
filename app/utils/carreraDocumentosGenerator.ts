@@ -131,6 +131,7 @@ function obtenerPlanAnio(carrera: Carrera): string {
       "historia",
       "sociologia",
       "trabajo-social",
+      "psicologia-organizacional",
     ].includes(carrera.id)
   ) {
     return "2024";
@@ -278,6 +279,7 @@ function obtenerSiglaCarrera(carrera: Carrera): string {
     historia: "HIS",
     sociologia: "SOC",
     "trabajo-social": "TRS",
+    "psicologia-organizacional": "POG",
     psicologia: "PSI",
     "ingenieria-de-sistemas": "IS",
     "ingenieria-de-software": "SW",
