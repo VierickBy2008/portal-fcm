@@ -288,7 +288,7 @@ export const FACULTADES_UNMSM_INICIALES: FacultadUnmsm[] = [
     codigo: "FII",
     nombre: "Facultad de Ingeniería Industrial",
     area_id: "area-c",
-    descripcion: "Procesos industriales, manufactura textil y seguridad y salud en el trabajo.",
+    descripcion: "Ingeniería Industrial, Textil y Confecciones, Seguridad y Salud en el Trabajo, y Transportes y Sistemas Ferroviarios.",
     color_tema: "orange",
   },
   {
@@ -379,6 +379,11 @@ interface EscuelaSeedSpec {
   duracion?: string;
   creditos?: number;
   descripcion: string;
+  vision?: string;
+  perfil_egreso?: string;
+  campo_laboral?: string;
+  por_que_estudiar?: string;
+  imagen_url?: string;
 }
 
 function buildCarreraUnmsm(s: EscuelaSeedSpec): Carrera {
@@ -390,13 +395,22 @@ function buildCarreraUnmsm(s: EscuelaSeedSpec): Carrera {
     facultad_id: s.facultad_id,
     color_tema: s.color_tema,
     descripcion: s.descripcion,
-    perfil_egreso: `El egresado de ${s.nombre} de la UNMSM integra rigurosa formación científica, ética profesional y dominio técnico para liderar proyectos e investigación en el ámbito nacional e internacional.`,
+    perfil_egreso:
+      s.perfil_egreso ||
+      `El egresado de ${s.nombre} de la UNMSM integra rigurosa formación científica, ética profesional y dominio técnico para liderar proyectos e investigación en el ámbito nacional e internacional.`,
     grado_academico: s.grado,
     titulo_profesional: s.titulo,
-    vision_carrera: `Consolidarse como escuela referente en Latinoamérica en la formación de profesionales e investigadores de alto impacto en ${s.nombre}.`,
-    campo_laboral: `Instituciones públicas y privadas, centros de investigación científica, docencia universitaria, consultoría especializada y organismos internacionales vinculados a ${s.nombre}.`,
-    por_que_estudiar: `La UNMSM, Decana de América, ofrece plana docente con investigadores RENACYT, tradición académica de excelencia, laboratorios especializados y sólida inserción profesional.`,
-    imagen_referencial_url: IMAGENES_AREA_DEFAULT[s.area_id] || IMAGENES_AREA_DEFAULT["area-b"],
+    vision_carrera:
+      s.vision ||
+      `Consolidarse como escuela referente en Latinoamérica en la formación de profesionales e investigadores de alto impacto en ${s.nombre}.`,
+    campo_laboral:
+      s.campo_laboral ||
+      `Instituciones públicas y privadas, centros de investigación científica, docencia universitaria, consultoría especializada y organismos internacionales vinculados a ${s.nombre}.`,
+    por_que_estudiar:
+      s.por_que_estudiar ||
+      `La UNMSM, Decana de América, ofrece plana docente con investigadores RENACYT, tradición académica de excelencia, laboratorios especializados y sólida inserción profesional.`,
+    imagen_referencial_url:
+      s.imagen_url || IMAGENES_AREA_DEFAULT[s.area_id] || IMAGENES_AREA_DEFAULT["area-b"],
     triptico_pdf_url: "",
     subtitulo_bento: s.subtitulo,
     pilares_bento: s.pilares,
@@ -709,12 +723,23 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-c",
     facultad_id: "fac-ing-sistemas-informatica",
     color_tema: "blue",
-    subtitulo: "Arquitectura Empresarial, Inteligencia de Negocios & TI",
-    pilares: ["Sistemas de Información", "Inteligencia Artificial", "Gestión de TI y Cloud"],
+    subtitulo: "Arquitectura Empresarial, Inteligencia Artificial & Gestión de TI",
+    pilares: ["Arquitectura Empresarial & TI", "IA y Datos Masivos", "Seguridad y Sistemas Distribuidos"],
     grado: "Bachiller en Ingeniería de Sistemas",
     titulo: "Ingeniero de Sistemas",
+    duracion: "5 años • 10 ciclos",
+    creditos: 213,
+    imagen_url: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma ingenieros capaces de diseñar, integrar y gobernar ecosistemas tecnológicos, arquitectura empresarial, analítica y transformación digital.",
+      "Plan de Estudios 2023 (213 créditos). Forma ingenieros capaces de analizar, diseñar, integrar y auditar ecosistemas de información empresarial, sistemas distribuidos, analítica de datos masivos, ciberseguridad e inteligencia artificial.",
+    vision:
+      "Ser la escuela líder en el Perú y referente en América Latina en ingeniería de sistemas, gobierno de TI, transformación digital e investigación aplicada en sistemas inteligentes.",
+    perfil_egreso:
+      "El Ingeniero de Sistemas de la FISI-UNMSM lidera arquitectura empresarial, diseño y administración de bases de datos masivas, redes, seguridad de la información, auditoría de sistemas, minería de datos y proyectos de TI bajo estándares internacionales.",
+    campo_laboral:
+      "Gerencia y consultoría de TI, arquitectura empresarial y de servicios, ciencia e ingeniería de datos, auditoría y seguridad de la información, banca digital, sector público, startups tecnológicas y centros de I+D.",
+    por_que_estudiar:
+      "Cuenta con un plan actualizado (213 créditos obligatorios en 10 ciclos), laboratorios de cómputo y redes de la FISI, convenio con el sector tecnológico y una de las mayores tasas de empleabilidad y liderazgo en el país.",
   },
   {
     id: "ingenieria-de-software",
@@ -723,12 +748,23 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-c",
     facultad_id: "fac-ing-sistemas-informatica",
     color_tema: "indigo",
-    subtitulo: "Arquitectura de Software, DevOps, Seguridad & Productos Digitales",
-    pilares: ["Arquitectura de Software", "Calidad y Testing", "DevOps y Ciberseguridad"],
+    subtitulo: "Arquitectura de Software, Calidad, Seguridad & Sistemas Inteligentes",
+    pilares: ["Arquitectura y Diseño de Software", "Calidad, Pruebas y Seguridad", "Software Web, Móvil e IA"],
     grado: "Bachiller en Ingeniería de Software",
     titulo: "Ingeniero de Software",
+    duracion: "5 años • 10 ciclos",
+    creditos: 226,
+    imagen_url: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Especializa en el ciclo de vida completo de sistemas de software escalables, ingeniería de requisitos, arquitectura distribuida y seguridad.",
+      "Plan de Estudios 2023 (226 créditos). Especializa en el ciclo de vida completo de productos de software críticos y escalables: ingeniería de requisitos, arquitectura, UX, pruebas formales, programación concurrente, ciberseguridad y software inteligente.",
+    vision:
+      "Posicionarse como escuela de excelencia internacional en ingeniería de software, innovación tecnológica, calidad certificada y creación de empresas de base tecnológica.",
+    perfil_egreso:
+      "El Ingeniero de Software de la FISI-UNMSM domina algorítmica avanzada, compiladores, arquitectura y diseño de software, aseguramiento de calidad, automatización, desarrollo web y móvil, analítica de datos y gestión de proyectos y riesgos de software.",
+    campo_laboral:
+      "Empresas Big Tech y fábricas de software, arquitectura de sistemas distribuidos y cloud, ingeniería QA/DevSecOps, desarrollo full-stack y móvil, liderazgo técnico (CTO/Tech Lead) y emprendimiento de startups SaaS.",
+    por_que_estudiar:
+      "Plan de 226 créditos con formación rigurosa en ingeniería de requisitos, arquitectura, pruebas, seguridad del software, práctica preprofesional obligatoria y sólida cultura de programación competitiva e innovación.",
   },
   {
     id: "ciencia-de-la-computacion-fisi",
@@ -751,12 +787,23 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-c",
     facultad_id: "fac-ing-electronica-electrica",
     color_tema: "red",
-    subtitulo: "Sistemas Embebidos, Robótica, Automatización & Microelectrónica",
-    pilares: ["Sistemas Embebidos e IoT", "Robótica y Control", "Procesamiento de Señales"],
+    subtitulo: "Sistemas Embebidos, Control, IA Aplicada, Robótica & IoT",
+    pilares: ["Sistemas Embebidos & Microelectrónica", "Automatización, Control y Robótica", "IA Aplicada, Visión y SCADA"],
     grado: "Bachiller en Ingeniería Electrónica",
     titulo: "Ingeniero Electrónico",
+    duracion: "5 años • 10 ciclos",
+    creditos: 222,
+    imagen_url: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Diseña circuitos, sistemas embebidos, automatización industrial, robótica e instrumentación electrónica de alta precisión.",
+      "Plan de Estudios 2022 (FIEE). Forma ingenieros en diseño de circuitos analógicos y digitales, sistemas embebidos, Linux, procesamiento digital de señales, electrónica de potencia, control automático, micro/nanosistemas, IoT e inteligencia artificial.",
+    vision:
+      "Ser referente nacional e internacional en investigación y desarrollo de hardware inteligente, automatización industrial, microelectrónica, robótica y transformación digital.",
+    perfil_egreso:
+      "El Ingeniero Electrónico de la FIEE-UNMSM diseña e integra hardware y firmware embebido, redes industriales SCADA, sistemas de control digital y robótica, procesamiento de señales, electrónica de potencia y soluciones de visión artificial y aprendizaje profundo.",
+    campo_laboral:
+      "Industria de automatización y robótica, diseño de hardware e IoT, minería e industria 4.0 (SCADA/PLC), telecomunicaciones, laboratorios de I+D, energía y startups de dispositivos inteligentes.",
+    por_que_estudiar:
+      "Incluye tres líneas electivas de alta demanda en 9.º y 10.º ciclo: Telecomunicaciones (GET), Inteligencia Artificial Aplicada y Visión Artificial (GEIA), y Automatización, Robótica y SCADA (GEAC).",
   },
   {
     id: "ingenieria-electrica",
@@ -765,12 +812,23 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-c",
     facultad_id: "fac-ing-electronica-electrica",
     color_tema: "red",
-    subtitulo: "Sistemas de Potencia, Energías Renovables & Redes Inteligentes",
-    pilares: ["Sistemas de Potencia", "Energías Renovables", "Smart Grids"],
+    subtitulo: "Sistemas de Potencia, Centrales, Renovables & Redes Inteligentes",
+    pilares: ["Sistemas de Potencia y Alta Tensión", "Centrales Eléctricas y Renovables", "Subestaciones, Protección y Smart Grids"],
     grado: "Bachiller en Ingeniería Eléctrica",
     titulo: "Ingeniero Electricista",
+    duracion: "5 años • 10 ciclos",
+    creditos: 215,
+    imagen_url: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Forma especialistas en generación, transmisión, distribución de energía eléctrica, centrales renovables y eficiencia energética.",
+      "Plan de Estudios 2022 (FIEE). Especializa en máquinas eléctricas, análisis, planificación, estabilidad y protección de sistemas de potencia, centrales eléctricas, líneas de transmisión, subestaciones, energías renovables y redes inteligentes.",
+    vision:
+      "Liderar la transición energética del Perú mediante ingenieros altamente capacitados en sistemas eléctricos de potencia, energías renovables, alta tensión y redes inteligentes.",
+    perfil_egreso:
+      "El Ingeniero Electricista de la FIEE-UNMSM proyecta, opera y protege centrales eléctricas, subestaciones, líneas de transmisión y distribución, automatización eléctrica, electrificación rural, calidad de energía y domótica/inmótica.",
+    campo_laboral:
+      "Empresas generadoras, transmisoras y distribuidoras de energía, COES, OSINERGMIN, minería e industria pesada, proyectos de energía solar/eólica, consultoría de alta tensión y eficiencia energética.",
+    por_que_estudiar:
+      "Sólida base en máquinas eléctricas (I, II y III), análisis de sistemas de potencia (I y II), centrales eléctricas, electrónica de potencia y electivos especializados en alta tensión, calidad de energía, comercialización y PMBOK.",
   },
   {
     id: "ingenieria-de-telecomunicaciones",
@@ -779,12 +837,23 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-c",
     facultad_id: "fac-ing-electronica-electrica",
     color_tema: "indigo",
-    subtitulo: "Redes 5G, Fibra Óptica, Comunicaciones Satelitales & Seguridad",
-    pilares: ["Redes y 5G", "Fibra Óptica y RF", "Seguridad de Redes"],
+    subtitulo: "Redes Ópticas, 5G/Móviles, Satelitales, SDN/NFV & Ciberseguridad",
+    pilares: ["Redes Ópticas, Microondas y Satelitales", "SDN/NFV, Radio Definida y 5G", "Ciberseguridad, IoT y Big Data"],
     grado: "Bachiller en Ingeniería de Telecomunicaciones",
     titulo: "Ingeniero de Telecomunicaciones",
+    duracion: "5 años • 10 ciclos",
+    creditos: 216,
+    imagen_url: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Diseña y opera infraestructuras de conectividad de alta velocidad, redes móviles, satélites y ciberseguridad en telecomunicaciones.",
+      "Plan de Estudios 2022 (FIEE). Forma especialistas en teoría de la información, redes de computadoras, antenas, comunicaciones inalámbricas, radio definido por software, SDN/NFV, fibra óptica, satélites, comunicaciones móviles, banda ancha y ciberseguridad.",
+    vision:
+      "Impulsar la conectividad nacional e innovación en infraestructura de telecomunicaciones de nueva generación, redes virtuales y seguridad digital desde la Decana de América.",
+    perfil_egreso:
+      "El Ingeniero de Telecomunicaciones de la FIEE-UNMSM diseña, despliega y gestiona redes ópticas, móviles y satelitales, arquitectura virtualizada SDN/NFV, ciberseguridad, procesamiento digital de señales e imágenes, y proyectos de conectividad rural y corporativa.",
+    campo_laboral:
+      "Operadores de telecomunicaciones y proveedores ISP, fabricantes de infraestructura de red, centros de datos y cloud, ciberseguridad, radiodifusión digital, organismos reguladores (OSIPTEL/MTC) y redes industriales.",
+    por_que_estudiar:
+      "Combina ingeniería de RF, antenas, microondas y fibra óptica con tecnologías modernas como SDN/NFV, Radio Definida por Software (SDR), IoT, Big Data, Ciberseguridad y electivos en Data Centers y redes submarinas.",
   },
   {
     id: "ingenieria-biomedica",
@@ -807,12 +876,23 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-c",
     facultad_id: "fac-ing-industrial",
     color_tema: "orange",
-    subtitulo: "Operaciones, Cadena de Suministro, Calidad & Manufactura 4.0",
-    pilares: ["Gestión de Operaciones", "Supply Chain & Lean", "Manufactura 4.0"],
+    subtitulo: "Operaciones, Industria 4.0/5.0, Supply Chain & Gestión Estratégica",
+    pilares: ["Industria 4.0 y 5.0", "Operaciones y Cadena de Suministro", "Calidad, Finanzas y Proyectos"],
     grado: "Bachiller en Ingeniería Industrial",
     titulo: "Ingeniero Industrial",
+    duracion: "5 años • 10 ciclos",
+    creditos: 218,
+    imagen_url: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Optimiza sistemas productivos, cadenas logísticas, calidad total y rentabilidad en empresas manufactureras y de servicios.",
+      "Plan de Estudios 2026 (218 créditos). Integra ingeniería de procesos, investigación operativa, manufactura, diseño 3D/CAD, calidad, logística, cadena de suministros, inteligencia artificial aplicada (Ingeniería de Prompt) e Industria 4.0 y 5.0.",
+    vision:
+      "Consolidarse como la escuela de Ingeniería Industrial más influyente del país, formando líderes en productividad sostenible, transformación digital industrial y excelencia operacional.",
+    perfil_egreso:
+      "El Ingeniero Industrial de la FII-UNMSM optimiza plantas, procesos de manufactura, cadenas logísticas, sistemas integrados de gestión, costos, finanzas, simulación de sistemas, mantenimiento y proyectos de inversión con visión estratégica global.",
+    campo_laboral:
+      "Dirección de operaciones y manufactura, gerencia de supply chain y comercio internacional, consultoría de mejora continua y calidad, banca y finanzas corporativas, emprendimiento industrial y tecnología.",
+    por_que_estudiar:
+      "Malla renovada 2026 de 218 créditos que incorpora IA, Ingeniería de Prompt, Modelamiento y Simulación, Industria 4.0, Gestión del Talento e Industria 5.0, y sólida formación en gestión y proyectos.",
   },
   {
     id: "ingenieria-textil-y-confecciones",
@@ -821,12 +901,23 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-c",
     facultad_id: "fac-ing-industrial",
     color_tema: "orange",
-    subtitulo: "Procesos Textiles, Materiales Técnicos & Industria de la Moda",
-    pilares: ["Tecnología Textil", "Gestión de Confecciones", "Textiles Sostenibles"],
+    subtitulo: "Fibrología, Hilatura, Tejidos, Tintorería, Moda Digital & Industria 4.0",
+    pilares: ["Hilatura, Tejidos y Tintorería", "Confecciones y Moda Digital", "Textiles Técnicos y Sostenibilidad"],
     grado: "Bachiller en Ingeniería Textil y Confecciones",
     titulo: "Ingeniero Textil y de Confecciones",
+    duracion: "5 años • 10 ciclos",
+    creditos: 216,
+    imagen_url: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Especializa en diseño de procesos textiles, fibras técnicas, control de calidad e innovación sostenible en el sector textil-exportador.",
+      "Plan de Estudios 2026 (FII). Forma ingenieros expertos en toda la cadena textil-confecciones: fibrología, hilatura, tejido plano y de punto, tintorería, lavandería, acabados, diseño de vestuario, software textil, control de calidad e Industria 4.0/5.0.",
+    vision:
+      "Impulsar la competitividad global de la industria textil y de la moda peruana mediante innovación en biopolímeros, nanotecnología textil, sostenibilidad y transformación digital.",
+    perfil_egreso:
+      "El Ingeniero Textil y de Confecciones de la FII-UNMSM gestiona plantas de hilatura, tejeduría, tintorería y confecciones; desarrolla productos textiles técnicos y sostenibles; aplica Lean Manufacturing, ERP textil, e-commerce y comercio internacional.",
+    campo_laboral:
+      "Empresas agroexportadoras y textiles de clase mundial, industria de confecciones y retail de moda, laboratorios de tintorería y calidad, consultoría Lean/ERP textil, desarrollo de marcas y comercio exterior.",
+    por_que_estudiar:
+      "Plan 2026 con enfoque integral desde fibras peruanas hasta Industria 5.0, más 15 electivos de vanguardia como Nanotecnología Textil, Biopolímeros Sostenibles, Diseño de Moda Digital, Coolhunting y ERP Textil.",
   },
   {
     id: "ingenieria-seguridad-salud-trabajo",
@@ -835,12 +926,48 @@ const OTRAS_ESCUELAS_UNMSM_SPEC: EscuelaSeedSpec[] = [
     area_id: "area-c",
     facultad_id: "fac-ing-industrial",
     color_tema: "red",
-    subtitulo: "Prevención de Riesgos, Ergonomía & Sistemas ISO 45001",
-    pilares: ["Prevención de Riesgos", "Higiene Ocupacional", "Normativa ISO 45001"],
+    subtitulo: "Prevención de Riesgos, Higiene Ocupacional, SSOMA & Seguridad Minera",
+    pilares: ["Prevención de Riesgos e Incendios", "Higiene, Toxicología y Ergonomía", "Gerencia SSOMA, Minería e Hidrocarburos"],
     grado: "Bachiller en Ingeniería de Seguridad y Salud en el Trabajo",
     titulo: "Ingeniero de Seguridad y Salud en el Trabajo",
+    duracion: "5 años • 10 ciclos",
+    creditos: 216,
+    imagen_url: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80",
     descripcion:
-      "Diseña e implementa sistemas integrados de prevención de riesgos laborales, higiene industrial y ergonomía en todos los sectores productivos.",
+      "Plan de Estudios 2026 (FII). Especializa en prevención y control de riesgos laborales y ambientales, higiene y toxicología ocupacional, incendios y explosiones, ergonomía, seguridad minera, construcción, hidrocarburos, auditoría SSOMA y tratamiento ambiental.",
+    vision:
+      "Ser la escuela líder en Latinoamérica en ingeniería de seguridad, salud ocupacional y sostenibilidad ambiental, protegiendo la vida humana y la continuidad operativa en todas las industrias.",
+    perfil_egreso:
+      "El Ingeniero de Seguridad y Salud en el Trabajo de la FII-UNMSM diseña, dirige y audita Sistemas Integrados de Gestión SSOMA, planes de contingencia y trabajos de alto riesgo, investigación de accidentes, evaluación de impacto ambiental y administración de riesgos.",
+    campo_laboral:
+      "Gerencia y supervisión SSOMA en minería, hidrocarburos, construcción civil, manufactura y energía; auditoría ISO 45001/14001, aseguradoras de riesgos laborales, consultoría ambiental y fiscalización estatal.",
+    por_que_estudiar:
+      "Plan 2026 altamente especializado con formación científica e ingenieril en higiene ocupacional, seguridad eléctrica, contra incendios, hidrocarburos, construcción y minería, además de electivos en seguridad radiológica y patrimonial.",
+  },
+  {
+    id: "ingenieria-de-transportes-y-sistemas-ferroviarios",
+    codigo: "E.P. 17.4",
+    nombre: "Ingeniería de Transportes y Sistemas Ferroviarios",
+    area_id: "area-c",
+    facultad_id: "fac-ing-industrial",
+    color_tema: "teal",
+    subtitulo: "Sistemas Ferroviarios, Movilidad Urbana, Transporte Multimodal & ITS",
+    pilares: ["Sistemas Ferroviarios y Señalización", "Logística Multimodal y Terminales", "ITS, Simulación e IA en Transporte"],
+    grado: "Bachiller en Ingeniería de Transportes y Sistemas Ferroviarios",
+    titulo: "Ingeniero de Transportes y Sistemas Ferroviarios",
+    duracion: "5 años • 10 ciclos",
+    creditos: 220,
+    imagen_url: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1000&q=80",
+    descripcion:
+      "Plan de Estudios 2026 (220 créditos, FII). Pionera en el Perú en formación integral de sistemas ferroviarios, señalización, mantenimiento de vía, confiabilidad RAM, transporte urbano, carga multimodal, transporte aéreo, sistemas inteligentes (ITS), IA y Big Data aplicada al transporte.",
+    vision:
+      "Liderar la modernización del transporte público, redes ferroviarias y logística multimodal en el Perú y América Latina con estándares de seguridad SMS, confiabilidad RAM y sostenibilidad.",
+    perfil_egreso:
+      "El Ingeniero de Transportes y Sistemas Ferroviarios de la FII-UNMSM planifica, modela, simula y gerencia sistemas ferroviarios, metros, terminales, cadenas logísticas multimodales, sistemas inteligentes de transporte (ITS), tarifas y políticas públicas de movilidad.",
+    campo_laboral:
+      "Operadores de metros y ferrocarriles de carga y pasajeros, concesionarias de infraestructura vial y portuaria, aerolíneas y terminales, operadores logísticos multimodales, ATU/MTC, consultoría internacional de movilidad y smart cities.",
+    por_que_estudiar:
+      "Carrera estratégica de 220 créditos única en su enfoque ferroviario y multimodal, alineada con los grandes proyectos de metros, trenes y corredores logísticos del Perú, incorporando RAM, SMS, ITS e Inteligencia Artificial.",
   },
   {
     id: "ingenieria-civil",
@@ -1446,13 +1573,51 @@ export function fusionarCarrerasConCatalogoUnmsm(
   }
 
   // Si el admin ya guardó conscientemente una lista ampliada (> 10 carreras) o eliminaciones explícitas,
-  // respetamos exactamente su lista normalizando area_id y facultad_id.
+  // respetamos sus ediciones y añadimos automáticamente escuelas nuevas del catálogo oficial si aún no existían
+  // (y enriquecemos fichas que todavía conservaban la plantilla genérica inicial).
   if (respetarEliminaciones || carrerasGuardadas.length > 10) {
-    return carrerasGuardadas.map((c) => ({
-      ...c,
-      area_id: resolverAreaIdDeCarrera(c),
-      facultad_id: resolverFacultadIdDeCarrera(c),
-    }));
+    const baseMap = new Map(catalogoBase.map((b) => [b.id, b]));
+    const normalizadas: Carrera[] = carrerasGuardadas.map((c) => {
+      const base = baseMap.get(c.id);
+      const esGenerica =
+        typeof c.perfil_egreso === "string" &&
+        c.perfil_egreso.includes("integra rigurosa formación científica, ética profesional y dominio técnico para liderar proyectos e investigación");
+      if (base && esGenerica && base.perfil_egreso !== c.perfil_egreso) {
+        return {
+          ...c,
+          descripcion: base.descripcion,
+          perfil_egreso: base.perfil_egreso,
+          vision_carrera: base.vision_carrera,
+          campo_laboral: base.campo_laboral,
+          por_que_estudiar: base.por_que_estudiar,
+          subtitulo_bento: base.subtitulo_bento,
+          pilares_bento: base.pilares_bento,
+          creditos_bento: base.creditos_bento,
+          duracion_bento: base.duracion_bento,
+          imagen_referencial_url:
+            !c.imagen_referencial_url || Object.values(IMAGENES_AREA_DEFAULT).includes(c.imagen_referencial_url)
+              ? base.imagen_referencial_url
+              : c.imagen_referencial_url,
+          area_id: resolverAreaIdDeCarrera(c),
+          facultad_id: resolverFacultadIdDeCarrera(c),
+        };
+      }
+      return {
+        ...c,
+        area_id: resolverAreaIdDeCarrera(c),
+        facultad_id: resolverFacultadIdDeCarrera(c),
+      };
+    });
+
+    if (!respetarEliminaciones) {
+      const existentes = new Set(normalizadas.map((c) => c.id));
+      for (const base of catalogoBase) {
+        if (!existentes.has(base.id)) {
+          normalizadas.push(base);
+        }
+      }
+    }
+    return normalizadas;
   }
 
   // Si en Supabase todavía estaban solo las 4 escuelas legadas de la FCM, conservamos sus ediciones exactas

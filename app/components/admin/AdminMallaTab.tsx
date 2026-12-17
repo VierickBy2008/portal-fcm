@@ -19,6 +19,10 @@ import {
   resolverFacultadIdDeCarrera,
 } from "../../data/unmsmEstructuraData";
 import { AdminEstructuraPanel } from "./AdminEstructuraPanel";
+import {
+  generarHtmlPosterOficial,
+  generarHtmlTripticoOficial,
+} from "../../utils/carreraDocumentosGenerator";
 
 export interface FormCursoMallaState {
   id: string;
@@ -755,6 +759,18 @@ export function AdminMallaTab({
                   />
                 </div>
               </div>
+
+              <div>
+                <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">
+                  ¿Por qué estudiar esta carrera en San Marcos? (Visible en ficha y Tríptico)
+                </label>
+                <textarea
+                  rows={2}
+                  value={porQueEstudiar}
+                  onChange={(e) => setPorQueEstudiar(e.target.value)}
+                  className="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs text-slate-900 dark:text-white"
+                />
+              </div>
             </div>
 
             {/* BLOQUE 3: ARCHIVOS MULTIMEDIA (IMAGEN, TRÍPTICO Y PÓSTER) */}
@@ -923,6 +939,100 @@ export function AdminMallaTab({
           <p className="text-xs text-slate-600 dark:text-slate-300 italic">
             {visionCarrera}
           </p>
+
+          <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block">
+              Vista Previa Instantánea con tus Cambios Actuales
+            </span>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const borrador: Carrera = {
+                    ...carreraAdminSeleccionada,
+                    nombre: nombreEscuela.trim() || carreraAdminSeleccionada.nombre,
+                    area_id: areaCarreraEdit,
+                    facultad_id: facultadCarreraEdit,
+                    color_tema: colorCarreraEdit,
+                    codigo_escuela: codigoEscuela.trim() || carreraAdminSeleccionada.codigo_escuela,
+                    subtitulo_bento: subtituloBento.trim(),
+                    pilares_bento: [pilar1, pilar2, pilar3].map((p) => p.trim()).filter(Boolean),
+                    creditos_bento: Number(creditosBento) || 210,
+                    duracion_bento: duracionBento.trim() || "5 años • 10 ciclos",
+                    grado_academico: gradoAcademico.trim(),
+                    titulo_profesional: tituloProfesional.trim(),
+                    perfil_egreso: perfilEgreso.trim(),
+                    descripcion: descripcion.trim(),
+                    vision_carrera: visionCarrera.trim(),
+                    campo_laboral: campoLaboral.trim(),
+                    por_que_estudiar: porQueEstudiar.trim(),
+                    imagen_referencial_url:
+                      urlImagenCarreraInput.trim() || carreraAdminSeleccionada.imagen_referencial_url,
+                  };
+                  const win = window.open("", "_blank", "width=1200,height=850");
+                  if (!win) return;
+                  const facObj = facultades.find((f) => f.id === borrador.facultad_id);
+                  const areaObj = areasAcademicas.find((a) => a.id === borrador.area_id);
+                  win.document.write(
+                    generarHtmlTripticoOficial({
+                      carrera: borrador,
+                      cursos: malla.filter((c) => c.carrera_id === borrador.id),
+                      facultad: facObj,
+                      area: areaObj,
+                      originUrl: window.location.origin,
+                    })
+                  );
+                  win.document.close();
+                }}
+                className="px-3 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-[11px] font-bold cursor-pointer shadow-xs"
+              >
+                📄 Ver Tríptico A4
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const borrador: Carrera = {
+                    ...carreraAdminSeleccionada,
+                    nombre: nombreEscuela.trim() || carreraAdminSeleccionada.nombre,
+                    area_id: areaCarreraEdit,
+                    facultad_id: facultadCarreraEdit,
+                    color_tema: colorCarreraEdit,
+                    codigo_escuela: codigoEscuela.trim() || carreraAdminSeleccionada.codigo_escuela,
+                    subtitulo_bento: subtituloBento.trim(),
+                    pilares_bento: [pilar1, pilar2, pilar3].map((p) => p.trim()).filter(Boolean),
+                    creditos_bento: Number(creditosBento) || 210,
+                    duracion_bento: duracionBento.trim() || "5 años • 10 ciclos",
+                    grado_academico: gradoAcademico.trim(),
+                    titulo_profesional: tituloProfesional.trim(),
+                    perfil_egreso: perfilEgreso.trim(),
+                    descripcion: descripcion.trim(),
+                    vision_carrera: visionCarrera.trim(),
+                    campo_laboral: campoLaboral.trim(),
+                    por_que_estudiar: porQueEstudiar.trim(),
+                    imagen_referencial_url:
+                      urlImagenCarreraInput.trim() || carreraAdminSeleccionada.imagen_referencial_url,
+                  };
+                  const win = window.open("", "_blank", "width=1360,height=900");
+                  if (!win) return;
+                  const facObj = facultades.find((f) => f.id === borrador.facultad_id);
+                  const areaObj = areasAcademicas.find((a) => a.id === borrador.area_id);
+                  win.document.write(
+                    generarHtmlPosterOficial({
+                      carrera: borrador,
+                      cursos: malla.filter((c) => c.carrera_id === borrador.id),
+                      facultad: facObj,
+                      area: areaObj,
+                      originUrl: window.location.origin,
+                    })
+                  );
+                  win.document.close();
+                }}
+                className="px-3 py-2.5 rounded-xl bg-[#002855] hover:bg-blue-900 text-white text-[11px] font-bold cursor-pointer shadow-xs"
+              >
+                📊 Ver Póster A3
+              </button>
+            </div>
+          </div>
         </div>
       </div>
       </>

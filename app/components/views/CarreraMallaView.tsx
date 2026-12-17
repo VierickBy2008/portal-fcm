@@ -350,7 +350,7 @@ export function CarreraMallaView({
           <div className="lg:col-span-7 space-y-5">
             <div>
               <span className={`text-xs font-bold uppercase tracking-wider ${temaActivo.textAccent}`}>
-                Proyección Profesional e Investigación • FCM UNMSM
+                Proyección Profesional e Investigación • {facultadActivaObj?.nombre || "UNMSM"}
               </span>
               <h2 className="text-xl sm:text-2xl font-bold text-[#002855] dark:text-white mt-1">
                 ¿En qué consiste la carrera de {carreraActiva.nombre}?
@@ -424,7 +424,7 @@ export function CarreraMallaView({
           <div className="lg:col-span-5">
             <img
               src={carreraActiva.imagen_referencial_url}
-              alt={`Estudiantes de ${carreraActiva.nombre} - FCM UNMSM`}
+              alt={`Estudiantes de ${carreraActiva.nombre} - ${facultadActivaObj?.nombre || "UNMSM"}`}
               className="w-full h-72 sm:h-80 lg:h-96 object-cover rounded-xl shadow-md border border-slate-200 dark:border-slate-800"
             />
             <div className="mt-2.5 flex items-center justify-between text-[11px] text-slate-500 px-1">

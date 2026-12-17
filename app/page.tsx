@@ -70,7 +70,14 @@ import {
   AREAS_UNMSM_INICIALES,
   FACULTADES_UNMSM_INICIALES,
   fusionarCarrerasConCatalogoUnmsm,
+  resolverAreaIdDeCarrera,
+  resolverFacultadIdDeCarrera,
 } from "@/app/data/unmsmEstructuraData";
+import {
+  generarHtmlMallaImprimible,
+  generarHtmlPosterOficial,
+  generarHtmlTripticoOficial,
+} from "@/app/utils/carreraDocumentosGenerator";
 import {
   CALENDARIO_SEMESTRAL_INICIAL,
   ASISTENTE_IA_INICIAL,
@@ -1912,43 +1919,7 @@ export default function PortalFacultadCienciasMatematicas() {
     }
   };
 
-  const handleDescargarTripticoCarrera = () => {
-    if (carreraActiva.triptico_pdf_url && carreraActiva.triptico_pdf_url.trim() !== "") {
-      const link = document.createElement("a");
-      link.href = carreraActiva.triptico_pdf_url;
-      link.target = "_blank";
-      link.download = carreraActiva.triptico_nombre_archivo || `Triptico_${carreraActiva.id}.pdf`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      lanzarToast(`📥 Descargando Tríptico PDF oficial de ${carreraActiva.nombre}...`);
-      return;
-    }
-
-    if (carreraActiva.id === "computacion-cientifica") {
-      window.open("/tripticos/triptico-computacion-cientifica.html", "_blank");
-      lanzarToast("💻 Abriendo Tríptico Oficial de Computación Científica (2 caras listas para imprimir/PDF)...");
-      return;
-    }
-
-    const win = window.open("", "_blank", "width=1050,height=800");
-    if (!win) {
-      window.print();
-      return;
-    }
-    const primerosCursos = cursosDeCarreraActiva
-      .filter((c) => c.ciclo <= 4)
-      .slice(0, 10)
-      .map((c) => `<li><strong>[${c.codigo}]</strong> ${c.nombre_curso} (Ciclo ${c.ciclo})</li>`)
-      .join("");
-
-    win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8" /><title>Tríptico - ${carreraActiva.nombre}</title><style>body{font-family:'Segoe UI',Arial,sans-serif;margin:20px;color:#0F172A}.grid-triptico{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border:2px solid #002855;border-radius:12px;padding:20px}.col{border-right:1px dashed #CBD5E1;padding-right:16px}.col:last-child{border-right:none;padding-right:0}h1{font-size:18px;color:#002855;margin:6px 0}h2{font-size:13px;color:#B91C1C;text-transform:uppercase;border-bottom:2px solid #002855;padding-bottom:4px;margin-top:14px}p,li{font-size:12px;line-height:1.55;color:#334155}</style></head><body><div class="grid-triptico"><div class="col"><div style="background:#002855;color:#FFF;padding:14px;border-radius:8px;border-bottom:4px solid #B91C1C"><div style="font-size:10px;font-weight:700;color:#FCA5A5">UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS</div><h1 style="color:#FFF;margin:4px 0">Escuela Profesional de ${carreraActiva.nombre}</h1><div style="font-size:11px;color:#BFDBFE">${carreraActiva.codigo_escuela} • Plan 2026</div></div><h2>Presentación</h2><p>${carreraActiva.descripcion}</p><h2>Visión Académica</h2><p>${carreraActiva.vision_carrera}</p></div><div class="col"><h2>Perfil del Egresado</h2><p>${carreraActiva.perfil_egreso}</p><h2>Campo Laboral</h2><p>${carreraActiva.campo_laboral}</p><h2>¿Por qué estudiar ${carreraActiva.nombre}?</h2><p>${carreraActiva.por_que_estudiar}</p></div><div class="col"><h2>Grados y Títulos Oficiales</h2><p><strong>Duración:</strong> 10 Semestres Académicos</p><p><strong>Grado:</strong> ${carreraActiva.grado_academico}</p><p><strong>Título:</strong> ${carreraActiva.titulo_profesional}</p><h2>Asignaturas Base</h2><ul style="padding-left:16px">${primerosCursos}</ul></div></div><script>window.onload=function(){setTimeout(function(){window.print()},250)}</script></body></html>`);
-    win.document.close();
-    lanzarToast(`📥 Generando Tríptico PDF de ${carreraActiva.nombre}...`);
-  };
-
-  const handleDescargarTripticoPorCarrera = (car: Carrera, e: React.MouseEvent) => {
-    e.stopPropagation();
+  const abrirTripticoDeCarrera = (car: Carrera) => {
     if (car.triptico_pdf_url && car.triptico_pdf_url.trim() !== "") {
       const link = document.createElement("a");
       link.href = car.triptico_pdf_url;
@@ -1960,24 +1931,40 @@ export default function PortalFacultadCienciasMatematicas() {
       lanzarToast(`📥 Descargando Tríptico PDF oficial de ${car.nombre}...`);
       return;
     }
+
     if (car.id === "computacion-cientifica") {
       window.open("/tripticos/triptico-computacion-cientifica.html", "_blank");
       lanzarToast("💻 Abriendo Tríptico Oficial de Computación Científica (2 caras listas para imprimir/PDF)...");
       return;
     }
-    const cursosCar = malla
-      .filter((c) => c.carrera_id === car.id && c.ciclo <= 4)
-      .slice(0, 10)
-      .map((c) => `<li><strong>[${c.codigo}]</strong> ${c.nombre_curso} (Ciclo ${c.ciclo})</li>`)
-      .join("");
-    const win = window.open("", "_blank", "width=1050,height=800");
+
+    const win = window.open("", "_blank", "width=1200,height=850");
     if (!win) {
       window.print();
       return;
     }
-    win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8" /><title>Tríptico - ${car.nombre}</title><style>body{font-family:'Segoe UI',Arial,sans-serif;margin:20px;color:#0F172A}.grid-triptico{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border:2px solid #002855;border-radius:12px;padding:20px}.col{border-right:1px dashed #CBD5E1;padding-right:16px}.col:last-child{border-right:none;padding-right:0}h1{font-size:18px;color:#002855;margin:6px 0}h2{font-size:13px;color:#B91C1C;text-transform:uppercase;border-bottom:2px solid #002855;padding-bottom:4px;margin-top:14px}p,li{font-size:12px;line-height:1.55;color:#334155}</style></head><body><div class="grid-triptico"><div class="col"><div style="background:#002855;color:#FFF;padding:14px;border-radius:8px;border-bottom:4px solid #B91C1C"><div style="font-size:10px;font-weight:700;color:#FCA5A5">UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS</div><h1 style="color:#FFF;margin:4px 0">Escuela Profesional de ${car.nombre}</h1><div style="font-size:11px;color:#BFDBFE">${car.codigo_escuela} • Plan 2026</div></div><h2>Presentación</h2><p>${car.descripcion}</p><h2>Visión Académica</h2><p>${car.vision_carrera}</p></div><div class="col"><h2>Perfil del Egresado</h2><p>${car.perfil_egreso}</p><h2>Campo Laboral</h2><p>${car.campo_laboral}</p><h2>¿Por qué estudiar ${car.nombre}?</h2><p>${car.por_que_estudiar}</p></div><div class="col"><h2>Grados y Títulos Oficiales</h2><p><strong>Duración:</strong> 10 Semestres Académicos</p><p><strong>Grado:</strong> ${car.grado_academico}</p><p><strong>Título:</strong> ${car.titulo_profesional}</p><h2>Asignaturas Base</h2><ul style="padding-left:16px">${cursosCar}</ul></div></div><script>window.onload=function(){setTimeout(function(){window.print()},250)}</script></body></html>`);
+    const cursosCar = malla.filter((c) => c.carrera_id === car.id);
+    const facObj = facultades.find((f) => f.id === resolverFacultadIdDeCarrera(car));
+    const areaObj = areasAcademicas.find((a) => a.id === resolverAreaIdDeCarrera(car, facultades));
+    const html = generarHtmlTripticoOficial({
+      carrera: car,
+      cursos: cursosCar,
+      facultad: facObj,
+      area: areaObj,
+      originUrl: typeof window !== "undefined" ? window.location.origin : "",
+    });
+    win.document.write(html);
     win.document.close();
-    lanzarToast(`📥 Generando Tríptico PDF de ${car.nombre}...`);
+    lanzarToast(`📄 Abriendo Tríptico Oficial A4 Doble Cara de ${car.nombre}...`);
+  };
+
+  const handleDescargarTripticoCarrera = () => {
+    abrirTripticoDeCarrera(carreraActiva);
+  };
+
+  const handleDescargarTripticoPorCarrera = (car: Carrera, e: React.MouseEvent) => {
+    e.stopPropagation();
+    abrirTripticoDeCarrera(car);
   };
 
   const handleDescargarPosterEstudios = () => {
@@ -1994,120 +1981,42 @@ export default function PortalFacultadCienciasMatematicas() {
     }
 
     setCiclosAbiertos([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    const totalCreditosCarrera = cursosDeCarreraActiva.reduce((acc, c) => acc + c.creditos, 0);
-    const totalObligatorios = cursosDeCarreraActiva.filter((c) => c.tipo_curso === "O").length;
-    const totalElectivos = cursosDeCarreraActiva.filter((c) => c.tipo_curso === "E").length;
-
-    const ventanaImpresion = window.open("", "_blank", "width=1200,height=900");
+    const ventanaImpresion = window.open("", "_blank", "width=1360,height=900");
     if (!ventanaImpresion) {
       window.print();
       return;
     }
 
-    const bloquesCiclosHtml = Array.from({ length: 10 }, (_, i) => i + 1)
-      .map((numCiclo) => {
-        const cursosCiclo = cursosDeCarreraActiva.filter((c) => c.ciclo === numCiclo);
-        const credCiclo = cursosCiclo.reduce((acc, c) => acc + c.creditos, 0);
-        const filasHtml = cursosCiclo
-          .map(
-            (cur) => `
-              <div style="background:#ffffff;border:1px solid #E2E8F0;border-left:3.5px solid ${cur.tipo_curso === 'O' ? '#002855' : '#B91C1C'};padding:6px 8px;border-radius:6px;margin-bottom:6px;box-shadow:0 1px 2px rgba(0,0,0,0.04)">
-                <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;margin-bottom:2px">
-                  <span style="font-family:monospace;font-weight:800;color:#002855">[${cur.codigo}]</span>
-                  <span style="font-weight:700;color:${cur.tipo_curso === 'O' ? '#1E3A8A' : '#991B1B'};background:${cur.tipo_curso === 'O' ? '#EFF6FF' : '#FEF2F2'};padding:1px 5px;border-radius:4px">${cur.creditos.toFixed(1)} cr</span>
-                </div>
-                <div style="font-size:10.5px;font-weight:700;color:#1E293B;line-height:1.25">${cur.nombre_curso}</div>
-                <div style="font-size:9px;color:#64748B;margin-top:2px;font-family:monospace">Req: ${cur.prerequisitos.length > 0 ? cur.prerequisitos.join(', ') : 'Ninguno'}</div>
-              </div>
-            `
-          )
-          .join("");
-
-        return `
-          <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:8px;display:flex;flex-direction:column">
-            <div style="background:#002855;color:#ffffff;padding:6px 10px;border-radius:6px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
-              <strong style="font-size:11px;letter-spacing:0.5px">CICLO ${numCiclo}</strong>
-              <span style="font-size:9.5px;color:#93C5FD">${credCiclo.toFixed(1)} cr</span>
-            </div>
-            <div style="flex:1">${filasHtml}</div>
-          </div>
-        `;
-      })
-      .join("");
-
-    ventanaImpresion.document.write(`
-      <!DOCTYPE html>
-      <html lang="es">
-      <head>
-        <meta charset="UTF-8" />
-        <title>Póster Oficial de Estudios — ${carreraActiva.nombre} (Plan 2026)</title>
-        <style>
-          @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
-          * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-          @page { size: A3 landscape; margin: 8mm; }
-          body { font-family: 'Inter', -apple-system, sans-serif; background: #ffffff; color: #0F172A; padding: 14px; }
-          .header { border-bottom: 3px solid #B91C1C; padding-bottom: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end; }
-          .grid-poster { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-          @media print {
-            body { padding: 0; }
-            .no-print { display: none !important; }
-          }
-        </style>
-      </head>
-      <body>
-        <div class="no-print" style="position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;gap:10px">
-          <button onclick="window.print()" style="background:#002855;color:#ffffff;border:none;padding:12px 24px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.3)">🖨️ Imprimir / Guardar Póster en PDF</button>
-        </div>
-        <div class="header">
-          <div>
-            <div style="font-size:11px;font-weight:900;color:#B91C1C;letter-spacing:1px;text-transform:uppercase">Universidad Nacional Mayor de San Marcos • Decana de América</div>
-            <h1 style="font-size:22px;color:#002855;font-weight:900;margin:3px 0">FACULTAD DE CIENCIAS MATEMÁTICAS (${carreraActiva.codigo_escuela})</h1>
-            <h2 style="font-size:15px;color:#334155;font-weight:800">PÓSTER OFICIAL DE ESTUDIOS — ${carreraActiva.nombre.toUpperCase()} (PLAN 2026)</h2>
-          </div>
-          <div style="text-align:right;font-size:11px;color:#334155;background:#F1F5F9;padding:8px 14px;border-radius:8px;border:1px solid #CBD5E1">
-            <div><strong>Duración:</strong> 10 Semestres • <strong>Total Créditos:</strong> ${totalCreditosCarrera.toFixed(1)}</div>
-            <div><strong>Asignaturas:</strong> ${cursosDeCarreraActiva.length} (${totalObligatorios} Obligatorias, ${totalElectivos} Electivas)</div>
-            <div style="color:#002855;font-weight:700">Grado: ${carreraActiva.grado_academico}</div>
-          </div>
-        </div>
-        <div class="grid-poster">
-          ${bloquesCiclosHtml}
-        </div>
-        <script>
-          window.onload = function() {
-            setTimeout(function() { window.print(); }, 400);
-          }
-        </script>
-      </body>
-      </html>
-    `);
+    const facObj = facultades.find((f) => f.id === resolverFacultadIdDeCarrera(carreraActiva));
+    const areaObj = areasAcademicas.find((a) => a.id === resolverAreaIdDeCarrera(carreraActiva, facultades));
+    const html = generarHtmlPosterOficial({
+      carrera: carreraActiva,
+      cursos: cursosDeCarreraActiva,
+      facultad: facObj,
+      area: areaObj,
+      originUrl: typeof window !== "undefined" ? window.location.origin : "",
+    });
+    ventanaImpresion.document.write(html);
     ventanaImpresion.document.close();
-    lanzarToast(`📊 Abriendo Póster Oficial de Estudios de ${carreraActiva.nombre}...`);
+    lanzarToast(`📊 Abriendo Póster Oficial A3 de ${carreraActiva.nombre}...`);
   };
 
   const handleDescargarMallaPDF = () => {
     setCiclosAbiertos([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    const totalCreditosCarrera = cursosDeCarreraActiva.reduce((acc, c) => acc + c.creditos, 0);
     const ventanaImpresion = window.open("", "_blank", "width=1050,height=850");
     if (!ventanaImpresion) {
       window.print();
       return;
     }
-    const bloquesCiclosHtml = Array.from({ length: 10 }, (_, i) => i + 1)
-      .map((numCiclo) => {
-        const cursosCiclo = cursosDeCarreraActiva.filter((c) => c.ciclo === numCiclo);
-        const credCiclo = cursosCiclo.reduce((acc, c) => acc + c.creditos, 0);
-        const filasHtml = cursosCiclo
-          .map(
-            (cur) =>
-              `<tr><td style="font-family:monospace;font-weight:700;color:#002855">${cur.codigo}</td><td style="font-weight:600">${cur.nombre_curso}</td><td style="text-align:center">${cur.creditos.toFixed(1)}</td><td style="text-align:center">${cur.tipo_curso === "O" ? "OBLIGATORIO" : "ELECTIVO"}</td><td style="font-family:monospace;font-size:11px">${cur.prerequisitos.length > 0 ? cur.prerequisitos.join(", ") : "Ninguno"}</td></tr>`
-          )
-          .join("");
-        return `<div style="margin-bottom:16px;page-break-inside:avoid;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden"><div style="background:#002855;color:#FFF;padding:8px 14px;display:flex;justify-content:space-between"><strong>CICLO ${numCiclo}</strong><span>${cursosCiclo.length} Asignaturas • ${credCiclo.toFixed(1)} Créditos</span></div><table style="width:100%;border-collapse:collapse;font-size:12px"><tbody>${filasHtml}</tbody></table></div>`;
-      })
-      .join("");
-
-    ventanaImpresion.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8" /><title>Malla Curricular - ${carreraActiva.nombre}</title><style>body{font-family:'Segoe UI',Arial,sans-serif;color:#0F172A;margin:24px}td{padding:6px 10px;border-bottom:1px solid #E2E8F0}</style></head><body><div style="border-bottom:3px solid #B91C1C;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between"><div><div style="font-size:11px;font-weight:700;color:#B91C1C">UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS</div><h1 style="margin:4px 0;font-size:20px;color:#002855">FACULTAD DE CIENCIAS MATEMÁTICAS (${carreraActiva.codigo_escuela})</h1><h2 style="margin:2px 0;font-size:15px">PLAN DE ESTUDIOS 2026 — ${carreraActiva.nombre.toUpperCase()}</h2></div><div style="text-align:right;font-size:11px"><div><strong>Asignaturas:</strong> ${cursosDeCarreraActiva.length}</div><div><strong>Créditos:</strong> ${totalCreditosCarrera.toFixed(1)}</div></div></div>${bloquesCiclosHtml}<script>window.onload=function(){setTimeout(function(){window.print()},250)}</script></body></html>`);
+    const facObj = facultades.find((f) => f.id === resolverFacultadIdDeCarrera(carreraActiva));
+    const areaObj = areasAcademicas.find((a) => a.id === resolverAreaIdDeCarrera(carreraActiva, facultades));
+    const html = generarHtmlMallaImprimible({
+      carrera: carreraActiva,
+      cursos: cursosDeCarreraActiva,
+      facultad: facObj,
+      area: areaObj,
+    });
+    ventanaImpresion.document.write(html);
     ventanaImpresion.document.close();
   };
 
