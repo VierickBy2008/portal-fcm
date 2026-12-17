@@ -19,8 +19,6 @@ import type {
   VistaPortal,
 } from "@/app/types/portal";
 import type { AdminTabId } from "@/app/components/admin/AdminNavbar";
-import { HomeViewBento } from "@/app/components/views/HomeViewBento";
-import { HomeViewHarvard } from "@/app/components/views/HomeViewHarvard";
 import { HomeViewAcademico } from "@/app/components/views/HomeViewAcademico";
 
 export interface HomeViewProps {
@@ -79,16 +77,9 @@ export interface HomeViewProps {
 }
 
 export function HomeView(props: HomeViewProps) {
-  const diseno = props.disenoPortadaActivo || "academico_moderno";
   return (
     <div className="layout-switch-gpu flex-1 flex flex-col w-full">
-      {diseno === "bento_moderno" ? (
-        <HomeViewBento {...props} />
-      ) : diseno === "harvard_editorial" ? (
-        <HomeViewHarvard {...props} />
-      ) : (
-        <HomeViewAcademico {...props} />
-      )}
+      <HomeViewAcademico {...props} />
     </div>
   );
 }

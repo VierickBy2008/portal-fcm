@@ -404,10 +404,6 @@ export function OfertaAcademicaExplorer({
                 resolverAreaIdDeCarrera(c, facultades) === area.id ||
                 facsIds.has(resolverFacultadIdDeCarrera(c))
             );
-            const cursosArea = malla.filter((m) =>
-              carsArea.some((c) => c.id === m.carrera_id)
-            ).length;
-
             return (
               <article
                 key={area.id}
@@ -489,7 +485,6 @@ export function OfertaAcademicaExplorer({
                 <div className="px-6 py-3.5 bg-slate-50 dark:bg-slate-950/80 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
                     {facsArea.length} facultades • {carsArea.length} escuelas
-                    {cursosArea > 0 ? ` • ${cursosArea} cursos cargados` : ""}
                   </span>
                   <span className="px-4 py-2 rounded-xl bg-[#002855] group-hover:bg-[#8B1515] text-white text-xs font-extrabold flex items-center gap-1.5 transition-colors shadow-xs">
                     <span>Ver Facultades</span>

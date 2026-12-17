@@ -196,3 +196,83 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+export async function DELETE(req: NextRequest) {
+  try {
+    if (!isSameOriginRequest(req)) {
+      return NextResponse.json(
+        { ok: false, error: "Solicitud rechazada (CSRF)." },
+        { status: 403 }
+      );
+    }
+
+    const token = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
+    if (!verifyAdminToken(token)) {
+      return NextResponse.json(
+        { ok: false, error: "No autorizado. Se requiere sesión administrativa." },
+        { status: 401 }
+      );
+    }
+
+    const body = (await req.json().catch(() => null)) as { url?: unknown } | null;
+    const rawUrl = typeof body?.url === "string" ? body.url.trim() : "";
+    if (!rawUrl) {
+      return NextResponse.json(
+        { ok: false, error: "URL de archivo requerida." },
+        { status: 400 }
+      );
+    }
+
+    const bucketMarker = "/storage/v1/object/public/fcm-assets/";
+    const markerIndex = rawUrl.indexOf(bucketMarker);
+    if (markerIndex === -1) {
+      return NextResponse.json({ ok: true, deletedFromBucket: false });
+    }
+
+    const rawObjectPath = rawUrl.slice(markerIndex + bucketMarker.length).split("?")[0];
+    let objectPath = "";
+    try {
+      objectPath = decodeURIComponent(rawObjectPath).replace(/^\/+/, "");
+    } catch {
+      return NextResponse.json(
+        { ok: false, error: "Ruta de almacenamiento inválida." },
+        { status: 400 }
+      );
+    }
+
+    if (!objectPath || objectPath.includes("..") || objectPath.includes("\\")) {
+      return NextResponse.json(
+        { ok: false, error: "Ruta de almacenamiento no permitida." },
+        { status: 400 }
+      );
+    }
+
+    const supabaseAdmin = getSupabaseAdminClient();
+    if (!supabaseAdmin) {
+      return NextResponse.json(
+        { ok: false, error: "Almacenamiento en la nube no configurado." },
+        { status: 503 }
+      );
+    }
+
+    const { error } = await supabaseAdmin.storage
+      .from("fcm-assets")
+      .remove([objectPath]);
+
+    if (error) {
+      console.error("[AdminUpload Delete Err]:", error.message);
+      return NextResponse.json(
+        { ok: false, error: "No se pudo eliminar el archivo de Supabase Storage." },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({ ok: true, deletedFromBucket: true, path: objectPath });
+  } catch (err) {
+    console.error("[AdminUpload Delete Exception]:", err);
+    return NextResponse.json(
+      { ok: false, error: "Error procesando la eliminación del archivo." },
+      { status: 500 }
+    );
+  }
+}

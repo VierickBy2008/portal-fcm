@@ -176,7 +176,7 @@ export default function PortalFacultadCienciasMatematicas() {
   const [asistenteConfig, setAsistenteConfig] = useState<AsistenteIAConfig>(ASISTENTE_IA_INICIAL);
   const [accesibilidadConfig, setAccesibilidadConfig] = useState<AccesibilidadConfig>(ACCESIBILIDAD_INICIAL);
   const [tipografiaActiva, setTipografiaActiva] = useState<TipografiaPortalId>("inter");
-  const [disenoPortadaActivo, setDisenoPortadaActivo] = useState<DisenoPortadaId>("bento_moderno");
+  const [disenoPortadaActivo, setDisenoPortadaActivo] = useState<DisenoPortadaId>("academico_moderno");
   const [modoAvance1, setModoAvance1] = useState<boolean>(true);
   const [heroConfigBento, setHeroConfigBento] = useState<HeroBentoConfig>(HERO_CONFIG_BENTO_INICIAL);
   const [heroConfigHarvard, setHeroConfigHarvard] = useState<HeroHarvardConfig>(HERO_CONFIG_HARVARD_INICIAL);
@@ -443,6 +443,7 @@ export default function PortalFacultadCienciasMatematicas() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [categoriaNuevaImagen, setCategoriaNuevaImagen] = useState<"Logo Institucional" | "Banner Noticia" | "Foto Facultad" | "Fondo Hero Home">("Banner Noticia");
   const [subiendoStorage, setSubiendoStorage] = useState(false);
+  const [eliminandoStorageId, setEliminandoStorageId] = useState<string | null>(null);
   const [urlCopiadaId, setUrlCopiadaId] = useState<string | null>(null);
 
   const [adminFiltroCarreraMalla, setAdminFiltroCarreraMalla] = useState<CarreraId>("computacion-cientifica");
@@ -772,13 +773,7 @@ export default function PortalFacultadCienciasMatematicas() {
               if (parsedAcc && typeof parsedAcc.habilitado === "boolean") {
                 const tieneModoExplicito = typeof parsedAcc.modo_avance_1 === "boolean";
                 const modoAvanceLocal = tieneModoExplicito ? parsedAcc.modo_avance_1 : true;
-                const disenoLocal: DisenoPortadaId =
-                  tieneModoExplicito &&
-                  ["bento_moderno", "harvard_editorial", "academico_moderno"].includes(parsedAcc.diseno_portada_activo)
-                    ? parsedAcc.diseno_portada_activo
-                    : modoAvanceLocal
-                    ? "bento_moderno"
-                    : "academico_moderno";
+                const disenoLocal: DisenoPortadaId = "academico_moderno";
                 setAccesibilidadConfig({ ...parsedAcc, diseno_portada_activo: disenoLocal, modo_avance_1: modoAvanceLocal });
                 if (parsedAcc.tipografia_activa) setTipografiaActiva(parsedAcc.tipografia_activa);
                 setModoAvance1(modoAvanceLocal);
@@ -848,7 +843,7 @@ export default function PortalFacultadCienciasMatematicas() {
           }
           if (localStorageImgs && activo) {
             const parsed = JSON.parse(localStorageImgs);
-            if (Array.isArray(parsed) && parsed.length > 0) setImagenesStorage(parsed);
+            if (Array.isArray(parsed)) setImagenesStorage(parsed);
           }
           if (localDocentes && activo) {
             const parsed = JSON.parse(localDocentes);
@@ -935,7 +930,7 @@ export default function PortalFacultadCienciasMatematicas() {
             setNoticias(data.noticias_data);
             if (typeof window !== "undefined") window.localStorage.setItem("fcm_noticias_data", JSON.stringify(data.noticias_data));
           }
-          if (Array.isArray(data.storage_data) && data.storage_data.length > 0) {
+          if (Array.isArray(data.storage_data)) {
             setImagenesStorage(data.storage_data);
             if (typeof window !== "undefined") window.localStorage.setItem("fcm_storage_data", JSON.stringify(data.storage_data));
           }
@@ -1008,14 +1003,7 @@ export default function PortalFacultadCienciasMatematicas() {
           if (remoteAcc && typeof remoteAcc.habilitado === "boolean") {
             const tieneModoExplicito = typeof remoteAcc.modo_avance_1 === "boolean";
             const modoAvanceRemoto = tieneModoExplicito ? Boolean(remoteAcc.modo_avance_1) : true;
-            const disenoRemoto: DisenoPortadaId =
-              tieneModoExplicito &&
-              remoteAcc.diseno_portada_activo &&
-              ["bento_moderno", "harvard_editorial", "academico_moderno"].includes(remoteAcc.diseno_portada_activo)
-                ? remoteAcc.diseno_portada_activo
-                : modoAvanceRemoto
-                ? "bento_moderno"
-                : "academico_moderno";
+            const disenoRemoto: DisenoPortadaId = "academico_moderno";
 
             const accNormalizado: AccesibilidadConfig = {
               ...remoteAcc,
@@ -2200,6 +2188,47 @@ export default function PortalFacultadCienciasMatematicas() {
     }
   };
 
+  const handleEliminarImagenStorage = async (img: ImagenStorage) => {
+    setEliminandoStorageId(img.id);
+    try {
+      if (
+        img.url_publica &&
+        img.url_publica.includes("/storage/v1/object/public/fcm-assets/")
+      ) {
+        const res = await fetch("/api/admin/upload", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: img.url_publica }),
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) {
+          lanzarToast(
+            `⚠️ ${data?.error || "No se pudo eliminar el archivo del bucket fcm-assets."}`
+          );
+          return;
+        }
+      }
+
+      const nuevaListaStorage = imagenesStorage.filter((item) => item.id !== img.id);
+      setImagenesStorage(nuevaListaStorage);
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem("fcm_storage_data", JSON.stringify(nuevaListaStorage));
+      }
+      const synced = await sincronizarPortalConfigSupabase({
+        storage_data: nuevaListaStorage,
+      });
+      if (synced) {
+        lanzarToast(`🗑️ Imagen "${img.nombre_archivo}" eliminada permanentemente.`);
+      } else {
+        lanzarToast("⚠️ Imagen eliminada localmente, pero no se pudo confirmar en Supabase.");
+      }
+    } catch {
+      lanzarToast("❌ Error de red al intentar eliminar la imagen.");
+    } finally {
+      setEliminandoStorageId(null);
+    }
+  };
+
   const noticiaActiva = useMemo(
     () => noticias.find((n) => n.id === noticiaSeleccionadaId) || noticias[0] || NOTICIAS_INICIALES[0],
     [noticias, noticiaSeleccionadaId]
@@ -2828,7 +2857,7 @@ Universidad Nacional Mayor de San Marcos`;
   };
 
   const handleToggleModoAvance1 = async (activar: boolean) => {
-    const nuevoDiseno: DisenoPortadaId = activar ? "bento_moderno" : "academico_moderno";
+    const nuevoDiseno: DisenoPortadaId = "academico_moderno";
     setModoAvance1(activar);
     setDisenoPortadaActivo(nuevoDiseno);
     const nuevaAcc: AccesibilidadConfig = {
@@ -2844,30 +2873,27 @@ Universidad Nacional Mayor de San Marcos`;
     });
     lanzarToast(
       activar
-        ? "🎯 Modo Presentación 1er. Avance activado (Versión Primera Imagen + Núcleo Curricular)."
+        ? "🎯 Modo Presentación 1er. Avance activado (Diseño Campus Académico Moderno + Núcleo Curricular)."
         : "🚀 Modo Proyecto Completo activado (Todos los módulos del portal habilitados)."
     );
   };
 
-  const handleCambiarDisenoPortada = async (nuevoDiseno: DisenoPortadaId) => {
-    setDisenoPortadaActivo(nuevoDiseno);
+  const handleCambiarDisenoPortada = async () => {
+    const disenoOficial: DisenoPortadaId = "academico_moderno";
+    setDisenoPortadaActivo(disenoOficial);
     const nuevaAcc: AccesibilidadConfig = {
       ...accesibilidadConfig,
       modo_avance_1: modoAvance1,
-      diseno_portada_activo: nuevoDiseno,
+      diseno_portada_activo: disenoOficial,
       tipografia_activa: tipografiaActiva,
     };
     setAccesibilidadConfig(nuevaAcc);
     await sincronizarPortalConfigSupabase({
-      diseno_portada_activo: nuevoDiseno,
+      diseno_portada_activo: disenoOficial,
       accesibilidad_data: nuevaAcc,
     });
     lanzarToast(
-      nuevoDiseno === "harvard_editorial"
-        ? "🏛️ Diseño global cambiado a 'Harvard / Ivy League Editorial' y sincronizado en Supabase."
-        : nuevoDiseno === "academico_moderno"
-        ? "🎓 Diseño global cambiado a 'Campus Académico Moderno' en todas las secciones y sincronizado en Supabase."
-        : "✨ Diseño global cambiado a 'Moderno Bento Grid FCM 2026' y sincronizado en Supabase."
+      "🎓 Diseño oficial 'Campus Académico Moderno' confirmado y sincronizado en Supabase."
     );
   };
 
@@ -2944,22 +2970,10 @@ Universidad Nacional Mayor de San Marcos`;
       )}
 
       {/* BARRA SUPERIOR INSTITUCIONAL */}
-      <div
-        className={`text-white text-[11px] py-1.5 px-4 border-b print:hidden ${
-          disenoPortadaActivo === "harvard_editorial"
-            ? "bg-[#8B1515] border-[#5c0d0d]"
-            : disenoPortadaActivo === "academico_moderno"
-            ? "bg-[#001833] border-[#8B1515]/60"
-            : "bg-red-700 border-red-800"
-        }`}
-      >
+      <div className="text-white text-[11px] py-1.5 px-4 border-b print:hidden bg-[#001833] border-[#8B1515]/60">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <span className="font-semibold tracking-wide">
-            {disenoPortadaActivo === "harvard_editorial"
-              ? "UNIVERSITAS NATIONALIS MAIOR SANCTI MARCI • DECANA DE AMÉRICA (1551)"
-              : disenoPortadaActivo === "academico_moderno"
-              ? "CAMPUS DIGITAL UNIVERSITARIO • UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS"
-              : "UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS • DECANA DE AMÉRICA"}
+            CAMPUS DIGITAL UNIVERSITARIO • UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS
           </span>
           <span className="hidden sm:inline font-mono">
             ÁREAS A • B • C • D • E — {facultades.length} FACULTADES • {carreras.length} ESCUELAS PROFESIONALES
@@ -2968,15 +2982,7 @@ Universidad Nacional Mayor de San Marcos`;
       </div>
 
       {/* NAVBAR CON LOGO PLANO Y TRANSPARENTE */}
-      <header
-        className={`sticky top-0 z-50 text-white shadow-lg print:hidden ${
-          disenoPortadaActivo === "harvard_editorial"
-            ? "bg-[#001a38] border-b-4 border-[#8B1515]"
-            : disenoPortadaActivo === "academico_moderno"
-            ? "bg-[#002855] border-b-4 border-[#8B1515]"
-            : "bg-[#002855] border-b border-blue-950"
-        }`}
-      >
+      <header className="sticky top-0 z-50 text-white shadow-lg print:hidden bg-[#002855] border-b-4 border-[#8B1515]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div onClick={() => navegar("/")} className="flex items-center gap-3 cursor-pointer shrink-0">
             <img
@@ -2986,25 +2992,11 @@ Universidad Nacional Mayor de San Marcos`;
             />
             <div>
               <div className="flex items-center gap-2">
-                <span
-                  className={`font-bold tracking-tight text-base sm:text-lg text-white ${
-                    disenoPortadaActivo === "harvard_editorial" ? "font-harvard-serif" : ""
-                  }`}
-                >
+                <span className="font-bold tracking-tight text-base sm:text-lg text-white">
                   <span className="text-white">UNMSM</span>
                 </span>
-                <span
-                  className={`hidden xl:inline-block text-[10px] font-bold uppercase px-2 py-0.5 text-white ${
-                    disenoPortadaActivo === "harvard_editorial"
-                      ? "bg-[#8B1515] rounded-none tracking-wider"
-                      : disenoPortadaActivo === "academico_moderno"
-                      ? "bg-[#8B1515] rounded-md tracking-wider border border-amber-400/30"
-                      : "bg-red-700 rounded"
-                  }`}
-                >
-                  {disenoPortadaActivo === "harvard_editorial"
-                    ? "Edición Académica"
-                    : "Campus 2026"}
+                <span className="hidden xl:inline-block text-[10px] font-bold uppercase px-2 py-0.5 text-white bg-[#8B1515] rounded-md tracking-wider border border-amber-400/30">
+                  Campus 2026
                 </span>
               </div>
               <p className="text-[11px] text-blue-200 hidden md:block">Universidad Nacional Mayor de San Marcos</p>
@@ -4354,6 +4346,8 @@ Universidad Nacional Mayor de San Marcos`;
                   imagenesStorage={imagenesStorage}
                   urlCopiadaId={urlCopiadaId}
                   setUrlCopiadaId={setUrlCopiadaId}
+                  eliminandoStorageId={eliminandoStorageId}
+                  handleEliminarImagenStorage={handleEliminarImagenStorage}
                   lanzarToast={lanzarToast}
                   handleUsarComoFondoHero={handleUsarComoFondoHero}
                   handleUsarComoLogo={handleUsarComoLogo}

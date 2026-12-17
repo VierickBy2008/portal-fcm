@@ -105,7 +105,7 @@ export async function GET() {
       resenas_docentes: resenasPublicas,
       materiales_data: materialesPublicos,
       malla_data: data.malla_data ?? null,
-      storage_data: publicStorage,
+      storage_data: Array.isArray(data.storage_data) ? publicStorage : null,
       orgullo_data:
         Array.isArray(data.orgullo_data) && data.orgullo_data.length > 0
           ? data.orgullo_data

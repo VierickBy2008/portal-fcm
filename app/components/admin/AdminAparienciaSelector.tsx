@@ -35,30 +35,12 @@ const CATALOGO_DISENOS: Array<{
   coloresMuestra: string[];
 }> = [
   {
-    id: "bento_moderno",
-    titulo: "Diseño Moderno Bento Grid FCM 2026",
-    subtitulo: "Arquitectura Interactiva & Dinámica (Original)",
-    etiqueta: "Original Por Defecto",
-    descripcion:
-      "Carrusel Full-Width inmersivo con controles ghost sutiles, tarjetas Bento con fotografía referencial por escuela, píldoras de especialización y micro-interacciones GPU.",
-    coloresMuestra: ["#002855", "#0284c7", "#8B1515", "#d97706"],
-  },
-  {
-    id: "harvard_editorial",
-    titulo: "Diseño Harvard / Ivy League Editorial",
-    subtitulo: "Estándar Académico Solemne & Clásico",
-    etiqueta: "Estilo Ivy League",
-    descripcion:
-      "Portada editorial inspirada en Harvard University: cabezal solemne en Granate Crimson (#8B1515), buscador estilo catálogo HOLLIS, departamentos simétricos y sección de prensa estilo 'The Harvard Gazette'.",
-    coloresMuestra: ["#8B1515", "#002855", "#d97706", "#1e293b"],
-  },
-  {
     id: "academico_moderno",
     titulo: "Diseño Campus Académico Moderno",
     subtitulo: "Fusión Educativa + Paleta Institucional San Marcos",
-    etiqueta: "Híbrido Oficial UNMSM",
+    etiqueta: "Diseño Oficial Único UNMSM",
     descripcion:
-      "Combina el prestigio académico universitario con la paleta oficial de San Marcos (Azul Marino, Granate, Dorado y los 4 colores de Escuela): Hero split con 4 métricas editables, fichas curriculares fotográficas y boletín en 100% de las secciones.",
+      "Diseño único institucional del portal: Hero split con 4 métricas editables, buscador global predictivo, explorador de Áreas, Facultades y Escuelas Profesionales, fichas curriculares, boletín hemerográfico y cronograma académico.",
     coloresMuestra: ["#002855", "#8B1515", "#d97706", "#059669"],
   },
 ];
@@ -148,7 +130,7 @@ export function AdminAparienciaSelector({
             Modo de Presentación (1er. Avance vs. Proyecto Completo) y Diseño
           </h3>
           <p className="text-xs sm:text-sm text-blue-100/90 mt-1 max-w-3xl">
-            Alterna con un clic entre el <strong>Modo 1er. Avance</strong> (muestra únicamente la versión de la primera imagen con portada, buscador de cursos, 4 escuelas, mallas y cronograma) y el <strong>Proyecto Completo</strong>.
+            Alterna con un clic entre el <strong>Modo 1er. Avance</strong> (muestra portada Campus Académico Moderno, buscador de cursos, oferta curricular y cronograma) y el <strong>Proyecto Completo</strong>.
           </p>
         </div>
 
@@ -243,10 +225,10 @@ export function AdminAparienciaSelector({
                     )}
                   </div>
                   <h5 className="text-base font-extrabold text-slate-900 dark:text-white">
-                    Mostrar Solo 1er. Avance (Versión de la Primera Imagen)
+                    Mostrar Solo 1er. Avance (Núcleo Curricular)
                   </h5>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Activa el diseño original <strong>Bento Grid (1.ª Imagen)</strong> y muestra únicamente: Portada con Buscador de Cursos, las 4 Escuelas Profesionales, Mallas Curriculares de 10 Ciclos y Cronograma 2026. Oculta Repositorio, Docentes, Noticias, Transparencia, Contacto, Chatbot IA y Accesibilidad.
+                    Mantiene el diseño oficial <strong>Campus Académico Moderno</strong> y muestra únicamente: Portada con Buscador de Cursos, Oferta Académica, Mallas Curriculares de 10 Ciclos y Cronograma 2026. Oculta Repositorio, Docentes, Noticias, Transparencia, Contacto, Chatbot IA y Accesibilidad.
                   </p>
                 </div>
                 <span className="text-xs font-extrabold text-[#002855] dark:text-amber-400">
@@ -299,22 +281,22 @@ export function AdminAparienciaSelector({
               </div>
               <div>
                 <h4 className="text-base font-extrabold text-slate-900 dark:text-white">
-                  1. Selector de Versión de Diseño de la Portada
+                  1. Diseño Oficial de la Portada
                 </h4>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Elige entre la versión inicial de la primera imagen (Bento Grid) o el diseño Campus Académico Moderno.
+                  Arquitectura visual única unificada en todo el portal universitario.
                 </p>
               </div>
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
               <CheckCircle2 className="w-4 h-4" />
-              Diseño Activo: {CATALOGO_DISENOS.find((d) => d.id === disenoPortadaActivo)?.titulo || disenoPortadaActivo}
+              Diseño Activo: {CATALOGO_DISENOS[0].titulo}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-4">
             {CATALOGO_DISENOS.map((diseno) => {
-              const activo = disenoPortadaActivo === diseno.id;
+              const activo = true;
               return (
                 <div
                   key={diseno.id}
