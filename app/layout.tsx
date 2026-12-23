@@ -46,51 +46,52 @@ const atkinsonSans = Atkinson_Hyperlegible({
 export const metadata: Metadata = {
   metadataBase: new URL("https://portal-fcm.vercel.app"),
   title: {
-    default: "UNMSM | Universidad Nacional Mayor de San Marcos — Campus Digital 2026",
-    template: "%s | UNMSM",
+    default: "MATHUB | Comunidad Académica Universitaria — Campus Digital 2026",
+    template: "%s | MATHUB",
   },
   description:
-    "Campus Digital Universitario de la Universidad Nacional Mayor de San Marcos (UNMSM): 5 Áreas Académicas (A, B, C, D y E), 20 Facultades, Escuelas Profesionales, Plana Docente y Repositorio de Tesis IA.",
+    "MATHUB — Ecosistema Académico Universitario: 5 Áreas Académicas (A, B, C, D y E), 20 Facultades, Escuelas Profesionales, Plana Docente, Repositorio Académico y Tesis IA.",
   keywords: [
+    "MATHUB",
+    "Portal Académico MATHUB",
+    "Campus Digital MATHUB",
     "UNMSM",
-    "Universidad Nacional Mayor de San Marcos",
-    "Decana de América",
-    "Áreas Académicas UNMSM",
-    "Facultades UNMSM",
-    "Mallas Curriculares UNMSM",
+    "Áreas Académicas",
+    "Facultades y Escuelas Profesionales",
+    "Mallas Curriculares",
     "Repositorio de Tesis IA",
-    "San Marcos",
   ],
   openGraph: {
-    title: "UNMSM | Universidad Nacional Mayor de San Marcos — Campus Digital 2026",
+    title: "MATHUB | Comunidad Académica Universitaria — Campus Digital 2026",
     description:
-      "Ecosistema digital de la Decana de América con las 5 áreas académicas, 20 facultades, escuelas profesionales, plana docente e investigación científica.",
-    siteName: "Universidad Nacional Mayor de San Marcos - UNMSM",
+      "Ecosistema digital universitario con áreas académicas, facultades, escuelas profesionales, mallas curriculares, plana docente y búsqueda inteligente de tesis.",
+    siteName: "MATHUB",
     locale: "es_PE",
     type: "website",
     images: [
       {
-        url: "/icon.png",
+        url: "/icon.png?v=4",
         width: 512,
         height: 512,
-        alt: "Escudo Universidad Nacional Mayor de San Marcos - UNMSM",
+        alt: "Logo Oficial MATHUB",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "UNMSM | Universidad Nacional Mayor de San Marcos",
+    title: "MATHUB | Comunidad Académica Universitaria",
     description:
-      "Campus Digital UNMSM: Áreas A–E, 20 Facultades, Escuelas Profesionales, Plana Docente, Repositorio Académico y Tesis IA.",
-    images: ["/icon.png"],
+      "MATHUB — Campus Digital: Áreas A–E, Facultades, Escuelas Profesionales, Plana Docente, Repositorio Académico y Tesis IA.",
+    images: ["/icon.png?v=4"],
   },
   icons: {
     icon: [
-      { url: "/icon.png?v=3", type: "image/png", sizes: "512x512" },
-      { url: "/favicon.ico?v=3", sizes: "any" },
+      { url: "/icon.png?v=4", type: "image/png", sizes: "512x512" },
+      { url: "/mathub-logo.svg?v=4", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=4", sizes: "any" },
     ],
-    shortcut: "/icon.png?v=3",
-    apple: "/apple-touch-icon.png?v=3",
+    shortcut: "/icon.png?v=4",
+    apple: "/apple-touch-icon.png?v=4",
   },
 };
 
@@ -101,10 +102,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geistSans.variable} ${geistMono.variable} ${merriweatherSerif.variable} ${playfairDisplay.variable} ${outfitSans.variable} ${atkinsonSans.variable} h-full antialiased`}
     >
       <head>
-        <link rel="icon" type="image/png" sizes="512x512" href="/icon.png?v=3" />
-        <link rel="icon" sizes="any" href="/favicon.ico?v=3" />
-        <link rel="shortcut icon" href="/icon.png?v=3" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
+        <link rel="icon" type="image/png" sizes="512x512" href="/icon.png?v=4" />
+        <link rel="icon" type="image/svg+xml" href="/mathub-logo.svg?v=4" />
+        <link rel="icon" sizes="any" href="/favicon.ico?v=4" />
+        <link rel="shortcut icon" href="/icon.png?v=4" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
       </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

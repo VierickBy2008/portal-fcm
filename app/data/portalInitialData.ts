@@ -172,8 +172,8 @@ export const DOCUMENTOS_TRANSPARENCIA_INICIALES: DocumentoTransparencia[] = [
   },
 ];
 
-export const LOGO_UNMSM_TRANSPARENTE_DEFAULT =
-  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/UNMSM_coatofarms_seal.svg/240px-UNMSM_coatofarms_seal.svg.png";
+export const LOGO_MATHUB_DEFAULT = "/mathub-logo.svg";
+export const LOGO_UNMSM_TRANSPARENTE_DEFAULT = LOGO_MATHUB_DEFAULT;
 
 export const HERO_BG_DEFAULT =
   "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=80";
@@ -739,6 +739,7 @@ export const MATERIALES_INICIALES: MaterialRepositorio[] = [
 ];
 
 export const IMAGENES_STORAGE_INICIALES: ImagenStorage[] = [
+  { id: "img-mathub-logo", nombre_archivo: "mathub-logo-oficial.svg", categoria: "Logo Institucional", url_publica: "/mathub-logo.svg", tamano_kb: "4 KB", fecha_subida: "2026-12-23" },
   { id: "img-1", nombre_archivo: "estudiantes-computacion-cientifica.jpg", categoria: "Foto Facultad", url_publica: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80", tamano_kb: "340 KB", fecha_subida: "2026-10-15" },
   { id: "img-2", nombre_archivo: "cluster-computacion-cientifica.jpg", categoria: "Banner Noticia", url_publica: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80", tamano_kb: "412 KB", fecha_subida: "2026-10-24" },
 ];

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Logo Oficial MATHUB">
+  <defs>
+    <linearGradient id="mathubCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D11D22" />
+      <stop offset="55%" stop-color="#B0151A" />
+      <stop offset="100%" stop-color="#850E13" />
+    </linearGradient>
+    <linearGradient id="mathubNavy" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#062E63" />
+      <stop offset="100%" stop-color="#001B3F" />
+    </linearGradient>
+    <linearGradient id="mathubGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- Escudo hexagonal exterior blanco y bisel azul marino institucional -->
+  <polygon
+    points="120,14 212,67 212,173 120,226 28,173 28,67"
+    fill="url(#mathubNavy)"
+    stroke="#FFFFFF"
+    stroke-width="7.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Hexágono interior carmesí -->
+  <polygon
+    points="120,28 200,74 200,166 120,212 40,166 40,74"
+    fill="url(#mathubCrimson)"
+  />
+
+  <!-- Líneas geométricas sutiles de simetría y proyección hexagonal -->
+  <g stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5" fill="none">
+    <line x1="120" y1="28" x2="120" y2="212" />
+    <line x1="40" y1="74" x2="200" y2="166" />
+    <line x1="200" y1="74" x2="40" y2="166" />
+    <polygon points="120,58 174,89 174,151 120,182 66,151 66,89" />
+  </g>
+
+  <!-- Acento dorado de soporte para la letra M interior -->
+  <path
+    d="M78,101 L120,127 L162,101 M92,163 L92,118 L120,148 L148,118 L148,163"
+    fill="none"
+    stroke="url(#mathubGold)"
+    stroke-width="7.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- M arquitectónica interna blanca -->
+  <path
+    d="M92,155 L92,111 L120,141 L148,111 L148,155"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="8.5"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+
+  <!-- Constelación M superior (5 nodos de grafo) -->
+  <path
+    d="M70,151 L70,89 L120,118 L170,89 L170,151"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="7.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- 5 Nodos matemáticos (blanco exterior + núcleo dorado) -->
+  <g stroke="#FFFFFF" stroke-width="3.2" fill="url(#mathubGold)">
+    <circle cx="70" cy="89" r="7.5" />
+    <circle cx="170" cy="89" r="7.5" />
+    <circle cx="120" cy="118" r="7.5" />
+    <circle cx="70" cy="151" r="7.5" />
+    <circle cx="170" cy="151" r="7.5" />
+  </g>
+</svg>

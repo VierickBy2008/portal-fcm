@@ -120,8 +120,7 @@ export function generateWafBlockHtml(details: {
   path: string;
   eventId: string;
 }): string {
-  const ESCUDO_URL =
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/UNMSM_coatofarms_seal.svg/320px-UNMSM_coatofarms_seal.svg.png";
+  const ESCUDO_URL = "/mathub-logo.svg";
 
   // Solo mostrar la ruta base limpia sin parámetros de consulta y escapada por completo
   const safePathOnly = escapeHtml(details.path.split("?")[0].slice(0, 120));
@@ -136,7 +135,7 @@ export function generateWafBlockHtml(details: {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Acceso Bloqueado • Cortafuegos FCM UNMSM</title>
+  <title>Acceso Bloqueado • Cortafuegos MATHUB</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -254,18 +253,18 @@ export function generateWafBlockHtml(details: {
 </head>
 <body>
   <div class="top-bar">
-    SISTEMA DE SEGURIDAD PERIMETRAL • FACULTAD DE CIENCIAS MATEMÁTICAS UNMSM
+    SISTEMA DE SEGURIDAD PERIMETRAL • CORTAFUEGOS MATHUB
   </div>
 
   <div class="container">
     <div class="card">
-      <img src="${ESCUDO_URL}" alt="UNMSM" class="logo">
+      <img src="${ESCUDO_URL}" alt="MATHUB" class="logo">
       <div>
-        <span class="badge">HTTP 403 • FCM CORTAFUEGOS WAF v2.1</span>
+        <span class="badge">HTTP 403 • MATHUB CORTAFUEGOS WAF v2.1</span>
       </div>
       <h1>Solicitud Interceptada por el Cortafuegos</h1>
       <p>
-        El sistema de seguridad perimetral de la Facultad de Ciencias Matemáticas ha detenido esta petición porque coincide con un patrón clasificado como amenaza o tráfico anómalo.
+        El sistema de seguridad perimetral de MATHUB ha detenido esta petición porque coincide con un patrón clasificado como amenaza o tráfico anómalo.
       </p>
 
       <div class="details">
@@ -300,7 +299,7 @@ export function generateWafBlockHtml(details: {
   </div>
 
   <div class="footer">
-    Universidad Nacional Mayor de San Marcos • Decana de América • Lima, Perú
+    MATHUB • Seguridad Perimetral • Lima, Perú
   </div>
 </body>
 </html>`;

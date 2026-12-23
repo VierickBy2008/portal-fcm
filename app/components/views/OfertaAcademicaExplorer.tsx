@@ -257,7 +257,7 @@ export function OfertaAcademicaExplorer({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-[#002855] dark:border-l-red-600 shadow-xs">
         <div className="space-y-1">
           <span className="text-[11px] font-extrabold uppercase tracking-widest text-red-700 dark:text-red-400 flex items-center gap-1.5">
-            <GraduationCap className="w-4 h-4" /> Oferta Académica Oficial de Pregrado • UNMSM
+            <GraduationCap className="w-4 h-4" /> Oferta Académica Universitaria • MATHUB
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#002855] dark:text-white tracking-tight">
             {busqueda.trim()
@@ -269,7 +269,7 @@ export function OfertaAcademicaExplorer({
               : "Áreas Académicas, Facultades y Escuelas Profesionales 2026"}
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-            Explora la estructura académica de San Marcos paso a paso:{" "}
+            Explora la estructura académica paso a paso:{" "}
             <strong className="text-[#002855] dark:text-blue-300">
               Área ({areasAcademicas.length}) → Facultad ({facultades.length}) → Escuela Profesional ({carreras.length})
             </strong>

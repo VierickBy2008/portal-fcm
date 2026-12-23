@@ -38,7 +38,7 @@ const CATALOGO_DISENOS: Array<{
     id: "academico_moderno",
     titulo: "Diseño Campus Académico Moderno",
     subtitulo: "Fusión Educativa + Paleta Institucional San Marcos",
-    etiqueta: "Diseño Oficial Único UNMSM",
+    etiqueta: "Diseño Oficial Único MATHUB",
     descripcion:
       "Diseño único institucional del portal: Hero split con 4 métricas editables, buscador global predictivo, explorador de Áreas, Facultades y Escuelas Profesionales, fichas curriculares, boletín hemerográfico y cronograma académico.",
     coloresMuestra: ["#002855", "#8B1515", "#d97706", "#059669"],

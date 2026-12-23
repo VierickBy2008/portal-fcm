@@ -75,7 +75,7 @@ export function OptimizedImage({
       >
         <ImageIcon className="w-7 h-7 opacity-60 mb-1" />
         <span className="text-[10px] font-bold uppercase tracking-wider opacity-75 line-clamp-1">
-          FCM • UNMSM
+          MATHUB
         </span>
       </div>
     );
@@ -93,7 +93,7 @@ export function OptimizedImage({
       )}
       <Image
         src={cleanSrc}
-        alt={alt || "Imagen institucional FCM UNMSM"}
+        alt={alt || "Imagen institucional MATHUB"}
         {...(fill ? { fill: true, sizes } : { width: width || 800, height: height || 500 })}
         priority={priority}
         unoptimized={!isOptimizable}

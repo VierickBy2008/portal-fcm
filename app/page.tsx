@@ -51,7 +51,7 @@ import {
 } from "@/app/utils/portalFormatters";
 import {
   DOCUMENTOS_TRANSPARENCIA_INICIALES,
-  LOGO_UNMSM_TRANSPARENTE_DEFAULT,
+  LOGO_MATHUB_DEFAULT,
   HERO_BG_DEFAULT,
   CARRERAS_FCM_INICIALES,
   CARRERAS_INICIALES,
@@ -169,14 +169,17 @@ export default function PortalFacultadCienciasMatematicas() {
 
       if (
         !merged.etiqueta_campus ||
-        merged.etiqueta_campus.includes("FCM UNMSM")
+        merged.etiqueta_campus.includes("FCM UNMSM") ||
+        merged.etiqueta_campus === "CAMPUS DIGITAL E INVESTIGACIÓN CIENTÍFICA • UNMSM"
       ) {
         merged.etiqueta_campus = HERO_CONFIG_ACADEMICO_INICIAL.etiqueta_campus;
       }
       if (
         !merged.titulo_principal ||
         merged.titulo_principal ===
-          "Educación Superior de Excelencia en Ciencias Exactas y Computación"
+          "Educación Superior de Excelencia en Ciencias Exactas y Computación" ||
+        merged.titulo_principal ===
+          "Universidad Nacional Mayor de San Marcos — Campus Académico 2026"
       ) {
         merged.titulo_principal = HERO_CONFIG_ACADEMICO_INICIAL.titulo_principal;
       }
@@ -190,6 +193,18 @@ export default function PortalFacultadCienciasMatematicas() {
     },
     []
   );
+
+  const normalizarLogoUrl = useCallback((rawLogo?: string | null): string => {
+    const clean = (rawLogo || "").trim();
+    if (
+      !clean ||
+      clean.includes("UNMSM_coatofarms_seal") ||
+      clean.includes("unmsm-escudo.svg")
+    ) {
+      return LOGO_MATHUB_DEFAULT;
+    }
+    return clean;
+  }, []);
 
   const [areasAcademicas, setAreasAcademicas] = useState<AreaAcademica[]>(AREAS_UNMSM_INICIALES);
   const [facultades, setFacultades] = useState<FacultadUnmsm[]>(FACULTADES_UNMSM_INICIALES);
@@ -282,7 +297,7 @@ export default function PortalFacultadCienciasMatematicas() {
   }, [orgulloItems, filtroOrgulloCarrera, busquedaOrgullo]);
 
 
-  const [logoUrl, setLogoUrl] = useState<string>(LOGO_UNMSM_TRANSPARENTE_DEFAULT);
+  const [logoUrl, setLogoUrl] = useState<string>(LOGO_MATHUB_DEFAULT);
   const [heroBgUrl, setHeroBgUrl] = useState<string>(HERO_BG_DEFAULT);
   const [heroBgInputUrl, setHeroBgInputUrl] = useState<string>(HERO_BG_DEFAULT);
   const [heroBlur, setHeroBlur] = useState<number>(1);
@@ -751,7 +766,7 @@ export default function PortalFacultadCienciasMatematicas() {
             } catch {}
           }
 
-          if (localLogo && activo) setLogoUrl(localLogo);
+          if (localLogo && activo) setLogoUrl(normalizarLogoUrl(localLogo));
           if (localHeroBg && activo) {
             aplicarHeroCfgDesdeString(localHeroBg);
           }
@@ -920,8 +935,9 @@ export default function PortalFacultadCienciasMatematicas() {
 
         if (!error && data && activo) {
           if (data.logo_url && typeof data.logo_url === "string") {
-            setLogoUrl(data.logo_url);
-            if (typeof window !== "undefined") window.localStorage.setItem("fcm_logo_url", data.logo_url);
+            const logoNormalizado = normalizarLogoUrl(data.logo_url);
+            setLogoUrl(logoNormalizado);
+            if (typeof window !== "undefined") window.localStorage.setItem("fcm_logo_url", logoNormalizado);
           }
           if (data.hero_bg_url && typeof data.hero_bg_url === "string") {
             aplicarHeroCfgDesdeString(data.hero_bg_url);
@@ -3087,7 +3103,7 @@ Universidad Nacional Mayor de San Marcos`;
       <div className="text-white text-[11px] py-1.5 px-4 border-b print:hidden bg-[#001833] border-[#8B1515]/60">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <span className="font-semibold tracking-wide">
-            CAMPUS DIGITAL UNIVERSITARIO • UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS
+            MATHUB • ECOSISTEMA ACADÉMICO Y COMUNIDAD UNIVERSITARIA
           </span>
           <span className="hidden sm:inline font-mono">
             ÁREAS A • B • C • D • E — {facultades.length} FACULTADES • {carreras.length} ESCUELAS PROFESIONALES
@@ -3095,25 +3111,25 @@ Universidad Nacional Mayor de San Marcos`;
         </div>
       </div>
 
-      {/* NAVBAR CON LOGO PLANO Y TRANSPARENTE */}
+      {/* NAVBAR CON LOGO OFICIAL MATHUB */}
       <header className="sticky top-0 z-50 text-white shadow-lg print:hidden bg-[#002855] border-b-4 border-[#8B1515]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div onClick={() => navegar("/")} className="flex items-center gap-3 cursor-pointer shrink-0">
             <img
               src={logoUrl}
-              alt="Escudo Universidad Nacional Mayor de San Marcos"
+              alt="Logo Oficial MATHUB"
               className={`h-11 w-auto object-contain transition-opacity duration-200 ${cargandoConfig ? "opacity-90" : "opacity-100"}`}
             />
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-bold tracking-tight text-base sm:text-lg text-white">
-                  <span className="text-white">UNMSM</span>
+                <span className="font-extrabold tracking-tight text-base sm:text-lg text-white">
+                  MATHUB
                 </span>
                 <span className="hidden xl:inline-block text-[10px] font-bold uppercase px-2 py-0.5 text-white bg-[#8B1515] rounded-md tracking-wider border border-amber-400/30">
                   Campus 2026
                 </span>
               </div>
-              <p className="text-[11px] text-blue-200 hidden md:block">Universidad Nacional Mayor de San Marcos</p>
+              <p className="text-[11px] text-blue-200 hidden md:block">Comunidad Académica Universitaria</p>
             </div>
           </div>
 

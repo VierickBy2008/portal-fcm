@@ -128,7 +128,7 @@ export function AdminHeroTab({
           <GraduationCap className="w-5 h-5 text-amber-300 shrink-0" />
           <div>
             <span className="text-xs font-extrabold tracking-wide block">
-              Arquitectura Definitiva Activa: Campus Académico Moderno UNMSM
+              Arquitectura Definitiva Activa: Campus Académico Moderno MATHUB
             </span>
             <span className="text-[10px] text-blue-100/90 block">
               Edita el Hero, imagen de fondo, colores y jerarquía de Noticias en Portada
@@ -145,7 +145,7 @@ export function AdminHeroTab({
             <span className="font-bold text-[#002855] dark:text-blue-200 flex items-center gap-1.5">
               <GraduationCap className="w-3.5 h-3.5 text-[#8B1515] dark:text-amber-400" />
               Editando portada oficial:{" "}
-              <strong>Campus Académico Moderno — UNMSM</strong>
+              <strong>Campus Académico Moderno — MATHUB</strong>
             </span>
             <span className="text-[10px] font-mono text-slate-500">100% Editable</span>
           </div>
@@ -163,7 +163,7 @@ export function AdminHeroTab({
                     HERO_CONFIG_ACADEMICO_INICIAL.hero_bg_url ||
                     HERO_BG_DEFAULT
               }
-              alt="Vista previa Campus Académico UNMSM"
+              alt="Vista previa Campus Académico MATHUB"
               onLoad={() => {
                 if (
                   formAcademico.hero_bg_url &&
@@ -201,7 +201,7 @@ export function AdminHeroTab({
                 {formAcademico.descripcion_campus}
               </span>
               <span className="mt-2.5 px-3 py-0.5 bg-black/60 text-[9px] font-mono text-amber-300 border border-amber-400/30 rounded">
-                San Marcos • Blur: {formAcademico.hero_blur}px • Opacidad:{" "}
+                MATHUB • Blur: {formAcademico.hero_blur}px • Opacidad:{" "}
                 {formAcademico.hero_overlay_opacity}%
               </span>
             </div>
@@ -459,7 +459,7 @@ export function AdminHeroTab({
               <div className="grid grid-cols-2 gap-1.5">
                 {[
                   { label: "Ébano Marino (#001833)", hex: "#001833" },
-                  { label: "Azul UNMSM (#002855)", hex: "#002855" },
+                  { label: "Azul MATHUB (#002855)", hex: "#002855" },
                   { label: "Granate (#8B1515)", hex: "#8B1515" },
                   { label: "Pizarra (#0f172a)", hex: "#0f172a" },
                 ].map((preset) => (

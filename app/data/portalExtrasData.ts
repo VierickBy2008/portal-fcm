@@ -15,9 +15,9 @@ export const HERO_CONFIG_BENTO_INICIAL: HeroBentoConfig = {
   hero_blur: 1,
   hero_overlay_opacity: 45,
   hero_overlay_color: "#0f172a",
-  subtitulo_superior: "Universidad Nacional Mayor de San Marcos • Decana de América",
+  subtitulo_superior: "MATHUB • Ecosistema Académico Universitario",
   titulo_principal:
-    "Campus Digital Universitario — Áreas Académicas, Facultades y Escuelas Profesionales",
+    "MATHUB — Áreas Académicas, Facultades y Escuelas Profesionales",
 };
 
 export const HERO_CONFIG_HARVARD_INICIAL: HeroHarvardConfig = {
@@ -26,12 +26,12 @@ export const HERO_CONFIG_HARVARD_INICIAL: HeroHarvardConfig = {
   hero_blur: 1,
   hero_overlay_opacity: 72,
   hero_overlay_color: "#1a0508",
-  lema_institucional: "VERITAS ET SCIENTIA • DECANA DE AMÉRICA • FUNDADA EN 1551",
-  subtitulo_escuela: "Universidad Nacional Mayor de San Marcos • UNMSM",
+  lema_institucional: "MATHUB • COMUNIDAD ACADÉMICA E INVESTIGACIÓN",
+  subtitulo_escuela: "MATHUB • Campus Digital Universitario",
   titulo_editorial:
-    "Excelencia Académica e Investigación en las 5 Áreas y 20 Facultades de San Marcos",
+    "Excelencia Académica e Investigación en las 5 Áreas y 20 Facultades en MATHUB",
   cita_decanato:
-    "Formando profesionales, científicos y humanistas con rigor académico y compromiso con el desarrollo del Perú y del mundo.",
+    "Formando profesionales, científicos y humanistas con rigor académico y acceso abierto al conocimiento.",
 };
 
 export const HERO_CONFIG_ACADEMICO_INICIAL: HeroAcademicoConfig = {
@@ -40,9 +40,9 @@ export const HERO_CONFIG_ACADEMICO_INICIAL: HeroAcademicoConfig = {
   hero_overlay_opacity: 55,
   hero_overlay_color: "#001833",
   color_acento_principal: "#8B1515",
-  etiqueta_campus: "CAMPUS DIGITAL E INVESTIGACIÓN CIENTÍFICA • UNMSM",
+  etiqueta_campus: "PLATAFORMA ACADÉMICA Y CIENTÍFICA • MATHUB",
   titulo_principal:
-    "Universidad Nacional Mayor de San Marcos — Campus Académico 2026",
+    "MATHUB — Comunidad Académica y Campus Digital 2026",
   descripcion_campus:
     "Ecosistema universitario que integra las 5 áreas académicas (A, B, C, D y E), sus 20 facultades, escuelas profesionales, plana docente y acceso abierto al conocimiento.",
   titulo_tablero: "Estructura Académica UNMSM",
@@ -684,7 +684,7 @@ export const ACCESIBILIDAD_INICIAL: AccesibilidadConfig = {
   mostrar_escala_grises: true,
   mostrar_reduccion_animaciones: true,
   texto_lectura_institucional:
-    "Bienvenido al Portal Oficial de la Facultad de Ciencias Matemáticas de la Universidad Nacional Mayor de San Marcos. Aquí encontrarás las cuatro escuelas profesionales: Matemática, Estadística, Investigación Operativa y Computación Científica, además del Régimen Semestral 2026-I y 2026-II, directorio docente, repositorio académico y portal de transparencia.",
+    "Bienvenido a MATHUB, plataforma digital para la comunidad académica universitaria. Aquí encontrarás planes de estudio, mallas curriculares, el Régimen Semestral 2026-I y 2026-II, directorio docente, repositorio académico, buscador de tesis IA y portal de transparencia.",
   tipografia_activa: "inter",
   diseno_portada_activo: "academico_moderno",
   hero_config_bento: HERO_CONFIG_BENTO_INICIAL,

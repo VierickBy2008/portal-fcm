@@ -29,22 +29,22 @@ export function Footer({ logoUrl, onOpenAdmin, disenoActivo = "bento_moderno" }:
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <img src={logoUrl} alt="Escudo UNMSM" className="h-11 w-auto object-contain" />
+              <img src={logoUrl} alt="Logo Oficial MATHUB" className="h-11 w-auto object-contain" />
               <div>
                 <p
                   className={`font-bold text-sm tracking-wide text-white ${
                     esHarvard ? "font-harvard-serif text-base" : ""
                   }`}
                 >
-                  UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS
+                  MATHUB
                 </p>
                 <p className="text-xs text-blue-200">
-                  Decana de América • Fundada el 12 de mayo de 1551
+                  Comunidad Académica y Ecosistema Digital Universitario
                 </p>
               </div>
             </div>
             <p className="text-xs text-blue-200/90 leading-relaxed">
-              Campus digital universitario que reúne las 5 áreas académicas (A, B, C, D y E), sus 20 facultades, escuelas profesionales, plana docente e investigación científica de San Marcos.
+              Plataforma digital abierta que centraliza las 5 áreas académicas (A, B, C, D y E), sus 20 facultades, escuelas profesionales, mallas curriculares, plana docente e investigación científica.
             </p>
           </div>
 
@@ -117,7 +117,7 @@ export function Footer({ logoUrl, onOpenAdmin, disenoActivo = "bento_moderno" }:
         <div className="pt-6 border-t border-blue-900/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-300">
           <div className="flex items-center gap-2">
             <GraduationCap className="w-4 h-4 text-red-400" />
-            <span>© 2026 Universidad Nacional Mayor de San Marcos (UNMSM). Todos los derechos reservados.</span>
+            <span>© 2026 MATHUB — Comunidad Académica Universitaria. Todos los derechos reservados.</span>
             <button
               type="button"
               onClick={onOpenAdmin}

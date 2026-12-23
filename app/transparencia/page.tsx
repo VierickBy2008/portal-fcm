@@ -4,11 +4,11 @@ import PortalFCM from "../page";
 export const metadata: Metadata = {
   title: "Portal de Transparencia y Documentos Oficiales",
   description:
-    "Consulta Resoluciones Decanales, Resoluciones Rectorales, Plan Operativo Institucional (POI), Memorias de Gestión y Actas de Consejo de la FCM - UNMSM.",
+    "Consulta Resoluciones Decanales, Resoluciones Rectorales, Plan Operativo Institucional (POI), Memorias de Gestión y Actas de Consejo en MATHUB.",
   openGraph: {
-    title: "Portal de Transparencia Institucional | FCM - UNMSM",
+    title: "Portal de Transparencia Institucional | MATHUB",
     description:
-      "Repositorio normativo de Resoluciones Decanales, POI, Memorias y Presupuesto de la Facultad de Ciencias Matemáticas — UNMSM.",
+      "Repositorio normativo de Resoluciones, POI, Memorias y Presupuesto en MATHUB.",
   },
 };
 

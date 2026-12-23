@@ -4,7 +4,7 @@ import PortalFCM from "../page";
 export const metadata: Metadata = {
   title: "Panel de Administración CMS",
   description:
-    "Sistema de Gestión de Contenidos (CMS) de la Facultad de Ciencias Matemáticas — UNMSM.",
+    "Sistema de Gestión de Contenidos (CMS) de MATHUB — Comunidad Académica Universitaria.",
   robots: {
     index: false,
     follow: false,

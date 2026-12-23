@@ -77,7 +77,7 @@ export function AdminNavbar({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 bg-[#002855] text-white rounded-2xl p-5 border-b-4 border-red-700 shadow-lg">
         <div>
-          <h1 className="text-lg sm:text-xl font-bold">Panel de Administración CMS • UNMSM Campus Digital</h1>
+          <h1 className="text-lg sm:text-xl font-bold">Panel de Administración CMS • MATHUB 2026</h1>
           <p className="text-xs text-blue-200">
             Sincronizado con la tabla <code className="text-red-300">portal_config</code> de Supabase.
           </p>

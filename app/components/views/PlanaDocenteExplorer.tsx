@@ -86,7 +86,7 @@ export function PlanaDocenteExplorer({
       <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-[#002855] dark:border-l-blue-500 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
           <span className="text-[11px] font-extrabold uppercase tracking-widest text-red-700 dark:text-red-400">
-            Directorio Oficial de Cátedra e Investigación • UNMSM
+            Directorio Oficial de Cátedra e Investigación • MATHUB
           </span>
           <h2 className="text-2xl font-extrabold text-[#002855] dark:text-white">
             {facultadActiva

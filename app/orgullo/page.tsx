@@ -4,11 +4,11 @@ import PortalFCM from "../page";
 export const metadata: Metadata = {
   title: "Orgullo San Marquino • Galería de Excelencia Estudiantil",
   description:
-    "Conoce los logros internacionales, becas, hackatones y publicaciones científicas de los estudiantes y egresados de la Facultad de Ciencias Matemáticas — UNMSM.",
+    "Conoce los logros internacionales, becas, hackatones y publicaciones científicas de la comunidad estudiantil en MATHUB.",
   openGraph: {
-    title: "Orgullo San Marquino | FCM - UNMSM",
+    title: "Orgullo San Marquino | MATHUB",
     description:
-      "Galería oficial de reconocimientos y logros estudiantiles de la Facultad de Ciencias Matemáticas — UNMSM.",
+      "Galería oficial de reconocimientos y logros estudiantiles en MATHUB.",
   },
 };
 

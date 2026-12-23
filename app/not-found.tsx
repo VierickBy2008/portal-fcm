@@ -15,8 +15,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 
-const ESCUDO_UNMSM_URL =
-  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/UNMSM_coatofarms_seal.svg/320px-UNMSM_coatofarms_seal.svg.png";
+const LOGO_MATHUB_URL = "/mathub-logo.svg";
 
 export default function NotFoundPage() {
   const [busqueda, setBusqueda] = useState("");
@@ -34,9 +33,9 @@ export default function NotFoundPage() {
       <div className="bg-red-700 text-white text-[11px] py-1.5 px-4 border-b border-red-800">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <span className="font-semibold tracking-wide">
-            UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS • FACULTAD DE CIENCIAS MATEMÁTICAS
+            MATHUB • ECOSISTEMA ACADÉMICO Y COMUNIDAD UNIVERSITARIA
           </span>
-          <span className="hidden sm:inline font-mono">PORTAL ACADÉMICO OFICIAL • CÓDIGO HTTP 404</span>
+          <span className="hidden sm:inline font-mono">CAMPUS DIGITAL 2026 • CÓDIGO HTTP 404</span>
         </div>
       </div>
 
@@ -47,13 +46,13 @@ export default function NotFoundPage() {
           <div className="h-2 w-full bg-gradient-to-r from-[#002855] via-red-700 to-amber-500" />
 
           <div className="p-6 sm:p-10 md:p-12 text-center space-y-6">
-            {/* Escudo y código 404 animado */}
+            {/* Logo MATHUB y código 404 animado */}
             <div className="flex flex-col items-center justify-center gap-4">
               <div className="relative">
-                <div className="w-20 h-20 rounded-2xl bg-slate-100 dark:bg-[#111c35] border border-slate-200 dark:border-slate-700/80 flex items-center justify-center p-3 shadow-md">
+                <div className="w-20 h-20 rounded-2xl bg-[#002855] border border-blue-800/80 flex items-center justify-center p-2.5 shadow-md">
                   <img
-                    src={ESCUDO_UNMSM_URL}
-                    alt="Escudo Oficial UNMSM"
+                    src={LOGO_MATHUB_URL}
+                    alt="Logo Oficial MATHUB"
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -64,18 +63,18 @@ export default function NotFoundPage() {
 
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800/70 text-red-700 dark:text-red-300 text-[11px] font-bold uppercase tracking-wider">
                 <ShieldAlert className="w-3.5 h-3.5" />
-                <span>Recurso o Ruta Institucional No Encontrada</span>
+                <span>Recurso o Ruta Académica No Encontrada</span>
               </div>
             </div>
 
             {/* Título y mensaje formal */}
             <div className="space-y-2 max-w-xl mx-auto">
               <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#002855] dark:text-white">
-                Página no encontrada en el Portal FCM
+                Página no encontrada en MATHUB
               </h1>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 El enlace solicitado no existe, ha cambiado de ubicación dentro del Plan Curricular 2026 o fue movido al
-                Repositorio Académico de la Facultad de Ciencias Matemáticas — UNMSM.
+                Repositorio Académico Comunitario de MATHUB.
               </p>
             </div>
 
@@ -103,7 +102,7 @@ export default function NotFoundPage() {
             <div className="pt-2">
               <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3 flex items-center justify-center gap-1.5">
                 <Compass className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
-                <span>Accesos Directos a las Escuelas Profesionales FCM</span>
+                <span>Accesos Directos Destacados</span>
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left max-w-xl mx-auto">
                 {[
@@ -176,9 +175,9 @@ export default function NotFoundPage() {
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span className="flex items-center gap-1.5 font-semibold text-[#002855] dark:text-slate-300">
             <BookOpen className="w-3.5 h-3.5 text-red-700 dark:text-red-400" />
-            Facultad de Ciencias Matemáticas — UNMSM
+            MATHUB — Ecosistema Académico Universitario
           </span>
-          <span>Ciudad Universitaria, Av. Venezuela cdra. 34, Lima - Perú</span>
+          <span>Ciudad Universitaria UNMSM, Av. Venezuela cdra. 34, Lima - Perú</span>
         </div>
       </footer>
     </div>

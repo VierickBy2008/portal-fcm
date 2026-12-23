@@ -282,7 +282,7 @@ export function AreaDetalleView({
               className="inline-flex items-center gap-1 text-[#002855] dark:text-blue-300 hover:underline cursor-pointer"
             >
               <Home className="w-3.5 h-3.5" />
-              <span>Inicio UNMSM</span>
+              <span>Inicio MATHUB</span>
             </button>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
             <button
@@ -352,7 +352,7 @@ export function AreaDetalleView({
         {/* Selector rápido de las 5 Áreas Académicas UNMSM */}
         <div className="flex flex-wrap items-center gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800">
           <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">
-            Áreas UNMSM:
+            Áreas:
           </span>
           {areasAcademicas.map((a) => {
             const activa = a.id === areaActiva.id;
@@ -399,7 +399,7 @@ export function AreaDetalleView({
           <div className="space-y-3 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className={`px-3 py-1 rounded-md ${temaArea.headerBg} text-white font-mono text-xs font-extrabold border border-white/25`}>
-                ÁREA {areaActiva.letra} • UNMSM
+                ÁREA {areaActiva.letra} • MATHUB
               </span>
               {facultadActiva && (
                 <span className="px-3 py-1 rounded-md bg-amber-400/20 text-amber-300 font-mono text-xs font-bold border border-amber-400/30">

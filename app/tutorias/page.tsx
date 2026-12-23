@@ -4,11 +4,11 @@ import PortalFCM from "../page";
 export const metadata: Metadata = {
   title: "Sistema Automatizado de Tutorías Académicas con IA",
   description:
-    "Plataforma de emparejamiento algorítmico de horarios y asignación de profesores consejeros para estudiantes de la Facultad de Ciencias Matemáticas — UNMSM.",
+    "Plataforma de emparejamiento algorítmico de horarios y asignación de profesores consejeros para estudiantes en MATHUB.",
   openGraph: {
-    title: "Sistema de Tutorías con IA | FCM - UNMSM",
+    title: "Sistema de Tutorías con IA | MATHUB",
     description:
-      "Organización inteligente de tutorías académicas mediante IA con validación institucional (@unmsm.edu.pe).",
+      "Organización inteligente de tutorías académicas mediante IA en MATHUB.",
   },
 };
 

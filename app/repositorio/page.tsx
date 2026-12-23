@@ -4,11 +4,11 @@ import PortalFCM from "../page";
 export const metadata: Metadata = {
   title: "Repositorio Académico Comunitario",
   description:
-    "Repositorio estudiantil y académico de sílabos, exámenes pasados, apuntes de clase, libros y código fuente por escuela y ciclo en la FCM - UNMSM.",
+    "Repositorio estudiantil y académico de sílabos, exámenes pasados, apuntes de clase, libros y código fuente por escuela y ciclo en MATHUB.",
   openGraph: {
-    title: "Repositorio Académico Comunitario | FCM - UNMSM",
+    title: "Repositorio Académico Comunitario | MATHUB",
     description:
-      "Descarga y comparte material académico verificado para las 4 escuelas profesionales de la FCM - UNMSM.",
+      "Descarga y comparte material académico verificado para las escuelas profesionales en MATHUB.",
   },
 };
 

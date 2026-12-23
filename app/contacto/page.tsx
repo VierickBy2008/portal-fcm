@@ -4,11 +4,11 @@ import PortalFCM from "../page";
 export const metadata: Metadata = {
   title: "Mesa de Partes y Contacto Institucional",
   description:
-    "Canales de atención estudiantil, teléfonos y anexos por escuela profesional, ubicación en Ciudad Universitaria y formulario de consultas FCM - UNMSM.",
+    "Canales de atención estudiantil, teléfonos y anexos por escuela profesional, ubicación y formulario de consultas en MATHUB.",
   openGraph: {
-    title: "Contacto y Atención Estudiantil | FCM - UNMSM",
+    title: "Contacto y Atención Estudiantil | MATHUB",
     description:
-      "Directorio telefónico, anexos y canal de atención en línea de la Facultad de Ciencias Matemáticas — UNMSM.",
+      "Directorio telefónico, anexos y canal de atención en línea de la comunidad académica MATHUB.",
   },
 };
 
