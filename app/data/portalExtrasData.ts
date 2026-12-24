@@ -423,63 +423,67 @@ export const CALENDARIO_SEMESTRAL_INICIAL: CalendarioSemestralConfig = {
 
 export const ASISTENTE_IA_INICIAL: AsistenteIAConfig = {
   habilitado: true,
-  nombre_bot: "Asistente IA • FCM UNMSM",
-  subtitulo_bot: "Consultor Académico Inteligente 24/7",
+  nombre_bot: "Asistente IA • MATHUB",
+  subtitulo_bot: "Orientador Universitario del Perú • 24/7",
   mensaje_bienvenida:
-    "¡Hola! Soy el Asistente Virtual de la Facultad de Ciencias Matemáticas (UNMSM). Puedo ayudarte con el Régimen Semestral 2026-I y 2026-II, prerrequisitos de las mallas curriculares, especializaciones por escuela, trámites MAT y horarios de docentes.",
+    "¡Hola! Soy el Asistente IA de MATHUB. Puedo ayudarte a explorar las 75 carreras organizadas en 5 áreas académicas, comparar planes de estudio, modalidades y pósters en 22 universidades licenciadas del Perú, revisar mallas curriculares verificadas, buscar tesis y recursos, o consultar el calendario académico 2026.",
   preguntas_rapidas: [
+    "¿Qué universidades puedo comparar?",
+    "¿Cómo descargo el póster de una malla?",
+    "¿Cuáles son las 5 áreas académicas?",
+    "¿Dónde busco tesis y recursos?",
     "¿Cuándo es la matrícula 2026-I y 2026-II?",
-    "¿Cuáles son las especializaciones de cada carrera?",
-    "¿Cuándo inician las clases y exámenes parciales?",
-    "¿Cómo tramito reserva o reactualización de matrícula?",
-    "¿Qué laboratorios y servidores tiene SECOMAT?",
   ],
   faqs: [
     {
       id: "faq-1",
-      pregunta: "¿Cuáles son las fechas de matrícula y clases en el Semestre 2026-I?",
-      palabras_clave: "matricula 2026-i, clases 2026-i, inicio clases, parciales, finales, primer semestre",
+      pregunta: "¿Qué universidades licenciadas del Perú puedo comparar en MATHUB?",
+      palabras_clave: "universidades, comparar, peru, sunedu, pucp, ulima, uni, upch, up, upc, utec, unalm, usil, unsa, unt, ucv, utp, upn, usmp, urp, continental, esan, unfv, unac, unsaac, unmsm",
       respuesta:
-        "En el Semestre 2026-I: la Pre-matrícula es el miércoles 11 y jueves 12 de marzo; la Matrícula Regular va del lunes 16 al martes 20 de marzo; la Rectificación del 13 al 17 de abril. Las clases inician el lunes 30 de marzo y culminan el sábado 18 de julio (Evaluación Parcial: 18 al 22 de mayo; Evaluación Final: 13 al 17 de julio).",
+        "MATHUB reúne información verificada de 22 universidades licenciadas por SUNEDU (públicas y privadas), mostrando enfoques, tipo de gestión, modalidades (presencial, semipresencial y virtual), campus y enlace oficial. Además, ya cuenta con mallas interactivas y pósters A3 verificados en 12 de ellas (UNMSM, UNSA, PUCP, ESAN, ULima, UTP, UNI, UPC, UNAC, URP, USMP y UNSAAC).",
+      categoria: "General",
+    },
+    {
+      id: "faq-2",
+      pregunta: "¿Cómo exploro las 5 áreas académicas y las 75 carreras?",
+      palabras_clave: "areas, carreras, area a, area b, area c, area d, area e, explorar, facultades",
+      respuesta:
+        "En MATHUB la navegación va directamente de Área → Carrera (sin nivel intermedio de facultades): Área A (Ciencias de la Salud, 12), Área B (Ciencias Básicas, 12), Área C (Ingeniería, 19), Área D (Ciencias Económicas y de la Gestión, 11) y Área E (Humanidades y Ciencias Jurídicas y Sociales, 21). Dentro de cada carrera puedes filtrar y comparar por universidad.",
+      categoria: "Mallas y Cursos",
+    },
+    {
+      id: "faq-3",
+      pregunta: "¿Cómo veo la malla interactiva y descargo el póster A3 de una carrera?",
+      palabras_clave: "poster, malla, descargar, pdf, a3, prerrequisitos, acordeon, roadmap, computer modern",
+      respuesta:
+        "Ingresa a cualquier carrera (/carreras/[id]) y selecciona la pestaña de la universidad que desees comparar. Si la universidad tiene su plan oficial verificado en MATHUB, podrás alternar entre Vista Acordeón y Vista Columnas / Roadmap, iluminar prerrequisitos con hover o clic, exportar el plan en PDF A4 y abrir su Póster Curricular A3 Horizontal con flechas SVG de prerrequisitos y gráficos analíticos.",
+      categoria: "Mallas y Cursos",
+    },
+    {
+      id: "faq-4",
+      pregunta: "¿Dónde encuentro el repositorio de tesis y recursos académicos?",
+      palabras_clave: "tesis, recursos, repositorio, silabos, examenes, apuntes, papers, investigar",
+      respuesta:
+        "MATHUB separa el contenido académico en módulos dedicados: /tesis (buscador de tesis nacionales e internacionales verificadas), /recursos (artículos, guías y material de investigación) y /repositorio (sílabos, exámenes pasados y apuntes comunitarios organizados por carrera y ciclo).",
+      categoria: "General",
+    },
+    {
+      id: "faq-5",
+      pregunta: "¿Cuáles son las fechas de matrícula y clases en el Semestre 2026-I?",
+      palabras_clave: "matricula 2026-i, clases 2026-i, inicio clases, parciales, finales, primer semestre, calendario, cronograma",
+      respuesta:
+        "Según el calendario de referencia 2026 (UNMSM / SUM): en 2026-I la Pre-matrícula es el 11 y 12 de marzo, la Matrícula Regular del 16 al 20 de marzo y las clases van del 30 de marzo al 18 de julio (Parciales: 18 al 22 de mayo; Finales: 13 al 17 de julio). En 2026-II la Matrícula Regular es del 10 al 14 de agosto y las clases del 24 de agosto al 12 de diciembre.",
       categoria: "Matrícula",
       enlace_accion: "https://sum.unmsm.edu.pe/alumnoWebSum/login",
       texto_enlace: "Ir al Portal SUM UNMSM",
     },
     {
-      id: "faq-2",
-      pregunta: "¿Cuáles son las fechas clave del Semestre 2026-II?",
-      palabras_clave: "2026-ii, segundo semestre, agosto, diciembre, matricula 2026-ii",
+      id: "faq-6",
+      pregunta: "¿Cómo funcionan las modalidades y costos en cada universidad?",
+      palabras_clave: "pensiones, costos, precios, mensualidad, modalidad, virtual, semipresencial, presencial, admision",
       respuesta:
-        "En el Semestre 2026-II: Reactualización y Reserva hasta el lunes 03 de agosto; Pre-matrícula el 05 y 07 de agosto; Matrícula Regular del lunes 10 al viernes 14 de agosto. Las clases se desarrollan del lunes 24 de agosto al sábado 12 de diciembre (Evaluación Parcial: 12 al 17 de octubre; Evaluación Final: 07 al 12 de diciembre).",
-      categoria: "Matrícula",
-      enlace_accion: "https://sum.unmsm.edu.pe/alumnoWebSum/login",
-      texto_enlace: "Ingresar al SUM",
-    },
-    {
-      id: "faq-3",
-      pregunta: "¿Cuáles son las especializaciones oficiales de las 4 Escuelas Profesionales?",
-      palabras_clave: "especializaciones, carreras, escuelas, pilares, matematica, estadistica, investigacion operativa, computacion cientifica",
-      respuesta:
-        "Las 4 escuelas de la FCM cuentan con líneas de especialización oficiales: 1) Computación Científica (E.P. 14.5): Inteligencia Artificial, Ciberseguridad y Software de Alto Rendimiento. 2) Matemática (E.P. 14.1): Matemática Pura, Análisis y Ecuaciones, y Modelado y Computación. 3) Estadística (E.P. 14.2): Ciencia de Datos & Big Data, Bioestadística y Epidemiología, y Econometría, Calidad y Finanzas. 4) Investigación Operativa (E.P. 14.4): Transporte y Logística (STGL), Finanzas y Riesgos (SFR), y Gestión de Calidad (SGECBP).",
-      categoria: "Mallas y Cursos",
-    },
-    {
-      id: "faq-4",
-      pregunta: "¿Cómo tramito Reactualización o Reserva de Matrícula?",
-      palabras_clave: "reserva, reactualizacion, tramite, mat, anulacion, convalidacion, resolucion decanato",
-      respuesta:
-        "La solicitud se presenta a través del Módulo de Atención de Trámites (MAT - UNMSM) con la debida antelación para que el Decanato emita la Resolución antes de la fecha límite del SUM (04 de marzo para 2026-I y 03 de agosto para 2026-II). La Anulación de matrícula es el 01-02 de junio (2026-I) y 28-29 de octubre (2026-II).",
+        "En la Ficha Verificada de cada universidad dentro de /carreras/[id] mostramos sus modalidades vigentes (presencial, semipresencial o a distancia), sedes/campus y estado de licenciamiento SUNEDU. Para pensiones, escalas y cronogramas de admisión exactos, te enlazamos directamente al portal oficial de cada universidad para evitar datos desactualizados.",
       categoria: "Trámites y Grados",
-      enlace_accion: "https://tramiteonline.unmsm.edu.pe/sgdfd/mat/",
-      texto_enlace: "Abrir Trámite Online (MAT)",
-    },
-    {
-      id: "faq-5",
-      pregunta: "¿Cómo accedo a los laboratorios SECOMAT y al clúster GPU?",
-      palabras_clave: "secomat, laboratorio, gpu, cluster, servidores, computo, ssh",
-      respuesta:
-        "Los laboratorios SECOMAT (2.º piso del pabellón FCM) cuentan con estaciones Linux/Windows con Python, C++20, RStudio, Gurobi, AMPL y nodos GPU para tesistas y alumnos de 7.º a 10.º ciclo. Solicita acceso en secomat.fcm@unmsm.edu.pe con tu código de matrícula y correo institucional.",
-      categoria: "Servicios FCM",
     },
   ],
 };

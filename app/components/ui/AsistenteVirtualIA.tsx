@@ -18,6 +18,14 @@ import type {
   CursoMalla,
   Docente,
 } from "@/app/types/portal";
+import {
+  UNIVERSIDADES_PERU,
+  obtenerOfertasPorCarrera,
+} from "@/app/data/universidadesPeruData";
+import {
+  MALLAS_EXTERNAS_INDEX,
+  obtenerMetaMallaExterna,
+} from "@/app/data/mallasDisponiblesIndex";
 
 interface AsistenteVirtualIAProps {
   config: AsistenteIAConfig;
@@ -115,13 +123,57 @@ export function AsistenteVirtualIA({
       };
     }
 
-    // 2. Consultas automáticas en vivo del Calendario Académico 2026
-    if (q.includes("calendario") || q.includes("cronograma") || q.includes("fecha") || q.includes("cuando")) {
+    // 2. Consultas sobre Universidades del Perú (22 licenciadas por SUNEDU)
+    const univEncontrada = UNIVERSIDADES_PERU.find((u) => {
+      const sigNorm = normalizarTexto(u.sigla);
+      const nomNorm = normalizarTexto(u.nombre);
+      const idNorm = normalizarTexto(u.id);
+      if (idNorm.length >= 2 && new RegExp(`\\b${idNorm}\\b`).test(q)) return true;
+      if (sigNorm.length >= 2 && new RegExp(`\\b${sigNorm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(q)) return true;
+      return q.includes(nomNorm);
+    });
+
+    if (univEncontrada && !q.includes("cuando") && !q.includes("matricula")) {
+      const mallasDeUniv = Object.keys(MALLAS_EXTERNAS_INDEX).filter((k) =>
+        k.endsWith(`::${univEncontrada.id}`)
+      ).length;
+      const detalleMallas =
+        univEncontrada.id === "unmsm"
+          ? "Mallas interactivas y pósters A3 disponibles directamente en MATHUB para las 75 carreras."
+          : mallasDeUniv > 0
+          ? `${mallasDeUniv} mallas oficiales verificadas con visor interactivo y póster A3 ya disponibles en MATHUB.`
+          : "Oferta verificada registrada (malla ciclo por ciclo en indexación; revisa su portal oficial).";
+      return {
+        texto: `🏛️ ${univEncontrada.nombre} (${univEncontrada.sigla}):\n• Gestión: Universidad ${univEncontrada.tipo}${univEncontrada.licenciada_sunedu ? " • Licenciada SUNEDU" : ""}\n• Ciudad: ${univEncontrada.ciudad}\n• Modalidades: ${univEncontrada.modalidades || "Presencial"}\n• Campus: ${univEncontrada.campus || univEncontrada.ciudad}\n• Enfoque: ${univEncontrada.enfoque_resumen}\n• Mallas en MATHUB: ${detalleMallas}`,
+        enlaceUrl: univEncontrada.url_carreras || univEncontrada.sitio_web,
+        enlaceTexto: `Ir al portal oficial de ${univEncontrada.sigla}`,
+      };
+    }
+
+    if (q.includes("universidad") || q.includes("sunedu") || q.includes("comparar")) {
+      const totalMallasExt = Object.keys(MALLAS_EXTERNAS_INDEX).length;
+      const publicas = UNIVERSIDADES_PERU.filter((u) => u.tipo === "Pública").length;
+      const privadas = UNIVERSIDADES_PERU.filter((u) => u.tipo === "Privada").length;
+      return {
+        texto: `🎓 MATHUB integra ${UNIVERSIDADES_PERU.length} universidades licenciadas por SUNEDU (${publicas} públicas y ${privadas} privadas) en un comparador directo por carrera:\n• Públicas: UNMSM, UNI, UNALM, UNSA, UNT, UNFV, UNAC y UNSAAC.\n• Privadas: PUCP, ULima, UPCH, UP, UPC, UTEC, USIL, UCV, UTP, UPN, USMP, URP, U. Continental y ESAN.\n\nYa contamos con ${totalMallasExt} mallas externas oficiales verificadas (más UNMSM), cada una con visor interactivo y póster A3 en Computer Modern.`,
+      };
+    }
+
+    // 3. Consultas sobre Pósters y Mallas
+    if (q.includes("poster") || q.includes("malla") || q.includes("prerrequisito")) {
+      const totalMallasExt = Object.keys(MALLAS_EXTERNAS_INDEX).length;
+      return {
+        texto: `📊 Mallas Interactivas y Pósters A3 en MATHUB:\n• Entra a cualquier carrera y selecciona la pestaña de la universidad.\n• Donde exista malla verificada (UNMSM + ${totalMallasExt} mallas oficiales externas), verás:\n  - Vista Acordeón y Vista Columnas / Roadmap\n  - Mapa interactivo de prerrequisitos (hover o clic)\n  - Exportar Plan PDF (A4)\n  - Póster de la Malla A3 Horizontal con flechas SVG y gráficos analíticos.`,
+      };
+    }
+
+    // 4. Consultas automáticas en vivo del Calendario Académico 2026 (referencia UNMSM)
+    if (q.includes("calendario") || q.includes("cronograma") || q.includes("fecha") || q.includes("cuando") || q.includes("matricula")) {
       if (q.includes("matricula")) {
         const matI = calendario.actividades.find((a) => a.semestre === "2026-I" && a.actividad.toLowerCase().includes("matrícula regular"));
         const matII = calendario.actividades.find((a) => a.semestre === "2026-II" && a.actividad.toLowerCase().includes("matrícula regular"));
         return {
-          texto: `📅 Fechas Oficiales de Matrícula Regular 2026 (SUM):\n• Semestre 2026-I: ${matI ? matI.fecha : "16 al 20 de marzo de 2026"}\n• Semestre 2026-II: ${matII ? matII.fecha : "10 al 14 de agosto de 2026"}\n\nRecuerda revisar la fecha límite para reactualización de matrícula en la sección de cronograma.`,
+          texto: `📅 Fechas de Matrícula Regular 2026 (referencia UNMSM / SUM):\n• Semestre 2026-I: ${matI ? matI.fecha : "16 al 20 de marzo de 2026"}\n• Semestre 2026-II: ${matII ? matII.fecha : "10 al 14 de agosto de 2026"}\n\nPara otras universidades, revisa su cronograma de matrícula en su portal oficial.`,
           enlaceUrl: "https://sum.unmsm.edu.pe/alumnoWebSum/login",
           enlaceTexto: "Ir al SUM UNMSM",
         };
@@ -131,32 +183,53 @@ export function AsistenteVirtualIA({
         const claI = calendario.actividades.find((a) => a.semestre === "2026-I" && a.actividad.toLowerCase().startsWith("clases"));
         const claII = calendario.actividades.find((a) => a.semestre === "2026-II" && a.actividad.toLowerCase().startsWith("clases"));
         return {
-          texto: `🎓 Periodo de Clases 2026 (16 Semanas Lectivas):\n• Semestre 2026-I: ${claI ? claI.fecha : "Inicio: Lunes 30 de marzo / Término: Sábado 18 de julio"}\n• Semestre 2026-II: ${claII ? claII.fecha : "Inicio: Lunes 24 de agosto / Término: Sábado 12 de diciembre"}`,
+          texto: `🎓 Periodo de Clases 2026 (referencia UNMSM):\n• Semestre 2026-I: ${claI ? claI.fecha : "Inicio: 30 de marzo / Término: 18 de julio"}\n• Semestre 2026-II: ${claII ? claII.fecha : "Inicio: 24 de agosto / Término: 12 de diciembre"}`,
         };
       }
 
       if (q.includes("examen") || q.includes("parcial") || q.includes("final") || q.includes("sustitutorio")) {
         return {
-          texto: `📝 Periodo de Evaluaciones Oficiales:\n• Semestre 2026-I:\n  - Parciales: 18 al 22 de mayo\n  - Finales: 13 al 17 de julio\n  - Sustitutorios / Rezagados: 20 y 21 de julio\n• Semestre 2026-II:\n  - Parciales: 12 al 17 de octubre\n  - Finales: 07 al 12 de diciembre\n  - Sustitutorios: 14 al 16 de diciembre`,
+          texto: `📝 Evaluaciones 2026 (referencia UNMSM):\n• 2026-I: Parciales 18–22 may • Finales 13–17 jul • Sustitutorios 20–21 jul\n• 2026-II: Parciales 12–17 oct • Finales 7–12 dic • Sustitutorios 14–16 dic`,
         };
       }
     }
 
-    // 3. Consultas sobre Carreras y Escuelas Profesionales
+    // 5. Consultas sobre cualquiera de las 75 Carreras
     for (const car of carreras) {
       const nombreNorm = normalizarTexto(car.nombre);
       const codigoNorm = normalizarTexto(car.codigo_escuela);
-      if (q.includes(nombreNorm) || q.includes(codigoNorm) || (car.id === "computacion-cientifica" && (q.includes("computacion") || q.includes("hpc") || q.includes("software")))) {
+      if (
+        q.includes(nombreNorm) ||
+        (codigoNorm.length >= 4 && q.includes(codigoNorm)) ||
+        (car.id === "computacion-cientifica" && (q.includes("computacion") || q.includes("hpc")))
+      ) {
         const totalCursos = malla.filter((m) => m.carrera_id === car.id).length;
-        const especializaciones = car.pilares_bento?.join(", ") || "Áreas de especialidad oficial";
+        const ofertas = obtenerOfertasPorCarrera(car);
+        const mallasExtCount = ofertas.filter(
+          (o) =>
+            o.universidad.id !== "unmsm" &&
+            Boolean(obtenerMetaMallaExterna(car.id, o.universidad.id))
+        ).length;
+        const listaSiglas = ofertas
+          .slice(0, 8)
+          .map((o) => o.universidad.sigla)
+          .join(", ");
+        const extraMas = ofertas.length > 8 ? ` y ${ofertas.length - 8} más` : "";
         return {
-          texto: `🏛️ Escuela Profesional de ${car.nombre} (${car.codigo_escuela}):\n\n${car.descripcion.slice(0, 220)}...\n\n• Duración: 5 años (10 ciclos)\n• Grado: ${car.grado_academico}\n• Especialidades del Póster: ${especializaciones}\n• Asignaturas en Malla: ${totalCursos} registradas.`,
+          texto: `🎯 ${car.nombre}:\n\n${car.descripcion.slice(0, 200)}${car.descripcion.length > 200 ? "..." : ""}\n\n• Universidades en MATHUB: ${ofertas.length} (${listaSiglas}${extraMas})\n• Mallas verificadas listas: ${1 + mallasExtCount} (con póster A3)\n• Cursos base UNMSM: ${totalCursos} asignaturas.`,
           carreraAccion: car.id,
         };
       }
     }
 
-    // 4. Consultas sobre Catedráticos y Docentes
+    // 6. Consultas sobre Tesis y Recursos
+    if (q.includes("tesis") || q.includes("recurso") || q.includes("repositorio") || q.includes("silabo")) {
+      return {
+        texto: `📚 Repositorios Académicos de MATHUB:\n• /tesis — Buscador de tesis nacionales e internacionales verificadas.\n• /recursos — Artículos científicos y material de estudio.\n• /repositorio — Sílabos, exámenes pasados y apuntes comunitarios por carrera y ciclo.`,
+      };
+    }
+
+    // 7. Consultas sobre Catedráticos y Docentes
     if (q.includes("docente") || q.includes("profesor") || q.includes("catedra")) {
       const palabrasQ = q.split(" ").filter((p) => p.length > 3);
       const docenteEncontrado = docentes.find((d) => {
@@ -174,13 +247,13 @@ export function AsistenteVirtualIA({
       }
 
       return {
-        texto: `Puedes consultar la plana docente completa de las 4 escuelas profesionales en la sección de Docentes de la facultad, incluyendo horarios de asesoría y valoraciones estudiantiles.`,
+        texto: `Puedes consultar la plana docente registrada en la sección /docentes de MATHUB, incluyendo especialidades, horarios de asesoría y reseñas estudiantiles.`,
       };
     }
 
-    // Respuesta General si no hubo coincidencia exacta
+    // Respuesta General MATHUB
     return {
-      texto: `Disculpa, no encontré una respuesta exacta para "${consultaRaw}". Puedo ayudarte con:\n• Fechas de matrícula, clases y exámenes del Calendario 2026.\n• Información y mallas de Computación Científica, Matemática, Estadística e Investigación Operativa.\n• Horarios de asesoría de docentes o trámites del SUM.`,
+      texto: `No encontré una respuesta exacta para "${consultaRaw}". Puedo orientarte sobre:\n• Las 5 áreas académicas y 75 carreras de MATHUB.\n• Comparación entre ${UNIVERSIDADES_PERU.length} universidades licenciadas del Perú (modalidades, campus y enlaces oficiales).\n• Mallas interactivas y pósters A3 en PDF.\n• Repositorios de tesis, recursos, docentes y calendario académico 2026.`,
     };
   };
 
@@ -328,7 +401,7 @@ export function AsistenteVirtualIA({
                       className="mt-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-700 text-white font-bold text-[11px] hover:bg-red-800 cursor-pointer shadow-2xs"
                     >
                       <BookOpen className="w-3 h-3" />
-                      <span>Ver Malla Interactiva</span>
+                      <span>Ver Carrera y Universidades</span>
                     </button>
                   )}
                 </div>
@@ -355,7 +428,7 @@ export function AsistenteVirtualIA({
 
           {/* Píldoras de Preguntas Rápidas */}
           {config.preguntas_rapidas.length > 0 && (
-            <div className="px-3 py-2 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <div className="px-3 py-2 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {config.preguntas_rapidas.map((preg, idx) => (
                 <button
                   key={idx}
@@ -383,7 +456,7 @@ export function AsistenteVirtualIA({
               value={inputPregunta}
               onChange={(e) => setInputPregunta(e.target.value)}
               disabled={pensando}
-              placeholder={pensando ? "Esperando respuesta de la IA..." : "Pregunta sobre matrícula, cursos, docentes..."}
+              placeholder={pensando ? "Esperando respuesta de la IA..." : "Pregunta sobre carreras, universidades, mallas..."}
               className="flex-1 rounded-xl bg-slate-50 border border-slate-300 px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#002855] dark:bg-slate-800 dark:border-slate-700 dark:text-white dark:focus:border-blue-400 disabled:opacity-60"
             />
             <button
@@ -403,8 +476,8 @@ export function AsistenteVirtualIA({
         type="button"
         onClick={() => setAbierto((prev) => !prev)}
         className="gpu-btn group relative flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-white hover:bg-blue-50/90 text-[#002855] border-2 border-blue-200 hover:border-[#002855] dark:bg-gradient-to-r dark:from-[#002855] dark:via-blue-900 dark:to-red-900 dark:text-white dark:border-white/20 shadow-lg hover:shadow-2xl cursor-pointer transition-all"
-        title="Asistente Virtual IA FCM"
-        aria-label="Abrir Asistente Virtual IA"
+        title="Asistente IA MATHUB"
+        aria-label="Abrir Asistente IA MATHUB"
       >
         <div className="relative flex items-center justify-center">
           {abierto ? (

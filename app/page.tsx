@@ -817,11 +817,49 @@ export default function PortalFacultadCienciasMatematicas() {
               if (parsedCal && Array.isArray(parsedCal.actividades)) setCalendarioConfig(parsedCal);
             } catch {}
           }
+          const normalizarAsistenteConfig = (raw: AsistenteIAConfig): AsistenteIAConfig => {
+            const nombreEsLegacy =
+              !raw.nombre_bot ||
+              /fcm|ciencias matem[aá]ticas/i.test(raw.nombre_bot);
+            const subtituloEsLegacy =
+              !raw.subtitulo_bot ||
+              /consultor acad[eé]mico inteligente 24\/7/i.test(raw.subtitulo_bot);
+            const bienvenidaEsLegacy =
+              !raw.mensaje_bienvenida ||
+              /facultad de ciencias matem[aá]ticas|tr[aá]mites mat/i.test(
+                raw.mensaje_bienvenida
+              );
+            const chipsSonLegacy =
+              !Array.isArray(raw.preguntas_rapidas) ||
+              raw.preguntas_rapidas.length === 0 ||
+              raw.preguntas_rapidas.some((p) => /secomat|reserva o reactualizaci/i.test(p));
+            const faqsSonLegacy =
+              !Array.isArray(raw.faqs) ||
+              raw.faqs.length === 0 ||
+              raw.faqs.some((f) => /secomat|4 escuelas de la fcm/i.test(f.respuesta || ""));
+            return {
+              ...raw,
+              nombre_bot: nombreEsLegacy ? ASISTENTE_IA_INICIAL.nombre_bot : raw.nombre_bot,
+              subtitulo_bot: subtituloEsLegacy
+                ? ASISTENTE_IA_INICIAL.subtitulo_bot
+                : raw.subtitulo_bot,
+              mensaje_bienvenida: bienvenidaEsLegacy
+                ? ASISTENTE_IA_INICIAL.mensaje_bienvenida
+                : raw.mensaje_bienvenida,
+              preguntas_rapidas: chipsSonLegacy
+                ? ASISTENTE_IA_INICIAL.preguntas_rapidas
+                : raw.preguntas_rapidas,
+              faqs: faqsSonLegacy ? ASISTENTE_IA_INICIAL.faqs : raw.faqs,
+            };
+          };
+
           const localAsistente = window.localStorage.getItem("fcm_asistente_ia_data");
           if (localAsistente && activo) {
             try {
               const parsedAsist = JSON.parse(localAsistente);
-              if (parsedAsist && Array.isArray(parsedAsist.faqs)) setAsistenteConfig(parsedAsist);
+              if (parsedAsist && Array.isArray(parsedAsist.faqs)) {
+                setAsistenteConfig(normalizarAsistenteConfig(parsedAsist));
+              }
             } catch {}
           }
           if (localAccesibilidad && activo) {
@@ -1040,14 +1078,52 @@ export default function PortalFacultadCienciasMatematicas() {
             }
           }
 
+          const normalizarAsistenteRemoto = (raw: AsistenteIAConfig): AsistenteIAConfig => {
+            const nombreEsLegacy =
+              !raw.nombre_bot ||
+              /fcm|ciencias matem[aá]ticas/i.test(raw.nombre_bot);
+            const subtituloEsLegacy =
+              !raw.subtitulo_bot ||
+              /consultor acad[eé]mico inteligente 24\/7/i.test(raw.subtitulo_bot);
+            const bienvenidaEsLegacy =
+              !raw.mensaje_bienvenida ||
+              /facultad de ciencias matem[aá]ticas|tr[aá]mites mat/i.test(
+                raw.mensaje_bienvenida
+              );
+            const chipsSonLegacy =
+              !Array.isArray(raw.preguntas_rapidas) ||
+              raw.preguntas_rapidas.length === 0 ||
+              raw.preguntas_rapidas.some((p) => /secomat|reserva o reactualizaci/i.test(p));
+            const faqsSonLegacy =
+              !Array.isArray(raw.faqs) ||
+              raw.faqs.length === 0 ||
+              raw.faqs.some((f) => /secomat|4 escuelas de la fcm/i.test(f.respuesta || ""));
+            return {
+              ...raw,
+              nombre_bot: nombreEsLegacy ? ASISTENTE_IA_INICIAL.nombre_bot : raw.nombre_bot,
+              subtitulo_bot: subtituloEsLegacy
+                ? ASISTENTE_IA_INICIAL.subtitulo_bot
+                : raw.subtitulo_bot,
+              mensaje_bienvenida: bienvenidaEsLegacy
+                ? ASISTENTE_IA_INICIAL.mensaje_bienvenida
+                : raw.mensaje_bienvenida,
+              preguntas_rapidas: chipsSonLegacy
+                ? ASISTENTE_IA_INICIAL.preguntas_rapidas
+                : raw.preguntas_rapidas,
+              faqs: faqsSonLegacy ? ASISTENTE_IA_INICIAL.faqs : raw.faqs,
+            };
+          };
+
           if (data.asistente_ia_data && Array.isArray(data.asistente_ia_data.faqs)) {
-            setAsistenteConfig(data.asistente_ia_data);
-            if (typeof window !== "undefined") window.localStorage.setItem("fcm_asistente_ia_data", JSON.stringify(data.asistente_ia_data));
+            const asistNorm = normalizarAsistenteRemoto(data.asistente_ia_data);
+            setAsistenteConfig(asistNorm);
+            if (typeof window !== "undefined") window.localStorage.setItem("fcm_asistente_ia_data", JSON.stringify(asistNorm));
           } else if (Array.isArray(data.storage_data)) {
             const metaAsist = data.storage_data.find((x: { id?: string; asistente_ia_config?: AsistenteIAConfig }) => x && x.id === "__fcm_asistente_ia_config__");
             if (metaAsist?.asistente_ia_config && Array.isArray(metaAsist.asistente_ia_config.faqs)) {
-              setAsistenteConfig(metaAsist.asistente_ia_config);
-              if (typeof window !== "undefined") window.localStorage.setItem("fcm_asistente_ia_data", JSON.stringify(metaAsist.asistente_ia_config));
+              const asistNorm = normalizarAsistenteRemoto(metaAsist.asistente_ia_config);
+              setAsistenteConfig(asistNorm);
+              if (typeof window !== "undefined") window.localStorage.setItem("fcm_asistente_ia_data", JSON.stringify(asistNorm));
             }
           }
 
