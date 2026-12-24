@@ -3,17 +3,73 @@
 import React from "react";
 import {
   ArrowLeft,
+  Building2,
   Calendar,
   Edit3,
   ExternalLink,
   Globe,
   MapPin,
+  Newspaper,
   Share2,
   Star,
+  Tag,
   Users,
 } from "lucide-react";
 import type { Noticia } from "@/app/types/portal";
 import { formatearFechaEspanol, renderizarContenidoNoticia } from "@/app/utils/portalFormatters";
+
+const EVENTO_RX =
+  /\b(evento|convocatoria|congreso|seminario|taller|simposio|hackathon|hackaton|webinar|beca|pasant[ií]a|concurso|charla|curso|diplomado|inscripci[oó]n|feria|coloquio|foro|jornada|webinario)\b/i;
+
+const COMUNICADO_RX = /\bcomunicado|resoluci[oó]n|decreto|pronabec\b/i;
+
+function esUrlExternaSegura(url?: string): boolean {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+function obtenerDominioLegible(url?: string): string {
+  if (!url) return "";
+  try {
+    return new URL(url).hostname.replace(/^www\./i, "");
+  } catch {
+    return "";
+  }
+}
+
+function clasificarDetalleNoticia(noticia: Noticia): {
+  esEvento: boolean;
+  esComunicado: boolean;
+  esConvocatoria: boolean;
+} {
+  const cat = noticia.categoria || "";
+  const tit = noticia.titulo || "";
+  const mod = (noticia.modalidad || "").trim().toLowerCase();
+  const esModInformativa = !mod || mod === "informativo" || mod === "presencial / informativo";
+  const matchEventoCat = EVENTO_RX.test(cat);
+  const matchEventoTit = EVENTO_RX.test(tit);
+  const esConvocatoria = /\b(convocatoria|beca|pasant[ií]a|concurso)\b/i.test(`${cat} ${tit}`);
+  const esComunicado = COMUNICADO_RX.test(`${cat} ${tit}`);
+
+  if (noticia.auto_publicado) {
+    const esEventoAuto =
+      (matchEventoCat || (matchEventoTit && /\b(inscrib|inscripci|postul|reg[ií]strat|participa)\b/i.test(noticia.contenido || ""))) &&
+      (Boolean(noticia.fecha_evento) || !esModInformativa);
+    return { esEvento: esEventoAuto, esComunicado, esConvocatoria };
+  }
+
+  const esEventoManual =
+    matchEventoCat ||
+    (matchEventoTit && !esComunicado) ||
+    (Boolean(noticia.fecha_evento) && !esModInformativa);
+
+  return { esEvento: esEventoManual, esComunicado, esConvocatoria };
+}
 
 interface DetalleNoticiaModalProps {
   noticiaActiva: Noticia;
@@ -34,6 +90,24 @@ export function DetalleNoticiaModal({
   onCompartirNoticia,
   abrirNoticiaDetalle,
 }: DetalleNoticiaModalProps) {
+  const { esEvento, esComunicado, esConvocatoria } = clasificarDetalleNoticia(noticiaActiva);
+  const tieneEnlaceSeguro = esUrlExternaSegura(noticiaActiva.enlace_inscripcion);
+  const dominioFuente = tieneEnlaceSeguro
+    ? obtenerDominioLegible(noticiaActiva.enlace_inscripcion)
+    : "";
+  const mostrarSidebar = Boolean(
+    esEvento
+      ? noticiaActiva.fecha_evento ||
+          noticiaActiva.lugar ||
+          noticiaActiva.modalidad ||
+          noticiaActiva.dirigido_a ||
+          tieneEnlaceSeguro
+      : noticiaActiva.lugar ||
+          noticiaActiva.fecha_publicacion ||
+          noticiaActiva.categoria ||
+          tieneEnlaceSeguro
+  );
+
   return (
     <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-10 view-transition-gpu">
       {/* Barra superior de navegación y compartir */}
@@ -114,15 +188,11 @@ export function DetalleNoticiaModal({
               )}
             </div>
 
-            {/* Layout con Ficha Rápida de Evento + Cuerpo del Artículo */}
+            {/* Layout con Ficha Adaptativa (Evento vs Noticia) + Cuerpo del Artículo */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div
                 className={
-                  noticiaActiva.fecha_evento ||
-                  noticiaActiva.lugar ||
-                  noticiaActiva.modalidad ||
-                  noticiaActiva.dirigido_a ||
-                  noticiaActiva.enlace_inscripcion
+                  mostrarSidebar
                     ? "lg:col-span-8"
                     : "lg:col-span-12 max-w-3xl mx-auto w-full"
                 }
@@ -130,15 +200,11 @@ export function DetalleNoticiaModal({
                 {renderizarContenidoNoticia(noticiaActiva.contenido)}
               </div>
 
-              {(noticiaActiva.fecha_evento ||
-                noticiaActiva.lugar ||
-                noticiaActiva.modalidad ||
-                noticiaActiva.dirigido_a ||
-                noticiaActiva.enlace_inscripcion) && (
-                <aside className="lg:col-span-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border-2 border-[#002855]/15 dark:border-slate-800 p-5 space-y-4">
+              {mostrarSidebar && esEvento && (
+                <aside className="lg:col-span-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border-2 border-red-700/15 dark:border-red-900/40 p-5 space-y-4">
                   <div className="border-b border-slate-200 dark:border-slate-800 pb-2.5">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-red-700 dark:text-red-400">
-                      Ficha Oficial del Evento / Comunicado
+                      {esConvocatoria ? "Ficha de la Convocatoria" : "Ficha Oficial del Evento"}
                     </span>
                     <h3 className="text-sm font-bold text-[#002855] dark:text-white">Datos Clave</h3>
                   </div>
@@ -198,16 +264,104 @@ export function DetalleNoticiaModal({
                     )}
                   </div>
 
-                  {noticiaActiva.enlace_inscripcion && (
+                  {tieneEnlaceSeguro && (
                     <a
                       href={noticiaActiva.enlace_inscripcion}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full py-3 px-4 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-colors gpu-btn"
                     >
-                      <span>🚀 Inscribirse / Ver Bases Oficiales</span>
+                      <span>Inscribirse / Ver Bases Oficiales</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
+                  )}
+                </aside>
+              )}
+
+              {mostrarSidebar && !esEvento && (
+                <aside className="lg:col-span-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border-2 border-[#002855]/15 dark:border-slate-800 p-5 space-y-4">
+                  <div className="border-b border-slate-200 dark:border-slate-800 pb-2.5">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#002855] dark:text-blue-400">
+                      {esComunicado ? "Comunicado Oficial" : "Ficha de la Noticia"}
+                    </span>
+                    <h3 className="text-sm font-bold text-[#002855] dark:text-white">
+                      Detalles de Publicación
+                    </h3>
+                  </div>
+
+                  <div className="space-y-3 text-xs">
+                    {noticiaActiva.lugar && (
+                      <div className="flex items-start gap-2.5">
+                        <Building2 className="w-4 h-4 text-[#002855] dark:text-blue-400 shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px]">
+                            Institución
+                          </p>
+                          <p className="font-bold text-slate-900 dark:text-white">
+                            {noticiaActiva.lugar}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                    {noticiaActiva.fecha_publicacion && (
+                      <div className="flex items-start gap-2.5">
+                        <Calendar className="w-4 h-4 text-[#002855] dark:text-blue-400 shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px]">
+                            Publicado
+                          </p>
+                          <p className="font-bold text-slate-900 dark:text-white">
+                            {formatearFechaEspanol(noticiaActiva.fecha_publicacion)}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                    {noticiaActiva.categoria && (
+                      <div className="flex items-start gap-2.5">
+                        <Tag className="w-4 h-4 text-[#002855] dark:text-blue-400 shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px]">
+                            Categoría
+                          </p>
+                          <p className="font-bold text-slate-900 dark:text-white">
+                            {noticiaActiva.categoria}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                    {noticiaActiva.dirigido_a && (
+                      <div className="flex items-start gap-2.5">
+                        <Users className="w-4 h-4 text-[#002855] dark:text-blue-400 shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px]">
+                            Dirigido a
+                          </p>
+                          <p className="font-bold text-slate-900 dark:text-white">
+                            {noticiaActiva.dirigido_a}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {tieneEnlaceSeguro && (
+                    <div className="space-y-1.5 pt-1">
+                      <a
+                        href={noticiaActiva.enlace_inscripcion}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-3 px-4 rounded-xl bg-[#002855] hover:bg-blue-900 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-colors gpu-btn"
+                      >
+                        <Newspaper className="w-3.5 h-3.5" />
+                        <span>Leer Fuente Original</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                      {dominioFuente && (
+                        <p className="text-[10px] text-center text-slate-500 dark:text-slate-400 font-medium truncate">
+                          Fuente externa: {dominioFuente}
+                        </p>
+                      )}
+                    </div>
                   )}
                 </aside>
               )}
@@ -221,7 +375,7 @@ export function DetalleNoticiaModal({
         <section className="space-y-4 print:hidden">
           <div className="flex items-center justify-between border-b-2 border-blue-900 pb-2.5">
             <h2 className="text-lg sm:text-xl font-bold text-[#002855] dark:text-white">
-              Otras Noticias de la Facultad
+              Otras Noticias y Comunicados
             </h2>
             <button
               type="button"
