@@ -369,15 +369,6 @@ export default function PortalFacultadCienciasMatematicas() {
   // Menú Móvil Hamburguesa Responsive
   const [menuMovilAbierto, setMenuMovilAbierto] = useState<boolean>(false);
 
-  const [dropdownServicioAbierto, setDropdownServicioAbierto] = useState(false);
-  const menuServicioRef = useRef<HTMLDivElement | null>(null);
-  const timeoutServicioRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // Menú Desplegable: Formación Académica (Pregrado, Posgrado, Docentes)
-  const [dropdownFormacionAbierto, setDropdownFormacionAbierto] = useState(false);
-  const menuFormacionRef = useRef<HTMLDivElement | null>(null);
-  const timeoutFormacionRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
   // Modo Oscuro (Dark Mode)
   const [modoOscuro, setModoOscuro] = useState<boolean>(false);
 
@@ -1518,32 +1509,6 @@ export default function PortalFacultadCienciasMatematicas() {
     return publicUrl;
   };
 
-  const abrirMenuServicioConHover = () => {
-    if (timeoutServicioRef.current) {
-      clearTimeout(timeoutServicioRef.current);
-      timeoutServicioRef.current = null;
-    }
-    setDropdownServicioAbierto(true);
-  };
-
-  const cerrarMenuServicioConRetraso = () => {
-    if (timeoutServicioRef.current) clearTimeout(timeoutServicioRef.current);
-    timeoutServicioRef.current = setTimeout(() => setDropdownServicioAbierto(false), 260);
-  };
-
-  const abrirMenuFormacionConHover = () => {
-    if (timeoutFormacionRef.current) {
-      clearTimeout(timeoutFormacionRef.current);
-      timeoutFormacionRef.current = null;
-    }
-    setDropdownFormacionAbierto(true);
-  };
-
-  const cerrarMenuFormacionConRetraso = () => {
-    if (timeoutFormacionRef.current) clearTimeout(timeoutFormacionRef.current);
-    timeoutFormacionRef.current = setTimeout(() => setDropdownFormacionAbierto(false), 260);
-  };
-
   // Sincronización del Modo Oscuro con LocalStorage y Media Query
   useEffect(() => {
     try {
@@ -1618,31 +1583,6 @@ export default function PortalFacultadCienciasMatematicas() {
       if (observer) observer.disconnect();
     };
   }, [vistaActual, carreraSeleccionadaId, cargandoConfig]);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (menuServicioRef.current && !menuServicioRef.current.contains(event.target as Node)) {
-        setDropdownServicioAbierto(false);
-      }
-      if (menuFormacionRef.current && !menuFormacionRef.current.contains(event.target as Node)) {
-        setDropdownFormacionAbierto(false);
-      }
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setDropdownServicioAbierto(false);
-        setDropdownFormacionAbierto(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
-      if (timeoutServicioRef.current) clearTimeout(timeoutServicioRef.current);
-      if (timeoutFormacionRef.current) clearTimeout(timeoutFormacionRef.current);
-    };
-  }, []);
 
   const handleSeleccionarCarreraEnAdmin = (id: CarreraId) => {
     setAdminCarreraEditId(id);
@@ -3209,506 +3149,86 @@ Universidad Nacional Mayor de San Marcos`;
             </div>
           </div>
 
-          <nav className="hidden md:flex flex-wrap items-center gap-1 sm:gap-1.5 bg-blue-950/80 p-1.5 rounded-xl border border-blue-800">
-            {/* DROPDOWN INSTITUCIONAL: FORMACIÓN ACADÉMICA (IMAGEN 1) */}
-            <div
-              ref={menuFormacionRef}
-              className="relative"
-              onMouseEnter={abrirMenuFormacionConHover}
-              onMouseLeave={cerrarMenuFormacionConRetraso}
-            >
-              <button
-                type="button"
-                aria-expanded={dropdownFormacionAbierto}
-                onClick={() => setDropdownFormacionAbierto((prev) => !prev)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
-                  vistaActual === "/carreras/[id]" ||
+          <nav
+            aria-label="Navegación principal"
+            className="hidden md:flex items-center justify-center gap-7 lg:gap-11"
+          >
+            {[
+              {
+                label: "Carreras",
+                activo: vistaActual === "/carreras/[id]" || vistaActual === "/areas/[id]",
+                onClick: () => navegar("/carreras/[id]", { carreraId: carreraSeleccionadaId }),
+              },
+              {
+                label: "Repositorio",
+                activo:
                   vistaActual === "/repositorio" ||
                   vistaActual === "/tesis" ||
-                  vistaActual === "/recursos" ||
-                  vistaActual === "/docentes"
-                    ? "bg-white text-[#002855] shadow-sm"
-                    : "text-blue-100 hover:bg-blue-900"
+                  vistaActual === "/recursos",
+                onClick: () => navegar("/repositorio"),
+              },
+              {
+                label: "Tutorías IA",
+                activo: vistaActual === "/tutorias",
+                onClick: () => navegar("/tutorias"),
+              },
+              {
+                label: "Docentes",
+                activo: vistaActual === "/docentes",
+                onClick: () => navegar("/docentes"),
+              },
+            ].map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={item.onClick}
+                aria-current={item.activo ? "page" : undefined}
+                className={`text-[15px] lg:text-base font-semibold tracking-normal whitespace-nowrap transition-colors cursor-pointer py-1 ${
+                  item.activo
+                    ? "text-white underline underline-offset-8 decoration-2 decoration-amber-400"
+                    : "text-white/90 hover:text-white"
                 }`}
               >
-                <GraduationCap className="w-3.5 h-3.5 text-red-400" />
-                <span>FORMACIÓN ACADÉMICA</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${dropdownFormacionAbierto ? "rotate-180" : ""}`} />
+                {item.label}
               </button>
+            ))}
+          </nav>
 
-              {dropdownFormacionAbierto && (
-                <div className="absolute left-0 top-full pt-2 w-80 sm:w-96 z-50 animate-in fade-in zoom-in-95 duration-150">
-                  <div className="rounded-2xl bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xl border-2 border-[#002855] dark:border-blue-700 overflow-hidden">
-                    <div className="bg-[#002855] text-white px-4 py-2.5 border-b-2 border-red-600 flex items-center justify-between">
-                      <span className="text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
-                        <GraduationCap className="w-4 h-4 text-red-400" />
-                        Formación Profesional e Investigación
-                      </span>
-                      <span className="text-[10px] font-mono text-red-300">UNMSM • 1551</span>
-                    </div>
-
-                    <div className="p-3 space-y-3 max-h-[75vh] overflow-y-auto">
-                      {/* SUBSECCIÓN PREGRADO */}
-                      <div className="space-y-1.5">
-                        <div className="flex items-center gap-2 px-2 pt-1 pb-0.5">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 dark:bg-blue-950 text-[#002855] dark:text-blue-200 uppercase">
-                            Pregrado
-                          </span>
-                          <span className="text-[11px] font-bold text-slate-400">
-                            {areasAcademicas.length} Áreas • {facultades.length} Facultades
-                          </span>
-                        </div>
-
-                        {/* Item 1: Áreas, Facultades y Escuelas */}
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setDropdownFormacionAbierto(false);
-                            navegar("/carreras/[id]", { carreraId: carreraSeleccionadaId });
-                          }}
-                          className="w-full text-left p-2.5 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors flex items-start gap-3 group cursor-pointer border border-transparent hover:border-blue-200 dark:hover:border-slate-700"
-                        >
-                          <div className="p-2 rounded-lg bg-blue-50 dark:bg-slate-800 text-[#002855] dark:text-blue-300 group-hover:bg-[#002855] group-hover:text-white transition-colors shrink-0">
-                            <Layers className="w-4 h-4" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="text-xs font-bold text-[#002855] dark:text-slate-100 group-hover:text-red-700 transition-colors">
-                              Áreas, Facultades y Escuelas UNMSM
-                            </div>
-                            <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
-                              Áreas A–E, {facultades.length} Facultades y {carreras.length} Escuelas Profesionales
-                            </div>
-                          </div>
-                          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0 self-center" />
-                        </button>
-
-                        {/* Item 2: Repositorios Separados (Carreras, Tesis IA y Otros Recursos) */}
-                        {!modoAvance1 && (
-                        <>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setDropdownFormacionAbierto(false);
-                            navegar("/repositorio");
-                          }}
-                          className="w-full text-left p-2.5 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors flex items-start gap-3 group cursor-pointer border border-transparent hover:border-blue-200 dark:hover:border-slate-700"
-                        >
-                          <div className="p-2 rounded-lg bg-blue-50 dark:bg-slate-800 text-[#002855] dark:text-blue-300 group-hover:bg-[#002855] group-hover:text-white transition-colors shrink-0">
-                            <FolderGit2 className="w-4 h-4" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="text-xs font-bold text-[#002855] dark:text-slate-100 group-hover:text-red-700 transition-colors">
-                              Repositorio de Carreras
-                            </div>
-                            <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
-                              Sílabos, exámenes pasados, PPTs y apuntes por ciclo
-                            </div>
-                          </div>
-                          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0 self-center" />
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setDropdownFormacionAbierto(false);
-                            navegar("/tesis");
-                          }}
-                          className="w-full text-left p-2.5 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors flex items-start gap-3 group cursor-pointer border border-transparent hover:border-blue-200 dark:hover:border-slate-700"
-                        >
-                          <div className="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 group-hover:bg-[#002855] group-hover:text-white transition-colors shrink-0">
-                            <GraduationCap className="w-4 h-4" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-1.5">
-                              <span className="text-xs font-bold text-[#002855] dark:text-slate-100 group-hover:text-red-700 transition-colors">
-                                Repositorio de Tesis IA
-                              </span>
-                              <span className="px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-200 text-[9px] font-extrabold uppercase">
-                                IA
-                              </span>
-                            </div>
-                            <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
-                              Tesis por tema, autor, asesor y universidad (Cybertesis / ALICIA)
-                            </div>
-                          </div>
-                          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0 self-center" />
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setDropdownFormacionAbierto(false);
-                            navegar("/recursos");
-                          }}
-                          className="w-full text-left p-2.5 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors flex items-start gap-3 group cursor-pointer border border-transparent hover:border-blue-200 dark:hover:border-slate-700"
-                        >
-                          <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 group-hover:bg-[#002855] group-hover:text-white transition-colors shrink-0">
-                            <Library className="w-4 h-4" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="text-xs font-bold text-[#002855] dark:text-slate-100 group-hover:text-red-700 transition-colors">
-                              Otros Recursos Científicos
-                            </div>
-                            <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
-                              Papers, libros abiertos, datasets y software académico
-                            </div>
-                          </div>
-                          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0 self-center" />
-                        </button>
-                        </>
-                        )}
-                      </div>
-
-                      <div className="border-t border-slate-100 dark:border-slate-800" />
-
-                      {/* SUBSECCIÓN POSGRADO */}
-                      <div className="space-y-1.5">
-                        <div className="flex items-center gap-2 px-2 pt-1 pb-0.5">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-200 uppercase">
-                            Posgrado
-                          </span>
-                          <span className="text-[11px] font-bold text-slate-400">UPG • Especialización</span>
-                        </div>
-
-                        <a
-                          href="https://posgrado.unmsm.edu.pe/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => setDropdownFormacionAbierto(false)}
-                          className="w-full text-left p-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-slate-800 transition-colors flex items-start gap-3 group cursor-pointer border border-transparent hover:border-red-200 dark:hover:border-slate-700 block"
-                        >
-                          <div className="p-2 rounded-lg bg-red-50 dark:bg-slate-800 text-red-700 dark:text-red-300 group-hover:bg-red-700 group-hover:text-white transition-colors shrink-0">
-                            <Award className="w-4 h-4" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="text-xs font-bold text-[#002855] dark:text-slate-100 group-hover:text-red-700 transition-colors flex items-center gap-1.5">
-                              <span>Escuela de Posgrado UNMSM (EPG)</span>
-                              <ExternalLink className="w-3 h-3 text-slate-400" />
-                            </div>
-                            <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
-                              Maestrías, Doctorados y Segundas Especialidades UNMSM
-                            </div>
-                          </div>
-                          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0 self-center" />
-                        </a>
-                      </div>
-
-                      {!modoAvance1 && (
-                      <>
-                      <div className="border-t border-slate-100 dark:border-slate-800" />
-
-                      {/* SUBSECCIÓN DOCENTES */}
-                      <div className="space-y-1.5">
-                        <div className="flex items-center gap-2 px-2 pt-1 pb-0.5">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-200 uppercase">
-                            Cátedra
-                          </span>
-                          <span className="text-[11px] font-bold text-slate-400">Plana Docente Oficial</span>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setDropdownFormacionAbierto(false);
-                            navegar("/docentes");
-                          }}
-                          className="w-full text-left p-2.5 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors flex items-start gap-3 group cursor-pointer border border-transparent hover:border-blue-200 dark:hover:border-slate-700"
-                        >
-                          <div className="p-2 rounded-lg bg-amber-50 dark:bg-slate-800 text-amber-700 dark:text-amber-300 group-hover:bg-[#002855] group-hover:text-white transition-colors shrink-0">
-                            <Users className="w-4 h-4" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="text-xs font-bold text-[#002855] dark:text-slate-100 group-hover:text-red-700 transition-colors">
-                              Docentes e Investigadores UNMSM
-                            </div>
-                            <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
-                              Directorio por Área, Facultad y Escuela Profesional
-                            </div>
-                          </div>
-                          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0 self-center" />
-                        </button>
-                      </div>
-                      </>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {modoAvance1 && (
-              <button
-                type="button"
-                onClick={() => {
-                  navegar("/");
-                  setTimeout(() => {
-                    document.getElementById("calendario-academico")?.scrollIntoView({ behavior: "smooth" });
-                  }, 100);
-                }}
-                className="px-3 py-1.5 rounded-lg text-xs font-bold text-blue-100 hover:bg-blue-900 transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer"
-              >
-                <Calendar className="w-3.5 h-3.5 text-red-400" />
-                <span>CRONOGRAMA 2026</span>
-              </button>
-            )}
-
-            {!modoAvance1 && (
-            <>
-            <div
-              ref={menuServicioRef}
-              className="relative"
-              onMouseEnter={abrirMenuServicioConHover}
-              onMouseLeave={cerrarMenuServicioConRetraso}
-            >
-              <button
-                type="button"
-                aria-expanded={dropdownServicioAbierto}
-                onClick={() => setDropdownServicioAbierto((prev) => !prev)}
-                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-700 hover:bg-red-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap transition-all border border-red-500 cursor-pointer"
-              >
-                <span>SERVICIO AL ESTUDIANTE</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${dropdownServicioAbierto ? "rotate-180" : ""}`} />
-              </button>
-
-              {dropdownServicioAbierto && (
-                <div className="absolute right-0 sm:left-0 top-full pt-2 w-80 sm:w-96 z-50">
-                  <div className="rounded-2xl bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xl border-2 border-[#002855] dark:border-blue-700 overflow-hidden">
-                    <div className="bg-[#002855] text-white px-4 py-2.5 border-b-2 border-red-600 flex items-center justify-between">
-                      <span className="text-[11px] font-bold uppercase tracking-wider">Unidades y Plataformas al Estudiante</span>
-                      <span className="text-[10px] font-mono text-red-300">FCM • UNMSM</span>
-                    </div>
-                    <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs max-h-[78vh] overflow-y-auto">
-                      {/* PROYECTO DESTACADO: SISTEMA AUTOMATIZADO DE TUTORÍAS CON IA */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setDropdownServicioAbierto(false);
-                          navegar("/tutorias");
-                        }}
-                        className="w-full px-4 py-3.5 text-left bg-gradient-to-r from-amber-50/90 via-white to-rose-50/50 dark:from-slate-800/90 dark:via-slate-900 dark:to-slate-800/90 hover:from-amber-100/80 dark:hover:from-slate-800 flex items-center justify-between group cursor-pointer transition-all border-l-4 border-[#8B1515]"
-                      >
-                        <div className="space-y-0.5 pr-2">
-                          <div className="flex items-center gap-1.5">
-                            <span className="px-2 py-0.5 rounded-full bg-[#002855] text-amber-300 text-[9px] font-extrabold uppercase tracking-wider flex items-center gap-1">
-                              <Sparkles className="w-2.5 h-2.5" /> Tutorías con IA
-                            </span>
-                            <span className="px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-[#8B1515] dark:text-rose-300 text-[9px] font-bold">
-                              {tutoriasConfig.acceso_publico_habilitado ? "Piloto Activo" : "Acceso Restringido"}
-                            </span>
-                          </div>
-                          <p className="font-extrabold text-[#002855] dark:text-white group-hover:text-[#8B1515] dark:group-hover:text-amber-300 pt-0.5">
-                            Sistema Automatizado de Tutorías Académicas (IA)
-                          </p>
-                          <p className="text-[11px] text-slate-600 dark:text-slate-400">
-                            Organización automática de horarios y profesores (@unmsm.edu.pe)
-                          </p>
-                        </div>
-                        <ChevronRight className="w-4 h-4 text-[#8B1515] dark:text-amber-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
-                      </button>
-
-                      {[
-                        {
-                          nombre: "CERSEU",
-                          sub: "Responsabilidad Social y Cursos de Extensión",
-                          info: {
-                            titulo: "Centro de Responsabilidad Social y Extensión Universitaria",
-                            sigla: "CERSEU - FCM",
-                            descripcion: "Organiza cursos de extensión continua en programación (Python, C++, SQL, LaTeX), Computación Científica, voluntariado universitario y proyección social de la Facultad de Ciencias Matemáticas.",
-                            correo: "cerseu.matematicas@unmsm.edu.pe",
-                            anexo: "Anexo 1412",
-                            horario: "Lunes a Viernes de 8:30 a.m. a 4:30 p.m.",
-                          },
-                        },
-                        {
-                          nombre: "OCA",
-                          sub: "Oficina de Calidad Académica y Acreditación",
-                          info: {
-                            titulo: "Oficina de Calidad Académica y Acreditación",
-                            sigla: "OCA - FCM",
-                            descripcion: "Supervisa los estándares de calidad educativa, actualización de los Planes de Estudio 2026, evaluación docente y procesos de acreditación de Computación Científica, Matemática, Estadística e Investigación Operativa.",
-                            correo: "oca.matematicas@unmsm.edu.pe",
-                            anexo: "Anexo 1415",
-                            horario: "Lunes a Viernes de 8:00 a.m. a 3:45 p.m.",
-                          },
-                        },
-                        {
-                          nombre: "SECOMAT",
-                          sub: "Servicio de Cómputo, Laboratorios y Servidores",
-                          info: {
-                            titulo: "Servicio de Cómputo e Informática de Matemáticas",
-                            sigla: "SECOMAT",
-                            descripcion: "Administra los laboratorios de Computación Científica, servidores de cálculo numérico, redes Wi-Fi institucionales y soporte técnico de licencias académicas para los estudiantes.",
-                            correo: "secomat.fcm@unmsm.edu.pe",
-                            anexo: "Anexo 1420",
-                            horario: "Lunes a Sábado de 8:00 a.m. a 8:00 p.m.",
-                          },
-                        },
-                        {
-                          nombre: "Bienestar",
-                          sub: "Becas, Comedor Universitario y Tutoría",
-                          info: {
-                            titulo: "Unidad de Bienestar Estudiantil y Asistencia Social",
-                            sigla: "BIENESTAR FCM",
-                            descripcion: "Gestiona convocatorias de becas (Beca Permanencia PRONABEC, comedor universitario, vivienda), orientación psicopedagógica y atención médica primaria para alumnos de la facultad.",
-                            correo: "bienestar.fcm@unmsm.edu.pe",
-                            anexo: "Anexo 1418",
-                            horario: "Lunes a Viernes de 8:00 a.m. a 4:00 p.m.",
-                          },
-                        },
-                      ].map((u) => (
-                        <button
-                          key={u.nombre}
-                          type="button"
-                          onClick={() => {
-                            setDropdownServicioAbierto(false);
-                            setServicioModalInfo(u.info);
-                          }}
-                          className="w-full px-4 py-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/80 flex items-center justify-between group cursor-pointer transition-colors"
-                        >
-                          <div>
-                            <p className="font-bold text-[#002855] dark:text-white group-hover:text-red-700 dark:group-hover:text-red-400">{u.nombre}</p>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400">{u.sub}</p>
-                          </div>
-                          <ChevronRight className="w-4 h-4 text-slate-400 dark:text-slate-500 group-hover:text-red-700 dark:group-hover:text-red-400 transition-colors" />
-                        </button>
-                      ))}
-
-                      <div className="px-4 py-3.5 bg-blue-50/60 dark:bg-slate-800/60 space-y-2.5 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-start gap-2">
-                          <FileSpreadsheet className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
-                          <div>
-                            <p className="font-bold text-[#002855] dark:text-white leading-snug">Matrícula, Registros Académicos, Grados Y Títulos</p>
-                            <p className="text-[11px] text-slate-600 dark:text-slate-300">Accesos oficiales de trámite documentario y matrícula:</p>
-                          </div>
-                        </div>
-                        <div className="grid grid-cols-2 gap-2 pt-1">
-                          <a
-                            href="https://tramiteonline.unmsm.edu.pe/sgdfd/mat/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => setDropdownServicioAbierto(false)}
-                            className="px-3 py-2 rounded-xl bg-[#002855] hover:bg-blue-900 text-white font-bold text-[11px] flex items-center justify-center gap-1.5"
-                          >
-                            <span>Módulo MAT</span>
-                            <ExternalLink className="w-3 h-3 text-red-300" />
-                          </a>
-                          <a
-                            href="https://sum.unmsm.edu.pe/alumnoWebSum/login"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => setDropdownServicioAbierto(false)}
-                            className="px-3 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-[11px] flex items-center justify-center gap-1.5"
-                          >
-                            <span>Intranet SUM</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </a>
-                        </div>
-                      </div>
-
-                      <div className="px-4 py-3 bg-red-50/50 flex items-center justify-between gap-3">
-                        <div>
-                          <p className="font-bold text-[#002855]">UNIDAD DE ECONOMÍA</p>
-                          <p className="text-[11px] text-slate-600">Pagos y tasas académicas en línea</p>
-                        </div>
-                        <a
-                          href="https://sanmarket.unmsm.edu.pe/#/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => setDropdownServicioAbierto(false)}
-                          className="px-3 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-[11px] flex items-center gap-1.5 shrink-0"
-                        >
-                          <ShoppingBag className="w-3.5 h-3.5" />
-                          <span>SAN MARKET</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setDropdownServicioAbierto(false);
-                          navegar("/contacto");
-                        }}
-                        className="w-full px-4 py-3 text-left hover:bg-slate-50 flex items-center justify-between group cursor-pointer"
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <Phone className="w-4 h-4 text-red-700" />
-                          <div>
-                            <p className="font-bold text-[#002855] group-hover:text-red-700">Directorio Telefónico</p>
-                            <p className="text-[11px] text-slate-500">Central Telefónica (01) 619-7000 y Anexos FCM</p>
-                          </div>
-                        </div>
-                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-red-700" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* BOTÓN TRANSPARENCIA INSTITUCIONAL (IMAGEN 4 Y 5) */}
-            <button
-              type="button"
-              onClick={() => navegar("/transparencia")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
-                vistaActual === "/transparencia"
-                  ? "bg-white text-[#002855] shadow-sm"
-                  : "text-blue-100 hover:bg-blue-900"
-              }`}
-            >
-              <FileText className="w-3.5 h-3.5 text-red-400" />
-              <span>TRANSPARENCIA</span>
-            </button>
-
-            <button
-              onClick={() => navegar("/contacto")}
-              className={`hidden lg:flex px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap items-center gap-1 cursor-pointer ${
-                vistaActual === "/contacto" ? "bg-white text-[#002855] shadow-sm" : "text-blue-100 hover:bg-blue-900"
-              }`}
-            >
-              <LifeBuoy className="w-3.5 h-3.5" />
-              <span>Contacto</span>
-            </button>
-            </>
-            )}
-
+          {/* CONTROLES DERECHOS (ESCRITORIO) */}
+          <div className="hidden md:flex items-center gap-2 shrink-0">
             {adminAutenticado && (
               <button
+                type="button"
                 onClick={() => navegar("/admin")}
                 className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
-                  vistaActual === "/admin" ? "bg-white text-[#002855] shadow-sm" : "bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-500"
+                  vistaActual === "/admin"
+                    ? "bg-white text-[#002855] shadow-sm"
+                    : "bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-500"
                 }`}
               >
                 <Unlock className="w-3.5 h-3.5 text-white" />
                 <span>Panel Admin</span>
                 {materialesPendientes.length > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-red-600 text-white">
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-red-600 text-white leading-none">
                     {materialesPendientes.length}
                   </span>
                 )}
               </button>
             )}
-            {/* TOGGLE MODO OSCURO / CLARO */}
             <button
               type="button"
               onClick={toggleModoOscuro}
               title={modoOscuro ? "Cambiar a Modo Claro" : "Cambiar a Modo Oscuro"}
-              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer bg-blue-900/60 hover:bg-blue-800 text-amber-300 border border-blue-700/60 shadow-xs"
+              className="p-2 rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               aria-label="Alternar tema de color"
             >
               {modoOscuro ? (
-                <>
-                  <Sun className="w-3.5 h-3.5 text-amber-300" />
-                  <span className="hidden xl:inline text-blue-100">Claro</span>
-                </>
+                <Sun className="w-4 h-4 text-amber-300" />
               ) : (
-                <>
-                  <Moon className="w-3.5 h-3.5 text-blue-200" />
-                  <span className="hidden xl:inline text-blue-100">Oscuro</span>
-                </>
+                <Moon className="w-4 h-4 text-blue-100" />
               )}
             </button>
-          </nav>
+          </div>
 
           {/* BOTONES MÓVILES (TEMA OSCURO + MENÚ HAMBURGUESA) */}
           <div className="flex md:hidden items-center gap-1.5">
@@ -3735,233 +3255,72 @@ Universidad Nacional Mayor de San Marcos`;
         {/* MENÚ MÓVIL DESPLEGABLE / DRAWER */}
         {menuMovilAbierto && (
           <div className="md:hidden bg-[#001f42] border-t border-blue-900 px-4 py-4 space-y-3 animate-in fade-in slide-in-from-top-2 duration-150 shadow-2xl">
-            {/* Selector de Modo Oscuro Móvil */}
-            <div className="flex items-center justify-between pb-2 border-b border-blue-900/80">
-              <span className="text-[11px] font-bold text-blue-200 uppercase tracking-wider">
-                Tema de Visualización
-              </span>
-              <button
-                type="button"
-                onClick={toggleModoOscuro}
-                className="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 bg-blue-900/80 text-amber-300 border border-blue-700/80 cursor-pointer"
-              >
-                {modoOscuro ? (
-                  <>
-                    <Sun className="w-3.5 h-3.5 text-amber-300" />
-                    <span>Modo Claro</span>
-                  </>
-                ) : (
-                  <>
-                    <Moon className="w-3.5 h-3.5 text-blue-200" />
-                    <span>Modo Oscuro</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            <div className="space-y-1">
-              {/* Sección FORMACIÓN ACADÉMICA en Móvil */}
-              <div className="px-2 pt-1 pb-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-red-300 flex items-center gap-1.5">
-                  <GraduationCap className="w-3.5 h-3.5" />
-                  Formación Académica
-                </span>
-              </div>
-
-              {/* Pregrado: Escuelas y Mallas */}
-              <div className="pt-0.5">
+            <nav aria-label="Navegación móvil" className="divide-y divide-white/10">
+              {[
+                {
+                  label: "Carreras",
+                  activo: vistaActual === "/carreras/[id]" || vistaActual === "/areas/[id]",
+                  onClick: () => navegar("/carreras/[id]", { carreraId: carreraSeleccionadaId }),
+                },
+                {
+                  label: "Repositorio",
+                  activo:
+                    vistaActual === "/repositorio" ||
+                    vistaActual === "/tesis" ||
+                    vistaActual === "/recursos",
+                  onClick: () => navegar("/repositorio"),
+                },
+                {
+                  label: "Tutorías IA",
+                  activo: vistaActual === "/tutorias",
+                  onClick: () => navegar("/tutorias"),
+                },
+                {
+                  label: "Docentes",
+                  activo: vistaActual === "/docentes",
+                  onClick: () => navegar("/docentes"),
+                },
+              ].map((item) => (
                 <button
+                  key={item.label}
+                  type="button"
                   onClick={() => {
-                    navegar("/carreras/[id]", { carreraId: carreraSeleccionadaId });
+                    item.onClick();
                     setMenuMovilAbierto(false);
                   }}
-                  className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[44px] flex items-center justify-between ${
-                    vistaActual === "/carreras/[id]" ? "bg-white text-[#002855] shadow-sm" : "text-blue-100 hover:bg-blue-900"
+                  aria-current={item.activo ? "page" : undefined}
+                  className={`w-full text-left px-2 py-3 text-[15px] font-semibold transition-colors min-h-[44px] flex items-center cursor-pointer ${
+                    item.activo
+                      ? "text-amber-300"
+                      : "text-white/90 hover:text-white"
                   }`}
                 >
-                  <span className="flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-red-400" />
-                    Escuelas Profesionales y Planes 2026
-                  </span>
-                  <ChevronRight className="w-4 h-4 text-slate-400" />
+                  {item.label}
                 </button>
-                <div className="grid grid-cols-2 gap-1.5 pl-3 pt-1.5 pb-2">
-                  {areasAcademicas.map((area) => (
-                    <button
-                      key={area.id}
-                      onClick={() => {
-                        navegar("/");
-                        setMenuMovilAbierto(false);
-                        setTimeout(() => {
-                          document.getElementById("oferta-academica")?.scrollIntoView({ behavior: "smooth" });
-                        }, 120);
-                      }}
-                      className="text-left px-2.5 py-2 rounded-lg bg-blue-950/60 hover:bg-blue-900 text-[11px] font-semibold text-blue-200 border border-blue-800/60"
-                    >
-                      <span className="font-mono text-amber-300 font-bold">Área {area.letra}:</span> {area.nombre_corto}
-                    </button>
-                  ))}
-                </div>
-              </div>
+              ))}
+            </nav>
 
-              {modoAvance1 && (
-                <button
-                  onClick={() => {
-                    navegar("/");
-                    setMenuMovilAbierto(false);
-                    setTimeout(() => {
-                      document.getElementById("calendario-academico")?.scrollIntoView({ behavior: "smooth" });
-                    }, 120);
-                  }}
-                  className="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[44px] flex items-center gap-2 text-blue-100 hover:bg-blue-900"
-                >
-                  <Calendar className="w-4 h-4 text-red-400" />
-                  <span>Cronograma Académico 2026</span>
-                </button>
-              )}
-
-              {!modoAvance1 && (
-              <>
-              {/* Pregrado: Repositorios Separados */}
-              <button
-                onClick={() => {
-                  navegar("/repositorio");
-                  setMenuMovilAbierto(false);
-                }}
-                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[44px] flex items-center gap-2 ${
-                  vistaActual === "/repositorio" ? "bg-white text-[#002855] shadow-sm" : "text-blue-100 hover:bg-blue-900"
-                }`}
-              >
-                <FolderGit2 className="w-4 h-4 text-red-400" />
-                <span>Repositorio de Carreras</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  navegar("/tesis");
-                  setMenuMovilAbierto(false);
-                }}
-                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[44px] flex items-center justify-between ${
-                  vistaActual === "/tesis" ? "bg-white text-[#002855] shadow-sm" : "text-blue-100 hover:bg-blue-900"
-                }`}
-              >
-                <span className="flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-amber-300" />
-                  <span>Repositorio de Tesis IA</span>
-                </span>
-                <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-indigo-600 text-white">
-                  IA
-                </span>
-              </button>
-
-              <button
-                onClick={() => {
-                  navegar("/recursos");
-                  setMenuMovilAbierto(false);
-                }}
-                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[44px] flex items-center gap-2 ${
-                  vistaActual === "/recursos" ? "bg-white text-[#002855] shadow-sm" : "text-blue-100 hover:bg-blue-900"
-                }`}
-              >
-                <Library className="w-4 h-4 text-emerald-400" />
-                <span>Otros Recursos Científicos</span>
-              </button>
-
-              {/* Posgrado: UPG FCM */}
-              <a
-                href="https://matematicas.unmsm.edu.pe/posgrado26.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMenuMovilAbierto(false)}
-                className="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[44px] flex items-center justify-between text-blue-100 hover:bg-blue-900"
-              >
-                <span className="flex items-center gap-2">
-                  <Award className="w-4 h-4 text-red-400" />
-                  <span>Unidad de Posgrado FCM (UPG)</span>
-                </span>
-                <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-              </a>
-
-              {/* Cátedra: Plana Docente */}
-              <button
-                onClick={() => {
-                  navegar("/docentes");
-                  setMenuMovilAbierto(false);
-                }}
-                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[44px] flex items-center gap-2 ${
-                  vistaActual === "/docentes" ? "bg-white text-[#002855] shadow-sm" : "text-blue-100 hover:bg-blue-900"
-                }`}
-              >
-                <Users className="w-4 h-4 text-red-400" />
-                <span>Plana Docente Oficial</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  navegar("/tutorias");
-                  setMenuMovilAbierto(false);
-                }}
-                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[44px] flex items-center justify-between ${
-                  vistaActual === "/tutorias"
-                    ? "bg-white text-[#002855] shadow-sm"
-                    : "bg-amber-500/15 text-amber-200 border border-amber-400/30 hover:bg-amber-500/25"
-                }`}
-              >
-                <span className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-amber-300" />
-                  <span>Sistema de Tutorías con IA (Servicio Estudiante)</span>
-                </span>
-                <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#8B1515] text-white">
-                  IA
-                </span>
-              </button>
-
-              <button
-                onClick={() => {
-                  navegar("/transparencia");
-                  setMenuMovilAbierto(false);
-                }}
-                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[44px] flex items-center gap-2 ${
-                  vistaActual === "/transparencia" ? "bg-white text-[#002855] shadow-sm" : "text-blue-100 hover:bg-blue-900"
-                }`}
-              >
-                <FileText className="w-4 h-4 text-red-400" />
-                <span>Transparencia Institucional</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  navegar("/contacto");
-                  setMenuMovilAbierto(false);
-                }}
-                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[44px] flex items-center gap-2 ${
-                  vistaActual === "/contacto" ? "bg-white text-[#002855] shadow-sm" : "text-blue-100 hover:bg-blue-900"
-                }`}
-              >
-                <LifeBuoy className="w-4 h-4 text-red-400" />
-                <span>Contacto y Directorio</span>
-              </button>
-              </>
-              )}
-
+            <div className="pt-2 border-t border-white/10">
               {adminAutenticado ? (
                 <button
+                  type="button"
                   onClick={() => {
                     navegar("/admin");
                     setMenuMovilAbierto(false);
                   }}
-                  className="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-700 text-white min-h-[44px] flex items-center gap-2"
+                  className="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-700 text-white min-h-[44px] flex items-center gap-2 cursor-pointer"
                 >
                   <Unlock className="w-4 h-4" />
                   <span>Panel de Administración CMS</span>
                 </button>
               ) : (
                 <button
+                  type="button"
                   onClick={() => {
                     navegar("/admin");
                     setMenuMovilAbierto(false);
                   }}
-                  className="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-blue-900 min-h-[44px] flex items-center gap-2"
+                  className="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-blue-900 min-h-[44px] flex items-center gap-2 cursor-pointer"
                 >
                   <Lock className="w-4 h-4 text-red-400" />
                   <span>Acceso Administración</span>
