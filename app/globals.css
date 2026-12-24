@@ -25,16 +25,77 @@ html.dark {
 }
 
 [data-portal-font="merriweather"] {
-  --font-portal-primary: var(--font-merriweather), Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-portal-heading: var(--font-playfair), var(--font-merriweather), Georgia, serif;
+  --font-portal-primary: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-portal-heading: var(--font-playfair), var(--font-cormorant), Georgia, Cambria, serif;
   font-family: var(--font-portal-primary);
 }
 
 [data-portal-font="merriweather"] h1,
 [data-portal-font="merriweather"] h2,
 [data-portal-font="merriweather"] h3,
+[data-portal-font="merriweather"] h4,
 [data-portal-font="merriweather"] .font-harvard-serif {
   font-family: var(--font-portal-heading);
+  letter-spacing: -0.015em;
+}
+
+/* Armonización global para todas las secciones del tema Campus Académico Moderno:
+   Encabezados en serif editorial (Playfair Display) + cuerpo y UI en sans-serif limpio (Geist) */
+[data-portal-theme="academico_moderno"]:not([data-portal-font="outfit"]):not([data-portal-font="atkinson"]) {
+  --font-portal-primary: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-portal-heading: var(--font-playfair), var(--font-cormorant), Georgia, Cambria, serif;
+  font-family: var(--font-portal-primary);
+}
+
+[data-portal-theme="academico_moderno"]:not([data-portal-font="outfit"]):not([data-portal-font="atkinson"]) h1,
+[data-portal-theme="academico_moderno"]:not([data-portal-font="outfit"]):not([data-portal-font="atkinson"]) h2,
+[data-portal-theme="academico_moderno"]:not([data-portal-font="outfit"]):not([data-portal-font="atkinson"]) h3,
+[data-portal-theme="academico_moderno"]:not([data-portal-font="outfit"]):not([data-portal-font="atkinson"]) h4 {
+  font-family: var(--font-portal-heading);
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+  font-weight: 600;
+}
+
+[data-portal-theme="academico_moderno"]:not([data-portal-font="outfit"]):not([data-portal-font="atkinson"]) p,
+[data-portal-theme="academico_moderno"]:not([data-portal-font="outfit"]):not([data-portal-font="atkinson"]) li,
+[data-portal-theme="academico_moderno"]:not([data-portal-font="outfit"]):not([data-portal-font="atkinson"]) label,
+[data-portal-theme="academico_moderno"]:not([data-portal-font="outfit"]):not([data-portal-font="atkinson"]) input,
+[data-portal-theme="academico_moderno"]:not([data-portal-font="outfit"]):not([data-portal-font="atkinson"]) select,
+[data-portal-theme="academico_moderno"]:not([data-portal-font="outfit"]):not([data-portal-font="atkinson"]) textarea,
+[data-portal-theme="academico_moderno"]:not([data-portal-font="outfit"]):not([data-portal-font="atkinson"]) button {
+  font-family: var(--font-portal-primary);
+}
+
+/* Mantener barra de navegación superior en serif editorial elegante */
+[data-portal-theme="academico_moderno"] header nav button {
+  font-family: var(--font-playfair), var(--font-cormorant), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Preservar códigos académicos y bloques técnicos en monospace */
+[data-portal-theme="academico_moderno"] .font-mono,
+[data-portal-theme="academico_moderno"] code,
+[data-portal-theme="academico_moderno"] pre {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Preservar peso fino y estilo cursiva/recto exclusivo del Hero (Cormorant Garamond) */
+[data-portal-theme="academico_moderno"] .font-editorial-dna,
+[data-portal-theme="academico_moderno"] h1.font-editorial-dna,
+[data-portal-theme="academico_moderno"] h2.font-editorial-dna {
+  font-family: var(--font-cormorant), var(--font-playfair), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 1.04;
+}
+
+[data-portal-theme="academico_moderno"] p.font-editorial-dna {
+  font-family: var(--font-cormorant), var(--font-playfair), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.38;
+  letter-spacing: 0.005em;
 }
 
 [data-portal-font="outfit"] {
