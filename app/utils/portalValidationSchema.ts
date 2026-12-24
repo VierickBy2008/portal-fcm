@@ -105,6 +105,8 @@ export const docenteSchema = z
     grado_academico: z.string().min(1),
     categoria_docente: z.string().min(1),
     condicion: z.string().min(1),
+    universidad_id: z.string().max(80).optional(),
+    universidad: z.string().max(160).optional(),
     carrera_id: z.string().min(1).max(120),
     especialidad: z.string().min(1),
     lineas_investigacion: z.string(),

@@ -113,6 +113,8 @@ import { AdminHeroTab } from "@/app/components/admin/AdminHeroTab";
 import { AdminNoticiasTab } from "@/app/components/admin/AdminNoticiasTab";
 import { AdminDocentesTab } from "@/app/components/admin/AdminDocentesTab";
 import { AdminMallaTab } from "@/app/components/admin/AdminMallaTab";
+import { UNIVERSIDADES_PERU } from "@/app/data/universidadesPeruData";
+import { resolverUniversidadDeDocente } from "@/app/utils/docenteHelpers";
 import { AdminRepositorioTab } from "@/app/components/admin/AdminRepositorioTab";
 import { AdminOrgulloTab } from "@/app/components/admin/AdminOrgulloTab";
 import { AdminTransparenciaTab } from "@/app/components/admin/AdminTransparenciaTab";
@@ -309,6 +311,7 @@ export default function PortalFacultadCienciasMatematicas() {
 
   // Filtros y modal de la sección Plana Docente + Calificaciones y Reseñas
   const [filtroDocenteCarrera, setFiltroDocenteCarrera] = useState<"TODAS" | CarreraId>("TODAS");
+  const [filtroDocenteUniversidad, setFiltroDocenteUniversidad] = useState<"TODAS" | string>("TODAS");
   const [busquedaDocentes, setBusquedaDocentes] = useState<string>("");
   const [docenteModalActivo, setDocenteModalActivo] = useState<Docente | null>(null);
   const [hoverEstrellaDocente, setHoverEstrellaDocente] = useState<number>(0);
@@ -475,6 +478,7 @@ export default function PortalFacultadCienciasMatematicas() {
     grado_academico: "Dr." as "Dr." | "Dra." | "Mg." | "Lic.",
     categoria_docente: "Principal" as "Principal" | "Asociado" | "Auxiliar",
     condicion: "Nombrado" as "Nombrado" | "Contratado",
+    universidad_id: "unmsm",
     carrera_id: "computacion-cientifica" as CarreraId,
     especialidad: "",
     lineas_investigacion: "",
@@ -611,6 +615,7 @@ export default function PortalFacultadCienciasMatematicas() {
         carreraId?: CarreraId;
         noticiaId?: string;
         docenteCarrera?: "TODAS" | CarreraId;
+        docenteUniversidad?: "TODAS" | string;
         skipScroll?: boolean;
       }
     ) => {
@@ -625,6 +630,7 @@ export default function PortalFacultadCienciasMatematicas() {
       if (params?.carreraId) setCarreraSeleccionadaId(params.carreraId);
       if (params?.noticiaId) setNoticiaSeleccionadaId(params.noticiaId);
       if (params?.docenteCarrera) setFiltroDocenteCarrera(params.docenteCarrera);
+      if (params?.docenteUniversidad) setFiltroDocenteUniversidad(params.docenteUniversidad);
 
       setVistaActual(nuevaVista);
 
@@ -2429,8 +2435,11 @@ export default function PortalFacultadCienciasMatematicas() {
   const docentesFiltradosHome = useMemo(() => {
     const q = busquedaDocentes.trim().toLowerCase();
     return docentes.filter((doc) => {
+      const univDoc = resolverUniversidadDeDocente(doc);
       const okCarrera = filtroDocenteCarrera === "TODAS" || doc.carrera_id === filtroDocenteCarrera;
       if (!okCarrera) return false;
+      const okUniversidad = filtroDocenteUniversidad === "TODAS" || univDoc.id === filtroDocenteUniversidad;
+      if (!okUniversidad) return false;
       const okCategoria = filtroCategoriaDocente === "TODAS" || doc.categoria_docente === filtroCategoriaDocente;
       if (!okCategoria) return false;
       if (!q) return true;
@@ -2438,10 +2447,12 @@ export default function PortalFacultadCienciasMatematicas() {
         doc.nombre_completo.toLowerCase().includes(q) ||
         doc.especialidad.toLowerCase().includes(q) ||
         doc.lineas_investigacion.toLowerCase().includes(q) ||
+        univDoc.sigla.toLowerCase().includes(q) ||
+        univDoc.nombre.toLowerCase().includes(q) ||
         doc.cursos_dictados.some((c) => c.toLowerCase().includes(q))
       );
     });
-  }, [docentes, filtroDocenteCarrera, filtroCategoriaDocente, busquedaDocentes]);
+  }, [docentes, filtroDocenteCarrera, filtroDocenteUniversidad, filtroCategoriaDocente, busquedaDocentes]);
 
   const noticiasFiltradasHemeroteca = useMemo(() => {
     return noticias.filter((not) => {
@@ -2745,17 +2756,22 @@ Universidad Nacional Mayor de San Marcos`;
       .map((s) => s.trim())
       .filter(Boolean);
 
+    const univObjDoc =
+      UNIVERSIDADES_PERU.find((u) => u.id === formDocente.universidad_id) || UNIVERSIDADES_PERU[0];
+
     const nuevoDocenteObj: Docente = {
       id: formDocente.id || `doc-${Date.now()}`,
       nombre_completo: formDocente.nombre_completo.trim(),
       grado_academico: formDocente.grado_academico,
       categoria_docente: formDocente.categoria_docente,
       condicion: formDocente.condicion,
+      universidad_id: univObjDoc.id,
+      universidad: univObjDoc.sigla,
       carrera_id: formDocente.carrera_id,
       especialidad: formDocente.especialidad.trim(),
       lineas_investigacion: formDocente.lineas_investigacion.trim() || formDocente.especialidad.trim(),
-      cursos_dictados: cursosArray.length > 0 ? cursosArray : ["Asignatura de Especialidad FCM"],
-      correo: formDocente.correo.trim() || "docente.fcm@unmsm.edu.pe",
+      cursos_dictados: cursosArray.length > 0 ? cursosArray : ["Asignatura de Especialidad"],
+      correo: formDocente.correo.trim() || `docente@${univObjDoc.sitio_web.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "")}`,
       horario_asesoria: formDocente.horario_asesoria.trim() || "Previa coordinación por correo institucional",
       foto_url: formDocente.foto_url.trim(),
       cti_vitae_url: formDocente.cti_vitae_url.trim(),
@@ -2781,6 +2797,7 @@ Universidad Nacional Mayor de San Marcos`;
       grado_academico: "Dr.",
       categoria_docente: "Principal",
       condicion: "Nombrado",
+      universidad_id: "unmsm",
       carrera_id: "computacion-cientifica",
       especialidad: "",
       lineas_investigacion: "",
@@ -2796,12 +2813,14 @@ Universidad Nacional Mayor de San Marcos`;
   };
 
   const handleEditarDocenteEnAdmin = (doc: Docente) => {
+    const univDoc = resolverUniversidadDeDocente(doc);
     setFormDocente({
       id: doc.id,
       nombre_completo: doc.nombre_completo,
       grado_academico: doc.grado_academico,
       categoria_docente: doc.categoria_docente,
       condicion: doc.condicion,
+      universidad_id: univDoc.id,
       carrera_id: doc.carrera_id,
       especialidad: doc.especialidad,
       lineas_investigacion: doc.lineas_investigacion,
@@ -3484,6 +3503,8 @@ Universidad Nacional Mayor de San Marcos`;
           docentes={docentes}
           docentesFiltradosHome={docentesFiltradosHome}
           filtroDocenteCarrera={filtroDocenteCarrera}
+          filtroDocenteUniversidad={filtroDocenteUniversidad}
+          onCambiarUniversidad={(univ) => setFiltroDocenteUniversidad(univ)}
           busquedaDocentes={busquedaDocentes}
           setBusquedaDocentes={setBusquedaDocentes}
           filtroCategoriaDocente={filtroCategoriaDocente}

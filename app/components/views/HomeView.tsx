@@ -65,6 +65,7 @@ export interface HomeViewProps {
       carreraId?: CarreraId;
       noticiaId?: string;
       docenteCarrera?: "TODAS" | CarreraId;
+      docenteUniversidad?: "TODAS" | string;
       skipScroll?: boolean;
     }
   ) => void;

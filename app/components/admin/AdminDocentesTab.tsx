@@ -8,8 +8,9 @@ import {
   AREAS_UNMSM_INICIALES,
   FACULTADES_UNMSM_INICIALES,
   resolverAreaIdDeCarrera,
-  resolverFacultadIdDeCarrera,
 } from "../../data/unmsmEstructuraData";
+import { UNIVERSIDADES_PERU } from "../../data/universidadesPeruData";
+import { resolverUniversidadDeDocente } from "../../utils/docenteHelpers";
 import { obtenerInicialesDocente } from "../../utils/portalFormatters";
 
 export interface FormDocenteState {
@@ -18,6 +19,7 @@ export interface FormDocenteState {
   grado_academico: Docente["grado_academico"];
   categoria_docente: Docente["categoria_docente"];
   condicion: Docente["condicion"];
+  universidad_id: string;
   carrera_id: CarreraId;
   especialidad: string;
   lineas_investigacion: string;
@@ -64,44 +66,38 @@ export function AdminDocentesTab({
   handleEditarDocenteEnAdmin,
   handleEliminarDocenteEnAdmin,
 }: AdminDocentesTabProps) {
-  // Selectores en cascada para el formulario de Docente (Área -> Facultad -> Carrera)
   const carreraFormObj = carreras.find((c) => c.id === formDocente.carrera_id);
   const [formAreaId, setFormAreaId] = useState<string>(() =>
     carreraFormObj ? resolverAreaIdDeCarrera(carreraFormObj, facultades) : "area-b"
   );
-  const [formFacId, setFormFacId] = useState<string>(() =>
-    carreraFormObj ? resolverFacultadIdDeCarrera(carreraFormObj) : "fac-ciencias-matematicas"
-  );
 
-  // Selectores en cascada para el listado de Docentes
+  const [listUnivId, setListUnivId] = useState<string>("TODAS");
   const [listAreaId, setListAreaId] = useState<string>("TODAS");
-  const [listFacId, setListFacId] = useState<string>("TODAS");
 
   useEffect(() => {
     if (carreraFormObj) {
       setFormAreaId(resolverAreaIdDeCarrera(carreraFormObj, facultades));
-      setFormFacId(resolverFacultadIdDeCarrera(carreraFormObj));
     }
   }, [carreraFormObj, facultades]);
 
-  const facsDelFormArea = facultades.filter((f) => f.area_id === formAreaId);
-  const carsDeLaFormFac = carreras.filter((c) => resolverFacultadIdDeCarrera(c) === formFacId);
-  const facsDelListArea =
-    listAreaId === "TODAS" ? facultades : facultades.filter((f) => f.area_id === listAreaId);
-  const carsDeLaListFac = carreras.filter((c) => {
-    if (listFacId !== "TODAS") return resolverFacultadIdDeCarrera(c) === listFacId;
+  const carsDelFormArea = carreras.filter(
+    (c) => resolverAreaIdDeCarrera(c, facultades) === formAreaId
+  );
+  const carsDeLaListArea = carreras.filter((c) => {
     if (listAreaId !== "TODAS") return resolverAreaIdDeCarrera(c, facultades) === listAreaId;
     return true;
   });
 
   const docentesFiltradosLista = docentes.filter((d) => {
+    if (listUnivId !== "TODAS" && resolverUniversidadDeDocente(d).id !== listUnivId) return false;
     if (adminFiltroCarreraDocentes !== "TODAS") return d.carrera_id === adminFiltroCarreraDocentes;
-    const car = carreras.find((c) => c.id === d.carrera_id);
-    if (!car) return listAreaId === "TODAS" && listFacId === "TODAS";
-    if (listFacId !== "TODAS") return resolverFacultadIdDeCarrera(car) === listFacId;
-    if (listAreaId !== "TODAS") return resolverAreaIdDeCarrera(car, facultades) === listAreaId;
+    if (listAreaId !== "TODAS") {
+      const car = carreras.find((c) => c.id === d.carrera_id);
+      if (!car || resolverAreaIdDeCarrera(car, facultades) !== listAreaId) return false;
+    }
     return true;
   });
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start view-transition-gpu">
       <form
@@ -110,7 +106,7 @@ export function AdminDocentesTab({
       >
         <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
           <h3 className="font-bold text-base text-[#002855] dark:text-white">
-            {formDocente.id ? "✏️ Editar Ficha de Docente" : "👨‍🏫 Registrar Docente UNMSM"}
+            {formDocente.id ? "✏️ Editar Ficha de Docente" : "👨‍🏫 Registrar Docente Universitario"}
           </h3>
           {formDocente.id && (
             <button
@@ -122,6 +118,7 @@ export function AdminDocentesTab({
                   grado_academico: "Dr.",
                   categoria_docente: "Principal",
                   condicion: "Nombrado",
+                  universidad_id: "unmsm",
                   carrera_id: "computacion-cientifica",
                   especialidad: "",
                   lineas_investigacion: "",
@@ -168,59 +165,67 @@ export function AdminDocentesTab({
           />
         </div>
 
-        {/* Selector jerárquico Área -> Facultad -> Escuela Profesional */}
+        {/* Selector de Universidad + Área -> Carrera */}
         <div className="space-y-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
-          <div className="grid grid-cols-2 gap-2">
+          <div>
+            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Universidad ({UNIVERSIDADES_PERU.length})
+            </label>
             <select
-              value={formAreaId}
-              onChange={(e) => {
-                const aId = e.target.value;
-                setFormAreaId(aId);
-                const firstFac = facultades.find((f) => f.area_id === aId);
-                if (firstFac) {
-                  setFormFacId(firstFac.id);
-                  const firstCar = carreras.find((c) => resolverFacultadIdDeCarrera(c) === firstFac.id);
-                  if (firstCar) setFormDocente({ ...formDocente, carrera_id: firstCar.id });
-                }
-              }}
-              className="rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-2.5 py-2 text-xs font-semibold"
+              value={formDocente.universidad_id || "unmsm"}
+              onChange={(e) => setFormDocente({ ...formDocente, universidad_id: e.target.value })}
+              className="w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-2.5 py-2 text-xs font-bold focus:outline-none focus:border-red-600"
             >
-              {areasAcademicas.map((a) => (
-                <option key={a.id} value={a.id}>
-                  Área {a.letra}: {a.nombre_corto}
-                </option>
-              ))}
-            </select>
-            <select
-              value={formFacId}
-              onChange={(e) => {
-                const fId = e.target.value;
-                setFormFacId(fId);
-                const firstCar = carreras.find((c) => resolverFacultadIdDeCarrera(c) === fId);
-                if (firstCar) setFormDocente({ ...formDocente, carrera_id: firstCar.id });
-              }}
-              className="rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-2.5 py-2 text-xs font-semibold"
-            >
-              {facsDelFormArea.map((f) => (
-                <option key={f.id} value={f.id}>
-                  {f.nombre} ({f.codigo})
+              {UNIVERSIDADES_PERU.map((u) => (
+                <option key={u.id} value={u.id}>
+                  {u.sigla} — {u.nombre} ({u.tipo})
                 </option>
               ))}
             </select>
           </div>
-          <select
-            value={formDocente.carrera_id}
-            onChange={(e) =>
-              setFormDocente({ ...formDocente, carrera_id: e.target.value as CarreraId })
-            }
-            className="w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-2.5 py-2 text-xs font-bold focus:outline-none focus:border-red-600 dark:focus:border-red-500"
-          >
-            {carsDeLaFormFac.map((c) => (
-              <option key={c.id} value={c.id}>
-                E.P. de {c.nombre} ({c.codigo_escuela})
-              </option>
-            ))}
-          </select>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Área Académica
+              </label>
+              <select
+                value={formAreaId}
+                onChange={(e) => {
+                  const aId = e.target.value;
+                  setFormAreaId(aId);
+                  const firstCar = carreras.find(
+                    (c) => resolverAreaIdDeCarrera(c, facultades) === aId
+                  );
+                  if (firstCar) setFormDocente({ ...formDocente, carrera_id: firstCar.id });
+                }}
+                className="w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-2.5 py-2 text-xs font-semibold"
+              >
+                {areasAcademicas.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    Área {a.letra}: {a.nombre_corto}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Carrera
+              </label>
+              <select
+                value={formDocente.carrera_id}
+                onChange={(e) =>
+                  setFormDocente({ ...formDocente, carrera_id: e.target.value as CarreraId })
+                }
+                className="w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-2.5 py-2 text-xs font-bold focus:outline-none focus:border-red-600 dark:focus:border-red-500"
+              >
+                {carsDelFormArea.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.nombre}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-2">
@@ -305,7 +310,7 @@ export function AdminDocentesTab({
           onChange={(e) =>
             setFormDocente({ ...formDocente, cursos_dictados_texto: e.target.value })
           }
-          placeholder="Cursos que dicta separados por coma (ej. CS113 - POO II, AI264 - Deep Learning)"
+          placeholder="Cursos que dicta separados por coma (ej. Cálculo I, Deep Learning)"
           className="w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 px-3 py-2 text-xs focus:outline-none focus:border-red-600 dark:focus:border-red-500"
         />
 
@@ -314,7 +319,7 @@ export function AdminDocentesTab({
             type="email"
             value={formDocente.correo}
             onChange={(e) => setFormDocente({ ...formDocente, correo: e.target.value })}
-            placeholder="Correo (@unmsm.edu.pe)"
+            placeholder="Correo institucional (@universidad.edu.pe)"
             className="rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 px-3 py-2 text-xs focus:outline-none focus:border-red-600 dark:focus:border-red-500"
           />
           <input
@@ -370,34 +375,35 @@ export function AdminDocentesTab({
       <div className="lg:col-span-7 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-2xl text-xs">
           <select
-            value={listAreaId}
-            onChange={(e) => {
-              setListAreaId(e.target.value);
-              setListFacId("TODAS");
-              setAdminFiltroCarreraDocentes("TODAS");
-            }}
+            value={listUnivId}
+            onChange={(e) => setListUnivId(e.target.value)}
             className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
           >
-            <option value="TODAS">Todas las Áreas ({docentes.length})</option>
-            {areasAcademicas.map((a) => (
-              <option key={a.id} value={a.id}>
-                {a.nombre}
-              </option>
-            ))}
+            <option value="TODAS">Todas las Universidades ({docentes.length})</option>
+            {UNIVERSIDADES_PERU.map((u) => {
+              const cnt = docentes.filter(
+                (d) => resolverUniversidadDeDocente(d).id === u.id
+              ).length;
+              return (
+                <option key={u.id} value={u.id}>
+                  {u.sigla} ({cnt})
+                </option>
+              );
+            })}
           </select>
 
           <select
-            value={listFacId}
+            value={listAreaId}
             onChange={(e) => {
-              setListFacId(e.target.value);
+              setListAreaId(e.target.value);
               setAdminFiltroCarreraDocentes("TODAS");
             }}
             className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
           >
-            <option value="TODAS">Todas las Facultades</option>
-            {facsDelListArea.map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.nombre} ({f.codigo})
+            <option value="TODAS">Todas las Áreas</option>
+            {areasAcademicas.map((a) => (
+              <option key={a.id} value={a.id}>
+                Área {a.letra}: {a.nombre_corto}
               </option>
             ))}
           </select>
@@ -407,8 +413,8 @@ export function AdminDocentesTab({
             onChange={(e) => setAdminFiltroCarreraDocentes(e.target.value as "TODAS" | CarreraId)}
             className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
           >
-            <option value="TODAS">Todas las Escuelas ({docentesFiltradosLista.length})</option>
-            {carsDeLaListFac.map((c) => (
+            <option value="TODAS">Todas las Carreras ({docentesFiltradosLista.length})</option>
+            {carsDeLaListArea.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.nombre} ({docentes.filter((d) => d.carrera_id === c.id).length})
               </option>
@@ -418,60 +424,69 @@ export function AdminDocentesTab({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {docentesFiltradosLista.map((doc) => {
-              const carDoc = carreras.find((c) => c.id === doc.carrera_id);
-              const temaD = obtenerTemaCarrera(doc.carrera_id, carDoc);
-              return (
-                <div
-                  key={doc.id}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center justify-between gap-3"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    {doc.foto_url ? (
-                      <img
-                        src={doc.foto_url}
-                        alt={doc.nombre_completo}
-                        className="w-14 h-14 rounded-xl object-cover border border-slate-200 dark:border-slate-800 shrink-0"
-                      />
-                    ) : (
-                      <div
-                        className={`w-14 h-14 rounded-xl ${temaD.headerBg} text-white font-bold text-sm flex items-center justify-center shrink-0`}
+            const carDoc = carreras.find((c) => c.id === doc.carrera_id);
+            const temaD = obtenerTemaCarrera(doc.carrera_id, carDoc);
+            const univDoc = resolverUniversidadDeDocente(doc);
+            return (
+              <div
+                key={doc.id}
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  {doc.foto_url ? (
+                    <img
+                      src={doc.foto_url}
+                      alt={doc.nombre_completo}
+                      className="w-14 h-14 rounded-xl object-cover border border-slate-200 dark:border-slate-800 shrink-0"
+                    />
+                  ) : (
+                    <div
+                      className={`w-14 h-14 rounded-xl ${temaD.headerBg} text-white font-bold text-sm flex items-center justify-center shrink-0`}
+                    >
+                      {obtenerInicialesDocente(doc.nombre_completo)}
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1">
+                      <span
+                        className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold text-white"
+                        style={{ backgroundColor: univDoc.color_hex }}
                       >
-                        {obtenerInicialesDocente(doc.nombre_completo)}
-                      </div>
-                    )}
-                    <div className="min-w-0">
+                        {univDoc.sigla}
+                      </span>
                       <span
                         className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold border ${temaD.badgeSoft}`}
                       >
-                        {carreras.find((c) => c.id === doc.carrera_id)?.nombre}
+                        {carDoc?.nombre || doc.carrera_id}
                       </span>
-                      <h4 className="font-bold text-xs sm:text-sm text-[#002855] dark:text-white truncate mt-0.5">
-                        {doc.grado_academico} {doc.nombre_completo}
-                      </h4>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                        {doc.especialidad}
-                      </p>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => handleEditarDocenteEnAdmin(doc)}
-                      className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-slate-700 text-[#002855] dark:text-blue-300 cursor-pointer"
-                    >
-                      <Edit3 className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleEliminarDocenteEnAdmin(doc.id)}
-                      className="p-2 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 hover:bg-red-700 hover:text-white cursor-pointer"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                    <h4 className="font-bold text-xs sm:text-sm text-[#002855] dark:text-white truncate mt-0.5">
+                      {doc.grado_academico} {doc.nombre_completo}
+                    </h4>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                      {doc.especialidad}
+                    </p>
                   </div>
                 </div>
-              );
-            })}
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleEditarDocenteEnAdmin(doc)}
+                    className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-slate-700 text-[#002855] dark:text-blue-300 cursor-pointer"
+                  >
+                    <Edit3 className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleEliminarDocenteEnAdmin(doc.id)}
+                    className="p-2 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 hover:bg-red-700 hover:text-white cursor-pointer"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

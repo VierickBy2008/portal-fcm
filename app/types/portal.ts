@@ -97,6 +97,8 @@ export interface Docente {
   grado_academico: "Dr." | "Dra." | "Mg." | "Lic.";
   categoria_docente: "Principal" | "Asociado" | "Auxiliar";
   condicion: "Nombrado" | "Contratado";
+  universidad_id?: string;
+  universidad?: string;
   carrera_id: CarreraId;
   especialidad: string;
   lineas_investigacion: string;

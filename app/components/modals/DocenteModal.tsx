@@ -10,7 +10,8 @@ import {
   Star,
 } from "lucide-react";
 import type { Carrera, Docente, ResenaDocente } from "@/app/types/portal";
-import { TEMA_CARRERA } from "@/app/data/portalInitialData";
+import { obtenerTemaCarrera } from "@/app/data/portalInitialData";
+import { resolverUniversidadDeDocente } from "@/app/utils/docenteHelpers";
 import {
   formatearFechaEspanol,
   obtenerInicialesDocente,
@@ -72,7 +73,9 @@ export function DocenteModal({
 
   const statsModal = obtenerEstadisticasDocente(docenteModalActivo.id);
   const estrellaActiva = hoverEstrellaDocente || formResenaDocente.puntuacion;
-  const temaDoc = TEMA_CARRERA[docenteModalActivo.carrera_id];
+  const carreraDoc = carreras.find((c) => c.id === docenteModalActivo.carrera_id);
+  const temaDoc = obtenerTemaCarrera(docenteModalActivo.carrera_id, carreraDoc);
+  const univDoc = resolverUniversidadDeDocente(docenteModalActivo);
 
   return (
     <div
@@ -100,8 +103,14 @@ export function DocenteModal({
             )}
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider text-white border border-white/30 shadow-sm"
+                  style={{ backgroundColor: univDoc.color_hex }}
+                >
+                  {univDoc.sigla}
+                </span>
                 <span className="px-2.5 py-0.5 rounded bg-black/30 text-[10px] font-bold uppercase tracking-wider text-white border border-white/20">
-                  Escuela de {carreras.find((c) => c.id === docenteModalActivo.carrera_id)?.nombre}
+                  {carreraDoc?.nombre || docenteModalActivo.carrera_id}
                 </span>
                 <span className="px-2.5 py-0.5 rounded bg-white/20 text-[10px] font-bold text-white">
                   Docente {docenteModalActivo.categoria_docente} • {docenteModalActivo.condicion}
@@ -118,7 +127,9 @@ export function DocenteModal({
               <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">
                 {docenteModalActivo.grado_academico} {docenteModalActivo.nombre_completo}
               </h3>
-              <p className="text-xs text-white/90 font-mono">{docenteModalActivo.correo}</p>
+              <p className="text-xs text-white/90 font-medium">
+                {univDoc.nombre} • <span className="font-mono">{docenteModalActivo.correo}</span>
+              </p>
             </div>
           </div>
           <button
@@ -257,7 +268,7 @@ export function DocenteModal({
                 </h4>
               </div>
               <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                Comunidad Estudiantil FCM - UNMSM
+                Comunidad Estudiantil • {univDoc.sigla}
               </span>
             </div>
 
@@ -418,13 +429,13 @@ export function DocenteModal({
                     disabled={formResenaDocente.esAnonimo}
                     value={
                       formResenaDocente.esAnonimo
-                        ? "Estudiante Anónimo FCM"
+                        ? `Estudiante Anónimo (${univDoc.sigla})`
                         : formResenaDocente.autor_alias
                     }
                     onChange={(e) =>
                       setFormResenaDocente((prev) => ({ ...prev, autor_alias: e.target.value }))
                     }
-                    placeholder="Ej. Alumno de 5to Ciclo / Estudiante FCM"
+                    placeholder={`Ej. Alumno de 5to Ciclo • ${univDoc.sigla}`}
                     className="w-full rounded-xl bg-white dark:bg-slate-900 disabled:bg-slate-100 dark:disabled:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs text-slate-900 dark:text-white"
                   />
                 </div>
@@ -486,7 +497,7 @@ export function DocenteModal({
                     Este docente aún no tiene reseñas registradas
                   </p>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    ¡Sé el primer estudiante de la FCM en calificar y dejar una recomendación!
+                    ¡Sé el primer estudiante en calificar y dejar una recomendación!
                   </p>
                 </div>
               ) : (
