@@ -1,0 +1,668 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://www.urp.edu.pe/pdf/id/30990/n/mv8-1-malla-curricular-medicina-humana.pdf",
+  "fuente_nota": "Malla curricular oficial extraída por tarjetas vectoriales de urp.edu.pe.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "urp-medicina-humana-c1-1",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "URP-C01-01",
+      "nombre_curso": "TALLER DE METODOS DE ESTUDIOS UNIVERSITARIOS",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c1-2",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "URP-C01-02",
+      "nombre_curso": "TALLER DE COMUNICACIÓN ORAL Y ESCRITA i",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c1-3",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "URP-C01-03",
+      "nombre_curso": "MATEMATICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c1-4",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "URP-C01-04",
+      "nombre_curso": "HISTORIA DE LA CIVILIZACION",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c1-5",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "URP-C01-05",
+      "nombre_curso": "QUIMICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c1-6",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "URP-C01-06",
+      "nombre_curso": "BIOFISICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c1-7",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "URP-C01-07",
+      "nombre_curso": "BIOLOGÍA CELULAR y MOLECULAR",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c2-8",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "URP-C02-08",
+      "nombre_curso": "TEORÍA Y METODOLOGÍA DE LA INVESTIGACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c2-9",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "URP-C02-09",
+      "nombre_curso": "ESTADISTICA Y DEMOGRAFIA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c2-10",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "URP-C02-10",
+      "nombre_curso": "PSICOLOGÍA GENERAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c2-11",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "URP-C02-11",
+      "nombre_curso": "LÓGICA y FILOSOFÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c2-12",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "URP-C02-12",
+      "nombre_curso": "TALLER DE COMUNICACIÓN ORAL y ESCRITA II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c2-13",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "URP-C02-13",
+      "nombre_curso": "FORMACIÓN HISTORICA DEL PERÚ",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c2-14",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "URP-C02-14",
+      "nombre_curso": "RECURSOS NATURALES y MEDIO AMBIENTE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c2-15",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "URP-C02-15",
+      "nombre_curso": "REALIDAD NACIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c2-16",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "URP-C02-16",
+      "nombre_curso": "SALUD INTEGRAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c2-17",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "URP-C02-17",
+      "nombre_curso": "ATENCIÓN PRIMARIA DE SALUD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c2-18",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "URP-C02-18",
+      "nombre_curso": "TELEMATICA MEDICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c3-19",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "URP-C03-19",
+      "nombre_curso": "HISTOLOGÍA",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c3-20",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "URP-C03-20",
+      "nombre_curso": "ANATOMIA",
+      "creditos": 11,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c3-21",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "URP-C03-21",
+      "nombre_curso": "EMBRIOLOGÍA y GENÉTICA",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c3-22",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "URP-C03-22",
+      "nombre_curso": "INGLES I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c4-23",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "URP-C04-23",
+      "nombre_curso": "PARASITOLOGÍA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c4-24",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "URP-C04-24",
+      "nombre_curso": "FISIOLOGÍA",
+      "creditos": 9,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c4-25",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "URP-C04-25",
+      "nombre_curso": "MICROBIOLGÍA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c4-26",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "URP-C04-26",
+      "nombre_curso": "BIOQUÍMICA y NUTRICIÓN",
+      "creditos": 8,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c5-27",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "URP-C05-27",
+      "nombre_curso": "FARMACOLOGÍA",
+      "creditos": 8,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c5-28",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "URP-C05-28",
+      "nombre_curso": "EPIDEMIOLOGÍA",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c5-29",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "URP-C05-29",
+      "nombre_curso": "PATOLOGÍA GENERAL",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c5-30",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "URP-C05-30",
+      "nombre_curso": "INGLES II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c5-31",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "URP-C05-31",
+      "nombre_curso": "FISIOPATOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c6-32",
+      "carrera_id": "medicina-humana",
+      "ciclo": 6,
+      "codigo": "URP-C06-32",
+      "nombre_curso": "INMUNOLOGÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c6-33",
+      "carrera_id": "medicina-humana",
+      "ciclo": 6,
+      "codigo": "URP-C06-33",
+      "nombre_curso": "RADIOLOGÍA y DIAGNOSTICO por IMÁGENES",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c6-34",
+      "carrera_id": "medicina-humana",
+      "ciclo": 6,
+      "codigo": "URP-C06-34",
+      "nombre_curso": "PATOLOGÍA ESPECIAL",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c6-35",
+      "carrera_id": "medicina-humana",
+      "ciclo": 6,
+      "codigo": "URP-C06-35",
+      "nombre_curso": "INTRODUCCIÓN A LA CLÍNICA",
+      "creditos": 13,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c7-36",
+      "carrera_id": "medicina-humana",
+      "ciclo": 7,
+      "codigo": "URP-C07-36",
+      "nombre_curso": "MEDICINA INTERNA I",
+      "creditos": 20,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c7-37",
+      "carrera_id": "medicina-humana",
+      "ciclo": 7,
+      "codigo": "URP-C07-37",
+      "nombre_curso": "PATOLOGÍA CLÍNICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c8-38",
+      "carrera_id": "medicina-humana",
+      "ciclo": 8,
+      "codigo": "URP-C08-38",
+      "nombre_curso": "MEDICINA INTERNA II",
+      "creditos": 20,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c8-39",
+      "carrera_id": "medicina-humana",
+      "ciclo": 8,
+      "codigo": "URP-C08-39",
+      "nombre_curso": "BIOÉTICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c9-40",
+      "carrera_id": "medicina-humana",
+      "ciclo": 9,
+      "codigo": "URP-C09-40",
+      "nombre_curso": "CIRUGÍA I",
+      "creditos": 24,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c10-41",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "URP-C10-41",
+      "nombre_curso": "CIRUGÍA II",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c10-42",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "URP-C10-42",
+      "nombre_curso": "MEDICINA FÍSICA y REHABILITACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c10-43",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "URP-C10-43",
+      "nombre_curso": "SEMIOLOGÍA PSIQUIATR{ICA - PSIQUIATRÍA",
+      "creditos": 10,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c10-44",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "URP-C10-44",
+      "nombre_curso": "ELECTIVO 01: TALLER DE INVESTIGACIÓN APLICADA",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c10-45",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "URP-C10-45",
+      "nombre_curso": "ELECTIVO 01: TALLER DE ELABORACIÓN DE TESIS",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c10-46",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "URP-C10-46",
+      "nombre_curso": "ELECTIVO 02: MANEJO DE PACIENTE CRÍTICO",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c11-47",
+      "carrera_id": "medicina-humana",
+      "ciclo": 11,
+      "codigo": "URP-C11-47",
+      "nombre_curso": "GERENCIA EN SALUD",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c11-48",
+      "carrera_id": "medicina-humana",
+      "ciclo": 11,
+      "codigo": "URP-C11-48",
+      "nombre_curso": "MEDICINA LEGAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c11-49",
+      "carrera_id": "medicina-humana",
+      "ciclo": 11,
+      "codigo": "URP-C11-49",
+      "nombre_curso": "GINECOLOGÍA y OBSTETRICIA",
+      "creditos": 14,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c12-50",
+      "carrera_id": "medicina-humana",
+      "ciclo": 12,
+      "codigo": "URP-C12-50",
+      "nombre_curso": "PEDIATRÍA",
+      "creditos": 16,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c12-51",
+      "carrera_id": "medicina-humana",
+      "ciclo": 12,
+      "codigo": "URP-C12-51",
+      "nombre_curso": "SALUD COMUNITARIA",
+      "creditos": 7,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c13-52",
+      "carrera_id": "medicina-humana",
+      "ciclo": 13,
+      "codigo": "URP-C13-52",
+      "nombre_curso": "INTERNADO EN MEDICINA",
+      "creditos": 11,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c13-53",
+      "carrera_id": "medicina-humana",
+      "ciclo": 13,
+      "codigo": "URP-C13-53",
+      "nombre_curso": "INTERNADO EN CIRUGÍA",
+      "creditos": 11,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c14-54",
+      "carrera_id": "medicina-humana",
+      "ciclo": 14,
+      "codigo": "URP-C14-54",
+      "nombre_curso": "INTERNADO EN GINECOLOGÍA y OBSTETRICIA",
+      "creditos": 11,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c14-55",
+      "carrera_id": "medicina-humana",
+      "ciclo": 14,
+      "codigo": "URP-C14-55",
+      "nombre_curso": "INTERNADO EN PEDIATRÍA",
+      "creditos": 11,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c14-56",
+      "carrera_id": "medicina-humana",
+      "ciclo": 14,
+      "codigo": "URP-C14-56",
+      "nombre_curso": "Área: Salud pública 05 Cursos",
+      "creditos": 22,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c14-57",
+      "carrera_id": "medicina-humana",
+      "ciclo": 14,
+      "codigo": "URP-C14-57",
+      "nombre_curso": "ELECTIVO 02 Cursos",
+      "creditos": 6,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c14-58",
+      "carrera_id": "medicina-humana",
+      "ciclo": 14,
+      "codigo": "URP-C14-58",
+      "nombre_curso": "ÁREA BÁSICA 21 Cursos",
+      "creditos": 51,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c14-59",
+      "carrera_id": "medicina-humana",
+      "ciclo": 14,
+      "codigo": "URP-C14-59",
+      "nombre_curso": "ÁREA PRECLÍNICA 15 Cursos",
+      "creditos": 91,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c14-60",
+      "carrera_id": "medicina-humana",
+      "ciclo": 14,
+      "codigo": "URP-C14-60",
+      "nombre_curso": "ÁREA CLÍNICA 11 Cursos 120 Créditos",
+      "creditos": 20,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c14-61",
+      "carrera_id": "medicina-humana",
+      "ciclo": 14,
+      "codigo": "URP-C14-61",
+      "nombre_curso": "ELECTIVO 02 Cursos",
+      "creditos": 6,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c14-62",
+      "carrera_id": "medicina-humana",
+      "ciclo": 14,
+      "codigo": "URP-C14-62",
+      "nombre_curso": "ÁREA COMPLEMENTARIA 07 Cursos",
+      "creditos": 25,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c14-63",
+      "carrera_id": "medicina-humana",
+      "ciclo": 14,
+      "codigo": "URP-C14-63",
+      "nombre_curso": "Prácticas preprofesionales",
+      "creditos": 44,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c14-64",
+      "carrera_id": "medicina-humana",
+      "ciclo": 14,
+      "codigo": "URP-C14-64",
+      "nombre_curso": "Cursos generales 10 Cursos",
+      "creditos": 26,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c14-65",
+      "carrera_id": "medicina-humana",
+      "ciclo": 14,
+      "codigo": "URP-C14-65",
+      "nombre_curso": "Área: Investigación 02 Cursos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-humana-c14-66",
+      "carrera_id": "medicina-humana",
+      "ciclo": 14,
+      "codigo": "URP-C14-66",
+      "nombre_curso": "ELECTIVO 02 Cursos",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    }
+  ]
+}

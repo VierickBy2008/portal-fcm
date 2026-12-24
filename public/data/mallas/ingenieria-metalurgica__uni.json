@@ -1,0 +1,857 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/metallurgical/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-ingenieria-metalurgica-ah101-1",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 1,
+      "codigo": "AH101",
+      "nombre_curso": "Study and Research Methodology",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-au511-2",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 1,
+      "codigo": "AU511",
+      "nombre_curso": "Technical Drawing",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-fi203-3",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 1,
+      "codigo": "FI203",
+      "nombre_curso": "Physics I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-ma113-4",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 1,
+      "codigo": "MA113",
+      "nombre_curso": "Mathematics I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-ma114-5",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 1,
+      "codigo": "MA114",
+      "nombre_curso": "Basic Mathematics I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-qu113-6",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 1,
+      "codigo": "QU113",
+      "nombre_curso": "Chemistry I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-au521-7",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 2,
+      "codigo": "AU521",
+      "nombre_curso": "Descriptive Geometry",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AU511"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-fi204-8",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 2,
+      "codigo": "FI204",
+      "nombre_curso": "Physics II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI203"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-ma123-9",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 2,
+      "codigo": "MA123",
+      "nombre_curso": "Mathematics II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-ma124-10",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 2,
+      "codigo": "MA124",
+      "nombre_curso": "Basic Mathematics II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA114"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-qu114-11",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 2,
+      "codigo": "QU114",
+      "nombre_curso": "Chemistry II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-fi403-12",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 3,
+      "codigo": "FI403",
+      "nombre_curso": "Physics III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI204",
+        "MA123"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-ge001-13",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 3,
+      "codigo": "GE001",
+      "nombre_curso": "General Geology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU114"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-ma311-14",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 3,
+      "codigo": "MA311",
+      "nombre_curso": "Statistics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA123"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-ma333-15",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 3,
+      "codigo": "MA333",
+      "nombre_curso": "Mathematics III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA123",
+        "MA124"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-tm301-16",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 3,
+      "codigo": "TM301",
+      "nombre_curso": "General Topography",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AU521",
+        "MA113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-ge413-17",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 4,
+      "codigo": "GE413",
+      "nombre_curso": "Crystalography",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA124",
+        "GE001"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-ma401-18",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 4,
+      "codigo": "MA401",
+      "nombre_curso": "Informatics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA333"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-ma443-19",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 4,
+      "codigo": "MA443",
+      "nombre_curso": "Mathematics IV",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA333"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me211-20",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 4,
+      "codigo": "ME211",
+      "nombre_curso": "Physical-Chemistry",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU114",
+        "FI204"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me212-21",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 4,
+      "codigo": "ME212",
+      "nombre_curso": "Chemical Analysis",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU114"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-ec123-22",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 5,
+      "codigo": "EC123",
+      "nombre_curso": "Strength of Materials",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI204",
+        "MA443"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-ge323-23",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 5,
+      "codigo": "GE323",
+      "nombre_curso": "Descriptive Mineralogy",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE413",
+        "ME212"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me311-24",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 5,
+      "codigo": "ME311",
+      "nombre_curso": "Metallurgic Physical-Chemistry",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME211"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me312-25",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 5,
+      "codigo": "ME312",
+      "nombre_curso": "Instrumental Chemical Analysis",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME212"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me315-26",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 5,
+      "codigo": "ME315",
+      "nombre_curso": "Electrical Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-mi611-27",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 5,
+      "codigo": "MI611",
+      "nombre_curso": "Fluid Mechanics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME211"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-ahd65-28",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 6,
+      "codigo": "AHD65",
+      "nombre_curso": "Constitution and Human Rights",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AH101",
+        "ME212"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-ma195-29",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 6,
+      "codigo": "MA195",
+      "nombre_curso": "Numerical Methods",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA443",
+        "MA401"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me320-30",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 6,
+      "codigo": "ME320",
+      "nombre_curso": "Metallurgical Basics I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME311"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me321-31",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 6,
+      "codigo": "ME321",
+      "nombre_curso": "Minerals and Materials Processing I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE323",
+        "MA311"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me322-32",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 6,
+      "codigo": "ME322",
+      "nombre_curso": "Solidification",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME311"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me323-33",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 6,
+      "codigo": "ME323",
+      "nombre_curso": "Materials Science and Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME311",
+        "EC123"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me413-34",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 7,
+      "codigo": "ME413",
+      "nombre_curso": "Metallurgical Basics II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME320"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me420-35",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 7,
+      "codigo": "ME420",
+      "nombre_curso": "Manufacturing Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME323",
+        "ME322"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me421-36",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 7,
+      "codigo": "ME421",
+      "nombre_curso": "Minerals and Materials Processing II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME321"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me422-37",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 7,
+      "codigo": "ME422",
+      "nombre_curso": "Extractive Processes I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME320"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me423-38",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 7,
+      "codigo": "ME423",
+      "nombre_curso": "Metallurgical Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME321",
+        "ME320"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me424-39",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 7,
+      "codigo": "ME424",
+      "nombre_curso": "Ceramics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME321"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me427-40",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 8,
+      "codigo": "ME427",
+      "nombre_curso": "Extractive Processes II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME422",
+        "ME413"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me428-41",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 8,
+      "codigo": "ME428",
+      "nombre_curso": "Foundry",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME322"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me429-42",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 8,
+      "codigo": "ME429",
+      "nombre_curso": "Physical Metallurgy",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME322"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me431-43",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 8,
+      "codigo": "ME431",
+      "nombre_curso": "Administration",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AHD65"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-mi250-44",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 8,
+      "codigo": "MI250",
+      "nombre_curso": "Mining and Environment",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME421",
+        "ME422"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me521-45",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 9,
+      "codigo": "ME521",
+      "nombre_curso": "Corrosion and Materials Degradation",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME413"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me522-46",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 9,
+      "codigo": "ME522",
+      "nombre_curso": "Iron and steel Industrial Processes",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME424"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me523-47",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 9,
+      "codigo": "ME523",
+      "nombre_curso": "Materials Forming",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME429"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me524-48",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 9,
+      "codigo": "ME524",
+      "nombre_curso": "Materials Structure and Properties",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME429"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me527-49",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 9,
+      "codigo": "ME527",
+      "nombre_curso": "Non-Destructive Testing",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME429"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me525-50",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "ME525",
+      "nombre_curso": "Plant Design",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME421",
+        "ME427"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me531-51",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "ME531",
+      "nombre_curso": "Business Management",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME431"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me540-52",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "ME540",
+      "nombre_curso": "Environment Care in Metallurgic Processes",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME421",
+        "ME427"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me611-53",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "ME611",
+      "nombre_curso": "Experiment Design",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA195"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me612-54",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "ME612",
+      "nombre_curso": "Process Instrumentation and Control",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME423"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me620-55",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "ME620",
+      "nombre_curso": "Minerals and Materials Processing III",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME421"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me621-56",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "ME621",
+      "nombre_curso": "Techniques for Materials Structural Analysis",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME429"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me622-57",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "ME622",
+      "nombre_curso": "Welding Metallurgy",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME420",
+        "ME429"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me623-58",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "ME623",
+      "nombre_curso": "Minerals Microscopy",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE323"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me624-59",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "ME624",
+      "nombre_curso": "Organic Chemistry and Polymers",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME323"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me625-60",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "ME625",
+      "nombre_curso": "Design of Metallurgic Reactors",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME427"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me626-61",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "ME626",
+      "nombre_curso": "Minerals Marketing",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME421"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me629-62",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "ME629",
+      "nombre_curso": "Industrial Projects",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME421",
+        "ME427"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me642-63",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "ME642",
+      "nombre_curso": "Environmental Management in Metallurgical Processes",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME522",
+        "ME427"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-mi102-64",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "MI102",
+      "nombre_curso": "Introduction to Mining",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME321",
+        "TM301"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-mi233-65",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "MI233",
+      "nombre_curso": "Mining Safety and Hygiene",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME431"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-mi325-66",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "MI325",
+      "nombre_curso": "Mining Economics and Mines Valuation",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME431"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-pa713-67",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "PA713",
+      "nombre_curso": "Operations Research",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME421"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-fi631-68",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "FI631",
+      "nombre_curso": "Physics IV",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME429"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-mi315-69",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "MI315",
+      "nombre_curso": "Communications and Leadership",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME431"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-metalurgica-me630-70",
+      "carrera_id": "ingenieria-metalurgica",
+      "ciclo": 10,
+      "codigo": "ME630",
+      "nombre_curso": "Computer Aided Design",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TM301"
+      ]
+    }
+  ]
+}

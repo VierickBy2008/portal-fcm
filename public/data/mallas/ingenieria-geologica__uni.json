@@ -1,0 +1,1069 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/geological/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-ingenieria-geologica-bma01-1",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 1,
+      "codigo": "BMA01",
+      "nombre_curso": "Differential Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-geologica-bma12-2",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 1,
+      "codigo": "BMA12",
+      "nombre_curso": "Vector Calculus",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-geologica-bfi01-3",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 1,
+      "codigo": "BFI01",
+      "nombre_curso": "Physics I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-geologica-bqu01-4",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 1,
+      "codigo": "BQU01",
+      "nombre_curso": "Chemistry I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-geologica-brn01-5",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 1,
+      "codigo": "BRN01",
+      "nombre_curso": "National Reality, Constitution, and Human Rights",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-geologica-brc01-6",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 1,
+      "codigo": "BRC01",
+      "nombre_curso": "Communication and Writing",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-geologica-bma03-7",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 2,
+      "codigo": "BMA03",
+      "nombre_curso": "Linear Algebra",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-geologica-bma02-8",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 2,
+      "codigo": "BMA02",
+      "nombre_curso": "Integral Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA01"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-bef01-9",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 2,
+      "codigo": "BEF01",
+      "nombre_curso": "Ethics and Political Philosophy",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-geologica-bfi22-10",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 2,
+      "codigo": "BFI22",
+      "nombre_curso": "Physics II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BFI01"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-bdi21-11",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 2,
+      "codigo": "BDI21",
+      "nombre_curso": "Descriptive Geometry",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA12"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-bie01-12",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 2,
+      "codigo": "BIE01",
+      "nombre_curso": "Foreign Language / Native Language",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-geologica-bic01-13",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 2,
+      "codigo": "BIC01",
+      "nombre_curso": "Introduction to Computing",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-geologica-me212-14",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 3,
+      "codigo": "ME212",
+      "nombre_curso": "Chemical Analysis",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BQU01"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ma352-15",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 3,
+      "codigo": "MA352",
+      "nombre_curso": "Multivariable Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA02"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ma363-16",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 3,
+      "codigo": "MA363",
+      "nombre_curso": "Statistics and Probabilities",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA03"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-fi345-17",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 3,
+      "codigo": "FI345",
+      "nombre_curso": "Physics III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BFI22"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge001-18",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 3,
+      "codigo": "GE001",
+      "nombre_curso": "Geology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BFI22"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ec115-19",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 3,
+      "codigo": "EC115",
+      "nombre_curso": "Rigid Body Mechanics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BFI22"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge413-20",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 4,
+      "codigo": "GE413",
+      "nombre_curso": "Cristalography",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE001"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-beg01-21",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 4,
+      "codigo": "BEG01",
+      "nombre_curso": "Economy",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-geologica-ma473-22",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 4,
+      "codigo": "MA473",
+      "nombre_curso": "Differential Equations",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA352"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-fi456-23",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 4,
+      "codigo": "FI456",
+      "nombre_curso": "Strength of Materials",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC115"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-fi675-24",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 4,
+      "codigo": "FI675",
+      "nombre_curso": "Thermodynamics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI345"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-tm417-25",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 4,
+      "codigo": "TM417",
+      "nombre_curso": "Topography",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC115"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge511-26",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 5,
+      "codigo": "GE511",
+      "nombre_curso": "Structural Geology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE001",
+        "FI456"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge112-27",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 5,
+      "codigo": "GE112",
+      "nombre_curso": "Geomorpholgy and Photogeology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE001"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge520-28",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 5,
+      "codigo": "GE520",
+      "nombre_curso": "Introduction to GIS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE001",
+        "TM417"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge323-29",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 5,
+      "codigo": "GE323",
+      "nombre_curso": "Descriptive Mineralogy",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE413"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge312-30",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 5,
+      "codigo": "GE312",
+      "nombre_curso": "Paleontology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE001"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge163-31",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 5,
+      "codigo": "GE163",
+      "nombre_curso": "Sedimentology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE001",
+        "MA363"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-bae01-32",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 6,
+      "codigo": "BAE01",
+      "nombre_curso": "Extra-Academic Activities",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge201-33",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 6,
+      "codigo": "GE201",
+      "nombre_curso": "Geophysics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE312",
+        "MA473"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-fi565-34",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 6,
+      "codigo": "FI565",
+      "nombre_curso": "Fluid Mechanics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI456"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge155-35",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 6,
+      "codigo": "GE155",
+      "nombre_curso": "Microscopy",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE323"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge120-36",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 6,
+      "codigo": "GE120",
+      "nombre_curso": "Sampling",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA363",
+        "GE323"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge153-37",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 6,
+      "codigo": "GE153",
+      "nombre_curso": "Petrography",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE323"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge213-38",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 7,
+      "codigo": "GE213",
+      "nombre_curso": "Stratigraphy",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE153",
+        "GE163"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge102-39",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 7,
+      "codigo": "GE102",
+      "nombre_curso": "Field Geology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE153",
+        "GE520"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge282-40",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 7,
+      "codigo": "GE282",
+      "nombre_curso": "Geochemistry",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE153",
+        "FI565"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge433-41",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 7,
+      "codigo": "GE433",
+      "nombre_curso": "Petrology of Igneous and Metamorphic Rocks",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE153",
+        "GE155"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge434-42",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 7,
+      "codigo": "GE434",
+      "nombre_curso": "Petrology of Sedimentary Rocks",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE153",
+        "GE155"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge290-43",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 8,
+      "codigo": "GE290",
+      "nombre_curso": "Environmental Geology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE282",
+        "GE102"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge915-44",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 8,
+      "codigo": "GE915",
+      "nombre_curso": "Petroleum Geology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE213",
+        "GE434"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge823-45",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 8,
+      "codigo": "GE823",
+      "nombre_curso": "Geomechanics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE511",
+        "GE102"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge283-46",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 8,
+      "codigo": "GE283",
+      "nombre_curso": "Applied Geochemistry",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE282",
+        "GE102"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge701-47",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 8,
+      "codigo": "GE701",
+      "nombre_curso": "Mineral Deposits",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE433",
+        "GE434"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-gm711-48",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 9,
+      "codigo": "GM711",
+      "nombre_curso": "Geostatistics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE701",
+        "GE283"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge643-49",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 9,
+      "codigo": "GE643",
+      "nombre_curso": "Peruvian Geology",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE701",
+        "GE915"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge265-50",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 9,
+      "codigo": "GE265",
+      "nombre_curso": "Geotectonics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE511",
+        "GE701"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-hh115-51",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 9,
+      "codigo": "HH115",
+      "nombre_curso": "Hydrogeology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE282",
+        "GE290"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge732-52",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 9,
+      "codigo": "GE732",
+      "nombre_curso": "Metallic Mineral Deposits",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE701",
+        "GE120"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge821-53",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE821",
+      "nombre_curso": "Geology Applied to Constructions",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE265"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge801-54",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE801",
+      "nombre_curso": "Mining Geology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE732",
+        "GM711"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge930-55",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE930",
+      "nombre_curso": "Project Management",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE732"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-sm954-56",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "SM954",
+      "nombre_curso": "Mining and Environment",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE290",
+        "HH115"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ec511-57",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "EC511",
+      "nombre_curso": "Soil Mechanics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE153"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge114-58",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE114",
+      "nombre_curso": "Remote Sensors Applied to Geology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE112",
+        "GE520"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge521-59",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE521",
+      "nombre_curso": "Applied GIS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE520",
+        "GE290"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge917-60",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE917",
+      "nombre_curso": "Reservoir Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE915",
+        "GE434"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge918-61",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE918",
+      "nombre_curso": "Electrical Logs Applied to Hydrocarbons",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE201"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-me321-62",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "ME321",
+      "nombre_curso": "Minerals and Materials Processing",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE701"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-mi742-63",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "MI742",
+      "nombre_curso": "Rock Mechanics I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI456"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-mi985-64",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "MI985",
+      "nombre_curso": "Rock Blasting",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE511",
+        "MI742"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-sm823-65",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "SM823",
+      "nombre_curso": "Mining Safety and Hygiene",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE732"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge740-66",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE740",
+      "nombre_curso": "Mines and Quarries Exploitation Methods",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE732"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge103-67",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE103",
+      "nombre_curso": "Field Geology I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE102"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge156-68",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE156",
+      "nombre_curso": "Applied Microscopy",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE155",
+        "GE701"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge171-69",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE171",
+      "nombre_curso": "Marine Geology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE112",
+        "GE163"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge284-70",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE284",
+      "nombre_curso": "Organic Geochemistry",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE282"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge314-71",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE314",
+      "nombre_curso": "Micro Paleontology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE312"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge334-72",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE334",
+      "nombre_curso": "Historical Geology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE213"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge435-73",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE435",
+      "nombre_curso": "Petro-Physics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE915",
+        "GE434"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge441-74",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE441",
+      "nombre_curso": "Physical Volcanology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE433"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge545-75",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE545",
+      "nombre_curso": "Spectrometry",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI345",
+        "GE413"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge565-76",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE565",
+      "nombre_curso": "Quaternary Geology and Glaciology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE312"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge702-77",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE702",
+      "nombre_curso": "Hydrothermal Alterations",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE283",
+        "GE732"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge725-78",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE725",
+      "nombre_curso": "Underground and Wells Geology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE915"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge733-79",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE733",
+      "nombre_curso": "Non-Metallic Mineral Deposits",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE701"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge734-80",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE734",
+      "nombre_curso": "Carbon Petrography",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE733"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge744-81",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE744",
+      "nombre_curso": "Metallogeny",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE732"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge745-82",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE745",
+      "nombre_curso": "Introduction to Geo-Metallurgy",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE732"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-me626-83",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "ME626",
+      "nombre_curso": "Minerals Marketing",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE701"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge920-84",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE920",
+      "nombre_curso": "Evaluation of Petroleum Deposits",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE915"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-gm094-85",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GM094",
+      "nombre_curso": "Applied Geo-Statistics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GM711"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-bq221-86",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "BQ221",
+      "nombre_curso": "Chemistry II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BQU01"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ge902-87",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "GE902",
+      "nombre_curso": "Redaction of Technical Reports",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE290"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-geologica-ad035-88",
+      "carrera_id": "ingenieria-geologica",
+      "ciclo": 10,
+      "codigo": "AD035",
+      "nombre_curso": "Accounting Principles and Procedures3",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

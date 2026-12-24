@@ -1,0 +1,944 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/telecomm/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-cb411-1",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 1,
+      "codigo": "CB411",
+      "nombre_curso": "Informatics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ma113-2",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 1,
+      "codigo": "MA113",
+      "nombre_curso": "Mathematics I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ma114-3",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 1,
+      "codigo": "MA114",
+      "nombre_curso": "Basic Mathematics I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-fi203-4",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 1,
+      "codigo": "FI203",
+      "nombre_curso": "Physics I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-qu111-5",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 1,
+      "codigo": "QU111",
+      "nombre_curso": "Chemistry",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-cb601-6",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 1,
+      "codigo": "CB601",
+      "nombre_curso": "Methodology of University Work",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ep111-7",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 2,
+      "codigo": "EP111",
+      "nombre_curso": "General Economy",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ma123-8",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 2,
+      "codigo": "MA123",
+      "nombre_curso": "Mathematics II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ma124-9",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 2,
+      "codigo": "MA124",
+      "nombre_curso": "Basic mathematics II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA114"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-fi204-10",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 2,
+      "codigo": "FI204",
+      "nombre_curso": "Physics II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI203"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ci101-11",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 2,
+      "codigo": "CI101",
+      "nombre_curso": "Electronics Technology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ahd65-12",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 3,
+      "codigo": "AHD65",
+      "nombre_curso": "Constitution and Human Rights",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ma611-13",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 3,
+      "codigo": "MA611",
+      "nombre_curso": "Statistics and Probabilities",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA123",
+        "MA124"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ma133-14",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 3,
+      "codigo": "MA133",
+      "nombre_curso": "Mathematics III",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA123"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-cb412-15",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 3,
+      "codigo": "CB412",
+      "nombre_curso": "Computer Programming",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB411"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-fi403-16",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 3,
+      "codigo": "FI403",
+      "nombre_curso": "Physics III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI204"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ma143-17",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 4,
+      "codigo": "MA143",
+      "nombre_curso": "Mathematics IV",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA124",
+        "MA133"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-fi904-18",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 4,
+      "codigo": "FI904",
+      "nombre_curso": "Introduction to Solid State Physics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-fi463-19",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 4,
+      "codigo": "FI463",
+      "nombre_curso": "Theory of Electromagnetic Fields",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ee111-20",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 4,
+      "codigo": "EE111",
+      "nombre_curso": "Analysis of Electrical Circuits I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403",
+        "MA133"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ee341-21",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 4,
+      "codigo": "EE341",
+      "nombre_curso": "Introduction to Electrical Design",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-cb123-22",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 5,
+      "codigo": "CB123",
+      "nombre_curso": "Stochastic Methods",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA611"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ee411-23",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 5,
+      "codigo": "EE411",
+      "nombre_curso": "Electronic Devices",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ma185-24",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 5,
+      "codigo": "MA185",
+      "nombre_curso": "Mathematics V",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA143"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ma195-25",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 5,
+      "codigo": "MA195",
+      "nombre_curso": "Numerical Methods",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA143",
+        "MA713"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ee112-26",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 5,
+      "codigo": "EE112",
+      "nombre_curso": "Analysis of Electrical Circuits II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ee131-27",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 5,
+      "codigo": "EE131",
+      "nombre_curso": "Laboratory of Electrical Circuits I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ee513-28",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 6,
+      "codigo": "EE513",
+      "nombre_curso": "Telecommunications I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB123",
+        "MA185"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ee521-29",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 6,
+      "codigo": "EE521",
+      "nombre_curso": "Electromagnetic Propagation and Radiation I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI463"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it313-30",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 6,
+      "codigo": "IT313",
+      "nombre_curso": "Laboratory of Telecommunications Instrumentation",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE411"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ee635-31",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 6,
+      "codigo": "EE635",
+      "nombre_curso": "Digital Systems I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE441"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ee421-32",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 6,
+      "codigo": "EE421",
+      "nombre_curso": "Electronics Circuits I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE411"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it433-33",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 6,
+      "codigo": "IT433",
+      "nombre_curso": "Automatic Control",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA185"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ee524-34",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 7,
+      "codigo": "EE524",
+      "nombre_curso": "Electromagnetic Propagation and Radiation II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE521"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it514-35",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 7,
+      "codigo": "IT514",
+      "nombre_curso": "Telecommunications II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE513"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it213-36",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 7,
+      "codigo": "IT213",
+      "nombre_curso": "Transmission Lines",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE521"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it114-37",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 7,
+      "codigo": "IT114",
+      "nombre_curso": "Digital Circuits",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE421"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it414-38",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 7,
+      "codigo": "IT414",
+      "nombre_curso": "Discrete Time Control",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT433"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it144-39",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 7,
+      "codigo": "IT144",
+      "nombre_curso": "Laboratory of Analog Circuits",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE421"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it563-40",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 7,
+      "codigo": "IT563",
+      "nombre_curso": "Laboratory of Telecommunications I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT313"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ee525-41",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 8,
+      "codigo": "EE525",
+      "nombre_curso": "Antennas",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE524"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it515-42",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 8,
+      "codigo": "IT515",
+      "nombre_curso": "Telecommunications III",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT514"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it224-43",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 8,
+      "codigo": "IT224",
+      "nombre_curso": "Microwaves",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT213"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it564-44",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 8,
+      "codigo": "IT564",
+      "nombre_curso": "Laboratory of Telecommunications II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT563"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it524-45",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 8,
+      "codigo": "IT524",
+      "nombre_curso": "Telecommunications Networks",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT514"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it535-46",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 9,
+      "codigo": "IT535",
+      "nombre_curso": "Telephone Switching",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT515"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ee445-47",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 9,
+      "codigo": "EE445",
+      "nombre_curso": "Capstone Project",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE524",
+        "IT515"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it565-48",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 9,
+      "codigo": "IT565",
+      "nombre_curso": "Laboratory of Telecommunications III",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT564"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it255-49",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 9,
+      "codigo": "IT255",
+      "nombre_curso": "Optical Fiber",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT213"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it525-50",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 9,
+      "codigo": "IT525",
+      "nombre_curso": "Communications Protocols",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT524"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it264-51",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 9,
+      "codigo": "IT264",
+      "nombre_curso": "Laboratory of Telecommunication Circuits",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT564"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ci106-52",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 9,
+      "codigo": "CI106",
+      "nombre_curso": "Project Management",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT515"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it556-53",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT556",
+      "nombre_curso": "Communication Networks Planning",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT524"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ee446-54",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "EE446",
+      "nombre_curso": "Research Project",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE445"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ec119-55",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "EC119",
+      "nombre_curso": "Solid Mechanics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI204"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ip101-56",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IP101",
+      "nombre_curso": "English I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ip102-57",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IP102",
+      "nombre_curso": "English II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IP101"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it134-58",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT134",
+      "nombre_curso": "Microprocessors",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE635"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it145-59",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT145",
+      "nombre_curso": "Laboratory of Digital Circuits",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT144"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it214-60",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT214",
+      "nombre_curso": "Digital Filters",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT414"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it215-61",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT215",
+      "nombre_curso": "Telecommunications Circuits",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT114"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it243-62",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT243",
+      "nombre_curso": "Radio Propagation",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT213"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it527-63",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT527",
+      "nombre_curso": "Software Engineering for Telecommunications",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT514"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it557-64",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT557",
+      "nombre_curso": "Special Topics of Telecommunications",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT514"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-ci105-65",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "CI105",
+      "nombre_curso": "Formulation of Investment Projects",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it225-66",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT225",
+      "nombre_curso": "Digital Signal Processing",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT214"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it235-67",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT235",
+      "nombre_curso": "Microwave Systems",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT224"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it634-68",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT634",
+      "nombre_curso": "Digital Audio",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT515"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-cb525-69",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "CB525",
+      "nombre_curso": "Economics Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it236-70",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT236",
+      "nombre_curso": "Satellite Communication Systems",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT235"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it246-71",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT246",
+      "nombre_curso": "Wireless Communications",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT535"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it265-72",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT265",
+      "nombre_curso": "Laboratory of Optical Communications",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT255"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it526-73",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT526",
+      "nombre_curso": "Integrated Services Digital Network",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT525"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it536-74",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT536",
+      "nombre_curso": "IP Multimedia Subsystem",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT535"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it566-75",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT566",
+      "nombre_curso": "Laboratory of Telecommunications IV",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT565"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it616-76",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT616",
+      "nombre_curso": "Sound Broadcasting",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT515"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it626-77",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT626",
+      "nombre_curso": "Television Systems",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT515"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it644-78",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT644",
+      "nombre_curso": "Digital television",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT515"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-telecomunicaciones-it716-79",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "IT716",
+      "nombre_curso": "Radars",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IT224"
+      ]
+    }
+  ]
+}

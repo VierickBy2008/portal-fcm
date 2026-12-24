@@ -1,0 +1,1070 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/economics/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-economia-ea112-1",
+      "carrera_id": "economia",
+      "ciclo": 1,
+      "codigo": "EA112",
+      "nombre_curso": "Economic Theory I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-economia-eb111-2",
+      "carrera_id": "economia",
+      "ciclo": 1,
+      "codigo": "EB111",
+      "nombre_curso": "Introduction to Technological Processes I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-economia-ec103-3",
+      "carrera_id": "economia",
+      "ciclo": 1,
+      "codigo": "EC103",
+      "nombre_curso": "Linear Algebra",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-economia-ec110-4",
+      "carrera_id": "economia",
+      "ciclo": 1,
+      "codigo": "EC110",
+      "nombre_curso": "Computer Programming",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-economia-ec112-5",
+      "carrera_id": "economia",
+      "ciclo": 1,
+      "codigo": "EC112",
+      "nombre_curso": "Mathematics I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-economia-ed110-6",
+      "carrera_id": "economia",
+      "ciclo": 1,
+      "codigo": "ED110",
+      "nombre_curso": "History of Civilization",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-economia-ed113-7",
+      "carrera_id": "economia",
+      "ciclo": 1,
+      "codigo": "ED113",
+      "nombre_curso": "Language and Literature",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-economia-ed131-8",
+      "carrera_id": "economia",
+      "ciclo": 1,
+      "codigo": "ED131",
+      "nombre_curso": "English I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-economia-ea113-9",
+      "carrera_id": "economia",
+      "ciclo": 2,
+      "codigo": "EA113",
+      "nombre_curso": "Economic Theory II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA112"
+      ]
+    },
+    {
+      "id": "uni-economia-eb112-10",
+      "carrera_id": "economia",
+      "ciclo": 2,
+      "codigo": "EB112",
+      "nombre_curso": "Introduction to Technological Processes II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB111"
+      ]
+    },
+    {
+      "id": "uni-economia-ec113-11",
+      "carrera_id": "economia",
+      "ciclo": 2,
+      "codigo": "EC113",
+      "nombre_curso": "Mathematics II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC112"
+      ]
+    },
+    {
+      "id": "uni-economia-ec118-12",
+      "carrera_id": "economia",
+      "ciclo": 2,
+      "codigo": "EC118",
+      "nombre_curso": "Statistics and Probabilities",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC110"
+      ]
+    },
+    {
+      "id": "uni-economia-ed111-13",
+      "carrera_id": "economia",
+      "ciclo": 2,
+      "codigo": "ED111",
+      "nombre_curso": "Sociology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ED110"
+      ]
+    },
+    {
+      "id": "uni-economia-ed114-14",
+      "carrera_id": "economia",
+      "ciclo": 2,
+      "codigo": "ED114",
+      "nombre_curso": "Introduction to Philosophy",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ED113"
+      ]
+    },
+    {
+      "id": "uni-economia-ed132-15",
+      "carrera_id": "economia",
+      "ciclo": 2,
+      "codigo": "ED132",
+      "nombre_curso": "English II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ED131"
+      ]
+    },
+    {
+      "id": "uni-economia-ef110-16",
+      "carrera_id": "economia",
+      "ciclo": 2,
+      "codigo": "EF110",
+      "nombre_curso": "Introduction to Scientific Research",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-economia-ea351-17",
+      "carrera_id": "economia",
+      "ciclo": 3,
+      "codigo": "EA351",
+      "nombre_curso": "Economic Analysis I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA113",
+        "EC113"
+      ]
+    },
+    {
+      "id": "uni-economia-ea352-18",
+      "carrera_id": "economia",
+      "ciclo": 3,
+      "codigo": "EA352",
+      "nombre_curso": "History of Economic Thinking I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA113"
+      ]
+    },
+    {
+      "id": "uni-economia-ea313-19",
+      "carrera_id": "economia",
+      "ciclo": 3,
+      "codigo": "EA313",
+      "nombre_curso": "Costs and Budgets",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-economia-eb311-20",
+      "carrera_id": "economia",
+      "ciclo": 3,
+      "codigo": "EB311",
+      "nombre_curso": "Sectorial Technological Processes I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB112"
+      ]
+    },
+    {
+      "id": "uni-economia-ec311-21",
+      "carrera_id": "economia",
+      "ciclo": 3,
+      "codigo": "EC311",
+      "nombre_curso": "Mathematics III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC113"
+      ]
+    },
+    {
+      "id": "uni-economia-ec312-22",
+      "carrera_id": "economia",
+      "ciclo": 3,
+      "codigo": "EC312",
+      "nombre_curso": "Financial Mathematics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-economia-ed351-23",
+      "carrera_id": "economia",
+      "ciclo": 3,
+      "codigo": "ED351",
+      "nombre_curso": "Peruvian Economic History",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ED110"
+      ]
+    },
+    {
+      "id": "uni-economia-ea411-24",
+      "carrera_id": "economia",
+      "ciclo": 4,
+      "codigo": "EA411",
+      "nombre_curso": "Economic Analysis II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA351"
+      ]
+    },
+    {
+      "id": "uni-economia-ea452-25",
+      "carrera_id": "economia",
+      "ciclo": 4,
+      "codigo": "EA452",
+      "nombre_curso": "History of Economic Thinking II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA352"
+      ]
+    },
+    {
+      "id": "uni-economia-ea413-26",
+      "carrera_id": "economia",
+      "ciclo": 4,
+      "codigo": "EA413",
+      "nombre_curso": "Analysis of Financial Statements",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA313"
+      ]
+    },
+    {
+      "id": "uni-economia-eb411-27",
+      "carrera_id": "economia",
+      "ciclo": 4,
+      "codigo": "EB411",
+      "nombre_curso": "Sectorial Technological Processes II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB311"
+      ]
+    },
+    {
+      "id": "uni-economia-ec419-28",
+      "carrera_id": "economia",
+      "ciclo": 4,
+      "codigo": "EC419",
+      "nombre_curso": "Mathematics IV",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC311"
+      ]
+    },
+    {
+      "id": "uni-economia-ec420-29",
+      "carrera_id": "economia",
+      "ciclo": 4,
+      "codigo": "EC420",
+      "nombre_curso": "Mathematical Methods in Economy",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC103"
+      ]
+    },
+    {
+      "id": "uni-economia-ec421-30",
+      "carrera_id": "economia",
+      "ciclo": 4,
+      "codigo": "EC421",
+      "nombre_curso": "Non Parametric Statistics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC118",
+        "EC311"
+      ]
+    },
+    {
+      "id": "uni-economia-ed411-31",
+      "carrera_id": "economia",
+      "ciclo": 4,
+      "codigo": "ED411",
+      "nombre_curso": "Social and Political Analysis",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ED111"
+      ]
+    },
+    {
+      "id": "uni-economia-ea551-32",
+      "carrera_id": "economia",
+      "ciclo": 5,
+      "codigo": "EA551",
+      "nombre_curso": "Macroeconomic Theory I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA113",
+        "EC311"
+      ]
+    },
+    {
+      "id": "uni-economia-ea512-33",
+      "carrera_id": "economia",
+      "ciclo": 5,
+      "codigo": "EA512",
+      "nombre_curso": "International Economics I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA411"
+      ]
+    },
+    {
+      "id": "uni-economia-ea513-34",
+      "carrera_id": "economia",
+      "ciclo": 5,
+      "codigo": "EA513",
+      "nombre_curso": "Business Finance I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA413"
+      ]
+    },
+    {
+      "id": "uni-economia-eb512-35",
+      "carrera_id": "economia",
+      "ciclo": 5,
+      "codigo": "EB512",
+      "nombre_curso": "Economic Geography",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-economia-eb513-36",
+      "carrera_id": "economia",
+      "ciclo": 5,
+      "codigo": "EB513",
+      "nombre_curso": "Sectorial Technological Processes III",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB411"
+      ]
+    },
+    {
+      "id": "uni-economia-ec511-37",
+      "carrera_id": "economia",
+      "ciclo": 5,
+      "codigo": "EC511",
+      "nombre_curso": "Econometry I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC118"
+      ]
+    },
+    {
+      "id": "uni-economia-ec512-38",
+      "carrera_id": "economia",
+      "ciclo": 5,
+      "codigo": "EC512",
+      "nombre_curso": "Numerical Methods",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC419"
+      ]
+    },
+    {
+      "id": "uni-economia-ef511-39",
+      "carrera_id": "economia",
+      "ciclo": 5,
+      "codigo": "EF511",
+      "nombre_curso": "Research Methodology",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA411",
+        "ED411"
+      ]
+    },
+    {
+      "id": "uni-economia-ea611-40",
+      "carrera_id": "economia",
+      "ciclo": 6,
+      "codigo": "EA611",
+      "nombre_curso": "Macroeconomic Theory II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA551"
+      ]
+    },
+    {
+      "id": "uni-economia-ea612-41",
+      "carrera_id": "economia",
+      "ciclo": 6,
+      "codigo": "EA612",
+      "nombre_curso": "International Economics II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA512"
+      ]
+    },
+    {
+      "id": "uni-economia-ea613-42",
+      "carrera_id": "economia",
+      "ciclo": 6,
+      "codigo": "EA613",
+      "nombre_curso": "Business Finance II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA513"
+      ]
+    },
+    {
+      "id": "uni-economia-ea614-43",
+      "carrera_id": "economia",
+      "ciclo": 6,
+      "codigo": "EA614",
+      "nombre_curso": "Monetary Economics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA551"
+      ]
+    },
+    {
+      "id": "uni-economia-ea615-44",
+      "carrera_id": "economia",
+      "ciclo": 6,
+      "codigo": "EA615",
+      "nombre_curso": "Administration and Management",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA513"
+      ]
+    },
+    {
+      "id": "uni-economia-ec615-45",
+      "carrera_id": "economia",
+      "ciclo": 6,
+      "codigo": "EC615",
+      "nombre_curso": "Econometry II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC511"
+      ]
+    },
+    {
+      "id": "uni-economia-ec616-46",
+      "carrera_id": "economia",
+      "ciclo": 6,
+      "codigo": "EC616",
+      "nombre_curso": "Operations Research I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC420"
+      ]
+    },
+    {
+      "id": "uni-economia-ef611-47",
+      "carrera_id": "economia",
+      "ciclo": 6,
+      "codigo": "EF611",
+      "nombre_curso": "Research Seminar I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EF511"
+      ]
+    },
+    {
+      "id": "uni-economia-ea711-48",
+      "carrera_id": "economia",
+      "ciclo": 7,
+      "codigo": "EA711",
+      "nombre_curso": "Equilibrium and Welfare Theory",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA411",
+        "EA611"
+      ]
+    },
+    {
+      "id": "uni-economia-ea712-49",
+      "carrera_id": "economia",
+      "ciclo": 7,
+      "codigo": "EA712",
+      "nombre_curso": "Political Economy I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA411",
+        "EA611"
+      ]
+    },
+    {
+      "id": "uni-economia-ea713-50",
+      "carrera_id": "economia",
+      "ciclo": 7,
+      "codigo": "EA713",
+      "nombre_curso": "Market Research",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC118",
+        "EA615"
+      ]
+    },
+    {
+      "id": "uni-economia-ea714-51",
+      "carrera_id": "economia",
+      "ciclo": 7,
+      "codigo": "EA714",
+      "nombre_curso": "Public Economy",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA611"
+      ]
+    },
+    {
+      "id": "uni-economia-ec711-52",
+      "carrera_id": "economia",
+      "ciclo": 7,
+      "codigo": "EC711",
+      "nombre_curso": "Analysis of Time Series",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC615"
+      ]
+    },
+    {
+      "id": "uni-economia-ec712-53",
+      "carrera_id": "economia",
+      "ciclo": 7,
+      "codigo": "EC712",
+      "nombre_curso": "Operations Research II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC616"
+      ]
+    },
+    {
+      "id": "uni-economia-ea811-54",
+      "carrera_id": "economia",
+      "ciclo": 8,
+      "codigo": "EA811",
+      "nombre_curso": "Macrodynamics Theory",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA711"
+      ]
+    },
+    {
+      "id": "uni-economia-ea812-55",
+      "carrera_id": "economia",
+      "ciclo": 8,
+      "codigo": "EA812",
+      "nombre_curso": "Political Economy II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA712"
+      ]
+    },
+    {
+      "id": "uni-economia-ea813-56",
+      "carrera_id": "economia",
+      "ciclo": 8,
+      "codigo": "EA813",
+      "nombre_curso": "Project Formulation",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA713"
+      ]
+    },
+    {
+      "id": "uni-economia-ea814-57",
+      "carrera_id": "economia",
+      "ciclo": 8,
+      "codigo": "EA814",
+      "nombre_curso": "Development Theory",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA711"
+      ]
+    },
+    {
+      "id": "uni-economia-eb815-58",
+      "carrera_id": "economia",
+      "ciclo": 8,
+      "codigo": "EB815",
+      "nombre_curso": "Technological Development",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB513"
+      ]
+    },
+    {
+      "id": "uni-economia-ea911-59",
+      "carrera_id": "economia",
+      "ciclo": 9,
+      "codigo": "EA911",
+      "nombre_curso": "Strategic Planning",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA811"
+      ]
+    },
+    {
+      "id": "uni-economia-ea912-60",
+      "carrera_id": "economia",
+      "ciclo": 9,
+      "codigo": "EA912",
+      "nombre_curso": "Economic Policy",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA814"
+      ]
+    },
+    {
+      "id": "uni-economia-ea913-61",
+      "carrera_id": "economia",
+      "ciclo": 9,
+      "codigo": "EA913",
+      "nombre_curso": "Project Evaluation",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA813"
+      ]
+    },
+    {
+      "id": "uni-economia-ea914-62",
+      "carrera_id": "economia",
+      "ciclo": 9,
+      "codigo": "EA914",
+      "nombre_curso": "Environment Economics",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB512",
+        "EA814"
+      ]
+    },
+    {
+      "id": "uni-economia-ef911-63",
+      "carrera_id": "economia",
+      "ciclo": 9,
+      "codigo": "EF911",
+      "nombre_curso": "Research Seminar II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA814"
+      ]
+    },
+    {
+      "id": "uni-economia-ea011-64",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EA011",
+      "nombre_curso": "Project Social Evaluation",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA711",
+        "EA913"
+      ]
+    },
+    {
+      "id": "uni-economia-ed011-65",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "ED011",
+      "nombre_curso": "Constitution and Deontology",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ED411"
+      ]
+    },
+    {
+      "id": "uni-economia-ef011-66",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EF011",
+      "nombre_curso": "Project Workshop",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EF911"
+      ]
+    },
+    {
+      "id": "uni-economia-ea721-67",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EA721",
+      "nombre_curso": "Economics of Human Resources",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA611"
+      ]
+    },
+    {
+      "id": "uni-economia-ec721-68",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EC721",
+      "nombre_curso": "Formulation of Indicators",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA611"
+      ]
+    },
+    {
+      "id": "uni-economia-ec722-69",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EC722",
+      "nombre_curso": "Demography and Actuarial Calculation",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC511"
+      ]
+    },
+    {
+      "id": "uni-economia-ec723-70",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EC723",
+      "nombre_curso": "Design and Management of Data Bases",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC616",
+        "EC110"
+      ]
+    },
+    {
+      "id": "uni-economia-ed721-71",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "ED721",
+      "nombre_curso": "Economic Legislation",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EF611"
+      ]
+    },
+    {
+      "id": "uni-economia-ed722-72",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "ED722",
+      "nombre_curso": "English for Economy",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ED132"
+      ]
+    },
+    {
+      "id": "uni-economia-ea821-73",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EA821",
+      "nombre_curso": "Economics of Productive Sectors",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA712"
+      ]
+    },
+    {
+      "id": "uni-economia-ea822-74",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EA822",
+      "nombre_curso": "International Finance and Negotiation",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA613"
+      ]
+    },
+    {
+      "id": "uni-economia-ea823-75",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EA823",
+      "nombre_curso": "Urban Economy",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA711"
+      ]
+    },
+    {
+      "id": "uni-economia-ec821-76",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EC821",
+      "nombre_curso": "Game Theory",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC616"
+      ]
+    },
+    {
+      "id": "uni-economia-ec822-77",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EC822",
+      "nombre_curso": "Information Systems",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC711"
+      ]
+    },
+    {
+      "id": "uni-economia-ef821-78",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EF821",
+      "nombre_curso": "Technical Reports",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EF611"
+      ]
+    },
+    {
+      "id": "uni-economia-ea921-79",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EA921",
+      "nombre_curso": "Regional Economy Workshop",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA814"
+      ]
+    },
+    {
+      "id": "uni-economia-ea922-80",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EA922",
+      "nombre_curso": "Capital Markets",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA814"
+      ]
+    },
+    {
+      "id": "uni-economia-ea923-81",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EA923",
+      "nombre_curso": "Economics of Public Services",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA714"
+      ]
+    },
+    {
+      "id": "uni-economia-ea924-82",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EA924",
+      "nombre_curso": "Productive Development",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB815"
+      ]
+    },
+    {
+      "id": "uni-economia-ec921-83",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EC921",
+      "nombre_curso": "Decision Analysis",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA513"
+      ]
+    },
+    {
+      "id": "uni-economia-ea021-84",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EA021",
+      "nombre_curso": "Business Planning",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA911"
+      ]
+    },
+    {
+      "id": "uni-economia-ea022-85",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EA022",
+      "nombre_curso": "Project Management",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA913"
+      ]
+    },
+    {
+      "id": "uni-economia-ea023-86",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EA023",
+      "nombre_curso": "Evaluation of Environmental Impact",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA914"
+      ]
+    },
+    {
+      "id": "uni-economia-ea024-87",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "EA024",
+      "nombre_curso": "International Marketing",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA911"
+      ]
+    },
+    {
+      "id": "uni-economia-ed021-88",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "ED021",
+      "nombre_curso": "International Economic Laws",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA912"
+      ]
+    },
+    {
+      "id": "uni-economia-xp200-89",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "XP200",
+      "nombre_curso": "Extra-Curricular Activities",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-economia-xa100-90",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "XA100",
+      "nombre_curso": "Co-op Experience",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

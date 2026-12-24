@@ -1,0 +1,872 @@
+{
+  "plan_anio": "2023",
+  "fuente_oficial_url": "https://unac.edu.pe/wp-content/uploads/documentos/dugac/mallas_curriculares/pregrado/2023/P14-%20PLAN%20CURRICULAR%20DEL%20PROGRAMA%20DE%20ESTUDIOS%20DE%20INGENIER%C3%8DA%20EL%C3%89CTRICA.pdf",
+  "fuente_nota": "Plan curricular oficial 2023 publicado por la Oficina de Calidad / DUGAC de la UNAC (unac.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unac-ingenieria-electrica-eg101-1",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 1,
+      "codigo": "EG101",
+      "nombre_curso": "Algebra lineal",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg102-2",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 1,
+      "codigo": "EG102",
+      "nombre_curso": "Cálculo Diferencial e Integral Computación Aplicado a la",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg103-3",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 1,
+      "codigo": "EG103",
+      "nombre_curso": "Ingeniería",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg104-4",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 1,
+      "codigo": "EG104",
+      "nombre_curso": "Química Aplicada",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg105-5",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 1,
+      "codigo": "EG105",
+      "nombre_curso": "Ética Profesional",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg106-6",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 1,
+      "codigo": "EG106",
+      "nombre_curso": "Física I Metodología del Trabajo",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg107-7",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 1,
+      "codigo": "EG107",
+      "nombre_curso": "Universitario",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg208-8",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 2,
+      "codigo": "EG208",
+      "nombre_curso": "Cálculo Vectorial",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG102"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg209-9",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 2,
+      "codigo": "EG209",
+      "nombre_curso": "Física II Idioma Extranjero o Lengua Nativa",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG106"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg210-10",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 2,
+      "codigo": "EG210",
+      "nombre_curso": "I (Inglés I) Desarrollo Personal y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg211-11",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 2,
+      "codigo": "EG211",
+      "nombre_curso": "Organizacional",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg212-12",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 2,
+      "codigo": "EG212",
+      "nombre_curso": "Metódica de la Comunicación Tecnología de los Materiales",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG107"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg213-13",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 2,
+      "codigo": "EG213",
+      "nombre_curso": "Eléctricos Software de Programación y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG104"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee201-14",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 2,
+      "codigo": "EE201",
+      "nombre_curso": "Simulación",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG103"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg314-15",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 3,
+      "codigo": "EG314",
+      "nombre_curso": "Deportivas Constitución, Desarrollo y",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG211"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg315-16",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 3,
+      "codigo": "EG315",
+      "nombre_curso": "Defensa Nacional Dispositivos y Componentes",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG105"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee302-17",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 3,
+      "codigo": "EE302",
+      "nombre_curso": "Electrónicos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG213"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg316-18",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 3,
+      "codigo": "EG316",
+      "nombre_curso": "Ecuaciones Diferenciales",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG208"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee303-19",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 3,
+      "codigo": "EE303",
+      "nombre_curso": "Electricidad y Magnetismo",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG209"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee304-20",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 4,
+      "codigo": "EE304",
+      "nombre_curso": "Mecánica de Sólidos Idioma Extranjero o Lengua Nativa",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG209"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg317-21",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 3,
+      "codigo": "EG317",
+      "nombre_curso": "II (Inglés II) Epistemología de la Ingeniería",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG210"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee305-22",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 3,
+      "codigo": "EE305",
+      "nombre_curso": "Eléctrica",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG107"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee406-23",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 4,
+      "codigo": "EE406",
+      "nombre_curso": "Circuitos Eléctricos I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE303"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee407-24",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 4,
+      "codigo": "EE407",
+      "nombre_curso": "Circuitos Electrónicos Idioma Extranjero o Lengua Nativa",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE302"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg418-25",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 4,
+      "codigo": "EG418",
+      "nombre_curso": "III (Inglés III)",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG318"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg419-26",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 4,
+      "codigo": "EG419",
+      "nombre_curso": "Matemática Avanzada Probabilidades y Procesos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG316"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg420-27",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 3,
+      "codigo": "EG420",
+      "nombre_curso": "Estocásticos Metodología de la Investigación",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG101"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg421-28",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 4,
+      "codigo": "EG421",
+      "nombre_curso": "Científica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE305"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee408-29",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 4,
+      "codigo": "EE408",
+      "nombre_curso": "Termofluidos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE304"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee509-30",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 5,
+      "codigo": "EE509",
+      "nombre_curso": "Circuitos Digitales",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE407"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee510-31",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 5,
+      "codigo": "EE510",
+      "nombre_curso": "Circuitos Eléctricos II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE406"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee513-32",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 5,
+      "codigo": "EE513",
+      "nombre_curso": "Liderazgo y Relaciones Humanas",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg522-33",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 5,
+      "codigo": "EG522",
+      "nombre_curso": "Métodos Numéricos Sistemas de Accionamiento",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG419"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee511-34",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 5,
+      "codigo": "EE511",
+      "nombre_curso": "Eléctrico",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE406"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee512-35",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 5,
+      "codigo": "EE512",
+      "nombre_curso": "Electromagnéticos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE406"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee514-36",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 5,
+      "codigo": "EE514",
+      "nombre_curso": "Programación Digital Aplicada",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "EE201"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee515-37",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 5,
+      "codigo": "EE515",
+      "nombre_curso": "Topografía",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "EE304"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es601-38",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 6,
+      "codigo": "ES601",
+      "nombre_curso": "Potencia",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE509"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es602-39",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 6,
+      "codigo": "ES602",
+      "nombre_curso": "Introducción al Diseño Eléctrico",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE510"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es603-40",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 6,
+      "codigo": "ES603",
+      "nombre_curso": "Máquinas Eléctricas Estáticas",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee616-41",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 6,
+      "codigo": "EE616",
+      "nombre_curso": "Metrología Eléctrica",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE510"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es604-42",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 6,
+      "codigo": "ES604",
+      "nombre_curso": "Turbomáquinas Idioma Extranjero o Lengua Nativa",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE408"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-eg623-43",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 6,
+      "codigo": "EG623",
+      "nombre_curso": "IV (inglés IV) Software Especializado en",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "EG418"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee617-44",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 6,
+      "codigo": "EE617",
+      "nombre_curso": "Ingeniería Eléctrica",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "EE514"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es705-45",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 7,
+      "codigo": "ES705",
+      "nombre_curso": "Ingeniería Económica y",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee718-46",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 7,
+      "codigo": "EE718",
+      "nombre_curso": "Financiera",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-es706-47",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 7,
+      "codigo": "ES706",
+      "nombre_curso": "Instalaciones Eléctricas I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-es707-48",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 7,
+      "codigo": "ES707",
+      "nombre_curso": "Máquinas Eléctricas Rotativas",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE513"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es708-49",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 7,
+      "codigo": "ES708",
+      "nombre_curso": "Sistemas de Control",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES601"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es709-50",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 7,
+      "codigo": "ES709",
+      "nombre_curso": "Ingeniería de Iluminación",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "ES602"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee719-51",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 7,
+      "codigo": "EE719",
+      "nombre_curso": "Legislación Eléctrica",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "EG315"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es810-52",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 8,
+      "codigo": "ES810",
+      "nombre_curso": "Automatismo y Control de",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES705"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es811-53",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 8,
+      "codigo": "ES811",
+      "nombre_curso": "Procesos Industriales",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee820-54",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 8,
+      "codigo": "EE820",
+      "nombre_curso": "Educación e Impacto Ambiental",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE513"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee821-55",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 8,
+      "codigo": "EE821",
+      "nombre_curso": "Gestión Empresarial",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE718"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es812-56",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 8,
+      "codigo": "ES812",
+      "nombre_curso": "Instalaciones Eléctricas II Diseño de Subestaciones",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES706"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es813-57",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 8,
+      "codigo": "ES813",
+      "nombre_curso": "Eléctricas",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "ES706"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es814-58",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 8,
+      "codigo": "ES814",
+      "nombre_curso": "Diseño de Tableros Eléctricos",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "ES706"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es915-59",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 9,
+      "codigo": "ES915",
+      "nombre_curso": "Centrales Eléctricas I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-es916-60",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 9,
+      "codigo": "ES916",
+      "nombre_curso": "Diseño de Máquinas Eléctricas Estabilidad de Sistemas de",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES707"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es917-61",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 9,
+      "codigo": "ES917",
+      "nombre_curso": "Potencia",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee922-62",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 9,
+      "codigo": "EE922",
+      "nombre_curso": "Proyecto de Tesis I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-electrica-es918-63",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 9,
+      "codigo": "ES918",
+      "nombre_curso": "Redes Industriales",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES811"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es919-64",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 9,
+      "codigo": "ES919",
+      "nombre_curso": "Energías Renovables",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "EE820"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es921-65",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 9,
+      "codigo": "ES921",
+      "nombre_curso": "Alta Tensión",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "ES810"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es920-66",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 9,
+      "codigo": "ES920",
+      "nombre_curso": "Sistemas Domóticos Valuación y Tarifación de la",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "ES812"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es922-67",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 9,
+      "codigo": "ES922",
+      "nombre_curso": "Energía Eléctrica",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "EE719"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es023-68",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "ES023",
+      "nombre_curso": "Centrales Eléctricas II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES915"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es024-69",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "ES024",
+      "nombre_curso": "Desarrollo Energético Sostenible Formulación y Evaluación de",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE820"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es025-70",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "ES025",
+      "nombre_curso": "Proyectos en Ingeniería Líneas de Transmisión de Energía",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE821"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es026-71",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "ES026",
+      "nombre_curso": "Eléctrica Protección de Sistemas Eléctricos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES812"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es027-72",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "ES027",
+      "nombre_curso": "de Potencia",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES917"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-ee023-73",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE023",
+      "nombre_curso": "Proyecto de Tesis II Planificación y Operación de",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE922"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es029-74",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "ES029",
+      "nombre_curso": "Sistemas de Potencia Ingeniería de Mantenimiento",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "ES921"
+      ]
+    },
+    {
+      "id": "unac-ingenieria-electrica-es028-75",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "ES028",
+      "nombre_curso": "Eléctrico",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "ES920"
+      ]
+    }
+  ]
+}

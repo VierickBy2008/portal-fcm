@@ -1,0 +1,578 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://www.utp.edu.pe/sites/default/files/mallas/MALLA_Arquitectura.pdf",
+  "fuente_nota": "Malla curricular oficial PDF publicada por la Universidad Tecnológica del Perú (utp.edu.pe). Los créditos por curso no se detallan en el folleto.",
+  "creditos_publicados": false,
+  "cursos": [
+    {
+      "id": "utp-arquitectura-y-urbanismo-c1-1",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 1,
+      "codigo": "UTP-C01-01",
+      "nombre_curso": "Geometría",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c1-2",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 1,
+      "codigo": "UTP-C01-02",
+      "nombre_curso": "Introducción a la Vida Universitaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c1-3",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 1,
+      "codigo": "UTP-C01-03",
+      "nombre_curso": "Taller de Diseño Arquitectónico 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c1-4",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 1,
+      "codigo": "UTP-C01-04",
+      "nombre_curso": "Individuo y Medio Ambiente",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c1-5",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 1,
+      "codigo": "UTP-C01-05",
+      "nombre_curso": "Comprensión y Redacción de Textos 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c2-6",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 2,
+      "codigo": "UTP-C02-06",
+      "nombre_curso": "Dibujo Arquitectónico 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c2-7",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 2,
+      "codigo": "UTP-C02-07",
+      "nombre_curso": "Física Conceptual",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c2-8",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 2,
+      "codigo": "UTP-C02-08",
+      "nombre_curso": "Historia y Teoría de la Arquitectura 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c2-9",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 2,
+      "codigo": "UTP-C02-09",
+      "nombre_curso": "Taller de Diseño Arquitectónico 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c2-10",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 2,
+      "codigo": "UTP-C02-10",
+      "nombre_curso": "Comprensión y Redacción de Textos 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c2-11",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 2,
+      "codigo": "UTP-C02-11",
+      "nombre_curso": "Prime Trabaj ciclo.",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c2-12",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 2,
+      "codigo": "UTP-C02-12",
+      "nombre_curso": "Gener Capac poten",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c3-13",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 3,
+      "codigo": "UTP-C03-13",
+      "nombre_curso": "Sistema de Representación Geométrica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c3-14",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 3,
+      "codigo": "UTP-C03-14",
+      "nombre_curso": "Investigación Académica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c3-15",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 3,
+      "codigo": "UTP-C03-15",
+      "nombre_curso": "Historia y Teoría de la Arquitectura 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c3-16",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 3,
+      "codigo": "UTP-C03-16",
+      "nombre_curso": "Taller de Diseño Arquitectónico 3",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c3-17",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 3,
+      "codigo": "UTP-C03-17",
+      "nombre_curso": "Dibujo Arquitectónico 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c4-19",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 4,
+      "codigo": "UTP-C04-19",
+      "nombre_curso": "Herramientas Informáticas para la Toma de Decisiones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c4-20",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 4,
+      "codigo": "UTP-C04-20",
+      "nombre_curso": "Pintura y Escultura",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c4-21",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 4,
+      "codigo": "UTP-C04-21",
+      "nombre_curso": "Taller de Diseño Arquitectónico 4",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c4-22",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 4,
+      "codigo": "UTP-C04-22",
+      "nombre_curso": "Topografía",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c4-23",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 4,
+      "codigo": "UTP-C04-23",
+      "nombre_curso": "Problemas y Desafíos en el Perú Actual",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c4-24",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 4,
+      "codigo": "UTP-C04-24",
+      "nombre_curso": "Progra carrer de bac",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c5-25",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 5,
+      "codigo": "UTP-C05-25",
+      "nombre_curso": "Arquitectura Digital 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c5-26",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 5,
+      "codigo": "UTP-C05-26",
+      "nombre_curso": "Construcción 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c5-27",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 5,
+      "codigo": "UTP-C05-27",
+      "nombre_curso": "Orientación Estructural",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c5-28",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 5,
+      "codigo": "UTP-C05-28",
+      "nombre_curso": "Taller de Diseño Arquitectónico 5 (Curso Integrador 1)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c5-29",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 5,
+      "codigo": "UTP-C05-29",
+      "nombre_curso": "Urbanismo 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c5-31",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 5,
+      "codigo": "UTP-C05-31",
+      "nombre_curso": "* Malla cur Nivelación cálculo del o en la plat",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c6-32",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 6,
+      "codigo": "UTP-C06-32",
+      "nombre_curso": "Arquitectura Digital 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c6-33",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 6,
+      "codigo": "UTP-C06-33",
+      "nombre_curso": "Construcción 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c6-34",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 6,
+      "codigo": "UTP-C06-34",
+      "nombre_curso": "Estructuras 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c6-35",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 6,
+      "codigo": "UTP-C06-35",
+      "nombre_curso": "Taller de Diseño Arquitectónico 6",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c6-36",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 6,
+      "codigo": "UTP-C06-36",
+      "nombre_curso": "Urbanismo 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c7-37",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 7,
+      "codigo": "UTP-C07-37",
+      "nombre_curso": "Arquitectura Digital 3",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c7-38",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 7,
+      "codigo": "UTP-C07-38",
+      "nombre_curso": "Construcción 3 Estructuras 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c7-39",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 7,
+      "codigo": "UTP-C07-39",
+      "nombre_curso": "Taller de Diseño Arquitectónico 7",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c7-40",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 7,
+      "codigo": "UTP-C07-40",
+      "nombre_curso": "Planos y Metrados de Obras de Construcción",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c7-41",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 7,
+      "codigo": "UTP-C07-41",
+      "nombre_curso": "Planeamiento y Territorio",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c8-42",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 8,
+      "codigo": "UTP-C08-42",
+      "nombre_curso": "Equipos e Instalaciones Especiales",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c8-43",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 8,
+      "codigo": "UTP-C08-43",
+      "nombre_curso": "Taller de Diseño Arquitectónico 8",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c8-44",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 8,
+      "codigo": "UTP-C08-44",
+      "nombre_curso": "Tecnología Arquitectónica 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c8-45",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 8,
+      "codigo": "UTP-C08-45",
+      "nombre_curso": "Territorio Sostenible 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c8-46",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 8,
+      "codigo": "UTP-C08-46",
+      "nombre_curso": "Estimación de Costos y Planificación de Obra",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c8-47",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 8,
+      "codigo": "UTP-C08-47",
+      "nombre_curso": "Estadística Descriptiva y Probabilidades",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c8-48",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 8,
+      "codigo": "UTP-C08-48",
+      "nombre_curso": "Ciudadanía y Reflexión Ética",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c9-49",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 9,
+      "codigo": "UTP-C09-49",
+      "nombre_curso": "Formación para la Investigación - Arquitectura",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c9-50",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 9,
+      "codigo": "UTP-C09-50",
+      "nombre_curso": "Tecnología Aquitectónica 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c9-51",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 9,
+      "codigo": "UTP-C09-51",
+      "nombre_curso": "Taller de Diseño Arquitectónico 9 (Curso Integrador 2)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c9-52",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 9,
+      "codigo": "UTP-C09-52",
+      "nombre_curso": "Herramientas para la Comunicación Efectiva",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c9-53",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 9,
+      "codigo": "UTP-C09-53",
+      "nombre_curso": "Territorio Sostenible 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c9-54",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 9,
+      "codigo": "UTP-C09-54",
+      "nombre_curso": "Gestión de Proyectos de Construcción",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c10-55",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 10,
+      "codigo": "UTP-C10-55",
+      "nombre_curso": "Ética y Ejercicio Profesional",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c10-56",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 10,
+      "codigo": "UTP-C10-56",
+      "nombre_curso": "Taller de Investigación - Arquitectura",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c10-57",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 10,
+      "codigo": "UTP-C10-57",
+      "nombre_curso": "Taller de Diseño Arquitectónico 10",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c10-58",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 10,
+      "codigo": "UTP-C10-58",
+      "nombre_curso": "Sistema Integrado de Gestión en la Construcción",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-arquitectura-y-urbanismo-c10-59",
+      "carrera_id": "arquitectura-y-urbanismo",
+      "ciclo": 10,
+      "codigo": "UTP-C10-59",
+      "nombre_curso": "Electivo 1",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    }
+  ]
+}

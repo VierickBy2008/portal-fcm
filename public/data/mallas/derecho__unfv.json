@@ -1,0 +1,798 @@
+{
+  "plan_anio": "2025",
+  "fuente_oficial_url": "https://www.unfv.edu.pe/transparencia_universitaria/informacion_academica/plan_estudio/pregrado/fdcp_der_p.pdf",
+  "fuente_nota": "Malla curricular oficial (Plan adecuado a la Ley N° 31803, 2025) publicada por Transparencia Universitaria de la UNFV (unfv.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unfv-derecho-c1-1",
+      "carrera_id": "derecho",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-01",
+      "nombre_curso": "METODOLOGÍA TRABAJO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c1-2",
+      "carrera_id": "derecho",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-02",
+      "nombre_curso": "FILOSOFIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c1-3",
+      "carrera_id": "derecho",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-03",
+      "nombre_curso": "PROCESO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c1-4",
+      "carrera_id": "derecho",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-04",
+      "nombre_curso": "CIENCIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c2-6",
+      "carrera_id": "derecho",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-06",
+      "nombre_curso": "INGLÉS I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c2-7",
+      "carrera_id": "derecho",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-07",
+      "nombre_curso": "LENGUAJE 04",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c2-8",
+      "carrera_id": "derecho",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-08",
+      "nombre_curso": "DEL 06 UNIVERSITARIO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c2-9",
+      "carrera_id": "derecho",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-09",
+      "nombre_curso": "GENERAL REDACCION",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c2-10",
+      "carrera_id": "derecho",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-10",
+      "nombre_curso": "MATEMATICA ECOLOGIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c2-11",
+      "carrera_id": "derecho",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-11",
+      "nombre_curso": "HISTORICO PERUANO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c2-12",
+      "carrera_id": "derecho",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-12",
+      "nombre_curso": "FUNDAMENTOS DE HISTORIA POLITICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c2-13",
+      "carrera_id": "derecho",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-13",
+      "nombre_curso": "FUNDAMENTOS DE 08 DERECHO JURIDICA DE",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c3-14",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-14",
+      "nombre_curso": "INGLÉS II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c3-15",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-15",
+      "nombre_curso": "METODOLOGIA LOGICA 03",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c3-16",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-16",
+      "nombre_curso": "SOCIOLOGÍA DERECHOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c3-17",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-17",
+      "nombre_curso": "COMUNICACIÓN Y 11 DERECHO ACADEMICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c3-18",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-18",
+      "nombre_curso": "Y MEDIO 16 DERECHO AMBIENTE (REALES",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c3-19",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-19",
+      "nombre_curso": "ECONOMÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c3-20",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-20",
+      "nombre_curso": "DEL DERECHO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c4-21",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-21",
+      "nombre_curso": "INGLÉS III ACTO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c4-22",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-22",
+      "nombre_curso": "DE LA INVESTIGACION 19 CIENTIFICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c4-23",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-23",
+      "nombre_curso": "CONSTITUCION Y HUMANOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c4-24",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-24",
+      "nombre_curso": "PENAL 20 DERECHO GENERAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c4-25",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-25",
+      "nombre_curso": "ETICA Y 20 RESPONSABILIDAD SOCIAL",
+      "creditos": 10,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c5-26",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-26",
+      "nombre_curso": "JURIDICO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c5-27",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-27",
+      "nombre_curso": "DERECHO CONSTITUCIONAL 25 PERUANO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c5-28",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-28",
+      "nombre_curso": "PENAL ESPECIAL 27 DERECHO (DELITOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c5-29",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-29",
+      "nombre_curso": "SISTEMA DE 04 ADMINISTRACIÓN DE 10 JUSTICIA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c5-30",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-30",
+      "nombre_curso": "MEDIOS DE",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c6-31",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-31",
+      "nombre_curso": "DERECHO DE 30 DERECHO OBLIGACIONES",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c6-32",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-32",
+      "nombre_curso": "DERECHO CONSTITUCIONAL 34 DERECHO ECONOMICO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c6-33",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-33",
+      "nombre_curso": "DE ENERGIA Y 14 DERECHO MINERIA 34 TITULO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c6-34",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-34",
+      "nombre_curso": "PENAL 34 DERECHO ECONOMICO RECURSOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c6-35",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-35",
+      "nombre_curso": "INDIVIDUAL Y EMPRESA Y 14 DERECHO SOCIETARIO) 34 (SISTEMA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c6-36",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-36",
+      "nombre_curso": "RAZONAMIENTO Y 31 DERECHO ARGUMENTACION JURIDICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c6-37",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-37",
+      "nombre_curso": "ELECTIVO DERECHO",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c6-38",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-38",
+      "nombre_curso": "ELECTIVO PROCESO CAMMON",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c7-39",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-39",
+      "nombre_curso": "DE CONTRATOS 35 DERECHO CIVILES (TEORIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c7-40",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-40",
+      "nombre_curso": "DE LA 38 DERECHO COMPETENCIA DEL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c7-41",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-41",
+      "nombre_curso": "BURSATIL Y DE 41 DERECHO VALORES",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c7-42",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-42",
+      "nombre_curso": "DE LOS 33 DERECHO NATURALES PENAL I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c7-43",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-43",
+      "nombre_curso": "TRIBUTARIO I 41 DERECHO TRIBUTARIO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c7-44",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-44",
+      "nombre_curso": "PROCESAL 41 CONSTITUCIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c7-45",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-45",
+      "nombre_curso": "POLITICA REGULACION",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c8-46",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-46",
+      "nombre_curso": "PROCESAL CIVIL 44 DERECHO GENERAL) II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c8-47",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-47",
+      "nombre_curso": "DE DEFENSA 45 DERECHO CONSUMIDOR",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c8-48",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-48",
+      "nombre_curso": "DE BANCA Y 37 SEGUROS",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c8-49",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-49",
+      "nombre_curso": "PROCESAL 47 DERECHO (ETAPA FISCAL) PENAL II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c8-50",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-50",
+      "nombre_curso": "TRIBUTARIO II 37 DERECHO (LEGISLACION",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c8-51",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-51",
+      "nombre_curso": "DERECHO DE CONTRATACIONES DEL ESTADO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c8-52",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-52",
+      "nombre_curso": "ELECTIVO POLITICA REGULACION",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c9-53",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-53",
+      "nombre_curso": "PROCESAL CIVIL 14 DERECHO (CONTENCIOSO Y NO 23 CONTENCIOSO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c9-54",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-54",
+      "nombre_curso": "DE PROPIEDAD 06 DERECHO INTELECTUAL 14",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c9-55",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-55",
+      "nombre_curso": "DERECHO DE 55 DERECHO CONTRATACIONES MERCANTILES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c9-56",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-56",
+      "nombre_curso": "PROCESAL PRACTICA (ETAPA JUDICIAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c9-57",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-57",
+      "nombre_curso": "ELECTIVO DESPACHO",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c9-58",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-58",
+      "nombre_curso": "ELECTIVO DERECHO",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c10-59",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-59",
+      "nombre_curso": "DEL COMERCIO DERECHO EXTERIOR",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c10-60",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-60",
+      "nombre_curso": "ADUANERO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c10-61",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-61",
+      "nombre_curso": "COLECTIVO DEL TRABAJO INTERNACIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c10-62",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-62",
+      "nombre_curso": "EXTERNA PRE 26 PROFESIONAL I SUPERVISION",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c10-63",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-63",
+      "nombre_curso": "DERECHO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c10-64",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-64",
+      "nombre_curso": "PRACTICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c10-65",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-65",
+      "nombre_curso": "E 9.1) ELECTIVO FORENSE SECTORIALES POLITICAS 3",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c11-66",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNFV-C11-66",
+      "nombre_curso": "DE SEGURIDAD DERECHO DE SOCIAL DE SERVICIOS",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c11-67",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNFV-C11-67",
+      "nombre_curso": "DERECHO DE 63 POLITICA TELECOMUNICACIONES REGULACION",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c11-68",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNFV-C11-68",
+      "nombre_curso": "DERECHO 67 PRIVADO INTERNACIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c11-69",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNFV-C11-69",
+      "nombre_curso": "DERECHO DE POLITICA Y CONTROL REGULACION (CONTRALORIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c11-70",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNFV-C11-70",
+      "nombre_curso": "PROCESAL DEL 71 PRACTICA TRABAJO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c11-71",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNFV-C11-71",
+      "nombre_curso": "ELECTIVO ORATORIA",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c12-72",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-72",
+      "nombre_curso": "REGULACION 04 PÚBLICOS FILOSOFIA DEL DERECHO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c12-73",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-73",
+      "nombre_curso": "SOCIAL Y 59 DERECHO COMERCIAL JURIDICA INTERNACIONAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c12-74",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-74",
+      "nombre_curso": "DERECHO DERECHO PROCESAL PUBLICO INTERNACIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c12-75",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-75",
+      "nombre_curso": "COMERCIAL Y GOBIERNO Y GESTION JURIDICA PUBLICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c12-76",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-76",
+      "nombre_curso": "EXTERNA 78 PRACTICA EXTERNA PROFESIONAL III PROFESIONAL IV",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c12-77",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-77",
+      "nombre_curso": "TRABAJO DE INVESTIGACION",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c12-78",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-78",
+      "nombre_curso": "E 11.1) ELECTIVO 9 (E 12.1) FORENSE POLITICA DE SEGURIDAD Y 2 REGULACION JURIDICA",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c12-79",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-79",
+      "nombre_curso": "ELECTIVO 9 (E 12.2",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-derecho-c12-80",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-80",
+      "nombre_curso": "ELECTIVO 10 (E 12.2) DIRECTORIO Y GERENCIA EMPRESARIAL",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    }
+  ]
+}

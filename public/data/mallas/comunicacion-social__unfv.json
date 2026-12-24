@@ -1,0 +1,728 @@
+{
+  "plan_anio": "2025",
+  "fuente_oficial_url": "https://www.unfv.edu.pe/transparencia_universitaria/informacion_academica/plan_estudio/pregrado/fccss_cie_com_p.pdf",
+  "fuente_nota": "Malla curricular oficial (Plan adecuado a la Ley N° 31803, 2025) publicada por Transparencia Universitaria de la UNFV (unfv.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unfv-comunicacion-social-c1-1",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-01",
+      "nombre_curso": "INGLÉS I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c1-2",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-02",
+      "nombre_curso": "LENGUAJE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c1-3",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-03",
+      "nombre_curso": "METODOLOGIA DEL TRABAJO UNIVERSITARIO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c1-4",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-04",
+      "nombre_curso": "FILOSOFÍA GENERAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c1-5",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-05",
+      "nombre_curso": "MATEMÁTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c1-6",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-06",
+      "nombre_curso": "SOCIOLOGÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c1-7",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-07",
+      "nombre_curso": "TECNOLOGÍAS DE INFORMACIÓN, COMUNICACIÓN Y CONOCIMIENTO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c1-8",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-08",
+      "nombre_curso": "LITERATURA PERUANA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c2-9",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-09",
+      "nombre_curso": "INGLÉS II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c2-10",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-10",
+      "nombre_curso": "LÓGICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c2-11",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-11",
+      "nombre_curso": "COMUNICACIÓN Y REDACCION",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c2-12",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-12",
+      "nombre_curso": "ECONOMÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c2-13",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-13",
+      "nombre_curso": "ECOLOGIA Y MEDIO AMBIENTE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c2-14",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-14",
+      "nombre_curso": "FOTOGRAFIA",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c2-15",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-15",
+      "nombre_curso": "TEORÍA DE LA COMUNICACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c2-16",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-16",
+      "nombre_curso": "SEMIÓTICA Y ANÁLISIS DEL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c3-17",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-17",
+      "nombre_curso": "INGLÉS III",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c3-18",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-18",
+      "nombre_curso": "METODOLOGÍA DE LA INVESTIGACIÓN CIENTÍFICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c3-19",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-19",
+      "nombre_curso": "ACADEMICA CONSTITUCIÓN Y DERECHOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c3-20",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-20",
+      "nombre_curso": "ETICA Y RESPONSABILIDAD",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c3-21",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-21",
+      "nombre_curso": "PROCESO HISTÒRICO PERUANO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c3-22",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-22",
+      "nombre_curso": "GUIONES Y LIBRETOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c3-23",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-23",
+      "nombre_curso": "EPISTEMOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c3-24",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-24",
+      "nombre_curso": "DISCURSO LENGUAJE DE LOS MEDIOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c4-25",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-25",
+      "nombre_curso": "ESTADÍSTICA PARA LA COMUNICACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c4-26",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-26",
+      "nombre_curso": "METODOLOGÍA DE LA INVESTIGACIÓN COMUNICACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c4-27",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-27",
+      "nombre_curso": "HUMANOS LENGUAJE PUBLICITARIO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c4-28",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-28",
+      "nombre_curso": "SOCIAL ORGANIZACIÓN PUBLICITARIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c4-29",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-29",
+      "nombre_curso": "GÉNEROS Y ESTILOS PERIODÍSTICOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c4-30",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-30",
+      "nombre_curso": "TEORÍAS DE LAS ORGANIZACIONES COMUNICACIÓN CORPORATIVA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c4-31",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-31",
+      "nombre_curso": "PSICOLOGÍA DE LA COMUNICACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c4-32",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-32",
+      "nombre_curso": "ARTE DRAMÁTICO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c5-33",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-33",
+      "nombre_curso": "COMPORTAMIENTO DEL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c5-34",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-34",
+      "nombre_curso": "EN 30 PLANEAMIENTO ESTRATÉGICO COMUNICACIÓN CORPORATIVA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c5-35",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-35",
+      "nombre_curso": "PRODUCCIÓN FOTOGRÁFICA",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c5-36",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-36",
+      "nombre_curso": "PERIODISMO INTERPRETATIVO OPINIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c5-37",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-37",
+      "nombre_curso": "PENSAMIENTO CREATIVO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c5-38",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-38",
+      "nombre_curso": "Y CINEMATOGRAFÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c5-39",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-39",
+      "nombre_curso": "CP5 1.1 24 NARRATIVA Y ANÁLISIS AUDIOVISUAL Audiovisual",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c5-40",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-40",
+      "nombre_curso": "CP5 1.2 27 DIRECCIÓN DE ARTE Y DISEÑO Publicitaria",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c5-41",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-41",
+      "nombre_curso": "CP5 1.3 7 REDACCIÓN MULTIMEDIA Periodística",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c5-42",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-42",
+      "nombre_curso": "CP5 1.4 TALLER DE RESPONSABILIDAD CORPORATIVA Corporativa",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c6-43",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-43",
+      "nombre_curso": "CONSUMIDOR MARCO TEÓRICO DE LA",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c6-44",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-44",
+      "nombre_curso": "PARA LA 36 PERIODISMO ESPECIALIZADO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c6-45",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-45",
+      "nombre_curso": "TALLER DE REALIZACIÓN EN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c6-46",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-46",
+      "nombre_curso": "Y DE 33 TÉCNICAS Y ESTRATEGIAS DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c6-47",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-47",
+      "nombre_curso": "TALLER DE COMUNICACIÓN PRODUCCIÓN TRANSMEDIÁTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c6-48",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-48",
+      "nombre_curso": "ADMINISTRACIÓN Y EMPRENDIMIENTO COMUNICACIONES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c6-49",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-49",
+      "nombre_curso": "CP6 2.1 CP5 PRODUCCIÓN Y EDICIÓN 1.1",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c6-50",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-50",
+      "nombre_curso": "CP6 2.2 CP5 CUENTAS Y MEDIOS PUBLICITARIOS 1.2",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c6-51",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-51",
+      "nombre_curso": "CP6 2.3 CP5 1.3 PERIODISMO DE INVESTIGACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c6-52",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-52",
+      "nombre_curso": "CP6 2.4 CP5 TALLER DE COMUNICACIÓN DESARROLLO 1.4",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c7-53",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-53",
+      "nombre_curso": "INVESTIGACIÓN DISEÑO DE LA INVESTIGACIÓN",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c7-54",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-54",
+      "nombre_curso": "CAMPAÑAS PUBLICITARIAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c7-55",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-55",
+      "nombre_curso": "RADIO PERIODISMO ECONÓMICO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c7-56",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-56",
+      "nombre_curso": "GESTIÓN DEL TALENTO HUMANO MARKETING COMUNICACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c7-57",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-57",
+      "nombre_curso": "Y TALLER DE PUBLICIDAD AUDIOVISUAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c7-58",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-58",
+      "nombre_curso": "EN DERECHO EN COMUNICACIONES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c7-59",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-59",
+      "nombre_curso": "CP7 3.1 CP6 AUDIVISUAL TALLER DE REALIZACIÓN EN 2.1",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c7-60",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-60",
+      "nombre_curso": "CP7 3.2 CP6 TALLER DE CREACIÓN PUBLICITARIA 2.2",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c7-61",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-61",
+      "nombre_curso": "CP7 3.3 CP6 TALLER DE PRODUCCIÓN Y 2.3 PERIODÍSTICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c7-62",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-62",
+      "nombre_curso": "CP7 3.4 PARA EL CP6 TALLER DE COMUNICACIÓN 2.4",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c8-63",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-63",
+      "nombre_curso": "CIENTÍFICA PRÁCTICAS PRE PROFESIONALES",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c8-64",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-64",
+      "nombre_curso": "INVESTIGACIÓN CUALITATIVA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c8-65",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-65",
+      "nombre_curso": "DISEÑO DE PROYECTOS COMUNICACIONALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c8-66",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-66",
+      "nombre_curso": "EN 47 TRABAJO DE INVESTIGACIÓN BACHILLERATO",
+      "creditos": 7,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c8-67",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-67",
+      "nombre_curso": "ELECTIVO 1 (E8 1.1) TELEVISIÓN COMUNICACIÓN POLÍTICA",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c9-68",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-68",
+      "nombre_curso": "I PRÁCTICAS PRE PROFESIONALES",
+      "creditos": 7,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c9-69",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-69",
+      "nombre_curso": "PROYECTO DE TESIS PARA LICENCIATURA",
+      "creditos": 8,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c9-70",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-70",
+      "nombre_curso": "DEONTOLOGÍA DE LA COMUNICACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c9-71",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-71",
+      "nombre_curso": "ELECTIVO 1 (E9 2.1) COMUNICACIÓN Y GÉNERO",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-comunicacion-social-c10-72",
+      "carrera_id": "comunicacion-social",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-72",
+      "nombre_curso": "TRABAJO DE INVESTIGACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

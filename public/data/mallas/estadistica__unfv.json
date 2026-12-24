@@ -1,0 +1,818 @@
+{
+  "plan_anio": "2025",
+  "fuente_oficial_url": "https://www.unfv.edu.pe/transparencia_universitaria/informacion_academica/plan_estudio/pregrado/fcnm_est_p.pdf",
+  "fuente_nota": "Malla curricular oficial (Plan adecuado a la Ley N° 31803, 2025) publicada por Transparencia Universitaria de la UNFV (unfv.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unfv-estadistica-c1-1",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-01",
+      "nombre_curso": "INGLÉS I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c1-2",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-02",
+      "nombre_curso": "LENGUAJE Y COMUNICACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c1-3",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-03",
+      "nombre_curso": "FILOSOFÍA Y ÉTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c1-4",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-04",
+      "nombre_curso": "FUNDAMENTOS DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c1-5",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-05",
+      "nombre_curso": "METODOLOGÍA DEL UNIVERSITARIO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c1-6",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-06",
+      "nombre_curso": "ACTIVIDADES CULTURALES DEPORTIVAS",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c1-7",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-07",
+      "nombre_curso": "MATEMÁTICA BÁSICA",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c1-8",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-08",
+      "nombre_curso": "CAMPO LABORAL DE LA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c2-9",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-09",
+      "nombre_curso": "INGLÉS II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c2-10",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-10",
+      "nombre_curso": "LIDERAZGO Y DESARROLLO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c2-11",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-11",
+      "nombre_curso": "MEDIO AMBIENTE Y SOSTENIBLE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c2-12",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-12",
+      "nombre_curso": "TECNOLOGÍAS DE LA CÁLCULO COMUNICACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c2-13",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-13",
+      "nombre_curso": "TRABAJO SOCIOLOGÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c2-14",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-14",
+      "nombre_curso": "Y MATEMÁTICA COMPLEMENTARIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c2-15",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-15",
+      "nombre_curso": "CÁLCULO INTEGRAL",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c2-16",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-16",
+      "nombre_curso": "ESTADÍSTICA FUNDAMENTOS DE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c3-17",
+      "carrera_id": "estadistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-17",
+      "nombre_curso": "INGLÉS III",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c3-18",
+      "carrera_id": "estadistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-18",
+      "nombre_curso": "PERSONAL PSICOLOGÍA ORGANIZACIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c3-19",
+      "carrera_id": "estadistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-19",
+      "nombre_curso": "DESARROLLO ESTADÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c3-20",
+      "carrera_id": "estadistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-20",
+      "nombre_curso": "INFORMACIÓN Y GEOPOLÍTICA Y REALIDAD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c3-21",
+      "carrera_id": "estadistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-21",
+      "nombre_curso": "METODOLOGÍA DE LA CIENTÍFICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c3-22",
+      "carrera_id": "estadistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-22",
+      "nombre_curso": "ÁLGEBRA LINEAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c3-23",
+      "carrera_id": "estadistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-23",
+      "nombre_curso": "CÁLCULO DE PROBABILIDADES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c3-24",
+      "carrera_id": "estadistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-24",
+      "nombre_curso": "ESTADÍSTICA CÁLCULO DE VARIAS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c4-25",
+      "carrera_id": "estadistica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-25",
+      "nombre_curso": "ECONOMÍA GENERAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c4-26",
+      "carrera_id": "estadistica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-26",
+      "nombre_curso": "GESTIÓN Y DIRECCIÓN DE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c4-27",
+      "carrera_id": "estadistica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-27",
+      "nombre_curso": "BASE DE DATOS Y PROGRAMACIÓN ESTADÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c4-28",
+      "carrera_id": "estadistica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-28",
+      "nombre_curso": "NACIONAL ANÁLISIS REAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c4-29",
+      "carrera_id": "estadistica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-29",
+      "nombre_curso": "INVESTIGACIÓN 22 ÁLGEBRA LINEAL",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c4-30",
+      "carrera_id": "estadistica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-30",
+      "nombre_curso": "I CÁLCULO DE PROBABILIDADES",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c5-31",
+      "carrera_id": "estadistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-31",
+      "nombre_curso": "BIOESTADÍSTICA Y EPIDEMIOLOGIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c5-32",
+      "carrera_id": "estadistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-32",
+      "nombre_curso": "EMPRESAS MÉTODOS NUMÉRICOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c5-33",
+      "carrera_id": "estadistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-33",
+      "nombre_curso": "EN 23 INFERENCIA ESTADÍSTICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c5-34",
+      "carrera_id": "estadistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-34",
+      "nombre_curso": "DEMOGRAFÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c5-35",
+      "carrera_id": "estadistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-35",
+      "nombre_curso": "II INVESTIGACIÓN OPERATIVA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c5-36",
+      "carrera_id": "estadistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-36",
+      "nombre_curso": "II MÉTODOS ESTADÍSTICOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c5-37",
+      "carrera_id": "estadistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-37",
+      "nombre_curso": "PROGRESIVA 1 REQ. CP5 1.1 27 DE SISTEMAS DE INFORMACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c6-38",
+      "carrera_id": "estadistica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-38",
+      "nombre_curso": "SOFTWARE ESTADÍSTICO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c6-39",
+      "carrera_id": "estadistica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-39",
+      "nombre_curso": "INFERENCIA ESTADÍSTICA PARAMÉTRICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c6-40",
+      "carrera_id": "estadistica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-40",
+      "nombre_curso": "PARAMÉTRICA CONTROL ESTADÍSTICO DE",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c6-41",
+      "carrera_id": "estadistica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-41",
+      "nombre_curso": "MUESTREO I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c6-42",
+      "carrera_id": "estadistica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-42",
+      "nombre_curso": "ANÁLISIS EXPLORATORIO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c6-43",
+      "carrera_id": "estadistica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-43",
+      "nombre_curso": "CP6 1.2 CP5 1.1 ADMINISTRACIÓN DE BASE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c7-44",
+      "carrera_id": "estadistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-44",
+      "nombre_curso": "MUESTREO II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c7-45",
+      "carrera_id": "estadistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-45",
+      "nombre_curso": "NO 29 MODELOS LINEALES",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c7-46",
+      "carrera_id": "estadistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-46",
+      "nombre_curso": "CALIDAD DISEÑO Y ANÁLISIS DE",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c7-47",
+      "carrera_id": "estadistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-47",
+      "nombre_curso": "ESTADÍSTICA ROBUSTA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c7-48",
+      "carrera_id": "estadistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-48",
+      "nombre_curso": "DE DATOS TEORÍA DE DECISIONES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c7-49",
+      "carrera_id": "estadistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-49",
+      "nombre_curso": "PROCESOS ESTOCÁSTICOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c7-50",
+      "carrera_id": "estadistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-50",
+      "nombre_curso": "CP7 1.3 CP6 PROGRAMACIÓN DE BASE DE DATOS 1.2 CON SQL SERVER",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c8-51",
+      "carrera_id": "estadistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-51",
+      "nombre_curso": "ANÁLISIS DE REGRESIÓN",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c8-52",
+      "carrera_id": "estadistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-52",
+      "nombre_curso": "DISEÑO Y ANÁLISIS DE",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c8-53",
+      "carrera_id": "estadistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-53",
+      "nombre_curso": "METODOLOGÍA DE EXPERIMENTOS I ESTADÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c8-54",
+      "carrera_id": "estadistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-54",
+      "nombre_curso": "INVESTIGACIÓN DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c8-55",
+      "carrera_id": "estadistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-55",
+      "nombre_curso": "ESTADÍSTICAS ELECTIVO 4",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c8-56",
+      "carrera_id": "estadistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-56",
+      "nombre_curso": "ELECTIVO 1 (E8.1) DE DATOS 45 ANÁLISIS DE RIESGOS Y",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c8-57",
+      "carrera_id": "estadistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-57",
+      "nombre_curso": "ELECTIVO 1 (E8.2) 45 ANÁLISIS DE DATOS",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c8-58",
+      "carrera_id": "estadistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-58",
+      "nombre_curso": "ELECTIVO 1 (E8.3) 29 ÁLGEBRA MATRICIAL",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c8-59",
+      "carrera_id": "estadistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-59",
+      "nombre_curso": "ELECTIVO 1 (E8.4) 45 ANÁLISIS DE SUPERVIVENCIA CONFIABILIDAD",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c8-60",
+      "carrera_id": "estadistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-60",
+      "nombre_curso": "ELECTIVO 1 (E8 26 FORMULACIÓN Y EVALUACIÓN PRYECTOS",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c9-61",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-61",
+      "nombre_curso": "ESTADÍSTICA BAYESIANA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c9-62",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-62",
+      "nombre_curso": "EXPERIMENTOS II PROYECTO DE TESIS",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c9-63",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-63",
+      "nombre_curso": "INVESTIGACIÓN EN 51 MODELOS ECONOMÉTRICOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c9-64",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-64",
+      "nombre_curso": "MERCADOS ANÁLISIS MULTIVARIADO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c9-65",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-65",
+      "nombre_curso": "ELECTIVO 5",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c9-66",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-66",
+      "nombre_curso": "ELECTIVO 6",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c9-67",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-67",
+      "nombre_curso": "y 61 REQ. ELECTIVO 2 y 3 (E9.1) 51 SEGUROS MODELOS LINEALES",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c9-68",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-68",
+      "nombre_curso": "ELECTIVO 2 y 3 (E9.2) 51 CATEGÓRICOS ANÁLISIS MULTIVARIADO",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c9-69",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-69",
+      "nombre_curso": "ELECTIVO 2 y 3 (E9.3) AVANZADA 28 TEORÍA DE LA MEDIDA",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c9-70",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-70",
+      "nombre_curso": "ELECTIVO 2 y 3 (E9 Y 49 TEORÍA ESTOCÁSTICA",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c9-71",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-71",
+      "nombre_curso": "5) REQ. ELECTIVO 2 y 3 (E9.5) DE E8 1.5 PLANEAMIENTO ESTRATÉGICO",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c10-72",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-72",
+      "nombre_curso": "ANÁLISIS DE SERIES DE TIEMPO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c10-73",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-73",
+      "nombre_curso": "MINERÍA DE DATOS",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c10-74",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-74",
+      "nombre_curso": "TRABAJO DE INVESTIGACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c10-75",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-75",
+      "nombre_curso": "I PRÁCTICAS PRE PROFESIONALES",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c10-76",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-76",
+      "nombre_curso": "ELECTIVO 7",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c10-77",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-77",
+      "nombre_curso": "ELECTIVO 4 (E10.1) 51 GENERALIZADOS ESTADÍSTICA ESPACIAL",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c10-78",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-78",
+      "nombre_curso": "ELECTIVO 4 (E10.2) E9.1 II VARIABLES LATENTES",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c10-79",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-79",
+      "nombre_curso": "ELECTIVO 4 (E10.3) E9.3 TEORÍA DE PROBABILIDAD",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c10-80",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-80",
+      "nombre_curso": "4) REQ. ELECTIVO 4 (E10.4) E8.3 TEORÍA DE ANÁLISIS DE REGRESIÓN AVANZADA",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-estadistica-c10-81",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-81",
+      "nombre_curso": "ELECTIVO 4 (E10.5) E9.5 GERENCIA DE PROYECTOS Y GESTIÓN DE RECURSOS HUMANOS",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    }
+  ]
+}

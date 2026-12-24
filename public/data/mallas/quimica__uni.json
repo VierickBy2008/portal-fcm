@@ -1,0 +1,981 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/chemistry/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-quimica-cf121-1",
+      "carrera_id": "quimica",
+      "ciclo": 1,
+      "codigo": "CF121",
+      "nombre_curso": "Physics I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-cm131-2",
+      "carrera_id": "quimica",
+      "ciclo": 1,
+      "codigo": "CM131",
+      "nombre_curso": "Differential Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-cm141-3",
+      "carrera_id": "quimica",
+      "ciclo": 1,
+      "codigo": "CM141",
+      "nombre_curso": "Vector Calculus I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-cq111-4",
+      "carrera_id": "quimica",
+      "ciclo": 1,
+      "codigo": "CQ111",
+      "nombre_curso": "Chemistry I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-cc101-5",
+      "carrera_id": "quimica",
+      "ciclo": 1,
+      "codigo": "CC101",
+      "nombre_curso": "Introduction to Computer Sciences",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-cf122-6",
+      "carrera_id": "quimica",
+      "ciclo": 2,
+      "codigo": "CF122",
+      "nombre_curso": "Physics II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF121"
+      ]
+    },
+    {
+      "id": "uni-quimica-cm132-7",
+      "carrera_id": "quimica",
+      "ciclo": 2,
+      "codigo": "CM132",
+      "nombre_curso": "Integral Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM131"
+      ]
+    },
+    {
+      "id": "uni-quimica-cm142-8",
+      "carrera_id": "quimica",
+      "ciclo": 2,
+      "codigo": "CM142",
+      "nombre_curso": "Vector Calculus II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM141"
+      ]
+    },
+    {
+      "id": "uni-quimica-cc102-9",
+      "carrera_id": "quimica",
+      "ciclo": 2,
+      "codigo": "CC102",
+      "nombre_curso": "Programming Languages",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CC101"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq112-10",
+      "carrera_id": "quimica",
+      "ciclo": 2,
+      "codigo": "CQ112",
+      "nombre_curso": "Chemistry II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ111"
+      ]
+    },
+    {
+      "id": "uni-quimica-cf221-11",
+      "carrera_id": "quimica",
+      "ciclo": 3,
+      "codigo": "CF221",
+      "nombre_curso": "Physics III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF122",
+        "CM132",
+        "CM142"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq231-12",
+      "carrera_id": "quimica",
+      "ciclo": 3,
+      "codigo": "CQ231",
+      "nombre_curso": "Inorganic Chemistry I",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ112"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq251-13",
+      "carrera_id": "quimica",
+      "ciclo": 3,
+      "codigo": "CQ251",
+      "nombre_curso": "Physical Chemistry I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM112",
+        "CM132"
+      ]
+    },
+    {
+      "id": "uni-quimica-cm211-14",
+      "carrera_id": "quimica",
+      "ciclo": 3,
+      "codigo": "CM211",
+      "nombre_curso": "Advanced Differential and Integral Calculus",
+      "creditos": 7,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM132",
+        "CM142"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq212-15",
+      "carrera_id": "quimica",
+      "ciclo": 4,
+      "codigo": "CQ212",
+      "nombre_curso": "Optical Physics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF221",
+        "CM211"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq232-16",
+      "carrera_id": "quimica",
+      "ciclo": 4,
+      "codigo": "CQ232",
+      "nombre_curso": "Inorganic Chemistry II",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ231"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq252-17",
+      "carrera_id": "quimica",
+      "ciclo": 4,
+      "codigo": "CQ252",
+      "nombre_curso": "Physical Chemistry II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ251"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq283-18",
+      "carrera_id": "quimica",
+      "ciclo": 4,
+      "codigo": "CQ283",
+      "nombre_curso": "Mathematics for Chemists",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM211",
+        "CC102"
+      ]
+    },
+    {
+      "id": "uni-quimica-ch061-19",
+      "carrera_id": "quimica",
+      "ciclo": 4,
+      "codigo": "CH061",
+      "nombre_curso": "Biology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-cq311-20",
+      "carrera_id": "quimica",
+      "ciclo": 5,
+      "codigo": "CQ311",
+      "nombre_curso": "Statistical Methods for Analytic Chemistry",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ232"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq331-21",
+      "carrera_id": "quimica",
+      "ciclo": 5,
+      "codigo": "CQ331",
+      "nombre_curso": "Inorganic Chemistry III",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ232"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq341-22",
+      "carrera_id": "quimica",
+      "ciclo": 5,
+      "codigo": "CQ341",
+      "nombre_curso": "Organic Chemistry I",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ112"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq351-23",
+      "carrera_id": "quimica",
+      "ciclo": 5,
+      "codigo": "CQ351",
+      "nombre_curso": "Physical Chemistry III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ252"
+      ]
+    },
+    {
+      "id": "uni-quimica-cl002-24",
+      "carrera_id": "quimica",
+      "ciclo": 5,
+      "codigo": "CL002",
+      "nombre_curso": "English I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-cq312-25",
+      "carrera_id": "quimica",
+      "ciclo": 6,
+      "codigo": "CQ312",
+      "nombre_curso": "Analytic Chemistry",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ311"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq332-26",
+      "carrera_id": "quimica",
+      "ciclo": 6,
+      "codigo": "CQ332",
+      "nombre_curso": "Inorganic Chemistry IV",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ331"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq342-27",
+      "carrera_id": "quimica",
+      "ciclo": 6,
+      "codigo": "CQ342",
+      "nombre_curso": "Organic Chemistry II",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ341"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq362-28",
+      "carrera_id": "quimica",
+      "ciclo": 6,
+      "codigo": "CQ362",
+      "nombre_curso": "Quantum Chemistry",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ351",
+        "CQ283"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq411-29",
+      "carrera_id": "quimica",
+      "ciclo": 7,
+      "codigo": "CQ411",
+      "nombre_curso": "Instrumental Analytic Chemistry I",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ212",
+        "CQ312"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq441-30",
+      "carrera_id": "quimica",
+      "ciclo": 7,
+      "codigo": "CQ441",
+      "nombre_curso": "Organic Chemistry III",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ342"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq481-31",
+      "carrera_id": "quimica",
+      "ciclo": 7,
+      "codigo": "CQ481",
+      "nombre_curso": "Industrial Chemical Processes",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ351"
+      ]
+    },
+    {
+      "id": "uni-quimica-ch007-32",
+      "carrera_id": "quimica",
+      "ciclo": 7,
+      "codigo": "CH007",
+      "nombre_curso": "Science, Technology and Society",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-cq412-33",
+      "carrera_id": "quimica",
+      "ciclo": 8,
+      "codigo": "CQ412",
+      "nombre_curso": "Instrumental Analytic Chemistry II",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ411"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq444-34",
+      "carrera_id": "quimica",
+      "ciclo": 8,
+      "codigo": "CQ444",
+      "nombre_curso": "Organic Chemistry IV",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ441"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq462-35",
+      "carrera_id": "quimica",
+      "ciclo": 8,
+      "codigo": "CQ462",
+      "nombre_curso": "Materials Chemistry",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ411",
+        "CQ351"
+      ]
+    },
+    {
+      "id": "uni-quimica-ahd65-36",
+      "carrera_id": "quimica",
+      "ciclo": 8,
+      "codigo": "AHD65",
+      "nombre_curso": "Constitution and Human Rights",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-cq561-37",
+      "carrera_id": "quimica",
+      "ciclo": 9,
+      "codigo": "CQ561",
+      "nombre_curso": "Research Project I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ332",
+        "CQ362",
+        "CQ411",
+        "CQ441"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq571-38",
+      "carrera_id": "quimica",
+      "ciclo": 9,
+      "codigo": "CQ571",
+      "nombre_curso": "Environmental Chemistry",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ411"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq512-39",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ512",
+      "nombre_curso": "Quality Control of Chemistry Laboratories",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ412"
+      ]
+    },
+    {
+      "id": "uni-quimica-ch033-40",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CH033",
+      "nombre_curso": "Methodology of Scientific Research",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-ch044-41",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CH044",
+      "nombre_curso": "National Reality",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-ch046-42",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CH046",
+      "nombre_curso": "Science and Technology Management",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-ch003-43",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CH003",
+      "nombre_curso": "Economy",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-cq081-44",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ081",
+      "nombre_curso": "Experiments Design and Optimization",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ312"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq073-45",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ073",
+      "nombre_curso": "Laboratory Safety",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ312"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq071-46",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ071",
+      "nombre_curso": "Environmental Chemistry I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ571"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq083-47",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ083",
+      "nombre_curso": "Topics of Analytic and Environmental Chemistry",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ411"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq084-48",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ084",
+      "nombre_curso": "Water Environmental Chemistry",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ571"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq085-49",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ085",
+      "nombre_curso": "Chemometrics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ411"
+      ]
+    },
+    {
+      "id": "uni-quimica-ge545-50",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "GE545",
+      "nombre_curso": "Spectrometry",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ362"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq032-51",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ032",
+      "nombre_curso": "Spectroscopy of Inorganic Compounds",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ332"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq036-52",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ036",
+      "nombre_curso": "Metal Oxides",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ232"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq037-53",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ037",
+      "nombre_curso": "Bio-Inorganic Chemistry",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ331"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq038-54",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ038",
+      "nombre_curso": "Characterization of Inorganic Compounds",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ331"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq039-55",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ039",
+      "nombre_curso": "Topics of Inorganic Chemistry",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ331"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq043-56",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ043",
+      "nombre_curso": "Organic Chemical Solvents",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ342"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq044-57",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ044",
+      "nombre_curso": "Indolycal Alcaloids",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ441"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq045-58",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ045",
+      "nombre_curso": "Organic Reactions Mechanisms",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ441"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq046-59",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ046",
+      "nombre_curso": "Chemistry of Natural Products",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ441"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq047-60",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ047",
+      "nombre_curso": "Organic Synthesis",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ441"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq048-61",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ048",
+      "nombre_curso": "Isolation and Characterization of Alcaloids",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ444"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq041-62",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ041",
+      "nombre_curso": "Topics of Organic Chemistry",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ441"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq053-63",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ053",
+      "nombre_curso": "Chemical Kinetics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ252"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq054-64",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ054",
+      "nombre_curso": "Phase Equilibrium",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ252"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq063-65",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ063",
+      "nombre_curso": "Chemical Catalysis",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ252"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq013-66",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ013",
+      "nombre_curso": "Applied Electrochemistry",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ252"
+      ]
+    },
+    {
+      "id": "uni-quimica-cf381-67",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CF381",
+      "nombre_curso": "Introduction to Modern Physics",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ212"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq061-68",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ061",
+      "nombre_curso": "Solid State Chemistry",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ411",
+        "CQ351"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq052-69",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ052",
+      "nombre_curso": "Topics of Physical Chemistry",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ351"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq064-70",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ064",
+      "nombre_curso": "Computational Chemistry",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CC102",
+        "CQ362"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq093-71",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ093",
+      "nombre_curso": "Kinetic Modeling Applied to Catalysis",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ252"
+      ]
+    },
+    {
+      "id": "uni-quimica-cq022-72",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CQ022",
+      "nombre_curso": "Research Project II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ561"
+      ]
+    },
+    {
+      "id": "uni-quimica-cf382-73",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CF382",
+      "nombre_curso": "Electronic Analog Circuits",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF221",
+        "CF381"
+      ]
+    },
+    {
+      "id": "uni-quimica-ge001-74",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "GE001",
+      "nombre_curso": "General Geology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-ge413-75",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "GE413",
+      "nombre_curso": "Crystalography",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE001"
+      ]
+    },
+    {
+      "id": "uni-quimica-ge282-76",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "GE282",
+      "nombre_curso": "General Geo-Chemistry",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-if271-77",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "IF271",
+      "nombre_curso": "Oral and Written Communication",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-ep210-78",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "EP210",
+      "nombre_curso": "Microeconomy",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CH003"
+      ]
+    },
+    {
+      "id": "uni-quimica-cl003-79",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CL003",
+      "nombre_curso": "English II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CL002"
+      ]
+    },
+    {
+      "id": "uni-quimica-cl004-80",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "CL004",
+      "nombre_curso": "English III",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CL003"
+      ]
+    },
+    {
+      "id": "uni-quimica-xp200-81",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "XP200",
+      "nombre_curso": "Co-Op Education II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-ya100-82",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "YA100",
+      "nombre_curso": "Teaching Assistanship",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-quimica-xa100-83",
+      "carrera_id": "quimica",
+      "ciclo": 10,
+      "codigo": "XA100",
+      "nombre_curso": "Diverse Activities I Exposcience Administrative Assitanship Congress Research Assistanship Sportive Activities National Census",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

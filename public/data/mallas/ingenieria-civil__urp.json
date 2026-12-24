@@ -1,0 +1,904 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://www.urp.edu.pe/pdf/id/21124/n/plan-curricular-2015-ii",
+  "fuente_nota": "Plan curricular oficial publicado por la Universidad Ricardo Palma (urp.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "urp-ingenieria-civil-eb0001-1",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "EB0001",
+      "nombre_curso": "Actividades Artísticas y Deportivas",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-eb0002-2",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "EB0002",
+      "nombre_curso": "Taller de Métodos de Estudio Universitario",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-eb0003-3",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "EB0003",
+      "nombre_curso": "Taller de Comunicación Oral y Escrita I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-eb0014-4",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "EB0014",
+      "nombre_curso": "Matemática",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-eb0005-5",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "EB0005",
+      "nombre_curso": "Ingles I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-acf001-6",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "ACF001",
+      "nombre_curso": "Física Básica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-acq001-7",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "ACQ001",
+      "nombre_curso": "Química Básica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0101-8",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "IC0101",
+      "nombre_curso": "Introducción a la Ingeniería Civil",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-eb0006-9",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "EB0006",
+      "nombre_curso": "Psicología General",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-eb0007-10",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "EB0007",
+      "nombre_curso": "Lógica y Filosofía",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-eb0008-11",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "EB0008",
+      "nombre_curso": "Taller de Comunicación Oral y Escrita II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB0003"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-eb0009-12",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "EB0009",
+      "nombre_curso": "Ingles II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB0005"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-eb0010-13",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "EB0010",
+      "nombre_curso": "Formación Histórica del Perú",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-acm001-14",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "ACM001",
+      "nombre_curso": "Matemática I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB0004"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-acf002-15",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "ACF002",
+      "nombre_curso": "Física I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ACF001"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-eb0011-16",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "EB0011",
+      "nombre_curso": "Recursos Naturales y Medio Ambiente",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-eb0012-17",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "EB0012",
+      "nombre_curso": "Realidad Nacional",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-eb0013-18",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "EB0013",
+      "nombre_curso": "Historia de la Civilización",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-acm002-19",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "ACM002",
+      "nombre_curso": "Matemática II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ACM001"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-acf003-20",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "ACF003",
+      "nombre_curso": "Física II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ACF002"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0301-21",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "IC0301",
+      "nombre_curso": "Estática",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-acg001-22",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "ACG001",
+      "nombre_curso": "Dibujo en Ingeniería",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-acm005-23",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "ACM005",
+      "nombre_curso": "Estadísticas y Probabilidades",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ACM002"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0401-24",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "IC0401",
+      "nombre_curso": "Física Aplicada",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ACF003"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0402-25",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "IC0402",
+      "nombre_curso": "Matemática III",
+      "creditos": 3.5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ACM002"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0403-26",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "IC0403",
+      "nombre_curso": "Resistencia de Materiales I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0301"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0404-27",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "IC0404",
+      "nombre_curso": "Topografía I",
+      "creditos": 3.5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ACG001"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0405-28",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "IC0405",
+      "nombre_curso": "Dinámica",
+      "creditos": 3.5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0301"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0406-29",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "IC0406",
+      "nombre_curso": "Geometría Descriptiva",
+      "creditos": 2.5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ACG001"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0501-30",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "IC0501",
+      "nombre_curso": "Materiales de Construcción",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0403"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0502-31",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "IC0502",
+      "nombre_curso": "Matemática IV",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0402"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0503-32",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "IC0503",
+      "nombre_curso": "Resistencia de Materiales II",
+      "creditos": 3.5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0403"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0505-33",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "IC0505",
+      "nombre_curso": "Mecánica de Fluidos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0405"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0506-34",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "IC0506",
+      "nombre_curso": "Topografía II",
+      "creditos": 3.5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0404"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0507-35",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "IC0507",
+      "nombre_curso": "Dibujo Asistido por Computadora",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0406"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0601-36",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "IC0601",
+      "nombre_curso": "Diseño Geométrico de Vías",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0506"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0602-37",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "IC0602",
+      "nombre_curso": "Análisis Estructural I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0603-38",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "IC0603",
+      "nombre_curso": "Ingeniería Hidráulica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0505"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0604-39",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "IC0604",
+      "nombre_curso": "Construcción I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0605-40",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "IC0605",
+      "nombre_curso": "Tecnología del Concreto",
+      "creditos": 3.5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0606-41",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "IC0606",
+      "nombre_curso": "Mecánica de Suelos I",
+      "creditos": 3.5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0607-42",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "IC0607",
+      "nombre_curso": "Ingeniería Geológica",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0501"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0701-43",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "IC0701",
+      "nombre_curso": "Análisis Estructural II",
+      "creditos": 3.5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0602"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0702-44",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "IC0702",
+      "nombre_curso": "Concreto Armado I",
+      "creditos": 3.5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0703-45",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "IC0703",
+      "nombre_curso": "Hidrología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0603"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0704-46",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "IC0704",
+      "nombre_curso": "Mecánica de Suelos II",
+      "creditos": 3.5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0606"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0706-47",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "IC0706",
+      "nombre_curso": "Ingeniería de Costos y Programación",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0604"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0707-48",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "IC0707",
+      "nombre_curso": "Construcción II",
+      "creditos": 2.5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0604"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0801-49",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "IC0801",
+      "nombre_curso": "Concreto Armado II",
+      "creditos": 3.5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0702"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0802-50",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "IC0802",
+      "nombre_curso": "Ingeniería Sismo Resistente y Desastres Naturales",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0701"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0803-51",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "IC0803",
+      "nombre_curso": "Cimentaciones",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0704"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0804-52",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "IC0804",
+      "nombre_curso": "Fundamentos de Empresas de Ingeniería",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0805-53",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "IC0805",
+      "nombre_curso": "Sistemas de Agua Potable, Drenaje y Tratamiento",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0703"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0806-54",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "IC0806",
+      "nombre_curso": "3.0",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0901-55",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "IC0901",
+      "nombre_curso": "Diseño en Acero",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0802"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0902-56",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "IC0902",
+      "nombre_curso": "Taller de Obras Viales",
+      "creditos": 2.5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0903-57",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "IC0903",
+      "nombre_curso": "Optimización en la Industria de la Construcción",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0904-58",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "IC0904",
+      "nombre_curso": "Evaluación de Proyectos de Ingeniería",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0905-59",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "IC0905",
+      "nombre_curso": "Pavimentos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0803"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0906-60",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "IC0906",
+      "nombre_curso": "Taller de Investigación en Ingeniería I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0806"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic1001-61",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC1001",
+      "nombre_curso": "Taller de Investigación en Ingeniería II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0906"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic1002-62",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC1002",
+      "nombre_curso": "Gerencia de Empresas y Proyectos de Ingeniería",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0904"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic1003-63",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC1003",
+      "nombre_curso": "Taller de Obras Hidráulicas",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0805"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0807-64",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC0807",
+      "nombre_curso": "Tecnología del Concreto II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0605"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0809-65",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC0809",
+      "nombre_curso": "Ingeniería de Prevención de Riesgos Laborales",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0707"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0810-66",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC0810",
+      "nombre_curso": "3.0",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0707"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0908-67",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC0908",
+      "nombre_curso": "Instalaciones Eléctricas y Sanitarias",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0707"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic1005-68",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC1005",
+      "nombre_curso": "Programación en Ingeniería Civil",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0903"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic1006-69",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC1006",
+      "nombre_curso": "Programación con Herramientas BIM",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0903"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic1009-70",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC1009",
+      "nombre_curso": "3.0",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0903"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0808-71",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC0808",
+      "nombre_curso": "Ingeniería de Ríos y Costas",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0703"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0907-72",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC0907",
+      "nombre_curso": "Diseño Geotécnico",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0803"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic0909-73",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC0909",
+      "nombre_curso": "Concreto Pretensado",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0801"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic1004-74",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC1004",
+      "nombre_curso": "Puentes y Obras de Arte",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0901"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic1011-75",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC1011",
+      "nombre_curso": "Diseño de Estructuras Compuestas",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0901"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic1007-76",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC1007",
+      "nombre_curso": "Ingeniería de Transportes",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0905"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic1008-77",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC1008",
+      "nombre_curso": "Ingeniería Andina",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0902"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic1010-78",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC1010",
+      "nombre_curso": "Gestión de Caminos Rurales",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0902"
+      ]
+    },
+    {
+      "id": "urp-ingenieria-civil-ic1012-79",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "IC1012",
+      "nombre_curso": "Gestión de Proyectos de Ingeniería Civil",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IC0904"
+      ]
+    }
+  ]
+}

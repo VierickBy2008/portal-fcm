@@ -1,0 +1,1071 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/chemical/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-ingenieria-quimica-au511-1",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "AU511",
+      "nombre_curso": "Technical Drawing",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-quimica-fi203-2",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "FI203",
+      "nombre_curso": "Physics I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-quimica-ma113-3",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "MA113",
+      "nombre_curso": "Mathematics I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-quimica-ma114-4",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "MA114",
+      "nombre_curso": "Basic Mathematics I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi100-5",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "PI100",
+      "nombre_curso": "Chemical and Textile Engineering",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi118-6",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "PI118",
+      "nombre_curso": "Information Systems and Technical Reports",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu116-7",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "QU116",
+      "nombre_curso": "Chemistry I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu117-8",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "QU117",
+      "nombre_curso": "Laboratory of Chemistry I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-quimica-em711-9",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 2,
+      "codigo": "EM711",
+      "nombre_curso": "Introduction to Mechanical Design",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AU511"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-fi204-10",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 2,
+      "codigo": "FI204",
+      "nombre_curso": "Physics II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI203"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-ma123-11",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 2,
+      "codigo": "MA123",
+      "nombre_curso": "Mathematics II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-ma124-12",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 2,
+      "codigo": "MA124",
+      "nombre_curso": "Basic Mathematics II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA114"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-ma713-13",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 2,
+      "codigo": "MA713",
+      "nombre_curso": "Computer Programming",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA113",
+        "MA114"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu118-14",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 2,
+      "codigo": "QU118",
+      "nombre_curso": "Chemistry II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU116"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu119-15",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 2,
+      "codigo": "QU119",
+      "nombre_curso": "Laboratory of Chemistry II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU116",
+        "QU117"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-ep307-16",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 3,
+      "codigo": "EP307",
+      "nombre_curso": "Business Economics I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA124"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-fi403-17",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 3,
+      "codigo": "FI403",
+      "nombre_curso": "Physics III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI204"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-ma133-18",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 3,
+      "codigo": "MA133",
+      "nombre_curso": "Mathematics III",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA123"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu214-19",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 3,
+      "codigo": "QU214",
+      "nombre_curso": "Inorganic Chemistry",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU118",
+        "QU119"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu215-20",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 3,
+      "codigo": "QU215",
+      "nombre_curso": "Laboratory of Inorganic Chemistry",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU118",
+        "QU119"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-ee102-21",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 4,
+      "codigo": "EE102",
+      "nombre_curso": "Electrical Circuits and Industrial Installations",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-fi152-22",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 4,
+      "codigo": "FI152",
+      "nombre_curso": "Introduction to Modern Physics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-ma143-23",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 4,
+      "codigo": "MA143",
+      "nombre_curso": "Mathematics IV",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA133",
+        "MA713"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-ma612-24",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 4,
+      "codigo": "MA612",
+      "nombre_curso": "Statistics and Design of Experiments",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA133"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu425-25",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 4,
+      "codigo": "QU425",
+      "nombre_curso": "Physical Chemistry I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA133",
+        "QU118"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu426-26",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 4,
+      "codigo": "QU426",
+      "nombre_curso": "Laboratory of Physical Chemistry I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU215"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi111-27",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 5,
+      "codigo": "PI111",
+      "nombre_curso": "Mass and Energy Balance",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU425"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi523-28",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 5,
+      "codigo": "PI523",
+      "nombre_curso": "Calculations in Chemical Engineering I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA143"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu324-29",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 5,
+      "codigo": "QU324",
+      "nombre_curso": "Organic Chemistry I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU425"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu325-30",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 5,
+      "codigo": "QU325",
+      "nombre_curso": "Laboratory of Organic Chemistry I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU425"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu434-31",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 5,
+      "codigo": "QU434",
+      "nombre_curso": "Physical Chemistry II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU425",
+        "QU426"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu435-32",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 5,
+      "codigo": "QU435",
+      "nombre_curso": "Laboratory of Physical Chemical II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU425",
+        "QU426"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu516-33",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 5,
+      "codigo": "QU516",
+      "nombre_curso": "Qualitative Chemical Analysis",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU214",
+        "QU215"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu517-34",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 5,
+      "codigo": "QU517",
+      "nombre_curso": "Laboratory of Qualitative Chemical Analysis",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU214",
+        "QU215"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-ec618-35",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 6,
+      "codigo": "EC618",
+      "nombre_curso": "Mechanics and Strength of Materials",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI152"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pa714-36",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 6,
+      "codigo": "PA714",
+      "nombre_curso": "Operations Research I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA612"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi140-37",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 6,
+      "codigo": "PI140",
+      "nombre_curso": "Transport Phenomena",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA143",
+        "PI111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi216-38",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 6,
+      "codigo": "PI216",
+      "nombre_curso": "Thermodynamics for Chemical Engineering I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI111",
+        "QU434"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu334-39",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 6,
+      "codigo": "QU334",
+      "nombre_curso": "Organic Chemistry II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU324",
+        "QU325"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu335-40",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 6,
+      "codigo": "QU335",
+      "nombre_curso": "Laboratory of Organic Chemistry II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU324",
+        "QU325"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu526-41",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 6,
+      "codigo": "QU526",
+      "nombre_curso": "Quantitative Chemical Analysis",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU516",
+        "QU517"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu527-42",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 6,
+      "codigo": "QU527",
+      "nombre_curso": "Laboratory of Quantitative Chemical Analysis",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU516",
+        "QU517"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pa113-43",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 7,
+      "codigo": "PA113",
+      "nombre_curso": "Methods Engineering I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA612"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi142-44",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 7,
+      "codigo": "PI142",
+      "nombre_curso": "Momentum Transfer",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI140"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi217-45",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 7,
+      "codigo": "PI217",
+      "nombre_curso": "Thermodynamics for Chemical Engineering II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI216",
+        "PI523"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi318-46",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 7,
+      "codigo": "PI318",
+      "nombre_curso": "Chemical Processes Industry",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI140",
+        "QU334"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi513-47",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 7,
+      "codigo": "PI513",
+      "nombre_curso": "Industrial Materials",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU526"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-ep818-48",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 8,
+      "codigo": "EP818",
+      "nombre_curso": "Costs and Budgets",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP307",
+        "PA714"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi143-49",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 8,
+      "codigo": "PI143",
+      "nombre_curso": "Heat Transfer",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI142"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi144-50",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 8,
+      "codigo": "PI144",
+      "nombre_curso": "Mass Transfer",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI142"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi146-51",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 8,
+      "codigo": "PI146",
+      "nombre_curso": "Operations in Chemical Engineering I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI142"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi515-52",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 8,
+      "codigo": "PI515",
+      "nombre_curso": "Corrosion I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI513"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi135-53",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 9,
+      "codigo": "PI135",
+      "nombre_curso": "Laboratory of Unit Operations I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI143",
+        "PI146"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi225-54",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 9,
+      "codigo": "PI225",
+      "nombre_curso": "Chemical kinetics and Reactor Design I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI217"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi415-55",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 9,
+      "codigo": "PI415",
+      "nombre_curso": "Control Instruments",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE102",
+        "PI144"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi510-56",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 9,
+      "codigo": "PI510",
+      "nombre_curso": "Chemical Process Economics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP818",
+        "PI144"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi612-57",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 9,
+      "codigo": "PI612",
+      "nombre_curso": "Special Topics in Chemical Engineering",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI143",
+        "PI144"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi911-58",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 9,
+      "codigo": "PI911",
+      "nombre_curso": "Technology and Business Management",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP818"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi555-59",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 9,
+      "codigo": "PI555",
+      "nombre_curso": "Safety of Industrial Chemical Processes",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI143",
+        "PI144"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-ahd65-60",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "AHD65",
+      "nombre_curso": "Constitution and Human Rights",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP818"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pa136-61",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PA136",
+      "nombre_curso": "Production Planning and Control",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PA113",
+        "PA714"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi136-62",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI136",
+      "nombre_curso": "Laboratory of Unit Operations II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI135",
+        "PI144"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi426-63",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI426",
+      "nombre_curso": "Process Simulation and Control",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI225",
+        "PI415"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi525-64",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI525",
+      "nombre_curso": "Plant Design",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI510",
+        "PI415"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi322-65",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI322",
+      "nombre_curso": "Industrial Electrochemistry",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU434"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi355-66",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI355",
+      "nombre_curso": "Treatment of Industrial Water",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI318",
+        "QU526"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi365-67",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI365",
+      "nombre_curso": "Polymers I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI144",
+        "PI318"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi366-68",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI366",
+      "nombre_curso": "Polymers II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI365"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi516-69",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI516",
+      "nombre_curso": "Corrosión II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI515"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi826-70",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI826",
+      "nombre_curso": "Treatment of Industrial Effluents",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI146"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi147-71",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI147",
+      "nombre_curso": "Mass Transfer II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI144"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi345-72",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI345",
+      "nombre_curso": "Oils and Greases",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI318"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi475-73",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI475",
+      "nombre_curso": "Refining Process of Petroleum and Gas",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI144",
+        "PI143"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi531-74",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI531",
+      "nombre_curso": "Introduction to Research in Chemical Processes",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI144",
+        "PI318"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi613-75",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI613",
+      "nombre_curso": "Research Seminar in Chemical Engineering",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI612"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi381-76",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI381",
+      "nombre_curso": "Energy Conservation",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI143",
+        "PI216"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi721-77",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI721",
+      "nombre_curso": "Biochemistry and Microbiology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU334",
+        "QU526"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi722-78",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI722",
+      "nombre_curso": "Biochemical Processes",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI721"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi823-79",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI823",
+      "nombre_curso": "Combustion and Industry Fuels",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI225"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi912-80",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI912",
+      "nombre_curso": "Environmental Management",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI318"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pi824-81",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PI824",
+      "nombre_curso": "Natural Gas and Condensates",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI217",
+        "PI142"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-me425-82",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "ME425",
+      "nombre_curso": "Ceramics and Refractories",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU434"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-hc443-83",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "HC443",
+      "nombre_curso": "Lubricants and Mineral Oil",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI318"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-qu565-84",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "QU565",
+      "nombre_curso": "Instrumental Chemical Analysis",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU526"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-sa633-85",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "SA633",
+      "nombre_curso": "Industrial Hygiene",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PA113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pa425-86",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PA425",
+      "nombre_curso": "Project Design and Evaluation",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI510"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-quimica-pa515-87",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "PA515",
+      "nombre_curso": "Marketing",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP307"
+      ]
+    }
+  ]
+}

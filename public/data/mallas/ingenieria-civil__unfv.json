@@ -1,0 +1,708 @@
+{
+  "plan_anio": "2025",
+  "fuente_oficial_url": "https://www.unfv.edu.pe/transparencia_universitaria/informacion_academica/plan_estudio/pregrado/fic_ing_civ_p.pdf",
+  "fuente_nota": "Malla curricular oficial (Plan adecuado a la Ley N° 31803, 2025) publicada por Transparencia Universitaria de la UNFV (unfv.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unfv-ingenieria-civil-c1-1",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-01",
+      "nombre_curso": "LENGUAJE Y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c1-2",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-02",
+      "nombre_curso": "FILOSOFÍA Y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c1-3",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-03",
+      "nombre_curso": "METODOLOGÍA DEL UNIVERSITARIO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c1-4",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-04",
+      "nombre_curso": "ACTIVIDADES CULTURALES",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c1-5",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-05",
+      "nombre_curso": "FUNDAMENTOS DE",
+      "creditos": 7,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c1-6",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-06",
+      "nombre_curso": "GEOMETRÍA ANALÍTICA MATRICIAL",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c1-7",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-07",
+      "nombre_curso": "QUÍMICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c2-8",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-08",
+      "nombre_curso": "COMUNICACIÓN LIDERAZGO Y DESARROLLO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c2-9",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-09",
+      "nombre_curso": "ÉTICA MEDIO AMBIENTE SOSTENIBLE Y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c2-10",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-10",
+      "nombre_curso": "TRABAJO TECNOLOGÍAS DE LA COMUNICACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c2-11",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-11",
+      "nombre_curso": "Y DEPORTIVAS SOCIOLOGÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c2-12",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-12",
+      "nombre_curso": "Y ALGEBRA 07 CÁLCULO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c2-13",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-13",
+      "nombre_curso": "FÍSICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c3-14",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-14",
+      "nombre_curso": "GENERALES",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c3-15",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-15",
+      "nombre_curso": "PERSONAL PSICOLOGÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c3-16",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-16",
+      "nombre_curso": "DESARROLLO GEOPOLÍTICA Y REALIDAD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c3-17",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-17",
+      "nombre_curso": "INFORMACIÓN Y METODOLOGÍA DE LA CIENTÍFICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c3-18",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-18",
+      "nombre_curso": "ESTADÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c3-19",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-19",
+      "nombre_curso": "INTEGRAL 14 ECUACIONES 15",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c3-20",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-20",
+      "nombre_curso": "ESTÁTICA APLICADA A VECTORIAL CIVIL",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c3-21",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-21",
+      "nombre_curso": "GEOLOGÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c4-22",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-22",
+      "nombre_curso": "MALLA CURRICULAR",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c4-23",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-23",
+      "nombre_curso": "ORGANIZACIONAL RESISTENCIA DE MATERIALES I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c4-24",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-24",
+      "nombre_curso": "NACIONAL TECNOLOGÍA CONCRETO DE MATERIALES Y DEL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c4-25",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-25",
+      "nombre_curso": "INVESTIGACIÓN 24 MECÁNICA DE SUELOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c4-26",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-26",
+      "nombre_curso": "FÍSICA APLICADA A LA INGENIERÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c4-27",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-27",
+      "nombre_curso": "DIFERENCIALES 14 TOPOGRAFÍA I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c4-28",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-28",
+      "nombre_curso": "LA INGENIERÍA 12 DIBUJO ASISTIDO POR COMPUTADORA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c5-29",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-29",
+      "nombre_curso": "ESCUELA PROFESIONAL DE INGENIERIA DE LA CARRERA PROFESIONAL DE INGENIERIA CIVIL- ESTUDIOS ESPECIFICOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c5-31",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-31",
+      "nombre_curso": "CONSTRUCCIÓN I 32",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c5-32",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-32",
+      "nombre_curso": "ESTADÍSTICA INFERENCIAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c5-34",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-34",
+      "nombre_curso": "TOPOGRAFÍA II 22",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c5-35",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-35",
+      "nombre_curso": "CIVIL 26 RESISTENCIA DE MATERIALES II 36",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c5-37",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-37",
+      "nombre_curso": "INSTALACIONES ELÉCTRICAS Y 28 ELECTROMECÁNICAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c5-39",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-39",
+      "nombre_curso": "ELECTIVAS PARA CERTIFICACIÓN ELECTIVO 1 38 1 5to. CP5",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c5-41",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-41",
+      "nombre_curso": "DIBUJO DE INGENIERÍA ASISTIDO POR CP5 HERRAMIENTAS COMPUTADORA 2.1",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c5-43",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-43",
+      "nombre_curso": "CP5 DISEÑO DE CONCRETOS ESPECIALES 3.1",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c5-45",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-45",
+      "nombre_curso": "SISTEMA DE INFORMACIÓN GEOGRÁFICA CP5 4.1",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c6-47",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-47",
+      "nombre_curso": "MECÁNICA DE FLUIDOS I DISEÑO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c6-48",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-48",
+      "nombre_curso": "DISEÑO VIAL I GESTIÓN PROPIEDAD DE LA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c6-49",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-49",
+      "nombre_curso": "MÉTODOS NUMÉRICOS ANÁLISIS 43 REQ 50 ANÁLISIS ESTRUCTURAL I 40 HIDROLOGÍA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c6-50",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-50",
+      "nombre_curso": "PAVIMENTOS 37 INSTALACIONES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c6-51",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-51",
+      "nombre_curso": "PROGRESIVA ELECTIVO 2 ELECTIVO 45 52 6to",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c6-52",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-52",
+      "nombre_curso": "INFORMÁTICAS PARA CP6 MODELAMIENTO DE DIBUJO DE INGENIERÍA 2.2 LA CONSTRUCCIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c6-53",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-53",
+      "nombre_curso": "CP6 PATOLOGÍA DEL CONCRETO 3.2 PRODUCCIÓN DE Y SUPERVISIÓN CONCRETO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c6-54",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-54",
+      "nombre_curso": "TOPOGRAFÍA APLICADA CP6 GEOMÁTICA 4.2",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c7-55",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-55",
+      "nombre_curso": "VIAL II IRRIGACIONES Y OBRAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c7-56",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-56",
+      "nombre_curso": "INNOVACIÓN INTELECTUAL Y DE LA INGENIERÍA DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c7-57",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-57",
+      "nombre_curso": "ECONOMÍA Y ESTRUCTURAL II CONSTRUCCIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c7-58",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-58",
+      "nombre_curso": "CONCRETO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c7-59",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-59",
+      "nombre_curso": "SANITARIAS Y DE GAS 51 ABASTECIMIENTO ALCANTARILLADO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c7-60",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-60",
+      "nombre_curso": "ELECTIVO 59",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c7-61",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-61",
+      "nombre_curso": "INFORMACIÓN DE 50 HIDRÁULICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c7-62",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-62",
+      "nombre_curso": "DE OBRAS DIRECCIÓN DE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c8-63",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-63",
+      "nombre_curso": "HIDRÁULICAS TALLER DE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c8-64",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-64",
+      "nombre_curso": "TRÁNSITO INGENIERÍA DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c8-65",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-65",
+      "nombre_curso": "FINANZAS EN LA 57 CONCRETO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c8-66",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-66",
+      "nombre_curso": "ARMADO I 49 INGENIERÍA SISMO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c8-67",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-67",
+      "nombre_curso": "DE AGUA Y 1-5 PRÁCTICAS",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c8-68",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-68",
+      "nombre_curso": "ELECTIVO 66",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c8-69",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-69",
+      "nombre_curso": "FLUVIAL 54 PREVENSIÓN Y DESASTRES",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c8-70",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-70",
+      "nombre_curso": "EMPRESAS PUERTOS Y",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c9-71",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-71",
+      "nombre_curso": "TESIS I TRABAJO DE INVESTIGACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c9-72",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-72",
+      "nombre_curso": "PROYECTOS GERENCIA DE PROYECTOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c9-73",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-73",
+      "nombre_curso": "PROYECTO DE EXTENSIÓN A LA ARMADO II COMUNIDAD",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c9-74",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-74",
+      "nombre_curso": "RESISTENTE I 64 INGENIERÍA SISMO RESISTENTE II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c9-75",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-75",
+      "nombre_curso": "PREPROFESIONALES I 65 PRÁCTICAS PREPROFESIONALES II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c9-76",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-76",
+      "nombre_curso": "ELECTIVO 6 73 10mo. (E10.1",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c9-77",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-77",
+      "nombre_curso": "MITIGACIÓN DE 53 PREVENCIÓN DE RIESGOS Y SEGURIDAD EN EDIFICACIONES",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-civil-c9-78",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-78",
+      "nombre_curso": "AEROPUERTOS LEGISLACIÓN Y NORMATIVIDAD",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

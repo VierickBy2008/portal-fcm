@@ -1,0 +1,756 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/civil/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-ingenieria-civil-cb101-1",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "CB101",
+      "nombre_curso": "Engineering Drawing I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-civil-cb109-2",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "CB109",
+      "nombre_curso": "Chemistry",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-civil-cb115-3",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "CB115",
+      "nombre_curso": "Physics I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-civil-cb114-4",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "CB114",
+      "nombre_curso": "Mathematics I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-civil-cb113-5",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "CB113",
+      "nombre_curso": "Writing and Communication Workshop",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-civil-cb107-6",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 1,
+      "codigo": "CB107",
+      "nombre_curso": "Learning and Research Methodology",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-civil-cb121-7",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "CB121",
+      "nombre_curso": "Engineering Drawing II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB101"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-fi204-8",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "FI204",
+      "nombre_curso": "Physics II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB115"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-cb212-9",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "CB212",
+      "nombre_curso": "Linear Algebra",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB114"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-cb211-10",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "CB211",
+      "nombre_curso": "Mathematics II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB114"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ep111-11",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "EP111",
+      "nombre_curso": "General Economy",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB107"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-cb213-12",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 2,
+      "codigo": "CB213",
+      "nombre_curso": "Professional Ethics Workshop",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB107"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-cb311-13",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "CB311",
+      "nombre_curso": "Mathematics III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB211"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ma611-14",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "MA611",
+      "nombre_curso": "Statistics and Probabilities",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB211"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ec611-15",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "EC611",
+      "nombre_curso": "Materials Technology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB109"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-tv113-16",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "TV113",
+      "nombre_curso": "Topography I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB101"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ec111-17",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 3,
+      "codigo": "EC111",
+      "nombre_curso": "Statics",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB115",
+        "CB211"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ec114-18",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "EC114",
+      "nombre_curso": "Dynamics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI204",
+        "CB311"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-cb411-19",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "CB411",
+      "nombre_curso": "Mathematics IV",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB212",
+        "CB311"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-co421-20",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "CO421",
+      "nombre_curso": "Construction Technology I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB107",
+        "EC611"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-cb412-21",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "CB412",
+      "nombre_curso": "Computer Programming",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB114",
+        "CB212"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ge001-22",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "GE001",
+      "nombre_curso": "General Geology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB109"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-tv114-23",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 4,
+      "codigo": "TV114",
+      "nombre_curso": "Topography II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TV113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-es531-24",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "ES531",
+      "nombre_curso": "Strength of Materials I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC111",
+        "CB411"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ec511-25",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "EC511",
+      "nombre_curso": "Soil Mechanics I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE001"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-hh223-26",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "HH223",
+      "nombre_curso": "Fluid Mechanics I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC111",
+        "EC114"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-tv561-27",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "TV561",
+      "nombre_curso": "Satellite Geodesics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TV114"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ec612-28",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "EC612",
+      "nombre_curso": "Concrete Technology I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC611",
+        "MA611"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ma195-29",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 5,
+      "codigo": "MA195",
+      "nombre_curso": "Numerical Methods",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB412"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ec513-30",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "EC513",
+      "nombre_curso": "Soil Mechanics II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC511",
+        "MA195"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-co621-31",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "CO621",
+      "nombre_curso": "Construction Technology II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CO421",
+        "EC612"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-tv661-32",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "TV661",
+      "nombre_curso": "Transport Engineering",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC511",
+        "HH223",
+        "TV561"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-hh224-33",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "HH224",
+      "nombre_curso": "Fluid Mechanics II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH223",
+        "MA195"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ec211-34",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "EC211",
+      "nombre_curso": "Structural Analysis I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES531"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-co622-35",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 6,
+      "codigo": "CO622",
+      "nombre_curso": "Geography and National Reality",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ge831-36",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "GE831",
+      "nombre_curso": "Applied Geology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC513"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-es731-37",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "ES731",
+      "nombre_curso": "Reinforced Concrete I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES531",
+        "EC612"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-co721-38",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "CO721",
+      "nombre_curso": "Construction Integrated Management",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CO621",
+        "CO622"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-hh113-39",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "HH113",
+      "nombre_curso": "General Hydrology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA611",
+        "HH224"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-tv761-40",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "TV761",
+      "nombre_curso": "Road Design",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TV561"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-co722-41",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 7,
+      "codigo": "CO722",
+      "nombre_curso": "Environmental Impact Evaluation",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CO621",
+        "CO622"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-es831-42",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "ES831",
+      "nombre_curso": "Earthquake Resistant Engineering and Disaster Prevention",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC211",
+        "ES731"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-hh333-43",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "HH333",
+      "nombre_curso": "Hydraulic Resources",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-co821-44",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "CO821",
+      "nombre_curso": "Construction Project Management I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CO621",
+        "CO721",
+        "CO722"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-es832-45",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "ES832",
+      "nombre_curso": "Steel Design",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES731"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-co822-46",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "CO822",
+      "nombre_curso": "Territorial Conditioning I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TV561",
+        "CO622"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-co823-47",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 8,
+      "codigo": "CO823",
+      "nombre_curso": "Sanitary and Electrical Installations",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH224"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-es936-48",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "ES936",
+      "nombre_curso": "Architecture and Structural Modeling",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC211"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-co921-49",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "CO921",
+      "nombre_curso": "Construction Project Management II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CO821"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ec323-50",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "EC323",
+      "nombre_curso": "Bridges and Art Works",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC211",
+        "ES731"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-es931-51",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "ES931",
+      "nombre_curso": "Masonry ,Brick and Wood",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES831"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-sa253-52",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 9,
+      "codigo": "SA253",
+      "nombre_curso": "Water Supply and Sewerage",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ahd23-53",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "AHD23",
+      "nombre_curso": "Legislation",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-civil-hh413-54",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "HH413",
+      "nombre_curso": "Irrigation",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH333"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ahd65-55",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "AHD65",
+      "nombre_curso": "Constitution and Human Rights",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-civil-co922-56",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "CO922",
+      "nombre_curso": "Construction Business Management in I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CO921"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-te981-57",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "TE981",
+      "nombre_curso": "Research Project",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-civil-co925-58",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "CO925",
+      "nombre_curso": "Investment Projects",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CO921"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-pa635-59",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "PA635",
+      "nombre_curso": "Business Organization and Management",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-co928-60",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "CO928",
+      "nombre_curso": "Operations Research",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA611"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-es934-61",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "ES934",
+      "nombre_curso": "Structural Analysis II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC211"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-civil-ec521-62",
+      "carrera_id": "ingenieria-civil",
+      "ciclo": 10,
+      "codigo": "EC521",
+      "nombre_curso": "Soil Mechanics Applied to Foundations",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC513"
+      ]
+    }
+  ]
+}

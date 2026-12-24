@@ -1,0 +1,758 @@
+{
+  "plan_anio": "2025",
+  "fuente_oficial_url": "https://www.unfv.edu.pe/transparencia_universitaria/informacion_academica/plan_estudio/pregrado/fa_adm_tur_p.pdf",
+  "fuente_nota": "Malla curricular oficial (Plan adecuado a la Ley N° 31803, 2025) publicada por Transparencia Universitaria de la UNFV (unfv.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unfv-administracion-de-turismo-c1-1",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-01",
+      "nombre_curso": "INGLÉS I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c1-2",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-02",
+      "nombre_curso": "LENGUAJE Y COMUNICACIÓN EMPRESARIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c1-3",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-03",
+      "nombre_curso": "METODOLOGÍA DEL UNIVERSITARIO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c1-4",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-04",
+      "nombre_curso": "MATEMÁTICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c1-5",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-05",
+      "nombre_curso": "TECNOLOGÍA COMUNICACIÓN DE LA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c1-6",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-06",
+      "nombre_curso": "ACTIVIDADES CULTURALES DEPORTIVAS",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c1-7",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-07",
+      "nombre_curso": "GLOBALIZACIÓN Y REALIDAD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c1-8",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-08",
+      "nombre_curso": "ADMINISTRACIÓN",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c2-9",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-09",
+      "nombre_curso": "INGLÉS II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c2-10",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-10",
+      "nombre_curso": "METODOLOGÍA DE LA CIENTÍFICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c2-11",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-11",
+      "nombre_curso": "TRABAJO PENSAMIENTO FILOSÓFICO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c2-12",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-12",
+      "nombre_curso": "PSICOLOGÍA ORGANIZACIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c2-13",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-13",
+      "nombre_curso": "INFORMACIÓN Y ADMINISTRACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c2-14",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-14",
+      "nombre_curso": "Y 4 MATEMÁTICA APLICADA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c2-15",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-15",
+      "nombre_curso": "NACIONAL 07 GEOGRAFÍA TURÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c3-16",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-16",
+      "nombre_curso": "INGLÉS III",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c3-17",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-17",
+      "nombre_curso": "INVESTIGACIÓN 13 ADMINISTRACIÓN DE RIESGOS AMBIENTE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c3-18",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-18",
+      "nombre_curso": "RELACIONES INTERLABORALES PERSONAS DE DE HABILIDADES DIFERENCIADAS",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c3-19",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-19",
+      "nombre_curso": "II INNOVACIÓN Y EMPRENDEDURISMO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c3-20",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-20",
+      "nombre_curso": "DERECHO EMPRESARIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c3-21",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-21",
+      "nombre_curso": "INTRODUCCIÓN AL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c4-22",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-22",
+      "nombre_curso": "MICROECONOMÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c4-23",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-23",
+      "nombre_curso": "Y MEDIO 4 CONTABILIDAD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c4-24",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-24",
+      "nombre_curso": "SOCIAL COMPORTAMIENTO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c4-25",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-25",
+      "nombre_curso": "CON 22 PATRIMONIO TURÍSTICO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c4-26",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-26",
+      "nombre_curso": "ESTADÍSTICA GENERAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c4-27",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-27",
+      "nombre_curso": "LEGISLACION TURÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c4-28",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-28",
+      "nombre_curso": "TURISMO 15 FOLKLORE DEL PERÚ",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c5-29",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-29",
+      "nombre_curso": "MACROECONOMÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c5-30",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-30",
+      "nombre_curso": "CONTABILIDAD DE TURÍSTICAS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c5-31",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-31",
+      "nombre_curso": "ORGANIZACIONAL SISTEMA DE INFORMACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c5-32",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-32",
+      "nombre_curso": "ADMINISTRACIÓN DE TURÍSTICAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c5-33",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-33",
+      "nombre_curso": "TEORÍA ORGANIZACIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c5-34",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-34",
+      "nombre_curso": "ESTADÍSTICA APLICADA AL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c5-35",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-35",
+      "nombre_curso": "CP5 1.1 22 GESTIÓN DE OPERACIONES EN AGENCIAS DE DE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c5-36",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-36",
+      "nombre_curso": "CP5 2.1 22 GESTIÓN DOCUMENTAL Y SU CON EL ARCHIVO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c5-37",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-37",
+      "nombre_curso": "CP5 3.1 22 ADMINISTRACIÓN DEL NACIONAL TURÍSTICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c6-38",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-38",
+      "nombre_curso": "COSTOS Y PRESUPUESTOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c6-39",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-39",
+      "nombre_curso": "EMPRESAS 33 ADMINISTRACIÓN DE BEBIDAS(A&B",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c6-40",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-40",
+      "nombre_curso": "GERENCIAL MARKETING TURÍSTICO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c6-41",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-41",
+      "nombre_curso": "EMPRESAS 33 PLANEAMIENTO ESTRATÉGICO TURÍSTICO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c6-42",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-42",
+      "nombre_curso": "INGLÉS TÉCNICO I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c6-43",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-43",
+      "nombre_curso": "TURISMO GESTIÓN DEL TALENTO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c6-44",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-44",
+      "nombre_curso": "CP6 1.2 CP5 VIAJES TRANSPORTE TURÍSTICO 1.1",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c6-45",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-45",
+      "nombre_curso": "CP6 2.2 RELACIÓN CP5 DIGITALIZACIÓN DE LA 2.1",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c6-46",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-46",
+      "nombre_curso": "CP6 3.2 TURISMO CP5 ADMINISTRACIÓN DEL 3.1 INTERNACIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c7-47",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-47",
+      "nombre_curso": "TURÍSTICOS INVESTIGACIÓN DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c7-48",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-48",
+      "nombre_curso": "ALIMENTOS Y 38 TRAINING TOURS NACIONAL INTERNACIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c7-49",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-49",
+      "nombre_curso": "FORMULACIÓN DE INVERSIÓN TURÍSTICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c7-50",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-50",
+      "nombre_curso": "ADMINISTRACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c7-52",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-52",
+      "nombre_curso": "HUMANO INGLÉS TÉCNICO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c7-53",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-53",
+      "nombre_curso": "CP7 1.3 CP6 PRODUCTOS TURÍSTICOS SUSTENTABLES 1.2",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c7-54",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-54",
+      "nombre_curso": "CP7 2.3 INFORMACIÓN CP6 OFIMÁTICA PARA LA GESTIÓN 2.2",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c7-55",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-55",
+      "nombre_curso": "CP7 3.3 TURISMO CP6 3.2 TURISMO ECOLÓGICO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c8-56",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-56",
+      "nombre_curso": "MERCADO ADMINISTRACIÓN",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c8-57",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-57",
+      "nombre_curso": "E 45 GESTIÓN DE CIRCUITOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c8-58",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-58",
+      "nombre_curso": "PROYECTOS DE TURISMO SOSTENIBLE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c8-59",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-59",
+      "nombre_curso": "TRIBUTARIA GESTIÓN DE SERVICIOS",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c8-60",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-60",
+      "nombre_curso": "LOGÍSTICA EVALUACIÓN INVERSIÓN DE PROYECTOS TURÍSTICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c8-61",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-61",
+      "nombre_curso": "II PROTOCOLO Y TURÍSMO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c8-62",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-62",
+      "nombre_curso": "E8.1",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c8-63",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-63",
+      "nombre_curso": "E8.2 REQ. TURÍSTICA 29 TURÍSMO AGRÍCOLA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c8-64",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-64",
+      "nombre_curso": "E8.3 29 INTERNACIONAL TURISMO VIVENCIAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c9-65",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-65",
+      "nombre_curso": "ORGANIZACIONES NACIONALES FINANCIERA INTERNACIONALES DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c9-66",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-66",
+      "nombre_curso": "TURÍSTICOS PRACTICA PRE PROFESIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c9-67",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-67",
+      "nombre_curso": "AUDITORÍA TURÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c9-68",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-68",
+      "nombre_curso": "TURÍSTICOS GERENCIA TURÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c9-69",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-69",
+      "nombre_curso": "DE ADMINISTRACIÓN DE LA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c9-70",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-70",
+      "nombre_curso": "TESIS I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c10-71",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-71",
+      "nombre_curso": "E ORGANIZACIÓN Y ADMINISTRACIÓN DE TURÍSMO HOSPEDAJES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c10-72",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-72",
+      "nombre_curso": "I ADMINISTRACIÓN DE CONFLICTOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c10-73",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-73",
+      "nombre_curso": "CONTROL DE CALIDAD TURÍSTICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c10-74",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-74",
+      "nombre_curso": "PRACTICA PRE PROFESIONAL II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c10-75",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-75",
+      "nombre_curso": "PRODUCCIÓN MICRO Y PEQUEÑAS TURÍSTICAS EMPRESAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-administracion-de-turismo-c10-76",
+      "carrera_id": "administracion-de-turismo",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-76",
+      "nombre_curso": "TRABAJO DE INVESTIGACIÓN",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

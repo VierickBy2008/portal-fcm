@@ -1,0 +1,1021 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/textile/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-au511-1",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 1,
+      "codigo": "AU511",
+      "nombre_curso": "Technical Drawing",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-fi203-2",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 1,
+      "codigo": "FI203",
+      "nombre_curso": "Physics I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ma113-3",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 1,
+      "codigo": "MA113",
+      "nombre_curso": "Mathematics I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ma114-4",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 1,
+      "codigo": "MA114",
+      "nombre_curso": "Basic Mathematics I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pi100-5",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 1,
+      "codigo": "PI100",
+      "nombre_curso": "Introduction to Chemical and Textile Engineering",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pi118-6",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 1,
+      "codigo": "PI118",
+      "nombre_curso": "Information Systems and Technical Reports",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu116-7",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 1,
+      "codigo": "QU116",
+      "nombre_curso": "Chemistry I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu117-8",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 1,
+      "codigo": "QU117",
+      "nombre_curso": "Laboratory of Chemistry I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-em711-9",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 2,
+      "codigo": "EM711",
+      "nombre_curso": "Introduction to Mechanical Design",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AU511"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-fi204-10",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 2,
+      "codigo": "FI204",
+      "nombre_curso": "Physics II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI203"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ma123-11",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 2,
+      "codigo": "MA123",
+      "nombre_curso": "Mathematics II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ma124-12",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 2,
+      "codigo": "MA124",
+      "nombre_curso": "Basic Mathematics II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA114"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit01-13",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 2,
+      "codigo": "PIT01",
+      "nombre_curso": "Introduction to Textile Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI118"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu118-14",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 2,
+      "codigo": "QU118",
+      "nombre_curso": "Chemistry II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU116",
+        "QU117"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu119-15",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 2,
+      "codigo": "QU119",
+      "nombre_curso": "Laboratory of Chemistry II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU116",
+        "QUI17"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-em811-16",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 2,
+      "codigo": "EM811",
+      "nombre_curso": "Introduction to Machine Elements",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EM711"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-fi403-17",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 2,
+      "codigo": "FI403",
+      "nombre_curso": "Physics III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI204"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ma133-18",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 2,
+      "codigo": "MA133",
+      "nombre_curso": "Mathematics III",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA123"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ma611-19",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 2,
+      "codigo": "MA611",
+      "nombre_curso": "Statistics and Probabilities",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA124"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ma713-20",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 2,
+      "codigo": "MA713",
+      "nombre_curso": "Computer Programming",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA113",
+        "MA114"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit21-21",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 2,
+      "codigo": "PIT21",
+      "nombre_curso": "Thread Formation Systems I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT01"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ee102-22",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 4,
+      "codigo": "EE102",
+      "nombre_curso": "Electrical Circuits and Industrial Installations",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-em560-23",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 4,
+      "codigo": "EM560",
+      "nombre_curso": "Mechanical Workshop",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ma143-24",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 4,
+      "codigo": "MA143",
+      "nombre_curso": "Mathematics IV",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA133",
+        "MA713"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu425-25",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 4,
+      "codigo": "QU425",
+      "nombre_curso": "Physical Chemistry I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA133",
+        "QU118"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu426-26",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 4,
+      "codigo": "QU426",
+      "nombre_curso": "Laboratory of Physical Chemistry I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA133",
+        "QU119"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit22-27",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 4,
+      "codigo": "PIT22",
+      "nombre_curso": "Thread Formation Systems II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT21"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit31-28",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 4,
+      "codigo": "PIT31",
+      "nombre_curso": "Fabric Formation Systems I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT21"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pi111-29",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 5,
+      "codigo": "PI111",
+      "nombre_curso": "Mass and Energy Balance",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU425"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu324-30",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 5,
+      "codigo": "QU324",
+      "nombre_curso": "Organic Chemistry I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU425",
+        "QU426"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu325-31",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 5,
+      "codigo": "QU325",
+      "nombre_curso": "Laboratory of Organic Chemistry I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU425",
+        "QU426"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu434-32",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 5,
+      "codigo": "QU434",
+      "nombre_curso": "Physical Chemistry II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU425",
+        "QU426"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu435-33",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 5,
+      "codigo": "QU435",
+      "nombre_curso": "Laboratory of Physical Chemistry II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU425",
+        "QU426"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit23-34",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 5,
+      "codigo": "PIT23",
+      "nombre_curso": "Thread Formation Systems III",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT22"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit32-35",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 5,
+      "codigo": "PIT32",
+      "nombre_curso": "Fabric Formation Systems II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT31"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit51-36",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 5,
+      "codigo": "PIT51",
+      "nombre_curso": "Textile Quality Control I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA611",
+        "PIT01"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ec618-37",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 6,
+      "codigo": "EC618",
+      "nombre_curso": "Mechanics and Strength of Materials",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403",
+        "MA133"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pa714-38",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 6,
+      "codigo": "PA714",
+      "nombre_curso": "Operations Research I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA713"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu334-39",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 6,
+      "codigo": "QU334",
+      "nombre_curso": "Organic Chemistry II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU324",
+        "QU325"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu335-40",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 6,
+      "codigo": "QU335",
+      "nombre_curso": "Laboratory of Organic Chemistry II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU324",
+        "QU325"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ep307-41",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 6,
+      "codigo": "EP307",
+      "nombre_curso": "Business Economics I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA124"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit33-42",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 6,
+      "codigo": "PIT33",
+      "nombre_curso": "Fabric Formation Systems III",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT32"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit52-43",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 6,
+      "codigo": "PIT52",
+      "nombre_curso": "Textile Quality Control II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT51"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pi140-44",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 7,
+      "codigo": "PI140",
+      "nombre_curso": "Transport Phenomena",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA143",
+        "PI111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pi216-45",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 7,
+      "codigo": "PI216",
+      "nombre_curso": "Thermodynamics for Chemical Engineering I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI111",
+        "QU434"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit11-46",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 7,
+      "codigo": "PIT11",
+      "nombre_curso": "Textile Fiber Sciences",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU334"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pa113-47",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 7,
+      "codigo": "PA113",
+      "nombre_curso": "Methods Engineering I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA611"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit61-48",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 7,
+      "codigo": "PIT61",
+      "nombre_curso": "Fabric Design and Analysis I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT32"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit71-49",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 7,
+      "codigo": "PIT71",
+      "nombre_curso": "Textile Manufacturing Technology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT52"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ee621-50",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 8,
+      "codigo": "EE621",
+      "nombre_curso": "Electrical Control and Automation",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE102"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pa114-51",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 8,
+      "codigo": "PA114",
+      "nombre_curso": "Methods Engineering II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PA113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit39-52",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 8,
+      "codigo": "PIT39",
+      "nombre_curso": "Fabric Chemical Processing I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT11"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit40-53",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 8,
+      "codigo": "PIT40",
+      "nombre_curso": "Laboratory of Fabric Chemical Processing I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT11"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit62-54",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 8,
+      "codigo": "PIT62",
+      "nombre_curso": "Fabric Design and Analysis II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT61"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ahd65-55",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 9,
+      "codigo": "AHD65",
+      "nombre_curso": "Constitution and Human Rights",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pa136-56",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 9,
+      "codigo": "PA136",
+      "nombre_curso": "Production Planning and Control",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PA114",
+        "PA714"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit49-57",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 9,
+      "codigo": "PIT49",
+      "nombre_curso": "Textile Chemical Processing II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT39",
+        "PIT40"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit50-58",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 9,
+      "codigo": "PIT50",
+      "nombre_curso": "Laboratory of Textile chemical Processing II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT39",
+        "PIT40"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit82-59",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 9,
+      "codigo": "PIT82",
+      "nombre_curso": "Textile Research Project I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-sa634-60",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 9,
+      "codigo": "SA634",
+      "nombre_curso": "Industrial Safety and Hygiene",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT39",
+        "PIT40"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ep818-61",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "EP818",
+      "nombre_curso": "Costs and Budgets",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP307"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit53-62",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PIT53",
+      "nombre_curso": "Textile Quality Control III",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT49"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit59-63",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PIT59",
+      "nombre_curso": "Textile Chemical Processing III",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT49",
+        "PIT50"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit60-64",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PIT60",
+      "nombre_curso": "Laboratory of Textile Chemical Processing III",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT49",
+        "PIT50"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit34-65",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PIT34",
+      "nombre_curso": "Special Fabric Formation Systems",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT33",
+        "PIT11"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit44-66",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PIT44",
+      "nombre_curso": "Physical-Chemical Analysis of Textile Processes",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU434"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit45-67",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PIT45",
+      "nombre_curso": "Dye Synthesis and Characterization",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU334"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit54-68",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PIT54",
+      "nombre_curso": "Quality Control in Textile Industry",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT71"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit72-69",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PIT72",
+      "nombre_curso": "Fashion Design and Industrial Patterns",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT71"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit81-70",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PIT81",
+      "nombre_curso": "Organization of Textile Plants",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PA136"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit83-71",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PIT83",
+      "nombre_curso": "Textile Research Project II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT82"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pit99-72",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PIT99",
+      "nombre_curso": "Applied Computing",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA713"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ep305-73",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "EP305",
+      "nombre_curso": "Engineering Economics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP307"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-ep723-74",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "EP723",
+      "nombre_curso": "Industrial Planning",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP307"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-fi152-75",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "FI152",
+      "nombre_curso": "Introduction to Modern Physics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pa235-76",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PA235",
+      "nombre_curso": "Industrial Safety",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PA113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pa515-77",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PA515",
+      "nombre_curso": "Marketing",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP307"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pa635-78",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PA635",
+      "nombre_curso": "Business Organization and Management",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP307"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pi355-79",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PI355",
+      "nombre_curso": "Industrial Water Treatment",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PIT53"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-pi911-80",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "PI911",
+      "nombre_curso": "Technology and Business Management",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP307"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu214-81",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "QU214",
+      "nombre_curso": "Inorganic Chemistry",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU118",
+        "QU119"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu215-82",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "QU215",
+      "nombre_curso": "Laboratory of Inorganic Chemistry",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU118",
+        "QU119"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu516-83",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "QU516",
+      "nombre_curso": "Qualitative Chemical Analysis",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU425"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-textil-y-confecciones-qu517-84",
+      "carrera_id": "ingenieria-textil-y-confecciones",
+      "ciclo": 10,
+      "codigo": "QU517",
+      "nombre_curso": "Laboratory of Qualitative Chemical Analysis",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "QU426"
+      ]
+    }
+  ]
+}

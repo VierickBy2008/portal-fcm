@@ -1,0 +1,995 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/electronics/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-ingenieria-electronica-cb411-1",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 1,
+      "codigo": "CB411",
+      "nombre_curso": "Informatics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electronica-fi203-2",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 1,
+      "codigo": "FI203",
+      "nombre_curso": "Physics I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electronica-ma113-3",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 1,
+      "codigo": "MA113",
+      "nombre_curso": "Mathematics I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electronica-ma114-4",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 1,
+      "codigo": "MA114",
+      "nombre_curso": "Basic Mathematics I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electronica-qu111-5",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 1,
+      "codigo": "QU111",
+      "nombre_curso": "Chemistry",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electronica-au511-6",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 2,
+      "codigo": "AU511",
+      "nombre_curso": "Technical Drawing",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electronica-ep111-7",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 2,
+      "codigo": "EP111",
+      "nombre_curso": "General Economy",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ep399-8",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 2,
+      "codigo": "EP399",
+      "nombre_curso": "Introduction to Social Sciences",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electronica-fi204-9",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 2,
+      "codigo": "FI204",
+      "nombre_curso": "Physics II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI203"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ma123-10",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 2,
+      "codigo": "MA123",
+      "nombre_curso": "Mathematics II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ma124-11",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 2,
+      "codigo": "MA124",
+      "nombre_curso": "Basic Mathematics II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA114"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ahd65-12",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 3,
+      "codigo": "AHD65",
+      "nombre_curso": "Constitution and Human Rights",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electronica-fi403-13",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 3,
+      "codigo": "FI403",
+      "nombre_curso": "Physics III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI204"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ma133-14",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 3,
+      "codigo": "MA133",
+      "nombre_curso": "Mathematics III",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA123"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ma611-15",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 3,
+      "codigo": "MA611",
+      "nombre_curso": "Statistics and Probabilities",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA123",
+        "MA124"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ma713-16",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 3,
+      "codigo": "MA713",
+      "nombre_curso": "Computer Programming",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI204",
+        "MA123"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee111-17",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 4,
+      "codigo": "EE111",
+      "nombre_curso": "Analysis of Electrical Circuits I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403",
+        "MA133"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee340-18",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 4,
+      "codigo": "EE340",
+      "nombre_curso": "Practice of Introduction to Electrical Design",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee341-19",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 4,
+      "codigo": "EE341",
+      "nombre_curso": "Introduction to Electrical Design",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-fi904-20",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 4,
+      "codigo": "FI904",
+      "nombre_curso": "Introduction to Solid State Physics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ma143-21",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 4,
+      "codigo": "MA143",
+      "nombre_curso": "Mathematics IV",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA124",
+        "MA133"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee112-22",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 5,
+      "codigo": "EE112",
+      "nombre_curso": "Analysis of Electrical Circuits II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee131-23",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 5,
+      "codigo": "EE131",
+      "nombre_curso": "Laboratory of Electrical Circuits I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee411-24",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 5,
+      "codigo": "EE411",
+      "nombre_curso": "Electronic Devices",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-fi463-25",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 5,
+      "codigo": "FI463",
+      "nombre_curso": "Theory of Electromagnetic Fields",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI904",
+        "MA143"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ma185-26",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 5,
+      "codigo": "MA185",
+      "nombre_curso": "Mathematics V",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA143"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ma195-27",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 5,
+      "codigo": "MA195",
+      "nombre_curso": "Numerical Methods",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA143",
+        "MA713"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee210-28",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 6,
+      "codigo": "EE210",
+      "nombre_curso": "Electrical Machines",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE112"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee421-29",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 6,
+      "codigo": "EE421",
+      "nombre_curso": "Electronic Circuits I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE411"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee441-30",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 6,
+      "codigo": "EE441",
+      "nombre_curso": "Laboratory of Electronics I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE411"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee521-31",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 6,
+      "codigo": "EE521",
+      "nombre_curso": "Electromagnetic Propagation And Radiation I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI463"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee635-32",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 6,
+      "codigo": "EE635",
+      "nombre_curso": "Digital Systems I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE411"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee240-33",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 7,
+      "codigo": "EE240",
+      "nombre_curso": "Laboratory of Electrical Machines",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE131",
+        "EE210"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee422-34",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 7,
+      "codigo": "EE422",
+      "nombre_curso": "Electronic Circuits II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE112",
+        "EE421"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee442-35",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 7,
+      "codigo": "EE442",
+      "nombre_curso": "Laboratory of Electronics II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE421",
+        "EE441"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee513-36",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 7,
+      "codigo": "EE513",
+      "nombre_curso": "Telecommunications I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE421",
+        "MA185"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee523-37",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 7,
+      "codigo": "EE523",
+      "nombre_curso": "Transmission Lines",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE521"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee615-38",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 7,
+      "codigo": "EE615",
+      "nombre_curso": "Control I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE421",
+        "MA185"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee637-39",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 7,
+      "codigo": "EE637",
+      "nombre_curso": "Microprocessor Based Digital Systems",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE636"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee423-40",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 8,
+      "codigo": "EE423",
+      "nombre_curso": "Electronic Circuits III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE422"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee443-41",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 8,
+      "codigo": "EE443",
+      "nombre_curso": "Laboratory of Electronics III",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE422",
+        "EE442"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee514-42",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 8,
+      "codigo": "EE514",
+      "nombre_curso": "Telecommunications II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE513"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee524-43",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 8,
+      "codigo": "EE524",
+      "nombre_curso": "Electromagnetic Propagation and Radiation II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE521"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee616-44",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 8,
+      "codigo": "EE616",
+      "nombre_curso": "Control II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE615"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee435-45",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 9,
+      "codigo": "EE435",
+      "nombre_curso": "Industrial Electronics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE615"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee445-46",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 9,
+      "codigo": "EE445",
+      "nombre_curso": "Capstone Project",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE422",
+        "EE616"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee641-47",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 9,
+      "codigo": "EE641",
+      "nombre_curso": "Laboratory of Control",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE616"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ahd93-48",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "AHD93",
+      "nombre_curso": "Industrial, Labor and Tax Law",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee446-49",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE446",
+      "nombre_curso": "Research Project",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE435",
+        "EE445"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-cb123-50",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "CB123",
+      "nombre_curso": "Stochastic Methods",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA611"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ec119-51",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EC119",
+      "nombre_curso": "Solid Mechanics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI204"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee348-52",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE348",
+      "nombre_curso": "Electrical Installations",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE112",
+        "EE341"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee610-53",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE610",
+      "nombre_curso": "Analysis of Signals and Systems",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA185",
+        "EE112"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-em111-54",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EM111",
+      "nombre_curso": "Thermodynamics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI204",
+        "MA133"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-hh221-55",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "HH221",
+      "nombre_curso": "Fluid Dynamics",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI204",
+        "MA133"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ip101-56",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "IP101",
+      "nombre_curso": "English I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee363-57",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE363",
+      "nombre_curso": "Electrical Measurements",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE112"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee612-58",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE612",
+      "nombre_curso": "Digital Signal Processing",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE610"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee636-59",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE636",
+      "nombre_curso": "Digital Systems II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE635"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ip102-60",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "IP102",
+      "nombre_curso": "English II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "IP101"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee425-61",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE425",
+      "nombre_curso": "Microelectronics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE636"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee621-62",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE621",
+      "nombre_curso": "Electric Control and Automation",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE210",
+        "EE615"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ci105-63",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "CI105",
+      "nombre_curso": "Formulation and Evaluation of Investment Projects",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP11"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ci106-64",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "CI106",
+      "nombre_curso": "Project Management",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee515-65",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE515",
+      "nombre_curso": "Telecommunications III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE514"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee525-66",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE525",
+      "nombre_curso": "Antennas",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE524"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee526-67",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE526",
+      "nombre_curso": "Radiopropagation",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE423",
+        "EE524"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee535-68",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE535",
+      "nombre_curso": "Broadcasting Systems",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE423",
+        "EE514"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee545-69",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE545",
+      "nombre_curso": "Microwaves",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE524"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee625-70",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE625",
+      "nombre_curso": "Control III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE616"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-cb525-71",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "CB525",
+      "nombre_curso": "Economics Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee386-72",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE386",
+      "nombre_curso": "Evaluation of Electrical Engineering Projects",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE422"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee387-73",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE387",
+      "nombre_curso": "Planning of Electrical Engineering Projects",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE422"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee516-74",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE516",
+      "nombre_curso": "Telecommunications IV",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE515"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee518-75",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE518",
+      "nombre_curso": "Satellite Communication Systems",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE515"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee536-76",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE536",
+      "nombre_curso": "Television Systems",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE423",
+        "EE514"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee546-77",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE546",
+      "nombre_curso": "Microwave Systems",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE545"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee626-78",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE626",
+      "nombre_curso": "Control IV",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE625"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-ee702-79",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "EE702",
+      "nombre_curso": "Special Topics on Electronics Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE616",
+        "EE636"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-it255-80",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "IT255",
+      "nombre_curso": "Optical Fiber",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE523"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-it644-81",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "IT644",
+      "nombre_curso": "Digital Television",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE515"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electronica-it716-82",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "IT716",
+      "nombre_curso": "Radars",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE545"
+      ]
+    }
+  ]
+}

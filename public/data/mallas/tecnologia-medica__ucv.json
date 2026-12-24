@@ -1,0 +1,468 @@
+{
+  "plan_anio": "2026",
+  "fuente_oficial_url": "https://www.ucv.edu.pe/pregrado-presencial/tecnologia-medica",
+  "fuente_nota": "Malla curricular oficial publicada en ucv.edu.pe (Pregrado Presencial). Los créditos por curso no se detallan en la vista web.",
+  "creditos_publicados": false,
+  "cursos": [
+    {
+      "id": "ucv-tecnologia-medica-c1-1",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 1,
+      "codigo": "UCV0101",
+      "nombre_curso": "Pensamiento Lógico",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c1-2",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 1,
+      "codigo": "UCV0102",
+      "nombre_curso": "Habilidades Comunicativas",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c1-3",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 1,
+      "codigo": "UCV0103",
+      "nombre_curso": "Objetivos de Desarrollo Sostenible",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c1-4",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 1,
+      "codigo": "UCV0104",
+      "nombre_curso": "Fundamentos de Laboratorio Clínico",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c1-5",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 1,
+      "codigo": "UCV0105",
+      "nombre_curso": "Inglés I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c2-6",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 2,
+      "codigo": "UCV0206",
+      "nombre_curso": "Cambio Climático y Gestión de Riesgos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c2-7",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 2,
+      "codigo": "UCV0207",
+      "nombre_curso": "Cátedra Vallejo",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c2-8",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 2,
+      "codigo": "UCV0208",
+      "nombre_curso": "Salud Pública",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c2-9",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 2,
+      "codigo": "UCV0209",
+      "nombre_curso": "Química Inorgánica y Orgánica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c2-10",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 2,
+      "codigo": "UCV0210",
+      "nombre_curso": "Inglés II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c3-11",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 3,
+      "codigo": "UCV0311",
+      "nombre_curso": "Creatividad e Innovación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c3-12",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 3,
+      "codigo": "UCV0312",
+      "nombre_curso": "Biología Celular",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c3-13",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 3,
+      "codigo": "UCV0313",
+      "nombre_curso": "Morfofisiología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c3-14",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 3,
+      "codigo": "UCV0314",
+      "nombre_curso": "Estadística y Análisis de Datos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c3-15",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 3,
+      "codigo": "UCV0315",
+      "nombre_curso": "Inglés III",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c4-16",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 4,
+      "codigo": "UCV0416",
+      "nombre_curso": "Metodología de la Investigación Científica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c4-17",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 4,
+      "codigo": "UCV0417",
+      "nombre_curso": "Bioquímica y Biología Molecular",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c4-18",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 4,
+      "codigo": "UCV0418",
+      "nombre_curso": "Histología y Embriología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c4-19",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 4,
+      "codigo": "UCV0419",
+      "nombre_curso": "Epidemiología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c4-20",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 4,
+      "codigo": "UCV0420",
+      "nombre_curso": "Inglés IV",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c5-21",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 5,
+      "codigo": "UCV0521",
+      "nombre_curso": "Constitución y Derechos Humanos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c5-22",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 5,
+      "codigo": "UCV0522",
+      "nombre_curso": "Hematología y Hemostasia",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c5-23",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 5,
+      "codigo": "UCV0523",
+      "nombre_curso": "Bioquímica Clínica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c5-24",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 5,
+      "codigo": "UCV0524",
+      "nombre_curso": "Citogenética Humana",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c5-25",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 5,
+      "codigo": "UCV0525",
+      "nombre_curso": "Inglés V",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c6-26",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 6,
+      "codigo": "UCV0626",
+      "nombre_curso": "Inmunología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c6-27",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 6,
+      "codigo": "UCV0627",
+      "nombre_curso": "Bacteriología y Virología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c6-28",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 6,
+      "codigo": "UCV0628",
+      "nombre_curso": "Experiencia Curricular Electiva",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c6-29",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 6,
+      "codigo": "UCV0629",
+      "nombre_curso": "Gestión de la Calidad en Laboratorio Clínico",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c6-30",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 6,
+      "codigo": "UCV0630",
+      "nombre_curso": "Inglés VI",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c7-31",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 7,
+      "codigo": "UCV0731",
+      "nombre_curso": "Filosofía y Ética",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c7-32",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 7,
+      "codigo": "UCV0732",
+      "nombre_curso": "Micología y Parasitología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c7-33",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 7,
+      "codigo": "UCV0733",
+      "nombre_curso": "Técnicas en Anatomía Patológica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c7-34",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 7,
+      "codigo": "UCV0734",
+      "nombre_curso": "Farmacología y Toxicología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c7-35",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 7,
+      "codigo": "UCV0735",
+      "nombre_curso": "Inglés VII",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c8-36",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 8,
+      "codigo": "UCV0836",
+      "nombre_curso": "Hematología Clínica y Medicina Transfusional",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c8-37",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 8,
+      "codigo": "UCV0837",
+      "nombre_curso": "Citopatología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c8-38",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 8,
+      "codigo": "UCV0838",
+      "nombre_curso": "Gestión de Proyectos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c8-39",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 8,
+      "codigo": "UCV0839",
+      "nombre_curso": "Experiencia Curricular Electiva",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c8-40",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 8,
+      "codigo": "UCV0840",
+      "nombre_curso": "Inglés VIII",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c9-41",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 9,
+      "codigo": "UCV0941",
+      "nombre_curso": "Trabajo de Investigación I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c9-42",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 9,
+      "codigo": "UCV0942",
+      "nombre_curso": "Internado I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c9-43",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 9,
+      "codigo": "UCV0943",
+      "nombre_curso": "Inglés IX",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c10-44",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 10,
+      "codigo": "UCV1044",
+      "nombre_curso": "Trabajo de Investigación II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c10-45",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 10,
+      "codigo": "UCV1045",
+      "nombre_curso": "Internado II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "ucv-tecnologia-medica-c10-46",
+      "carrera_id": "tecnologia-medica",
+      "ciclo": 10,
+      "codigo": "UCV1046",
+      "nombre_curso": "Inglés X",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

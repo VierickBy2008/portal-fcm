@@ -1,0 +1,531 @@
+{
+  "plan_anio": "2023",
+  "fuente_oficial_url": "https://unac.edu.pe/wp-content/uploads/documentos/dugac/mallas_curriculares/pregrado/2023/P06%20-%20PLAN%20CURRICULAR%20DEL%20PROGRAMA%20DE%20ESTUDIOS%20DE%20F%C3%8DSICA.pdf",
+  "fuente_nota": "Plan curricular oficial 2023 publicado por la Oficina de Calidad / DUGAC de la UNAC (unac.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unac-fisica-ee101-1",
+      "carrera_id": "fisica",
+      "ciclo": 1,
+      "codigo": "EE-101",
+      "nombre_curso": "CÁLCULO I COMPLEMENTO",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-fisica-eg102-2",
+      "carrera_id": "fisica",
+      "ciclo": 1,
+      "codigo": "EG-102",
+      "nombre_curso": "DE MATEMÁTICA",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-fisica-eg103-3",
+      "carrera_id": "fisica",
+      "ciclo": 1,
+      "codigo": "EG-103",
+      "nombre_curso": "QUÍMICA TÉCNICAS DE",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-fisica-eg104-4",
+      "carrera_id": "fisica",
+      "ciclo": 1,
+      "codigo": "EG-104",
+      "nombre_curso": "REDACCIÓN Y ELOCUCIÓN",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-fisica-ee201-5",
+      "carrera_id": "fisica",
+      "ciclo": 1,
+      "codigo": "EE-201",
+      "nombre_curso": "CÁLCULO II",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE-101"
+      ]
+    },
+    {
+      "id": "unac-fisica-ee202-6",
+      "carrera_id": "fisica",
+      "ciclo": 1,
+      "codigo": "EE-202",
+      "nombre_curso": "FÍSICA I LENGUAJE DE",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-fisica-ee203-7",
+      "carrera_id": "fisica",
+      "ciclo": 1,
+      "codigo": "EE-203",
+      "nombre_curso": "PROGRAMACIÓN CIENTÍFICA ECOSISTEMAS Y",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-fisica-eg204-8",
+      "carrera_id": "fisica",
+      "ciclo": 2,
+      "codigo": "EG-204",
+      "nombre_curso": "RECURSOS NATURALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-fisica-ee301-9",
+      "carrera_id": "fisica",
+      "ciclo": 2,
+      "codigo": "EE-301",
+      "nombre_curso": "LAS ECUACIONES DIFERENCIALES",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE-201"
+      ]
+    },
+    {
+      "id": "unac-fisica-ee302-10",
+      "carrera_id": "fisica",
+      "ciclo": 2,
+      "codigo": "EE-302",
+      "nombre_curso": "FÍSICA II ANÁLISIS VECTORIAL Y",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE-202"
+      ]
+    },
+    {
+      "id": "unac-fisica-ee303-11",
+      "carrera_id": "fisica",
+      "ciclo": 3,
+      "codigo": "EE-303",
+      "nombre_curso": "TENSORIAL APLICADO A LA FÍSICA DISEÑO Y ANÁLISIS",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE-201"
+      ]
+    },
+    {
+      "id": "unac-fisica-eg304-12",
+      "carrera_id": "fisica",
+      "ciclo": 3,
+      "codigo": "EG-304",
+      "nombre_curso": "DE EXPERIMENTOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE-201"
+      ]
+    },
+    {
+      "id": "unac-fisica-ee401-13",
+      "carrera_id": "fisica",
+      "ciclo": 3,
+      "codigo": "EE-401",
+      "nombre_curso": "NUMÉRICOS DE LA FÍSICA",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE-203"
+      ]
+    },
+    {
+      "id": "unac-fisica-ee402-14",
+      "carrera_id": "fisica",
+      "ciclo": 3,
+      "codigo": "EE-402",
+      "nombre_curso": "FÍSICA III MÉTODOS",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE-302"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi403-15",
+      "carrera_id": "fisica",
+      "ciclo": 3,
+      "codigo": "FI-403",
+      "nombre_curso": "MATEMÁTICOS DE LA FÍSICA I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE-301",
+        "EE-303"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi404-16",
+      "carrera_id": "fisica",
+      "ciclo": 4,
+      "codigo": "FI-404",
+      "nombre_curso": "TERMODINÁMICA CULTURA DE PAZ Y",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE-301",
+        "EE-302"
+      ]
+    },
+    {
+      "id": "unac-fisica-eg405-17",
+      "carrera_id": "fisica",
+      "ciclo": 4,
+      "codigo": "EG-405",
+      "nombre_curso": "SEGURIDAD NACIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG-104"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi501-18",
+      "carrera_id": "fisica",
+      "ciclo": 4,
+      "codigo": "FI-501",
+      "nombre_curso": "COMPUTACIONALES DE LA FÍSICA",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE-401"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi502-19",
+      "carrera_id": "fisica",
+      "ciclo": 4,
+      "codigo": "FI-502",
+      "nombre_curso": "FÍSICA MODERNA MATEMÁTICA PARA",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE-402"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi503-20",
+      "carrera_id": "fisica",
+      "ciclo": 5,
+      "codigo": "FI-503",
+      "nombre_curso": "MECÁNICA CUÁNTICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI-403"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi504-21",
+      "carrera_id": "fisica",
+      "ciclo": 5,
+      "codigo": "FI-504",
+      "nombre_curso": "MECÁNICA CLÁSICA",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE-402",
+        "FI-403"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi601-22",
+      "carrera_id": "fisica",
+      "ciclo": 5,
+      "codigo": "FI-601",
+      "nombre_curso": "",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-fisica-fi602-23",
+      "carrera_id": "fisica",
+      "ciclo": 5,
+      "codigo": "FI-602",
+      "nombre_curso": "MECÁNICA CUÁNTICA I MÉTODOS",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-fisica-fi603-24",
+      "carrera_id": "fisica",
+      "ciclo": 5,
+      "codigo": "FI-603",
+      "nombre_curso": "MATEMÁTICOS DE LA FÍSICA II METODOLOGÍA DE LA",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI-403"
+      ]
+    },
+    {
+      "id": "unac-fisica-eg604-25",
+      "carrera_id": "fisica",
+      "ciclo": 6,
+      "codigo": "EG-604",
+      "nombre_curso": "ENSEÑANZA UNIVERSITARIA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG-405"
+      ]
+    },
+    {
+      "id": "unac-fisica-el60x-26",
+      "carrera_id": "fisica",
+      "ciclo": 6,
+      "codigo": "EL-60X",
+      "nombre_curso": "Electivo I",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-fisica-fi701-27",
+      "carrera_id": "fisica",
+      "ciclo": 6,
+      "codigo": "FI-701",
+      "nombre_curso": "MECÁNICA CUÁNTICA",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI-601"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi702-28",
+      "carrera_id": "fisica",
+      "ciclo": 6,
+      "codigo": "FI-702",
+      "nombre_curso": "",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI-602"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi703-29",
+      "carrera_id": "fisica",
+      "ciclo": 6,
+      "codigo": "FI-703",
+      "nombre_curso": "RELATIVIDAD ESPECIAL EPISTEMOLOGÍA Y",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-fisica-eg704-30",
+      "carrera_id": "fisica",
+      "ciclo": 7,
+      "codigo": "EG-704",
+      "nombre_curso": "ÉTICA PROFESIONAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG-604"
+      ]
+    },
+    {
+      "id": "unac-fisica-el70x-31",
+      "carrera_id": "fisica",
+      "ciclo": 7,
+      "codigo": "EL-70X",
+      "nombre_curso": "Electivo II",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-fisica-fi801-32",
+      "carrera_id": "fisica",
+      "ciclo": 7,
+      "codigo": "FI-801",
+      "nombre_curso": "COMPUTACIONAL I FÍSICA ATÓMICA Y",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI-501"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi802-33",
+      "carrera_id": "fisica",
+      "ciclo": 7,
+      "codigo": "FI-802",
+      "nombre_curso": "MOLECULAR",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI-702"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi803-34",
+      "carrera_id": "fisica",
+      "ciclo": 7,
+      "codigo": "FI-803",
+      "nombre_curso": "ÓPTICA FÍSICA METODOLOGÍA DE LA",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI-701"
+      ]
+    },
+    {
+      "id": "unac-fisica-eg804-35",
+      "carrera_id": "fisica",
+      "ciclo": 8,
+      "codigo": "EG-804",
+      "nombre_curso": "INVESTIGACIÓN CIENTÍFICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG-704"
+      ]
+    },
+    {
+      "id": "unac-fisica-el80x-36",
+      "carrera_id": "fisica",
+      "ciclo": 8,
+      "codigo": "EL-80X",
+      "nombre_curso": "Electivo III",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-fisica-fi901-37",
+      "carrera_id": "fisica",
+      "ciclo": 8,
+      "codigo": "FI-901",
+      "nombre_curso": "COMPUTACIONAL II INSTRUMENTACIÓN",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI-801"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi902-38",
+      "carrera_id": "fisica",
+      "ciclo": 8,
+      "codigo": "FI-902",
+      "nombre_curso": "ELECTRÓNICA I MECÁNICA",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI-701"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi903-39",
+      "carrera_id": "fisica",
+      "ciclo": 9,
+      "codigo": "FI-903",
+      "nombre_curso": "ESTADÍSTICA SEMINARIO DE TESIS",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-fisica-fi904-40",
+      "carrera_id": "fisica",
+      "ciclo": 9,
+      "codigo": "FI-904",
+      "nombre_curso": "",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG-804"
+      ]
+    },
+    {
+      "id": "unac-fisica-el90x-41",
+      "carrera_id": "fisica",
+      "ciclo": 9,
+      "codigo": "EL-90X",
+      "nombre_curso": "Electivo IV",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-fisica-fi1001-42",
+      "carrera_id": "fisica",
+      "ciclo": 9,
+      "codigo": "FI-1001",
+      "nombre_curso": "SÓLIDO INSTRUMENTACIÓN",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI-903"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi1002-43",
+      "carrera_id": "fisica",
+      "ciclo": 9,
+      "codigo": "FI-1002",
+      "nombre_curso": "ELECTRÓNICA II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI-902"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi1003-44",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "FI-1003",
+      "nombre_curso": "FÍSICA NUCLEAR SEMINARIO DE TESIS",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI-702"
+      ]
+    },
+    {
+      "id": "unac-fisica-fi1004-45",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "FI-1004",
+      "nombre_curso": "",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI-904"
+      ]
+    },
+    {
+      "id": "unac-fisica-el100x-46",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "EL-100X",
+      "nombre_curso": "Electivo V",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    }
+  ]
+}

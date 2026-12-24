@@ -1,0 +1,638 @@
+{
+  "plan_anio": "2025",
+  "fuente_oficial_url": "https://www.unfv.edu.pe/transparencia_universitaria/informacion_academica/plan_estudio/pregrado/fcnm_mat_p.pdf",
+  "fuente_nota": "Malla curricular oficial (Plan adecuado a la Ley N° 31803, 2025) publicada por Transparencia Universitaria de la UNFV (unfv.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unfv-matematica-c1-1",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-01",
+      "nombre_curso": "INGLÉS I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c1-2",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-02",
+      "nombre_curso": "LENGUAJE Y COMUNICACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c1-3",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-03",
+      "nombre_curso": "MATEMÁTICA BÁSICA",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c1-4",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-04",
+      "nombre_curso": "FILOSOFÍA Y ÉTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c1-5",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-05",
+      "nombre_curso": "ACTIVIDADES CULTURALES Y",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c1-6",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-06",
+      "nombre_curso": "FUNDAMENTOS DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c1-7",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-07",
+      "nombre_curso": "METODOLOGÍA DEL UNIVERSITARIO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c2-8",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-08",
+      "nombre_curso": "INGLÉS II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c2-9",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-09",
+      "nombre_curso": "LIDERAZGO Y DESARROLLO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c2-10",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-10",
+      "nombre_curso": "MEDIO AMBIENTE Y SOSTENIBLE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c2-11",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-11",
+      "nombre_curso": "SOCIOLOGÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c2-12",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-12",
+      "nombre_curso": "DEPORTIVAS FÍSICA I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c2-13",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-13",
+      "nombre_curso": "CÁLCULO 06 CÁLCULO DIFERENCIAL E",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c2-14",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-14",
+      "nombre_curso": "TRABAJO 02 TECNOLOGÍA DE LA COMUNICACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c3-15",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-15",
+      "nombre_curso": "INGLÉS III",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c3-16",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-16",
+      "nombre_curso": "PERSONAL PSICOLOGÍA ORGANIZACIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c3-17",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-17",
+      "nombre_curso": "DESARROLLO 13 CÁLCULO VECTORIAL",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c3-18",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-18",
+      "nombre_curso": "METODOLOGÍA CIENTÍFICA DE LA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c3-19",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-19",
+      "nombre_curso": "GEOPOLÍTICA Y REALIDAD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c3-20",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-20",
+      "nombre_curso": "INTEGRAL 12 FÍSICA II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c3-21",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-21",
+      "nombre_curso": "INFORMACIÓN Y 03 ESTADÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c4-22",
+      "carrera_id": "matematica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-22",
+      "nombre_curso": "CÁLCULO MULTIVARIABLE",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c4-23",
+      "carrera_id": "matematica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-23",
+      "nombre_curso": "ÁLGEBRA LINEAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c4-24",
+      "carrera_id": "matematica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-24",
+      "nombre_curso": "INVESTIGACIÓN OPERATIVA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c4-25",
+      "carrera_id": "matematica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-25",
+      "nombre_curso": "INVESTIGACIÓN LENGUAJE DE PROGRAMACIÓN",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c4-26",
+      "carrera_id": "matematica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-26",
+      "nombre_curso": "NACIONAL CÁLCULO DE PROBABILIDADES",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c5-27",
+      "carrera_id": "matematica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-27",
+      "nombre_curso": "ANÁLISIS REAL I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c5-28",
+      "carrera_id": "matematica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-28",
+      "nombre_curso": "I CÁLCULO DE PROBABILIDADES",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c5-29",
+      "carrera_id": "matematica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-29",
+      "nombre_curso": "ECUACIONES DIFERENCIALES I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c5-30",
+      "carrera_id": "matematica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-30",
+      "nombre_curso": "I ÁLGEBRAL LINEAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c5-31",
+      "carrera_id": "matematica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-31",
+      "nombre_curso": "I LENGUAJE DE PROGRAMACIÓN",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c5-32",
+      "carrera_id": "matematica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-32",
+      "nombre_curso": "CP5 1.1 SOFTWARE PARA EL Y AYUDAS INFORMÁTICO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c6-33",
+      "carrera_id": "matematica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-33",
+      "nombre_curso": "ANÁLISIS REAL II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c6-34",
+      "carrera_id": "matematica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-34",
+      "nombre_curso": "II ESTRUCTURAS ALGEBRAICAS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c6-35",
+      "carrera_id": "matematica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-35",
+      "nombre_curso": "ORDINARIAS 24 MATEMÁTICA FINANCIERA Y",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c6-36",
+      "carrera_id": "matematica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-36",
+      "nombre_curso": "II MODELOS MATEMÁTICOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c6-37",
+      "carrera_id": "matematica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-37",
+      "nombre_curso": "II ECUACIONES DIFERENCIALES II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c6-38",
+      "carrera_id": "matematica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-38",
+      "nombre_curso": "CP6 2.1 DISEÑO CP5 RECURSOS TECNOLÓGICOS 1.1 ENSEÑANZA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c7-39",
+      "carrera_id": "matematica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-39",
+      "nombre_curso": "ANÁLISIS REAL III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c7-40",
+      "carrera_id": "matematica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-40",
+      "nombre_curso": "I ESTRUCTURAS ALGEBRAICAS",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c7-41",
+      "carrera_id": "matematica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-41",
+      "nombre_curso": "ACTUARIALES ECUACIONES DIFERENCIALES",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c7-42",
+      "carrera_id": "matematica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-42",
+      "nombre_curso": "I ANÁLISIS NUMÉRICO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c7-43",
+      "carrera_id": "matematica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-43",
+      "nombre_curso": "ORDINARIAS ANÁLISIS COMPLEJO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c7-44",
+      "carrera_id": "matematica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-44",
+      "nombre_curso": "CP7 3.1 PARA LA CP6 2.1 TRATAMIENTO DIGITAL PARA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c8-45",
+      "carrera_id": "matematica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-45",
+      "nombre_curso": "GEOMETRÍA DIFERENCIAL",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c8-46",
+      "carrera_id": "matematica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-46",
+      "nombre_curso": "II MODELOS MATEMÁTICOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c8-47",
+      "carrera_id": "matematica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-47",
+      "nombre_curso": "PARCIALES TOPOLOGÍA GENERAL",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c8-48",
+      "carrera_id": "matematica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-48",
+      "nombre_curso": "INVESTIGACIÓN MATEMÁTICAS EN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c8-49",
+      "carrera_id": "matematica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-49",
+      "nombre_curso": "ELECTIVO 1 (E8 40 IMÁGENES SEMINARIO DE ÁLGEBRA",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c8-50",
+      "carrera_id": "matematica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-50",
+      "nombre_curso": "ELECTIVO 2 (E8 43 SEMINARIO DE ANÁLISIS",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c9-51",
+      "carrera_id": "matematica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-51",
+      "nombre_curso": "PROYECTO DE TESIS",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c9-52",
+      "carrera_id": "matematica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-52",
+      "nombre_curso": "II ANÁLISIS FUNCIONAL",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c9-53",
+      "carrera_id": "matematica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-53",
+      "nombre_curso": "PRÁCTICA PRE PROFESIONAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c9-54",
+      "carrera_id": "matematica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-54",
+      "nombre_curso": "1.1) REQ. 53 ELECTIVO (E9 42 AVANZADA SEMINARIO DE INVESTIGACIÓN",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c9-55",
+      "carrera_id": "matematica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-55",
+      "nombre_curso": "1.2) REQ. 53 ELECTIVO (E9 46 COMPLEJO SEMINARIO DE SISTEMAS",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c9-56",
+      "carrera_id": "matematica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-56",
+      "nombre_curso": "1.3) REQ. 54 ELECTIVO (E9 E8.1 SEMINARIO DE CUERPOS",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c10-57",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-57",
+      "nombre_curso": "TRABAJO DE INVESTIGACIÓN",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c10-58",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-58",
+      "nombre_curso": "DIDÁCTICA DE LA MATEMÁTICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c10-59",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-59",
+      "nombre_curso": "I PRÁCTICA PRE PROFESIONAL II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c10-60",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-60",
+      "nombre_curso": "1.1) REQ. 58 ELECTIVO (E10 1.1) 51 OPERATIVA SEMINARIO DE ANÁLISIS FUNCIONAL",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c10-61",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-61",
+      "nombre_curso": "1.2) REQ. 58 ELECTIVO (E10 1.2) 37 DINÁMICOS SEMINARIO DE TEORÍA ERGÓDICA",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c10-62",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-62",
+      "nombre_curso": "2.1) REQ. 59 ELECTIVO (E10 2.1) CONMUTATIVOS 45 SEMINARIO DE VARIEDADES DIFERENCIALES",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-matematica-c10-63",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-63",
+      "nombre_curso": "2.2) REQ. 59 ELECTIVO 4 (E10 2.2) 42 SEMINARIO DE ANÁLISIS NUMÉRICO",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    }
+  ]
+}

@@ -1,0 +1,628 @@
+{
+  "plan_anio": "2025",
+  "fuente_oficial_url": "https://www.unfv.edu.pe/transparencia_universitaria/informacion_academica/plan_estudio/pregrado/fmhu_med_p.pdf",
+  "fuente_nota": "Plan de estudios oficial publicado por Transparencia Universitaria UNFV (unfv.edu.pe, adecuado a la Ley N° 31803).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unfv-medicina-humana-c1-6",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-1",
+      "nombre_curso": "Inglés I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c1-7",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-2",
+      "nombre_curso": "Taller de Expresión oral y Escrita",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c1-8",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-3",
+      "nombre_curso": "Estrategias de Aprendizaje Universitario",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c1-9",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-4",
+      "nombre_curso": "Biología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c1-10",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-5",
+      "nombre_curso": "Pensamiento Filosófico",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c1-11",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-6",
+      "nombre_curso": "Actividades Culturales y Deportivas",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c1-12",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-7",
+      "nombre_curso": "Embriología y Genética",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c2-13",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-9",
+      "nombre_curso": "Inglés II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c2-14",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-10",
+      "nombre_curso": "Globalización y Realidad Nacional",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c2-15",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-11",
+      "nombre_curso": "Metodología de la Investigación Científica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c2-16",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-12",
+      "nombre_curso": "Desarrollo Personal",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c2-17",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-13",
+      "nombre_curso": "Razonamiento Matemático",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c2-18",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-14",
+      "nombre_curso": "Histología",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c3-19",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-16",
+      "nombre_curso": "Inglés III",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c3-20",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-18",
+      "nombre_curso": "Medio Ambiente y Salud",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c3-21",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-19",
+      "nombre_curso": "Innovación y Emprendimiento",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c3-22",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-20",
+      "nombre_curso": "Bioética en el Ejercicio Profesional",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c3-23",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-21",
+      "nombre_curso": "Anatomía Humana",
+      "creditos": 10,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c3-24",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-22",
+      "nombre_curso": "Fisiología I",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c4-25",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-23",
+      "nombre_curso": "Fisiología II",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c4-26",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-24",
+      "nombre_curso": "Bioquímica Aplicada a la Medicina",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c4-27",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-25",
+      "nombre_curso": "Nutrición Médica",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c4-28",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-26",
+      "nombre_curso": "Epidemiología",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c4-29",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-27",
+      "nombre_curso": "Metodología de la Investigación I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c4-30",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-28",
+      "nombre_curso": "Soporte Vital Avanzado (CP3)",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c5-31",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-29",
+      "nombre_curso": "Microbiología y Parasitología",
+      "creditos": 10,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c5-32",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-30",
+      "nombre_curso": "Fisiopatología Clínica",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c5-33",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-31",
+      "nombre_curso": "Medicina Alternativa y Complementaria",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c5-34",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-32",
+      "nombre_curso": "Patología General y Especial",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c6-35",
+      "carrera_id": "medicina-humana",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-33",
+      "nombre_curso": "Farmacología",
+      "creditos": 7,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c6-36",
+      "carrera_id": "medicina-humana",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-34",
+      "nombre_curso": "Semiología",
+      "creditos": 12,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c6-37",
+      "carrera_id": "medicina-humana",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-35",
+      "nombre_curso": "Diagnóstico por Imágenes",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c6-38",
+      "carrera_id": "medicina-humana",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-36",
+      "nombre_curso": "Metodología de la Investigación II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c7-39",
+      "carrera_id": "medicina-humana",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-37",
+      "nombre_curso": "Gastroenterología, Endocrinología,",
+      "creditos": 12,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c7-40",
+      "carrera_id": "medicina-humana",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-38",
+      "nombre_curso": "Patología Clínica",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c7-41",
+      "carrera_id": "medicina-humana",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-39",
+      "nombre_curso": "Psicopatología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c7-42",
+      "carrera_id": "medicina-humana",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-40",
+      "nombre_curso": "Apoyo Vital Avanzado en Trauma (CP4)",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c8-43",
+      "carrera_id": "medicina-humana",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-41",
+      "nombre_curso": "traumatología y ortopedia, cirugía de",
+      "creditos": 12,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c8-44",
+      "carrera_id": "medicina-humana",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-42",
+      "nombre_curso": "tropicales, dermatología, neurología,",
+      "creditos": 10,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c8-45",
+      "carrera_id": "medicina-humana",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-43",
+      "nombre_curso": "Plan de Tesis I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c9-46",
+      "carrera_id": "medicina-humana",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-45",
+      "nombre_curso": "Gestión en Salud",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c9-47",
+      "carrera_id": "medicina-humana",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-46",
+      "nombre_curso": "Medicina Física y Rehabilitación",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c9-48",
+      "carrera_id": "medicina-humana",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-47",
+      "nombre_curso": "Salud Pública y Medicina Comunitaria",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c10-49",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-48",
+      "nombre_curso": "(Hematología, reumatología, inmunología,",
+      "creditos": 10,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c10-50",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-49",
+      "nombre_curso": "Medicina Legal y Forense",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c10-51",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-50",
+      "nombre_curso": "Obstetricia y Ginecología",
+      "creditos": 12,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c10-52",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-51",
+      "nombre_curso": "Plan de Tesis II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c11-53",
+      "carrera_id": "medicina-humana",
+      "ciclo": 11,
+      "codigo": "UNFV-C11-52",
+      "nombre_curso": "Pediatría",
+      "creditos": 12,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c11-54",
+      "carrera_id": "medicina-humana",
+      "ciclo": 11,
+      "codigo": "UNFV-C11-53",
+      "nombre_curso": "Geriatría",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c11-55",
+      "carrera_id": "medicina-humana",
+      "ciclo": 11,
+      "codigo": "UNFV-C11-54",
+      "nombre_curso": "Emergencias y Desastres",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c11-56",
+      "carrera_id": "medicina-humana",
+      "ciclo": 11,
+      "codigo": "UNFV-C11-55",
+      "nombre_curso": "Bioestadística y Demografía",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c12-1",
+      "carrera_id": "medicina-humana",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-56",
+      "nombre_curso": "Externado",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c12-5",
+      "carrera_id": "medicina-humana",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-60",
+      "nombre_curso": "Trabajo de",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c12-57",
+      "carrera_id": "medicina-humana",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-56",
+      "nombre_curso": "Externado Medicina",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c12-58",
+      "carrera_id": "medicina-humana",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-57",
+      "nombre_curso": "Externado Cirugía",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c12-59",
+      "carrera_id": "medicina-humana",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-58",
+      "nombre_curso": "Externado Obstetricia - Ginecología",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c12-60",
+      "carrera_id": "medicina-humana",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-59",
+      "nombre_curso": "Externado Pediatría",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c12-61",
+      "carrera_id": "medicina-humana",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-60",
+      "nombre_curso": "Trabajo de investigación",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c13-62",
+      "carrera_id": "medicina-humana",
+      "ciclo": 13,
+      "codigo": "UNFV-C13-61",
+      "nombre_curso": "Internado Medicina",
+      "creditos": 10,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c13-63",
+      "carrera_id": "medicina-humana",
+      "ciclo": 13,
+      "codigo": "UNFV-C13-62",
+      "nombre_curso": "Internado Cirugía",
+      "creditos": 10,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c14-64",
+      "carrera_id": "medicina-humana",
+      "ciclo": 14,
+      "codigo": "UNFV-C14-63",
+      "nombre_curso": "Internado Obstetricia-Ginecología",
+      "creditos": 10,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-medicina-humana-c14-65",
+      "carrera_id": "medicina-humana",
+      "ciclo": 14,
+      "codigo": "UNFV-C14-64",
+      "nombre_curso": "Internado Pediatría",
+      "creditos": 10,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

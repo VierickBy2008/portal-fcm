@@ -1,0 +1,478 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://file.urp.edu.pe/file-urp-20250529-022453-229-4366838b485525bc.pdf",
+  "fuente_nota": "Plan curricular oficial publicado por la Universidad Ricardo Palma (urp.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "urp-psicologia-psi0101-1",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "PSI-0101",
+      "nombre_curso": "Desarrollo Personal I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0102-2",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "PSI-0102",
+      "nombre_curso": "Neurociencias de la conducta I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0103-3",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "PSI-0103",
+      "nombre_curso": "Psicología y Vida",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0201-4",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "PSI-0201",
+      "nombre_curso": "Desarrollo Personal II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0202-5",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "PSI-0202",
+      "nombre_curso": "Neurociencias de la Conducta II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0203-6",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "PSI-0203",
+      "nombre_curso": "Estadística I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0301-7",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "PSI-0301",
+      "nombre_curso": "Estadística II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0302-8",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "PSI-0302",
+      "nombre_curso": "Bases socioculturales de la conducta",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0303-9",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "PSI-0303",
+      "nombre_curso": "Historia de la Psicología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0304-10",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "PSI-0304",
+      "nombre_curso": "Procesos Cognitivos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0402-11",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "PSI-0402",
+      "nombre_curso": "Psicología del Aprendizaje",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0403-12",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "PSI-0403",
+      "nombre_curso": "Psicometría",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0404-13",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "PSI-0404",
+      "nombre_curso": "Procesos Afectivos-Motivacionales",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0405-14",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "PSI-0405",
+      "nombre_curso": "Psicología de la Creatividad",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0406-15",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "PSI-0406",
+      "nombre_curso": "Psicología de la Personalidad",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0501-16",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "PSI-0501",
+      "nombre_curso": "Psicología Social",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0502-17",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "PSI-0502",
+      "nombre_curso": "Desarrollo Psicológico II Adultez y Vejez",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0503-18",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "PSI-0503",
+      "nombre_curso": "Evaluación Psicológica I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0504-19",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "PSI-0504",
+      "nombre_curso": "Metodología de Investigación Cuantitativa",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0505-20",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "PSI-0505",
+      "nombre_curso": "Elaboración de Pruebas",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0506-21",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "PSI-0506",
+      "nombre_curso": "Psicología del Género y Sociedad",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0601-22",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "PSI-0601",
+      "nombre_curso": "Método de Investigación Cualitativa",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0602-23",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "PSI-0602",
+      "nombre_curso": "Psicología Educativa",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0603-24",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "PSI-0603",
+      "nombre_curso": "Psicología Laboral-Organizacional",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0604-25",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "PSI-0604",
+      "nombre_curso": "Evaluación Psicológica II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0605-26",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "PSI-0605",
+      "nombre_curso": "Psicología Clínica y de la Salud",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0606-27",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "PSI-0606",
+      "nombre_curso": "Técnicas Grupales",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0701-28",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "PSI-0701",
+      "nombre_curso": "Taller de Investigación I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0702-29",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "PSI-0702",
+      "nombre_curso": "Orientación Educativa I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0703-30",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "PSI-0703",
+      "nombre_curso": "Psicología de la Anormalidad",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0704-31",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "PSI-0704",
+      "nombre_curso": "Habilidades diferentes e Inclusión",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0801-32",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "PSI-0801",
+      "nombre_curso": "Taller de Investigación II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0802-33",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "PSI-0802",
+      "nombre_curso": "Consejería Psicológica",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi1002-34",
+      "carrera_id": "psicologia",
+      "ciclo": 10,
+      "codigo": "PSI-1002",
+      "nombre_curso": "Seminario de Investigación*",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0705-35",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "PSI-0705",
+      "nombre_curso": "Psicología e interculturalidad",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0706-36",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "PSI-0706",
+      "nombre_curso": "Psicología Comunitaria",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0707-37",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "PSI-0707",
+      "nombre_curso": "Psicología Ambiental",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0708-38",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "PSI-0708",
+      "nombre_curso": "Psicología de la Gestión de Personas",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0709-39",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "PSI-0709",
+      "nombre_curso": "Psicología Publicitaria",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0710-40",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "PSI-0710",
+      "nombre_curso": "Psicología Económica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0711-41",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "PSI-0711",
+      "nombre_curso": "Psicología de la anormalidad infantil",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0712-42",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "PSI-0712",
+      "nombre_curso": "Psicodiagnóstico de Rorschach",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0804-43",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "PSI-0804",
+      "nombre_curso": "Problemas de Aprendizaje Escolar",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0805-44",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "PSI-0805",
+      "nombre_curso": "Orientación Educativa II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0806-45",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "PSI-0806",
+      "nombre_curso": "Intervención Temprana",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0807-46",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "PSI-0807",
+      "nombre_curso": "Técnicas Terapéuticas en Psicología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-psicologia-psi0808-47",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "PSI-0808",
+      "nombre_curso": "Psicología y tecnología educativa",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

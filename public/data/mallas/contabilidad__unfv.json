@@ -1,0 +1,698 @@
+{
+  "plan_anio": "2025",
+  "fuente_oficial_url": "https://www.unfv.edu.pe/transparencia_universitaria/informacion_academica/plan_estudio/pregrado/fcfc_con_p.pdf",
+  "fuente_nota": "Malla curricular oficial (Plan adecuado a la Ley N° 31803, 2025) publicada por Transparencia Universitaria de la UNFV (unfv.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unfv-contabilidad-c1-1",
+      "carrera_id": "contabilidad",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-01",
+      "nombre_curso": "INGLÉS I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c1-2",
+      "carrera_id": "contabilidad",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-02",
+      "nombre_curso": "TECNOLOGÍA DE LA INFORMACIÓN Y COMUNICACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c1-3",
+      "carrera_id": "contabilidad",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-03",
+      "nombre_curso": "LENGUAJE Y COMUNICACIÓN EMPRESARIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c1-4",
+      "carrera_id": "contabilidad",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-04",
+      "nombre_curso": "DOCUMENTACIÓN EMPRESARIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c1-5",
+      "carrera_id": "contabilidad",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-05",
+      "nombre_curso": "MATEMÁTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c1-6",
+      "carrera_id": "contabilidad",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-06",
+      "nombre_curso": "ACTIVIDADES CULTURALES DEPORTIVAS",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c1-7",
+      "carrera_id": "contabilidad",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-07",
+      "nombre_curso": "METODOLOGÍA DEL TRABAJO UNIVERSITARIO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c1-8",
+      "carrera_id": "contabilidad",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-08",
+      "nombre_curso": "CONTABILIDAD BÁSICA",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c2-9",
+      "carrera_id": "contabilidad",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-09",
+      "nombre_curso": "INGLÉS II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c2-10",
+      "carrera_id": "contabilidad",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-10",
+      "nombre_curso": "INFORMÁTICA CONTABLE I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c2-11",
+      "carrera_id": "contabilidad",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-11",
+      "nombre_curso": "PENSAMIENTO FILOSÓFICO ÉTICO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c2-12",
+      "carrera_id": "contabilidad",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-12",
+      "nombre_curso": "GLOBALIZACIÓN Y REALIDAD NACIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c2-13",
+      "carrera_id": "contabilidad",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-13",
+      "nombre_curso": "DERECHO EMPRESARIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c2-14",
+      "carrera_id": "contabilidad",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-14",
+      "nombre_curso": "Y PSICOLOGÍA ORGANIZACIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c2-15",
+      "carrera_id": "contabilidad",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-15",
+      "nombre_curso": "METODOLOGÍA DE INVESTIGACIÓN 07 CIENTÍFICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c2-16",
+      "carrera_id": "contabilidad",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-16",
+      "nombre_curso": "I CONTABILIDAD BÁSICA",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c3-17",
+      "carrera_id": "contabilidad",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-17",
+      "nombre_curso": "INGLÉS III",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c3-18",
+      "carrera_id": "contabilidad",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-18",
+      "nombre_curso": "ADMINISTRACIÓN DE RIESGO MEDIO AMBIENTE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c3-19",
+      "carrera_id": "contabilidad",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-19",
+      "nombre_curso": "Y RELACIONES INTERLABORALES CON PERSONAS DE HABILIDADES DIFERENTES",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c3-20",
+      "carrera_id": "contabilidad",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-20",
+      "nombre_curso": "LIDERAZGO Y RESPONSABILIDAD SOCIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c3-21",
+      "carrera_id": "contabilidad",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-21",
+      "nombre_curso": "INNOVACIÓN Y EMPRENDEDURISMO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c3-22",
+      "carrera_id": "contabilidad",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-22",
+      "nombre_curso": "MICROECONOMÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c3-23",
+      "carrera_id": "contabilidad",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-23",
+      "nombre_curso": "ESTADÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c3-24",
+      "carrera_id": "contabilidad",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-24",
+      "nombre_curso": "CONTABILIDAD II INTERMEDIA I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c4-25",
+      "carrera_id": "contabilidad",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-25",
+      "nombre_curso": "ADMINISTRACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c4-26",
+      "carrera_id": "contabilidad",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-26",
+      "nombre_curso": "Y 10 INFORMÁTICA CONTABLE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c4-27",
+      "carrera_id": "contabilidad",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-27",
+      "nombre_curso": "DOCTRINAS CONTABLES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c4-28",
+      "carrera_id": "contabilidad",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-28",
+      "nombre_curso": "MATEMÁTICA FINANCIERA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c4-29",
+      "carrera_id": "contabilidad",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-29",
+      "nombre_curso": "MACROECONOMÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c4-30",
+      "carrera_id": "contabilidad",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-30",
+      "nombre_curso": "CONTABILIDAD INTERMEDIA II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c5-31",
+      "carrera_id": "contabilidad",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-31",
+      "nombre_curso": "CONTABILIDAD DE COSTOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c5-32",
+      "carrera_id": "contabilidad",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-32",
+      "nombre_curso": "SISTEMA INFORMÁTICO II EMPRESARIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c5-33",
+      "carrera_id": "contabilidad",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-33",
+      "nombre_curso": "CONTABILIDAD GUBERNAMENTAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c5-34",
+      "carrera_id": "contabilidad",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-34",
+      "nombre_curso": "FINANZAS I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c5-35",
+      "carrera_id": "contabilidad",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-35",
+      "nombre_curso": "DERECHO TRIBUTARIO Y FORMAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c5-36",
+      "carrera_id": "contabilidad",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-36",
+      "nombre_curso": "CONTABILIDAD SUPERIOR I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c6-37",
+      "carrera_id": "contabilidad",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-37",
+      "nombre_curso": "I CONTABILIDAD DE COSTOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c6-38",
+      "carrera_id": "contabilidad",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-38",
+      "nombre_curso": "MARKETING EMPRESARIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c6-39",
+      "carrera_id": "contabilidad",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-39",
+      "nombre_curso": "FINANZAS II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c6-40",
+      "carrera_id": "contabilidad",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-40",
+      "nombre_curso": "PROCEDIMIENTOS TRIBUTARIOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c6-41",
+      "carrera_id": "contabilidad",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-41",
+      "nombre_curso": "MATERIAL 35 RENTA DE PERSONAS NATURALES Y REGÍMENES ESPECIALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c6-42",
+      "carrera_id": "contabilidad",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-42",
+      "nombre_curso": "CONTABILIDAD SUPERIOR II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c7-43",
+      "carrera_id": "contabilidad",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-43",
+      "nombre_curso": "AUDITORIA DE SISTEMAS II INFORMÁTICOS CONTABLES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c7-44",
+      "carrera_id": "contabilidad",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-44",
+      "nombre_curso": "AUDITORÍA FINANCIERA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c7-45",
+      "carrera_id": "contabilidad",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-45",
+      "nombre_curso": "PLANIFICACIÓN ESTRATÉGICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c7-46",
+      "carrera_id": "contabilidad",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-46",
+      "nombre_curso": "MERCADO DE CAPITALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c7-47",
+      "carrera_id": "contabilidad",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-47",
+      "nombre_curso": "IMPUESTOS A LOS INGRESOS CONSUMO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c7-48",
+      "carrera_id": "contabilidad",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-48",
+      "nombre_curso": "POLÍTICAS Y LÍNEAS DE INVESTIGACION",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c7-49",
+      "carrera_id": "contabilidad",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-49",
+      "nombre_curso": "CONTABILIDAD DE EMPRESAS 39 FINANCIERAS I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c8-50",
+      "carrera_id": "contabilidad",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-50",
+      "nombre_curso": "AUDITORIA TRIBUTARIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c8-51",
+      "carrera_id": "contabilidad",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-51",
+      "nombre_curso": "I AUDITORÍA FINANCIERA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c8-52",
+      "carrera_id": "contabilidad",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-52",
+      "nombre_curso": "AUDITORÍA GUBERNAMENTAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c8-53",
+      "carrera_id": "contabilidad",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-53",
+      "nombre_curso": "PLANEAMIENTO Y CONTROL FINANCIERO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c8-54",
+      "carrera_id": "contabilidad",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-54",
+      "nombre_curso": "Y AL 35 PLANEAMIENTO TRIBUTARIO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c8-55",
+      "carrera_id": "contabilidad",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-55",
+      "nombre_curso": "CONTABILIDAD DE EMPRESAS FINANCIERAS II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c8-56",
+      "carrera_id": "contabilidad",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-56",
+      "nombre_curso": "ELECTIVO I 55",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c9-57",
+      "carrera_id": "contabilidad",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-57",
+      "nombre_curso": "AUDITORIA OPERATIVA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c9-58",
+      "carrera_id": "contabilidad",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-58",
+      "nombre_curso": "II PERITAJE CONTABLE JUDICIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c9-59",
+      "carrera_id": "contabilidad",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-59",
+      "nombre_curso": "DISEÑO Y EVALUACIÓN PROYECTOS DE INVERSIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c9-60",
+      "carrera_id": "contabilidad",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-60",
+      "nombre_curso": "PRÁCTICAS PRE PROFESIONALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c9-61",
+      "carrera_id": "contabilidad",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-61",
+      "nombre_curso": "DESARROLLO DE TESIS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c9-62",
+      "carrera_id": "contabilidad",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-62",
+      "nombre_curso": "CONTABILIDAD GERENCIAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c9-63",
+      "carrera_id": "contabilidad",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-63",
+      "nombre_curso": "ELECTIVO II 60",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c10-64",
+      "carrera_id": "contabilidad",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-64",
+      "nombre_curso": "GESTIÓN ESTRATÉGICA DE LOS COSTOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c10-65",
+      "carrera_id": "contabilidad",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-65",
+      "nombre_curso": "DELITOS FINANCIEROS",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c10-66",
+      "carrera_id": "contabilidad",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-66",
+      "nombre_curso": "DE 39 FINANZAS INTERNACIONALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c10-67",
+      "carrera_id": "contabilidad",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-67",
+      "nombre_curso": "DERECHO TRIBUTARIO INTERNACIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c10-68",
+      "carrera_id": "contabilidad",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-68",
+      "nombre_curso": "I TRABAJO DE INVESTIGACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-contabilidad-c10-69",
+      "carrera_id": "contabilidad",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-69",
+      "nombre_curso": "I CONTABILIDAD GERENCIAL II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

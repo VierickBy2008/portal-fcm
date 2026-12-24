@@ -1,0 +1,718 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://www.utp.edu.pe/sites/default/files/mallas/MALLA_Ingenieria_Telecomunicaciones.pdf",
+  "fuente_nota": "Malla curricular oficial PDF publicada por la Universidad Tecnológica del Perú (utp.edu.pe). Los créditos por curso no se detallan en el folleto.",
+  "creditos_publicados": false,
+  "cursos": [
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c1-1",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 1,
+      "codigo": "UTP-C01-01",
+      "nombre_curso": "Química General",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c1-2",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 1,
+      "codigo": "UTP-C01-02",
+      "nombre_curso": "Laboratorio de Química General",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c1-3",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 1,
+      "codigo": "UTP-C01-03",
+      "nombre_curso": "Matemática 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c1-4",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 1,
+      "codigo": "UTP-C01-04",
+      "nombre_curso": "Comprensión y Redacción de Textos 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c1-5",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 1,
+      "codigo": "UTP-C01-05",
+      "nombre_curso": "Individuo y Medio Ambiente",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c1-6",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 1,
+      "codigo": "UTP-C01-06",
+      "nombre_curso": "Introducción a la Vida Universitaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c1-7",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 1,
+      "codigo": "UTP-C01-07",
+      "nombre_curso": "Ciudadanía y Reflexión Ética",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c1-8",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 1,
+      "codigo": "UTP-C01-08",
+      "nombre_curso": "CERTIF",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c1-10",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 1,
+      "codigo": "UTP-C01-10",
+      "nombre_curso": "1ra Cert STEM -",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c2-11",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 2,
+      "codigo": "UTP-C02-11",
+      "nombre_curso": "Dibujo para Ingeniería",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c2-12",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 2,
+      "codigo": "UTP-C02-12",
+      "nombre_curso": "Herramientas Informáticas para la Toma de Decisiones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c2-13",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 2,
+      "codigo": "UTP-C02-13",
+      "nombre_curso": "Principios de Algoritmos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c2-14",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 2,
+      "codigo": "UTP-C02-14",
+      "nombre_curso": "Comprensión y Redacción de Textos 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c2-15",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 2,
+      "codigo": "UTP-C02-15",
+      "nombre_curso": "Investigación Académica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c2-16",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 2,
+      "codigo": "UTP-C02-16",
+      "nombre_curso": "Matemática 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c2-17",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 2,
+      "codigo": "UTP-C02-17",
+      "nombre_curso": "Tutor ST",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c2-18",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 2,
+      "codigo": "UTP-C02-18",
+      "nombre_curso": "3ra Cert Excel In",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c2-19",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 2,
+      "codigo": "UTP-C02-19",
+      "nombre_curso": "INGLÉ",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c3-20",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 3,
+      "codigo": "UTP-C03-20",
+      "nombre_curso": "Mecánica Clásica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c3-21",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 3,
+      "codigo": "UTP-C03-21",
+      "nombre_curso": "Estadística Descriptiva y Probabilidades",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c3-22",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 3,
+      "codigo": "UTP-C03-22",
+      "nombre_curso": "Redes y Comunicación de Datos 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c3-23",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 3,
+      "codigo": "UTP-C03-23",
+      "nombre_curso": "Problemas y Desafíos en el Perú Actual",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c3-24",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 3,
+      "codigo": "UTP-C03-24",
+      "nombre_curso": "Cálculo 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c3-25",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 3,
+      "codigo": "UTP-C03-25",
+      "nombre_curso": "Laboratorio de Mecánica Clásica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c4-27",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 4,
+      "codigo": "UTP-C04-27",
+      "nombre_curso": "Cálculo 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c4-28",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 4,
+      "codigo": "UTP-C04-28",
+      "nombre_curso": "Fundamentos de Electromagnetismo",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c4-29",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 4,
+      "codigo": "UTP-C04-29",
+      "nombre_curso": "Estadística Inferencial",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c4-30",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 4,
+      "codigo": "UTP-C04-30",
+      "nombre_curso": "Redes y Comunicación de Datos 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c4-31",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 4,
+      "codigo": "UTP-C04-31",
+      "nombre_curso": "Circuitos Eléctricos y Electrónicos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c4-32",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 4,
+      "codigo": "UTP-C04-32",
+      "nombre_curso": "Procesos para Ingeniería",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c4-33",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 4,
+      "codigo": "UTP-C04-33",
+      "nombre_curso": "Laboratorio de Fundamentos de Electromagnetismo",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c5-34",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 5,
+      "codigo": "UTP-C05-34",
+      "nombre_curso": "Cálculo para la Toma de Decisiones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c5-35",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 5,
+      "codigo": "UTP-C05-35",
+      "nombre_curso": "Cálculo Avanzado para Ingeniería",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c5-36",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 5,
+      "codigo": "UTP-C05-36",
+      "nombre_curso": "Gestión de Proyectos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c5-37",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 5,
+      "codigo": "UTP-C05-37",
+      "nombre_curso": "Administración de Redes",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c5-38",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 5,
+      "codigo": "UTP-C05-38",
+      "nombre_curso": "Circuitos Analógicos y Digitales",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c5-39",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 5,
+      "codigo": "UTP-C05-39",
+      "nombre_curso": "Fluidos y Termodinámica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c5-40",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 5,
+      "codigo": "UTP-C05-40",
+      "nombre_curso": "Laboratorio de Fluidos y Termodinámica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c5-41",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 5,
+      "codigo": "UTP-C05-41",
+      "nombre_curso": "Matemática y Nivel Universidad podrá",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c5-42",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 5,
+      "codigo": "UTP-C05-42",
+      "nombre_curso": "Primera opción par",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c6-43",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 6,
+      "codigo": "UTP-C06-43",
+      "nombre_curso": "Series y Transformadas",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c6-44",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 6,
+      "codigo": "UTP-C06-44",
+      "nombre_curso": "Teoría de Campos Electromagnéticos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c6-45",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 6,
+      "codigo": "UTP-C06-45",
+      "nombre_curso": "Protocolos de Enrutamiento",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c6-46",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 6,
+      "codigo": "UTP-C06-46",
+      "nombre_curso": "Microprocesadores y Control de Periféricos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c6-47",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 6,
+      "codigo": "UTP-C06-47",
+      "nombre_curso": "Telecomunicaciones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c6-48",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 6,
+      "codigo": "UTP-C06-48",
+      "nombre_curso": "Sistemas Radioeléctricos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c7-49",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 7,
+      "codigo": "UTP-C07-49",
+      "nombre_curso": "Herramientas para la Comunicación Efectiva",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c7-50",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 7,
+      "codigo": "UTP-C07-50",
+      "nombre_curso": "Procesamiento Digital de Señales",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c7-51",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 7,
+      "codigo": "UTP-C07-51",
+      "nombre_curso": "Antenas y Propagación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c7-52",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 7,
+      "codigo": "UTP-C07-52",
+      "nombre_curso": "Seguridad Informática",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c7-53",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 7,
+      "codigo": "UTP-C07-53",
+      "nombre_curso": "Sistemas de Comunicación Analógica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c7-54",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 7,
+      "codigo": "UTP-C07-54",
+      "nombre_curso": "Negocios y Servicios de Telecomunicaciones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c8-55",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 8,
+      "codigo": "UTP-C08-55",
+      "nombre_curso": "Auditoría de Sistemas Informáticos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c8-56",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 8,
+      "codigo": "UTP-C08-56",
+      "nombre_curso": "Regulación de Telecomunicaciones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c8-57",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 8,
+      "codigo": "UTP-C08-57",
+      "nombre_curso": "Sistemas de Comunicaciones Ópticas - Telecomunicaciones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c8-58",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 8,
+      "codigo": "UTP-C08-58",
+      "nombre_curso": "Sistemas de Comunicación Digital",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c8-59",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 8,
+      "codigo": "UTP-C08-59",
+      "nombre_curso": "Microondas",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c9-60",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 9,
+      "codigo": "UTP-C09-60",
+      "nombre_curso": "Network Security",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c9-61",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 9,
+      "codigo": "UTP-C09-61",
+      "nombre_curso": "Sistemas de Transmisión de Datos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c9-62",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 9,
+      "codigo": "UTP-C09-62",
+      "nombre_curso": "Redes y Servicios de Telecomunicaciones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c9-63",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 9,
+      "codigo": "UTP-C09-63",
+      "nombre_curso": "Comunicaciones Inalámbricas",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c9-64",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 9,
+      "codigo": "UTP-C09-64",
+      "nombre_curso": "Formación para la Investigación - Telecomunicaciones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c9-65",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 9,
+      "codigo": "UTP-C09-65",
+      "nombre_curso": "Telecomunicaciones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c9-66",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 9,
+      "codigo": "UTP-C09-66",
+      "nombre_curso": "Ética Profesional",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c10-67",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "UTP-C10-67",
+      "nombre_curso": "Administración y Organización de Empresas",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c10-68",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "UTP-C10-68",
+      "nombre_curso": "Sistemas de Comunicación Satelital",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c10-69",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "UTP-C10-69",
+      "nombre_curso": "Comunicaciones Móviles",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c10-70",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "UTP-C10-70",
+      "nombre_curso": "Sistemas de Radiodifusión y Televisión Digital",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c10-71",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "UTP-C10-71",
+      "nombre_curso": "Redes de Acceso y Transporte Óptico",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c10-72",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "UTP-C10-72",
+      "nombre_curso": "Taller de Investigación - Telecomunicaciones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-de-telecomunicaciones-c10-73",
+      "carrera_id": "ingenieria-de-telecomunicaciones",
+      "ciclo": 10,
+      "codigo": "UTP-C10-73",
+      "nombre_curso": "Electivo 1",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    }
+  ]
+}

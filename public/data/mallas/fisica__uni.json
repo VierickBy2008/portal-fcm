@@ -1,0 +1,729 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/physics/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-fisica-cc101-1",
+      "carrera_id": "fisica",
+      "ciclo": 1,
+      "codigo": "CC101",
+      "nombre_curso": "Introduction to Computer Sciences",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-cf121-2",
+      "carrera_id": "fisica",
+      "ciclo": 1,
+      "codigo": "CF121",
+      "nombre_curso": "Physics I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-cm131-3",
+      "carrera_id": "fisica",
+      "ciclo": 1,
+      "codigo": "CM131",
+      "nombre_curso": "Differential Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-cm141-4",
+      "carrera_id": "fisica",
+      "ciclo": 1,
+      "codigo": "CM141",
+      "nombre_curso": "Vector Calculus I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-cq111-5",
+      "carrera_id": "fisica",
+      "ciclo": 1,
+      "codigo": "CQ111",
+      "nombre_curso": "Chemistry I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-cc102-6",
+      "carrera_id": "fisica",
+      "ciclo": 2,
+      "codigo": "CC102",
+      "nombre_curso": "Programming Languages",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CC101"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf122-7",
+      "carrera_id": "fisica",
+      "ciclo": 2,
+      "codigo": "CF122",
+      "nombre_curso": "Physics II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF121"
+      ]
+    },
+    {
+      "id": "uni-fisica-cm132-8",
+      "carrera_id": "fisica",
+      "ciclo": 2,
+      "codigo": "CM132",
+      "nombre_curso": "Integral Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM131"
+      ]
+    },
+    {
+      "id": "uni-fisica-cm142-9",
+      "carrera_id": "fisica",
+      "ciclo": 2,
+      "codigo": "CM142",
+      "nombre_curso": "Vector Calculus II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM141"
+      ]
+    },
+    {
+      "id": "uni-fisica-cq112-10",
+      "carrera_id": "fisica",
+      "ciclo": 2,
+      "codigo": "CQ112",
+      "nombre_curso": "Chemistry II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ111"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf221-11",
+      "carrera_id": "fisica",
+      "ciclo": 3,
+      "codigo": "CF221",
+      "nombre_curso": "Physics III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF122",
+        "CM132",
+        "CM142"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf251-12",
+      "carrera_id": "fisica",
+      "ciclo": 3,
+      "codigo": "CF251",
+      "nombre_curso": "Linear Algebra",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM142"
+      ]
+    },
+    {
+      "id": "uni-fisica-cm211-13",
+      "carrera_id": "fisica",
+      "ciclo": 3,
+      "codigo": "CM211",
+      "nombre_curso": "Advanced Differential and Integral Calculus",
+      "creditos": 7,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM132",
+        "CM142"
+      ]
+    },
+    {
+      "id": "uni-fisica-cl002-14",
+      "carrera_id": "fisica",
+      "ciclo": 3,
+      "codigo": "CL002",
+      "nombre_curso": "English I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-cf222-15",
+      "carrera_id": "fisica",
+      "ciclo": 4,
+      "codigo": "CF222",
+      "nombre_curso": "Physics IV",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF221",
+        "CM211"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf252-16",
+      "carrera_id": "fisica",
+      "ciclo": 4,
+      "codigo": "CF252",
+      "nombre_curso": "Mathematical Methods for Physics I",
+      "creditos": 8,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF221",
+        "CF251",
+        "CM211"
+      ]
+    },
+    {
+      "id": "uni-fisica-cm214-17",
+      "carrera_id": "fisica",
+      "ciclo": 4,
+      "codigo": "CM214",
+      "nombre_curso": "Real Variable Functions",
+      "creditos": 7,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM211"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf371-18",
+      "carrera_id": "fisica",
+      "ciclo": 5,
+      "codigo": "CF371",
+      "nombre_curso": "Theoretical Mechanics I",
+      "creditos": 8,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF252"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf381-19",
+      "carrera_id": "fisica",
+      "ciclo": 5,
+      "codigo": "CF381",
+      "nombre_curso": "Introduction to Modern Physics",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF222",
+        "CF252"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf391-20",
+      "carrera_id": "fisica",
+      "ciclo": 5,
+      "codigo": "CF391",
+      "nombre_curso": "Mathematical Methods for Physics II",
+      "creditos": 8,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF222",
+        "CF252",
+        "CM214",
+        "CC102"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf302-21",
+      "carrera_id": "fisica",
+      "ciclo": 6,
+      "codigo": "CF302",
+      "nombre_curso": "Quantum Mechanics I",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF371",
+        "CF381",
+        "CF391"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf372-22",
+      "carrera_id": "fisica",
+      "ciclo": 6,
+      "codigo": "CF372",
+      "nombre_curso": "Electromagnetism I",
+      "creditos": 8,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF391"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf382-23",
+      "carrera_id": "fisica",
+      "ciclo": 6,
+      "codigo": "CF382",
+      "nombre_curso": "Analog Electronic Circuits",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF381"
+      ]
+    },
+    {
+      "id": "uni-fisica-ch007-24",
+      "carrera_id": "fisica",
+      "ciclo": 6,
+      "codigo": "CH007",
+      "nombre_curso": "Science, Technology and Society",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-cf401-25",
+      "carrera_id": "fisica",
+      "ciclo": 7,
+      "codigo": "CF401",
+      "nombre_curso": "Thermodynamics and Statistical Mechanics",
+      "creditos": 8,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF302"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf421-26",
+      "carrera_id": "fisica",
+      "ciclo": 7,
+      "codigo": "CF421",
+      "nombre_curso": "Laboratory of Intermediate Physics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF302",
+        "CF372",
+        "CF382"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf451-27",
+      "carrera_id": "fisica",
+      "ciclo": 7,
+      "codigo": "CF451",
+      "nombre_curso": "Quantum Mechanics II",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF302"
+      ]
+    },
+    {
+      "id": "uni-fisica-ahd65-28",
+      "carrera_id": "fisica",
+      "ciclo": 7,
+      "codigo": "AHD65",
+      "nombre_curso": "Constitution And Human Rights",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-cf452-29",
+      "carrera_id": "fisica",
+      "ciclo": 8,
+      "codigo": "CF452",
+      "nombre_curso": "Research Topics I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF421",
+        "CF451"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf482-30",
+      "carrera_id": "fisica",
+      "ciclo": 8,
+      "codigo": "CF482",
+      "nombre_curso": "Atomic and Molecular Physics",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF451"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf492-31",
+      "carrera_id": "fisica",
+      "ciclo": 8,
+      "codigo": "CF492",
+      "nombre_curso": "Advanced Physics Laboratory",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF421",
+        "CF451"
+      ]
+    },
+    {
+      "id": "uni-fisica-ch061-32",
+      "carrera_id": "fisica",
+      "ciclo": 8,
+      "codigo": "CH061",
+      "nombre_curso": "Biology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-cf531-33",
+      "carrera_id": "fisica",
+      "ciclo": 9,
+      "codigo": "CF531",
+      "nombre_curso": "Solid State Physics I",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF401",
+        "CF482"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf561-34",
+      "carrera_id": "fisica",
+      "ciclo": 9,
+      "codigo": "CF561",
+      "nombre_curso": "Nuclear Physics I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF482"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf581-35",
+      "carrera_id": "fisica",
+      "ciclo": 9,
+      "codigo": "CF581",
+      "nombre_curso": "Research Topics II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF452",
+        "CF482",
+        "CF492"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf582-36",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CF582",
+      "nombre_curso": "Research Project",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF531",
+        "CF561",
+        "CF581"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf009-37",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CF009",
+      "nombre_curso": "Introduction to Electronic Microscopy",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF401",
+        "CF492"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf010-38",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CF010",
+      "nombre_curso": "Physical-Chemistry of Thin Coating",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF401",
+        "CF492"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf011-39",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CF011",
+      "nombre_curso": "Theory of Nuclear Reactors",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-cf012-40",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CF012",
+      "nombre_curso": "Spectroscopy",
+      "creditos": 7,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-cf014-41",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CF014",
+      "nombre_curso": "Nuclear Physics II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF561"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf016-42",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CF016",
+      "nombre_curso": "Particles Physics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF561"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf018-43",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CF018",
+      "nombre_curso": "Introduction to Astronomy",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF222",
+        "CF371"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf022-44",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CF022",
+      "nombre_curso": "Topics in Optics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF222"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf028-45",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CF028",
+      "nombre_curso": "Electromagnetism II",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF372"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf034-46",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CF034",
+      "nombre_curso": "Numerical Methods",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-cf036-47",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CF036",
+      "nombre_curso": "Mathematical Methods for Physics III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF391"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf038-48",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CF038",
+      "nombre_curso": "Topics in General Relativity",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF037"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf054-49",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CF054",
+      "nombre_curso": "Solid State Physics II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF531"
+      ]
+    },
+    {
+      "id": "uni-fisica-if401-50",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "IF401",
+      "nombre_curso": "Digital Electronics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF382"
+      ]
+    },
+    {
+      "id": "uni-fisica-cf030-51",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CF030",
+      "nombre_curso": "Design of Physics Experiments",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF421"
+      ]
+    },
+    {
+      "id": "uni-fisica-ch003-52",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CH003",
+      "nombre_curso": "Economy",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM132",
+        "CM142"
+      ]
+    },
+    {
+      "id": "uni-fisica-ch020-53",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CH020",
+      "nombre_curso": "History of Science and Technology",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF451"
+      ]
+    },
+    {
+      "id": "uni-fisica-ch033-54",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CH033",
+      "nombre_curso": "Methodology of Scientific Research",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-ch044-55",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CH044",
+      "nombre_curso": "National Reality",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-if271-56",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "IF271",
+      "nombre_curso": "Oral and Written Communication",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-cl003-57",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CL003",
+      "nombre_curso": "English II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CL002"
+      ]
+    },
+    {
+      "id": "uni-fisica-cl004-58",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "CL004",
+      "nombre_curso": "English III",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CL003"
+      ]
+    },
+    {
+      "id": "uni-fisica-xp200-59",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "XP200",
+      "nombre_curso": "Co-Op Education II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-ya100-60",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "YA100",
+      "nombre_curso": "Teaching Assistanship",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-fisica-xa100-61",
+      "carrera_id": "fisica",
+      "ciclo": 10,
+      "codigo": "XA100",
+      "nombre_curso": "Diverse Activities I Exposcience Administrative Assitanship Congress Research Assistanship Sportive Activities National Census",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

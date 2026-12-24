@@ -1,0 +1,758 @@
+{
+  "plan_anio": "2025",
+  "fuente_oficial_url": "https://www.unfv.edu.pe/transparencia_universitaria/informacion_academica/plan_estudio/pregrado/figae_ing_geo_p.pdf",
+  "fuente_nota": "Malla curricular oficial (Plan adecuado a la Ley N° 31803, 2025) publicada por Transparencia Universitaria de la UNFV (unfv.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unfv-ingenieria-geografica-c1-1",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-01",
+      "nombre_curso": "INGLÉS I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c1-2",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-02",
+      "nombre_curso": "FUNDAMENTO DE CÁLCULO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c1-3",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-03",
+      "nombre_curso": "QUÍMICA INORGÁNICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c1-4",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-04",
+      "nombre_curso": "LENGUAJE Y COMUNICACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c1-5",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-05",
+      "nombre_curso": "METODOLOGÍA UNIVERSITARIO DEL TRABAJO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c1-6",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-06",
+      "nombre_curso": "ACTIVIDADES CULTURALES Y",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c1-7",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-07",
+      "nombre_curso": "FUNDAMENTO DE LA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c1-8",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-08",
+      "nombre_curso": "FILOSOFÍ Y ÉTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c2-9",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-09",
+      "nombre_curso": "INGLÉS II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c2-10",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-10",
+      "nombre_curso": "CÁLCULO I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c2-11",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-11",
+      "nombre_curso": "QUÍMICA ORGÁNICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c2-12",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-12",
+      "nombre_curso": "SOCIOLOGÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c2-13",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-13",
+      "nombre_curso": "TECNOLOGÍA COMU DE LA NICACIÓN INFORMACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c2-14",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-14",
+      "nombre_curso": "DEPORTIVAS LIDERAZGO Y DESARROLLO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c2-15",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-15",
+      "nombre_curso": "INGENIERÍA MEDIO AMBIENTE Y DESARROLLO SOSTENIBLE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c2-16",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-16",
+      "nombre_curso": "BIOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c3-17",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-17",
+      "nombre_curso": "INGLÉS III",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c3-18",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-18",
+      "nombre_curso": "CÁLCULO II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c3-19",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-19",
+      "nombre_curso": "FÍSICA I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c3-20",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-20",
+      "nombre_curso": "PSICOLOGÍA ORGANIZACIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c3-21",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-21",
+      "nombre_curso": "Y METODOLOGÍA CIENTÍFICA DE LA INVESTIGACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c3-22",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-22",
+      "nombre_curso": "PERSONAL GEOPOLÍTICA Y REALIDAD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c3-23",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-23",
+      "nombre_curso": "ESTADÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c3-24",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-24",
+      "nombre_curso": "GEOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c4-25",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-25",
+      "nombre_curso": "DIBUJO TÉCNICO EN CAD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c4-26",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-26",
+      "nombre_curso": "CÁLCULO III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c4-27",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-27",
+      "nombre_curso": "FÍSICA II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c4-28",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-28",
+      "nombre_curso": "GEOMORFOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c4-29",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-29",
+      "nombre_curso": "ECOLOGÍA APLICADA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c4-30",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-30",
+      "nombre_curso": "NACIONAL ESTADÍSTICA APLICADA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c4-31",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-31",
+      "nombre_curso": "ADMINISTRACIÓN Y GESTIÓN DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c5-32",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-32",
+      "nombre_curso": "BASE DE DATOS ESPACIALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c5-33",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-33",
+      "nombre_curso": "CÁLCULO IV",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c5-34",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-34",
+      "nombre_curso": "METEOROLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c5-35",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-35",
+      "nombre_curso": "TOPOGRAFÍA I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c5-36",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-36",
+      "nombre_curso": "EDAFOLOGÍA 29",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c5-37",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-37",
+      "nombre_curso": "BIOGEOGRAFÍA 30",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c5-38",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-38",
+      "nombre_curso": "EMPRESAS ECONOMÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c6-39",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-39",
+      "nombre_curso": "SISTEMA DE INFORMACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c6-40",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-40",
+      "nombre_curso": "TOPOGRAFÍA II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c6-41",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-41",
+      "nombre_curso": "CLIMATOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c6-42",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-42",
+      "nombre_curso": "OCEANOGRAFÍA HIDROBIOLÓGICOS Y RECURSOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c6-43",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-43",
+      "nombre_curso": "MECÁNICA DE SUELOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c6-44",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-44",
+      "nombre_curso": "ZONIFICACIÓN ECOLÓGICA Y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c6-45",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-45",
+      "nombre_curso": "GEOGRAFÍA HUMANA Y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c7-46",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-46",
+      "nombre_curso": "GEOGRÁFICA CARTOGRAFÍA AUTOMATIZADA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c7-47",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-47",
+      "nombre_curso": "GEODESIA SATELITAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c7-48",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-48",
+      "nombre_curso": "HIDROLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c7-49",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-49",
+      "nombre_curso": "CONTAMINACIÓN AMBIENTAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c7-50",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-50",
+      "nombre_curso": "MATERIALES CONSTRUCCIÓN Y PROCEDIMIENTOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c7-51",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-51",
+      "nombre_curso": "ECONÓMICA SISTEMAS INTEGRADOS DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c7-52",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-52",
+      "nombre_curso": "ECONÓMICA CATASTRO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c8-53",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-53",
+      "nombre_curso": "FOTOGRAMETRÍA Y FOTOINTERPRETACÓON DIGITAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c8-54",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-54",
+      "nombre_curso": "ORDENAMIENTO Y GESTIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c8-55",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-55",
+      "nombre_curso": "AGUAS SUBTERRÁNEAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c8-56",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-56",
+      "nombre_curso": "EVALUCIÓN DE AMBIENTAL IMPACTOS Y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c8-57",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-57",
+      "nombre_curso": "DE OPTIMIZACIÓN SISTEMAS TERRITORIALES Y SIMULACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c8-58",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-58",
+      "nombre_curso": "GESTIÓN TEORÍA Y MODELOS URBANA DE PLANIFICACIÓN 52",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c8-59",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-59",
+      "nombre_curso": "GESTIÓN DE RIESGOS NATURALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c9-60",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-60",
+      "nombre_curso": "TELEDETECCIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c9-61",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-61",
+      "nombre_curso": "AMBIENTAL SANEAMIENTO TERRITORIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c9-62",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-62",
+      "nombre_curso": "MECÁNICA DE FLUIDOS E",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c9-63",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-63",
+      "nombre_curso": "GESTIÓN FISCALIZACIÓN AMBIENTAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c9-64",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-64",
+      "nombre_curso": "DE TEORÍA Y MODELOS REGIONAL DE PLANIFICACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c9-65",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-65",
+      "nombre_curso": "TESIS I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c9-66",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-66",
+      "nombre_curso": "ELECTIVO 1 (E9 1.1) 54 GESTIÓN PÚBLICA",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c9-67",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-67",
+      "nombre_curso": "ELECTIVO 1 (E9 1.2) 57 GESTIÓN DE LA SEGURIDAD Y OCUPACIONAL",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c10-68",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-68",
+      "nombre_curso": "TALLER DE TECNOLOGÍAS DE INFORMACIÓN GEOGRÁFICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c10-69",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-69",
+      "nombre_curso": "INGENIERÍA DE VALUACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c10-70",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-70",
+      "nombre_curso": "HIDRÁULICA MANEJO Y ORDENAMIENTO DE CUENCAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c10-71",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-71",
+      "nombre_curso": "FORMULACIÓN PROYECTOS Y EVALUACIÓN DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c10-72",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-72",
+      "nombre_curso": "TRABAJO DE INVESTIGACIÓN 65",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c10-73",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-73",
+      "nombre_curso": "PRÁCTICAS PRE-PROFESIONALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c10-74",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-74",
+      "nombre_curso": "ELECTIVO 2 (E10 2.1) 61 COSTOS Y PRESUPUESTOS",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-geografica-c10-75",
+      "carrera_id": "ingenieria-geografica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-75",
+      "nombre_curso": "ELECTIVO 2 (E10 2.2) SALUD 60 PROGRAMACIÓN EN SIG",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    }
+  ]
+}

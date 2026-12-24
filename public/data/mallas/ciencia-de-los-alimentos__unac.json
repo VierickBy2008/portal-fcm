@@ -1,0 +1,648 @@
+{
+  "plan_anio": "2023",
+  "fuente_oficial_url": "https://unac.edu.pe/wp-content/uploads/documentos/dugac/mallas_curriculares/pregrado/2023/P08-%20PLAN%20CURRICULAR%20DEL%20PROGRAMA%20DE%20ESTUDIOS%20DE%20INGENIERIA%20DE%20ALIMENTOS.pdf",
+  "fuente_nota": "Plan curricular oficial 2023 publicado por la Oficina de Calidad / DUGAC de la UNAC (unac.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia101-1",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "IA101",
+      "nombre_curso": "QUÍMICA GENERAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia103-2",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "IA103",
+      "nombre_curso": "MATEMÁTICA I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia105-3",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "IA105",
+      "nombre_curso": "BIOLOGÍA EXPRESIÓN GRÁFICA DE",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia107-4",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "IA107",
+      "nombre_curso": "INGENIERÍA REDACCIÓN Y",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia109-5",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "IA109",
+      "nombre_curso": "COMUNICACIÓN ACTIVIDADES CULTURALES Y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia111-6",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "IA111",
+      "nombre_curso": "DEPORTIVAS",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia202-7",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "IA202",
+      "nombre_curso": "QUÍMICA ORGÁNICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia204-8",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "IA204",
+      "nombre_curso": "MATEMÁTICA II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia206-9",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "IA206",
+      "nombre_curso": "FÍSICA I INTRODUCCIÓN A LA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia208-10",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "IA208",
+      "nombre_curso": "INGENIERÍA DE ALIMENTOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia210-11",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "IA210",
+      "nombre_curso": "LEGISLACIÓN ALIMENTARIA INGENIERÍA ECONÓMICA Y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia212-12",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "IA212",
+      "nombre_curso": "FINANCIERA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia301-13",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "IA301",
+      "nombre_curso": "QUÍMICA DE ALIMENTOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia303-14",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "IA303",
+      "nombre_curso": "MATEMÁTICA III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia305-15",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "IA305",
+      "nombre_curso": "FÍSICA II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia307-16",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "IA307",
+      "nombre_curso": "BIOQUÍMICA COSTOS Y",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia309-17",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "IA309",
+      "nombre_curso": "PRESUPUESTOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia311-18",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "IA311",
+      "nombre_curso": "INGLÉS TÉCNICO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia402-19",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "IA402",
+      "nombre_curso": "ANÁLISIS DE ALIMENTOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia404-20",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "IA404",
+      "nombre_curso": "MATEMÁTICA IV",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia406-21",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "IA406",
+      "nombre_curso": "FISICOQUÍMICA BIOQUÍMICA DE",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia408-22",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "IA408",
+      "nombre_curso": "ALIMENTOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia410-23",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "IA410",
+      "nombre_curso": "ESTADÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia412-24",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "IA412",
+      "nombre_curso": "ÉTICA PROFESIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia501-25",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "IA501",
+      "nombre_curso": "ALIMENTOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia503-26",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "IA503",
+      "nombre_curso": "MICROBIOLOGÍA GENERAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia505-27",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "IA505",
+      "nombre_curso": "TERMODINÁMICA ESTÁTICA Y RESISTENCIA DE",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia507-28",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "IA507",
+      "nombre_curso": "MATERIALES ESTADÍSTICA PARA LA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia509-29",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "IA509",
+      "nombre_curso": "INVESTIGACIÓN ADMINISTRACIÓN Y GESTIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia511-30",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "IA511",
+      "nombre_curso": "EMPRESARIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia602-31",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "IA602",
+      "nombre_curso": "NUTRICIÓN HUMANA MICROBIOLOGÍA DE",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia604-32",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "IA604",
+      "nombre_curso": "ALIMENTOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia606-33",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "IA606",
+      "nombre_curso": "INGENIERÍA DEL FRÍO EVALUACIÓN SENSORIAL DE LOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia608-34",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "IA608",
+      "nombre_curso": "ALIMENTOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia610-35",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "IA610",
+      "nombre_curso": "ALIMENTARIA) COMERCIALIZACIÓN DE",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia612-36",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "IA612",
+      "nombre_curso": "ALIMENTOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia701-37",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "IA701",
+      "nombre_curso": "ALIMENTOS ENVASES PARA LA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia703-38",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "IA703",
+      "nombre_curso": "INDUSTRIA DE ALIMENTOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia705-39",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "IA705",
+      "nombre_curso": "INDUSTRIA DE ALIMENTOS INGENIERÍA DE ALIMENTOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia707-40",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "IA707",
+      "nombre_curso": "",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia709-41",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "IA709",
+      "nombre_curso": "TECNOLOGÍA DE BEBIDAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia711-42",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "IA711",
+      "nombre_curso": "DE ALIMENTOS)",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia802-43",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "IA802",
+      "nombre_curso": "TECNOLOGÍA DE CARNES TECNOLOGÍA DE FRUTAS Y",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia804-44",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "IA804",
+      "nombre_curso": "HORTALIZAS INGENIERÍA DE ALIMENTOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia806-45",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "IA806",
+      "nombre_curso": "",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia808-46",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "IA808",
+      "nombre_curso": "Y DESARROLLO DE PRODUCTOS)",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia810-47",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "IA810",
+      "nombre_curso": "TESIS I PROYECTOS DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia812-48",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "IA812",
+      "nombre_curso": "INVERSIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia901-49",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "IA901",
+      "nombre_curso": "TECNOLOGÍA DE LÁCTEOS TECNOLOGÍA DE",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia903-50",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "IA903",
+      "nombre_curso": "CEREALES INGENIERÍA DE ALIMENTOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia905-51",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "IA905",
+      "nombre_curso": "",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia907-52",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "IA907",
+      "nombre_curso": "CONTROL DE CALIDAD",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia909-53",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "IA909",
+      "nombre_curso": "TESIS II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia911-54",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "IA911",
+      "nombre_curso": "DEL AZÚCAR Y DERIVADOS)",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia913-55",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "IA913",
+      "nombre_curso": "DE GRASAS Y ACEITES)",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia915-56",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "IA915",
+      "nombre_curso": "DE ALIMENTOS MARINOS )",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia002-57",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "IA002",
+      "nombre_curso": "ALIMENTOS AUTOMATIZACIÓN EN LA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia004-58",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "IA004",
+      "nombre_curso": "INDUSTRIA ALIMENTARIA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia006-59",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "IA006",
+      "nombre_curso": "HIGIENE Y SEGURIDAD",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia008-60",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "IA008",
+      "nombre_curso": "ALIMENTARIA GESTIÓN AMBIENTAL EN LA INDUSTRIA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia010-61",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "IA010",
+      "nombre_curso": "ALIMENTARIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia012-62",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "IA012",
+      "nombre_curso": "ELECTIVO VII (ENOLOGÍA)",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia014-63",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "IA014",
+      "nombre_curso": "FUNCIONALES Y NUTRACEUTICOS)",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ciencia-de-los-alimentos-ia016-64",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "IA016",
+      "nombre_curso": "ESTRATÉGICA)",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    }
+  ]
+}

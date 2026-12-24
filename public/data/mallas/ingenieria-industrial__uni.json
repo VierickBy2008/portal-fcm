@@ -1,0 +1,1140 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/industrial/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-ingenieria-industrial-cb101-1",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "CB101",
+      "nombre_curso": "Analytical Geometry",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-industrial-cb121-2",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "CB121",
+      "nombre_curso": "Differential Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-industrial-cb211-3",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "CB211",
+      "nombre_curso": "Basic Chemistry",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-industrial-cb501-4",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "CB501",
+      "nombre_curso": "Engineering Drawing",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp101-5",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "GP101",
+      "nombre_curso": "Introduction to Industrial Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs101-6",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "HS101",
+      "nombre_curso": "Personal Development",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs111-7",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "HS111",
+      "nombre_curso": "Oral and Written Communication",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-industrial-cb111-8",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "CB111",
+      "nombre_curso": "Linear Algebra",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB101"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-cb131-9",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "CB131",
+      "nombre_curso": "Integral Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB121"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-cb221-10",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "CB221",
+      "nombre_curso": "Industrial Chemistry I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB211"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs121-11",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "HS121",
+      "nombre_curso": "Methodology of Scientific Research",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HS111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs141-12",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "HS141",
+      "nombre_curso": "Philosophy and Ethics",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HS101"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-st111-13",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "ST111",
+      "nombre_curso": "Systems Theory",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-industrial-st221-14",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "ST221",
+      "nombre_curso": "Algorithms and Data Structures",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB121"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-cb112-15",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "CB112",
+      "nombre_curso": "Discrete Mathematics",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-cb132-16",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "CB132",
+      "nombre_curso": "Multivariable Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB131",
+        "CB111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-cb222-17",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "CB222",
+      "nombre_curso": "Industrial Chemistry II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB221"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-cb302-18",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "CB302",
+      "nombre_curso": "Physics I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB131",
+        "HS121"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-cb402-19",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "CB402",
+      "nombre_curso": "Statistics and Probabilities",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB131"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs131-20",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "HS131",
+      "nombre_curso": "Sociology",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HS121",
+        "HS141"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs201-21",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "HS201",
+      "nombre_curso": "Constitution and Human Rights",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HS101"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-cb142-22",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "CB142",
+      "nombre_curso": "Differential Equations",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB132"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-cb312-23",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "CB312",
+      "nombre_curso": "Physics II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB302"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp112-24",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "GP112",
+      "nombre_curso": "Job Design I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP101",
+        "HS131"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp202-25",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "GP202",
+      "nombre_curso": "Microeconomy",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HS131",
+        "CB132"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-st222-26",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "ST222",
+      "nombre_curso": "Computer Programming",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ST221",
+        "CB112"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp302-27",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "TP302",
+      "nombre_curso": "Computer Aided Design",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ST221",
+        "CB501"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp123-28",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "GP123",
+      "nombre_curso": "Administration and Organization",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP112"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp203-29",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "GP203",
+      "nombre_curso": "Macroeconomy",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP202"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp223-30",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "GP223",
+      "nombre_curso": "Financial Accounting",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP202"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-st113-31",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "ST113",
+      "nombre_curso": "Operations Research I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB402"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp103-32",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "TP103",
+      "nombre_curso": "Industrial Electricity and Electronics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB142",
+        "CB312"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp203-33",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "TP203",
+      "nombre_curso": "Industrial Machinery and Instruments",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB312"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp213-34",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "TP213",
+      "nombre_curso": "Physical Chemistry and Unit Operations",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB222",
+        "CB302"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp113-35",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "GP113",
+      "nombre_curso": "Job Design II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP112"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp133-36",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "GP133",
+      "nombre_curso": "Organizational Development",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP123"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp233-37",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "GP233",
+      "nombre_curso": "Costs Accounting and Budgets",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP223"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-st123-38",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "ST123",
+      "nombre_curso": "Operations Research II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ST113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp223-39",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "TP223",
+      "nombre_curso": "Industrial Processes I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TP213"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp303-40",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "TP303",
+      "nombre_curso": "Materials Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TP213"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp503-41",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "TP503",
+      "nombre_curso": "Process Statistical Control",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB402",
+        "ST113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp122-42",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "GP122",
+      "nombre_curso": "Entrepreneurial Creativity",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP123"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp234-43",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "GP234",
+      "nombre_curso": "Economic Analysis in Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP223",
+        "GP203"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp304-44",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "GP304",
+      "nombre_curso": "Business Logistics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP233"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp224-45",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "TP224",
+      "nombre_curso": "Industrial Processes II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TP223"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp244-46",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "TP244",
+      "nombre_curso": "Manufacturing Analysis",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TP223"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp304-47",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "TP304",
+      "nombre_curso": "Engineering Design",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TP303",
+        "TP302"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp404-48",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "TP404",
+      "nombre_curso": "Industrial Hygiene and Safety",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TP223",
+        "TP203"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp314-49",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "GP314",
+      "nombre_curso": "Marketing",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP304"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp404-50",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "GP404",
+      "nombre_curso": "Production Planning and Control",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP304"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs204-51",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "HS204",
+      "nombre_curso": "Business Legislation",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HS201",
+        "GP233"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp254-52",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "TP254",
+      "nombre_curso": "Process Automation and Control",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TP244",
+        "TP103"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp314-53",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "TP314",
+      "nombre_curso": "Product Engineering",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TP304"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp154-54",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "GP154",
+      "nombre_curso": "Human Resources Management",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HS204"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp235-55",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "GP235",
+      "nombre_curso": "Financial Management",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP234"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp515-56",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "GP515",
+      "nombre_curso": "Strategic Planning and Management",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP314"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp535-57",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "GP535",
+      "nombre_curso": "Industrial Engineering Project I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP314",
+        "GP404"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp555-58",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "GP555",
+      "nombre_curso": "Business Management I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP404",
+        "GP122"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp505-59",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "TP505",
+      "nombre_curso": "Total Quality Management and Assurance",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TP503",
+        "TP254"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp525-60",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "GP525",
+      "nombre_curso": "Project Design and Evaluation",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP515"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp545-61",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "GP545",
+      "nombre_curso": "Industrial Engineering Project II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP535"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp575-62",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "GP575",
+      "nombre_curso": "Business Diagnosis",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP235"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp114-63",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "GP114",
+      "nombre_curso": "Plant Design And Layout",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp134-64",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "GP134",
+      "nombre_curso": "Business Management Models",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP133"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp205-65",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "GP205",
+      "nombre_curso": "Maintenance Management",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TP404"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp244-66",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "GP244",
+      "nombre_curso": "Costs Systems",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP233"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp245-67",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "GP245",
+      "nombre_curso": "Corporation Financing",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP235"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp255-68",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "GP255",
+      "nombre_curso": "Economy of Technology",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP234"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp324-69",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "GP324",
+      "nombre_curso": "Logistics and Operations Management",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP304"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp334-70",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "GP334",
+      "nombre_curso": "Stock Market",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP234"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp514-71",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "GP514",
+      "nombre_curso": "International Commerce",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP314"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp565-72",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "GP565",
+      "nombre_curso": "Business Management II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP555"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-gp585-73",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "GP585",
+      "nombre_curso": "Special Topics in Industrial Engineering",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP515"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs102-74",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "HS102",
+      "nombre_curso": "Contemporary Ideologies",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HS121"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs144-75",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "HS144",
+      "nombre_curso": "Organizational Behavior",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP133"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs151-76",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "HS151",
+      "nombre_curso": "Literature",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs161-77",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "HS161",
+      "nombre_curso": "Protocol",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs404-78",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "HS404",
+      "nombre_curso": "National and International Reality",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HS102",
+        "GP203"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-st114-79",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "ST114",
+      "nombre_curso": "Decision Theory",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ST123",
+        "CB402"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-st124-80",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "ST124",
+      "nombre_curso": "Simulation",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ST123"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-st264-81",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "ST264",
+      "nombre_curso": "Management of Information Technologies",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-st274-82",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "ST274",
+      "nombre_curso": "Data Bases",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ST222"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-st275-83",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "ST275",
+      "nombre_curso": "Systems Auditing",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ST123"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-st295-84",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "ST295",
+      "nombre_curso": "Business Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP515"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-st339-85",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "ST339",
+      "nombre_curso": "Electronic Commerce",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GP555"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp261-86",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "TP261",
+      "nombre_curso": "Introduction to Robotics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TP254"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp313-87",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "TP313",
+      "nombre_curso": "Graphical Design",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TP302"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp324-88",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "TP324",
+      "nombre_curso": "Ergonomics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TP304"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-tp414-89",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "TP414",
+      "nombre_curso": "Introduction to Environmental Engineering",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TP404"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs301-90",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "HS301",
+      "nombre_curso": "Foreign Language I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs302-91",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "HS302",
+      "nombre_curso": "Foreign Language II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TP404"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs303-92",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "HS303",
+      "nombre_curso": "Foreign Language III",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HS302"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-industrial-hs402-93",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "HS402",
+      "nombre_curso": "Sports",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-industrial-st231-94",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "ST231",
+      "nombre_curso": "Software Tools Workshop",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-industrial-xp200-95",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "XP200",
+      "nombre_curso": "Co-Op Experience",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

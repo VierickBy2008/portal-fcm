@@ -1,0 +1,608 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://file.urp.edu.pe/file-urp-20250621-113023-221-9896856de1f98207.pdf",
+  "fuente_nota": "Plan curricular oficial publicado por la Escuela de Ingeniería Industrial (URP, urp.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "urp-ingind-c1-1",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "URP-IND-0101",
+      "nombre_curso": "RECURSOSNATURALESYMEDIOAMBIENTE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c1-2",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "URP-IND-0102",
+      "nombre_curso": "REALIDADNACIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c1-3",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "URP-IND-0103",
+      "nombre_curso": "ALGORITMOSCOMPUTACIONALES",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c1-4",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "URP-IND-0104",
+      "nombre_curso": "MATEMÁTICAII",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c1-5",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "URP-IND-0106",
+      "nombre_curso": "FÍSICAII",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c1-6",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "URP-IND-0106",
+      "nombre_curso": "ADMINISTRACIÓNINDUSTRIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c1-7",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "URP-IND-0107",
+      "nombre_curso": "GLOBALIZACIÓNEINTEGRACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c2-8",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "URP-IND-0201",
+      "nombre_curso": "FUNDAMENTOSDEECONOMÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c2-9",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "URP-IND-0202",
+      "nombre_curso": "MINERÍADEDATOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c2-10",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "URP-IND-0203",
+      "nombre_curso": "INGENIERÍADEPROCESOSINDUSTRIALES",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c2-11",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "URP-IND-0204",
+      "nombre_curso": "DIBUJOENINGENIERÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c2-12",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "URP-IND-0205",
+      "nombre_curso": "ESTADÍSTICAYPROBABILIDADES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c2-13",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "URP-IND-0206",
+      "nombre_curso": "INGENIERÍAMECÁNICAELÉCTRICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c3-14",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "URP-IND-0301",
+      "nombre_curso": "INGENIERÍADECOSTOSYPRESUPUESTOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c3-15",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "URP-IND-0302",
+      "nombre_curso": "LENGUAJESDEPROGRAMACIÓN",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c3-16",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "URP-IND-0303",
+      "nombre_curso": "INGENIERÍADEMÉTODOSI",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c3-17",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "URP-IND-0304",
+      "nombre_curso": "ESTADÍSTICAINFERENCIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c3-18",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "URP-IND-0305",
+      "nombre_curso": "INGENIERÍADEMATERIALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c3-19",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "URP-IND-0306",
+      "nombre_curso": "DISEÑOASISTIDOPORCOMPUTADORA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c4-20",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "URP-IND-0401",
+      "nombre_curso": "INGENIERÍAFINANCIERA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c4-21",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "URP-IND-0402",
+      "nombre_curso": "INVESTIGACIÓNDEOPERACIONES",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c4-22",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "URP-IND-0403",
+      "nombre_curso": "INGENIERÍADEMÉTODOSII",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c4-23",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "URP-IND-0404",
+      "nombre_curso": "DISEÑODEEXPERIMENTOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c4-24",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "URP-IND-0405",
+      "nombre_curso": "TECNOLOGÍABÁSICADEFABRICACIÓN",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c5-25",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "URP-IND-0501",
+      "nombre_curso": "INGENIERÍAECONÓMICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c5-26",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "URP-IND-0502",
+      "nombre_curso": "MODELAMIENTOYSIMULACIÓNDEPROCESOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c5-27",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "URP-IND-0503",
+      "nombre_curso": "LOGÍSTICAYCADENADESUMINISTRO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c5-28",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "URP-IND-0504",
+      "nombre_curso": "CONTROLESTADÍSTICODELACALIDAD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c5-29",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "URP-IND-0505",
+      "nombre_curso": "INGENIERÍADEPLANTAYMANTENIMIENTO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c6-30",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "URP-IND-0601",
+      "nombre_curso": "ELECTIVO",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c6-31",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "URP-IND-0602",
+      "nombre_curso": "ELECTIVO",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c6-32",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "URP-IND-0603",
+      "nombre_curso": "GESTIÓNDELTALENTOHUMANOYREINGENIERÍA ORGANIZACIONAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c6-33",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "URP-IND-0604",
+      "nombre_curso": "TALLERDEINVESTIGACIÓNII",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c6-34",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "URP-IND-0605",
+      "nombre_curso": "GESTIÓNAMBIENTALYRESPONSABILIDADSOCIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c6-35",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "URP-IND-0606",
+      "nombre_curso": "ELECTIVO",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c6-36",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "URP-IND-0607",
+      "nombre_curso": "DEONTOLOGÍAPARAINGENIERÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c7-37",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "URP-IND-0701",
+      "nombre_curso": "DISEÑOYEVALUACIÓNDEPROYECTOSDEINVERSIÓN",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c7-38",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "URP-IND-0702",
+      "nombre_curso": "PLANEAMIENTOYCONTROLDEOPERACIONES",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c7-39",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "URP-IND-0703",
+      "nombre_curso": "TEORÍAYMETODOLOGÍADELAINVESTIGACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c7-40",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "URP-IND-0704",
+      "nombre_curso": "INGENIERÍADEPROCESOSEMPRESARIALES",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c7-41",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "URP-IND-0705",
+      "nombre_curso": "SISTEMADEGESTIÓNDECALIDAD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c7-42",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "URP-IND-0706",
+      "nombre_curso": "MANUFACTURAASISTIDAPORCOMPUTADORA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c8-43",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "URP-IND-0801",
+      "nombre_curso": "GERENCIADEPROYECTOSDEINGENIERÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c8-44",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "URP-IND-0802",
+      "nombre_curso": "ELECTIVO",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c8-45",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "URP-IND-0803",
+      "nombre_curso": "AUTOMATIZACIÓNINDUSTRIAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c8-46",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "URP-IND-0804",
+      "nombre_curso": "MARKETINGEINVESTIGACIÓNDEMERCADOSINDUSTRIALES",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c8-47",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "URP-IND-0805",
+      "nombre_curso": "TALLERDEINVESTIGACIÓNI",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c8-48",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "URP-IND-0806",
+      "nombre_curso": "SEGURIDADYSALUDENELTRABAJO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c9-49",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "URP-IND-0901",
+      "nombre_curso": "DERECHOEMPRESARIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c9-50",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "URP-IND-0902",
+      "nombre_curso": "GESTIÓNESTRATÉGICADEOPERACIONES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c9-51",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "URP-IND-0903",
+      "nombre_curso": "INGENIERÍAENINNOVACIÓNYEMPRENDIMIENTO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c9-52",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "URP-IND-0904",
+      "nombre_curso": "ESTANDARIZACIÓNDEPROCESOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c9-53",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "URP-IND-0905",
+      "nombre_curso": "VENTASINDUSTRIALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c9-54",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "URP-IND-0906",
+      "nombre_curso": "ANÁLITICADENEGOCIOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c9-55",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "URP-IND-0907",
+      "nombre_curso": "GESTIÓNPORCOMPETENCIASYEMPLEABILIDAD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c9-56",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "URP-IND-0908",
+      "nombre_curso": "INGENIERÍADELENVASEYEMBALAJE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c9-57",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "URP-IND-0909",
+      "nombre_curso": "SOFTWAREINTEGRADODEMANUFACTURA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c9-58",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "URP-IND-0910",
+      "nombre_curso": "INGENIERÍADEPROCESOSAGROINDUSTRIALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c9-59",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "URP-IND-0911",
+      "nombre_curso": "LEANSIXSIGMA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ingind-c9-60",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "URP-IND-0912",
+      "nombre_curso": "OPTIMIZACIÓNEMPRESARIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

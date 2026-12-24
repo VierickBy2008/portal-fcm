@@ -1,0 +1,548 @@
+{
+  "plan_anio": "2019",
+  "fuente_oficial_url": "https://unac.edu.pe/wp-content/uploads/documentos/dugac/mallas_curriculares/pregrado/2019/P07_PLAN_DE_ESTUDIOS_DE_LA_CARRERA_PROFESIONAL_DE_MATEMATICA.pdf",
+  "fuente_nota": "Plan curricular oficial 2019 publicado por la Oficina de Calidad / DUGAC de la UNAC (unac.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unac-matematica-eg101-1",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "EG101",
+      "nombre_curso": "MATEMÁTICA",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-eg102-2",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "EG102",
+      "nombre_curso": "CÁLCULO I INTRODUCCIÓN A LA",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-eg103-3",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "EG103",
+      "nombre_curso": "",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-eg141-4",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "EG141",
+      "nombre_curso": "LENGUAJE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-ee204-5",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "EE204",
+      "nombre_curso": "ÁLGEBRA LINEAL I",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-ee205-6",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "EE205",
+      "nombre_curso": "CÁLCULO II",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG102"
+      ]
+    },
+    {
+      "id": "unac-matematica-ee206-7",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "EE206",
+      "nombre_curso": "FÍSICA I PROGRAMACIÓN DE",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG102"
+      ]
+    },
+    {
+      "id": "unac-matematica-eg207-8",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "EG207",
+      "nombre_curso": "COMPUTADORAS",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG101"
+      ]
+    },
+    {
+      "id": "unac-matematica-ee308-9",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "EE308",
+      "nombre_curso": "ÁLGEBRA LINEAL II",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE204"
+      ]
+    },
+    {
+      "id": "unac-matematica-ee309-10",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "EE309",
+      "nombre_curso": "CÁLCULO III",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE205"
+      ]
+    },
+    {
+      "id": "unac-matematica-ee310-11",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "EE310",
+      "nombre_curso": "FÍSICA II ESTADÍSTICA Y",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-ee311-12",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "EE311",
+      "nombre_curso": "CÁLCULO DE PROBABILIDADES",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-eg342-13",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "EG342",
+      "nombre_curso": "INGLÉS I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG141"
+      ]
+    },
+    {
+      "id": "unac-matematica-ee412-14",
+      "carrera_id": "matematica",
+      "ciclo": 4,
+      "codigo": "EE412",
+      "nombre_curso": "ALGEBRAICAS I",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE308"
+      ]
+    },
+    {
+      "id": "unac-matematica-ee413-15",
+      "carrera_id": "matematica",
+      "ciclo": 4,
+      "codigo": "EE413",
+      "nombre_curso": "CÁLCULO IV",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE309"
+      ]
+    },
+    {
+      "id": "unac-matematica-ee414-16",
+      "carrera_id": "matematica",
+      "ciclo": 4,
+      "codigo": "EE414",
+      "nombre_curso": "ANÁLISIS REAL I CULTURA DE PAZ Y",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-eg443-17",
+      "carrera_id": "matematica",
+      "ciclo": 4,
+      "codigo": "EG443",
+      "nombre_curso": "SEGURIDAD NACIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE342"
+      ]
+    },
+    {
+      "id": "unac-matematica-eg444-18",
+      "carrera_id": "matematica",
+      "ciclo": 4,
+      "codigo": "EG444",
+      "nombre_curso": "INGLÉS II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG342"
+      ]
+    },
+    {
+      "id": "unac-matematica-ee515-19",
+      "carrera_id": "matematica",
+      "ciclo": 5,
+      "codigo": "EE515",
+      "nombre_curso": "ANÁLISIS REAL II INTRODUCCIÓN A LAS",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE414"
+      ]
+    },
+    {
+      "id": "unac-matematica-ee516-20",
+      "carrera_id": "matematica",
+      "ciclo": 5,
+      "codigo": "EE516",
+      "nombre_curso": "ECUACIONES DIFERENCIALES INFERENCIA",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE413"
+      ]
+    },
+    {
+      "id": "unac-matematica-ee517-21",
+      "carrera_id": "matematica",
+      "ciclo": 5,
+      "codigo": "EE517",
+      "nombre_curso": "ESTADÍSTICA METODOLOGÍA DE LA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE311"
+      ]
+    },
+    {
+      "id": "unac-matematica-eg547-22",
+      "carrera_id": "matematica",
+      "ciclo": 5,
+      "codigo": "EG547",
+      "nombre_curso": "INVESTIGACIÓN",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-es620-23",
+      "carrera_id": "matematica",
+      "ciclo": 6,
+      "codigo": "ES620",
+      "nombre_curso": "INTEGRACIÓN INTRODUCCIÓN A LA",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE515"
+      ]
+    },
+    {
+      "id": "unac-matematica-es621-24",
+      "carrera_id": "matematica",
+      "ciclo": 6,
+      "codigo": "ES621",
+      "nombre_curso": "GEOMETRÍA DIFERENCIAL",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE412"
+      ]
+    },
+    {
+      "id": "unac-matematica-es622-25",
+      "carrera_id": "matematica",
+      "ciclo": 6,
+      "codigo": "ES622",
+      "nombre_curso": "ANÁLISIS FUNCIONAL PROGRAMACIÓN",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE515"
+      ]
+    },
+    {
+      "id": "unac-matematica-ee623-26",
+      "carrera_id": "matematica",
+      "ciclo": 6,
+      "codigo": "EE623",
+      "nombre_curso": "MATEMÁTICA I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-es724-27",
+      "carrera_id": "matematica",
+      "ciclo": 7,
+      "codigo": "ES724",
+      "nombre_curso": "DIFERENCIALES ORDINARIAS TOPOLOGÍA",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-es718-28",
+      "carrera_id": "matematica",
+      "ciclo": 7,
+      "codigo": "ES718",
+      "nombre_curso": "HISTORIA DE LA",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-ee746-29",
+      "carrera_id": "matematica",
+      "ciclo": 7,
+      "codigo": "EE746",
+      "nombre_curso": "MATEMÁTICA PROGRAMACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EG547"
+      ]
+    },
+    {
+      "id": "unac-matematica-ee725-30",
+      "carrera_id": "matematica",
+      "ciclo": 7,
+      "codigo": "EE725",
+      "nombre_curso": "MATEMÁTICA II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE623"
+      ]
+    },
+    {
+      "id": "unac-matematica-es826-31",
+      "carrera_id": "matematica",
+      "ciclo": 8,
+      "codigo": "ES826",
+      "nombre_curso": "DIFERENCIALES PARCIALES MÉTODOS",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-ee827-32",
+      "carrera_id": "matematica",
+      "ciclo": 8,
+      "codigo": "EE827",
+      "nombre_curso": "NUMÉRICOS I ANÁLISIS",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-es828-33",
+      "carrera_id": "matematica",
+      "ciclo": 8,
+      "codigo": "ES828",
+      "nombre_curso": "COMPLEJO",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-es933-34",
+      "carrera_id": "matematica",
+      "ciclo": 9,
+      "codigo": "ES933",
+      "nombre_curso": "SEMINARIO DE TESIS I MÉTODOS",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-ee929-35",
+      "carrera_id": "matematica",
+      "ciclo": 9,
+      "codigo": "EE929",
+      "nombre_curso": "NUMÉRICOS II ELEMENTOS DE",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE827"
+      ]
+    },
+    {
+      "id": "unac-matematica-ee919-36",
+      "carrera_id": "matematica",
+      "ciclo": 9,
+      "codigo": "EE919",
+      "nombre_curso": "ECONOMÍA MATEMÁTICA",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE725"
+      ]
+    },
+    {
+      "id": "unac-matematica-es037-37",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "ES037",
+      "nombre_curso": "TESIS II METODOLOGÍA DE",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES933"
+      ]
+    },
+    {
+      "id": "unac-matematica-ee047-38",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "EE047",
+      "nombre_curso": "LA ENSEÑANZA UNIVERSITARIA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE919"
+      ]
+    },
+    {
+      "id": "unac-matematica-eg048-39",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "EG048",
+      "nombre_curso": "ÉTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE746"
+      ]
+    },
+    {
+      "id": "unac-matematica-es830-40",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "ES830",
+      "nombre_curso": "ESPACIOS DE SOBOLEV INTRODUCCIÓN AL",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "ES724"
+      ]
+    },
+    {
+      "id": "unac-matematica-es831-41",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "ES831",
+      "nombre_curso": "ANÁLISIS CONVEXO",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-es832-42",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "ES832",
+      "nombre_curso": "ALGEBRAICAS II",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-matematica-es934-43",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "ES934",
+      "nombre_curso": "EN ESPACIOS DE HILBERT OPTIMIZACIÓN",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "ES830"
+      ]
+    },
+    {
+      "id": "unac-matematica-es935-44",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "ES935",
+      "nombre_curso": "COMBINATORIA TÓPICOS DE",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "ES831"
+      ]
+    },
+    {
+      "id": "unac-matematica-es936-45",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "ES936",
+      "nombre_curso": "TOPOLOGÍA ALGEBRAICA TÓPICOS AVANZADOS DE",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "ES832"
+      ]
+    },
+    {
+      "id": "unac-matematica-es038-46",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "ES038",
+      "nombre_curso": "ANÁLISIS FUNCIONAL Y EDP COMPLEJIDAD",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "ES934"
+      ]
+    },
+    {
+      "id": "unac-matematica-es039-47",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "ES039",
+      "nombre_curso": "COMPUTACIONAL VARIEDADES",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "ES935"
+      ]
+    },
+    {
+      "id": "unac-matematica-es040-48",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "ES040",
+      "nombre_curso": "DIFERENCIABLES",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "ES936"
+      ]
+    }
+  ]
+}

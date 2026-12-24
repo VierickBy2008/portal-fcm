@@ -1,0 +1,748 @@
+{
+  "plan_anio": "2025",
+  "fuente_oficial_url": "https://www.unfv.edu.pe/transparencia_universitaria/informacion_academica/plan_estudio/pregrado/fopca_ing_ali_p.pdf",
+  "fuente_nota": "Malla curricular oficial (Plan adecuado a la Ley N° 31803, 2025) publicada por Transparencia Universitaria de la UNFV (unfv.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c1-1",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-01",
+      "nombre_curso": "LENGUAJE Y COMUNICACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c1-2",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-02",
+      "nombre_curso": "FUNDAMENTOS DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c1-3",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-03",
+      "nombre_curso": "METODOLOGÍA DEL UNIVERSITARIO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c1-4",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-04",
+      "nombre_curso": "FILOSOFÍA Y ÉTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c1-5",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-05",
+      "nombre_curso": "INGLÉS I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c1-6",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-06",
+      "nombre_curso": "ACTIVIDADES CULTURALES DEPORTIVAS",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c1-7",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-07",
+      "nombre_curso": "QUÍMICA GENERAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c1-8",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-08",
+      "nombre_curso": "BIOLOGÍA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c2-9",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-09",
+      "nombre_curso": "INGLÉS II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c2-10",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-10",
+      "nombre_curso": "CÁLCULO LIDERAZGO Y DESARROLLO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c2-11",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-11",
+      "nombre_curso": "TRABAJO 1 MEDIO AMBIENTE Y 8 SOSTENIBLE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c2-12",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-12",
+      "nombre_curso": "TECNOLOGÍAS DE LA COMUNICACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c2-13",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-13",
+      "nombre_curso": "SOCIOLOGÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c2-14",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-14",
+      "nombre_curso": "Y 2 FÍSICA GENERAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c2-15",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-15",
+      "nombre_curso": "MATEMÁTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c2-16",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-16",
+      "nombre_curso": "QUÍMICA ORGÁNICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c3-17",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-17",
+      "nombre_curso": "MÉTODOS DE LA CIENTÍFICA 12",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c3-18",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-18",
+      "nombre_curso": "PERSONAL GEOPOLÍTICA Y REALIDAD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c3-19",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-19",
+      "nombre_curso": "DESARROLLO 15 ESTADÍSTICA GENERAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c3-20",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-20",
+      "nombre_curso": "INFORMACIÓN Y PSICOLOGÍA ORGANIZACIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c3-21",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-21",
+      "nombre_curso": "INGLÉS III",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c3-22",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-22",
+      "nombre_curso": "CÁLCULO DIFERENCIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c3-23",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-23",
+      "nombre_curso": "FÍSICO QUÍMICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c3-24",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-24",
+      "nombre_curso": "QUÍMICA ANALÍTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c4-25",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-25",
+      "nombre_curso": "INVESTIGACIÓN 16 QUÍMICA ORGÁNICA 24",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c4-26",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-26",
+      "nombre_curso": "NACIONAL CÁLCULO INTEGRAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c4-27",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-27",
+      "nombre_curso": "TERMODINÁMICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c4-28",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-28",
+      "nombre_curso": "BIOQUÍMICA DE LOS 24",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c4-29",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-29",
+      "nombre_curso": "MATEMÁTICA FINANCIERA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c4-30",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-30",
+      "nombre_curso": "MECÁNICA DE FLUIDOS 22",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c4-31",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-31",
+      "nombre_curso": "INTRODUCCIÓN A LA ALIMENTOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c5-32",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-32",
+      "nombre_curso": "APLICADA MICROBIOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c5-33",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-33",
+      "nombre_curso": "ECUACIONES DIFERENCIALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c5-34",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-34",
+      "nombre_curso": "ALIMENTOS BALANCE DE MATERIA Y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c5-35",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-35",
+      "nombre_curso": "QUÍMICA DE LOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c5-36",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-36",
+      "nombre_curso": "TRANSFERENCIA DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c5-37",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-37",
+      "nombre_curso": "PROGRESIVA 1 REQ. CP5 1.1 28 TRATAMIENTO DE LÁCTEA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c5-38",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-38",
+      "nombre_curso": "PROGRESIVA 2 REQ. CP5 2.1 28 EMBALAJES MATERIALES DE ENVASE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c6-39",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-39",
+      "nombre_curso": "GENERAL 35 VIDA ÚTIL DE LOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c6-40",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-40",
+      "nombre_curso": "ANÁLISIS DE LOS ALIMENTOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c6-41",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-41",
+      "nombre_curso": "INGENIERÍA DE PROCESOS 35 ALIMENTARIOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c6-42",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-42",
+      "nombre_curso": "ENERGÍA MICROBIOLOGÍA DE LOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c6-43",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-43",
+      "nombre_curso": "ALIMENTOS COSTOS INDUSTRIALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c6-44",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-44",
+      "nombre_curso": "CALOR 37 TRANSFERENCIA DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c6-45",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-45",
+      "nombre_curso": "CP6 1.2 LECHE CP5 DERIVADOS LÁCTEOS 1.1",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c6-46",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-46",
+      "nombre_curso": "CP6 2.2 CP5 2.1 ENVASES FLEXIBLES PARA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c7-47",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-47",
+      "nombre_curso": "CONTROL DE CALIDAD ALIMENTOS 40 ALIMENTOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c7-48",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-48",
+      "nombre_curso": "TECNOLOGÍA DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c7-49",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-49",
+      "nombre_curso": "TECNOLOGÍA DE PECUARIOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c7-50",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-50",
+      "nombre_curso": "ALIMENTOS TECNOLOGÍA DE 41",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c7-51",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-51",
+      "nombre_curso": "HIGIENE DE LOS ALIMENTOS 42",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c7-52",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-52",
+      "nombre_curso": "OPERACIONES SEPARACIÓN MASA TRANSPORTE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c7-53",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-53",
+      "nombre_curso": "CP7 1.3 1 CP6 DERIVADOS LÁCTEOS 1.2",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c7-54",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-54",
+      "nombre_curso": "CP7 2.3 CP6 ALIMENTOS 2.2 ENVASES RÍGIDOS PARA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c8-55",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-55",
+      "nombre_curso": "DE LOS 27 REFRIGERACIÓN Y CONGELACIÓN 51 ALIMENTOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c8-56",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-56",
+      "nombre_curso": "LÁCTEOS 51 TECNOLOGÍA DE CEREALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c8-57",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-57",
+      "nombre_curso": "TECNOLOGÍA DE GRASAS Y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c8-58",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-58",
+      "nombre_curso": "BEBIDAS TECNOLOGÍA PESQUERA 51",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c8-59",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-59",
+      "nombre_curso": "CONTROL DE OPERACIONES 51",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c8-60",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-60",
+      "nombre_curso": "Y 41 51 TECNOLOGÍA DE FRUTAS Y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c8-61",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-61",
+      "nombre_curso": "PRÁCTICAS PRE PROFESIONALES",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c9-62",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-62",
+      "nombre_curso": "DE 57 SEGURIDAD E HIGIENE EN EL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c9-63",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-63",
+      "nombre_curso": "DISEÑO DE PLANTAS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c9-64",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-64",
+      "nombre_curso": "ACEITES ECONOMÍA APLICADA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c9-65",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-65",
+      "nombre_curso": "MECÁNICA TÉCNICA Y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c9-66",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-66",
+      "nombre_curso": "TRATAMIENTO DE EFLUENTES RESIDUOS SÓLIDOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c9-67",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-67",
+      "nombre_curso": "HORTALIZAS 57 TESIS I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c9-68",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-68",
+      "nombre_curso": "ANÁLISIS SENSORIAL DE LOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c10-69",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-69",
+      "nombre_curso": "TRABAJO 62 PROYECTOS DE INVERSIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c10-70",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-70",
+      "nombre_curso": "GESTIÓN DE LA CALIDAD E INOCUIDAD 60 ALIMENTARIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c10-71",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-71",
+      "nombre_curso": "GESTIÓN AMBIENTAL EN LA INDUSTRIA 64 ALIMENTARIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c10-72",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-72",
+      "nombre_curso": "ELECTRICIDAD GESTIÓN DE SEGURIDAD Y SALUD EN EL 61 TRABAJO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c10-73",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-73",
+      "nombre_curso": "Y ADMINISTRACIÓN Y ORGANIZACIÓN DE EMPRESAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ciencia-de-los-alimentos-c10-74",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-74",
+      "nombre_curso": "TRABAJO DE INVESTIGACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

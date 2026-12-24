@@ -1,0 +1,1028 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/hygiene/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10. Programa afín oficial: Ingeniería de Higiene y Seguridad Industrial (UNI).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-as101-1",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 1,
+      "codigo": "AS101",
+      "nombre_curso": "Antropología socio-cultural",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-bo101-2",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 1,
+      "codigo": "BO101",
+      "nombre_curso": "Introducción a la Metodología del Aprendizaje e Investigación",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-sa301-3",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 1,
+      "codigo": "SA301",
+      "nombre_curso": "Biología General",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa211-4",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 1,
+      "codigo": "AA211",
+      "nombre_curso": "Matemática I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa212-5",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 1,
+      "codigo": "AA212",
+      "nombre_curso": "Matemática Básica I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa213-6",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 1,
+      "codigo": "AA213",
+      "nombre_curso": "Química I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa227-7",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 1,
+      "codigo": "AA227",
+      "nombre_curso": "Dibujo",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-as121-8",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 2,
+      "codigo": "AS121",
+      "nombre_curso": "Sociología y Ambiente",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AS101"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-bo112-9",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 2,
+      "codigo": "BO112",
+      "nombre_curso": "Microbiología Ambiental",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BO101",
+        "SA301"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa224-10",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 2,
+      "codigo": "AA224",
+      "nombre_curso": "Física I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA211",
+        "AA212"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa221-11",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 2,
+      "codigo": "AA221",
+      "nombre_curso": "Matemática II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA211"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa222-12",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 2,
+      "codigo": "AA222",
+      "nombre_curso": "Matemática Básica II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA212"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa223-13",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 2,
+      "codigo": "AA223",
+      "nombre_curso": "Química II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA213"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-as141-14",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 3,
+      "codigo": "AS141",
+      "nombre_curso": "Lengua y comunicación",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AS121"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-sa312-15",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 3,
+      "codigo": "SA312",
+      "nombre_curso": "Ecología",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BO112"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ds111-16",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 3,
+      "codigo": "DS111",
+      "nombre_curso": "Geometría descriptiva",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA227"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa234-17",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 3,
+      "codigo": "AA234",
+      "nombre_curso": "Física II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA224"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa233-18",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 3,
+      "codigo": "AA233",
+      "nombre_curso": "Físico-química",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA223",
+        "AA224"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa231-19",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 3,
+      "codigo": "AA231",
+      "nombre_curso": "Matemática III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA221",
+        "AA222"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa232-20",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 3,
+      "codigo": "AA232",
+      "nombre_curso": "Bioestadística",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA221"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-fs145-21",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 4,
+      "codigo": "FS145",
+      "nombre_curso": "Termodinámica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA233"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-fi403-22",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 4,
+      "codigo": "FI403",
+      "nombre_curso": "Física III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA234"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ma143-23",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 4,
+      "codigo": "MA143",
+      "nombre_curso": "Matemática IV",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA231"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-hh221-24",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 4,
+      "codigo": "HH221",
+      "nombre_curso": "Dinámica de fluidos",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA231"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-sa332-25",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 4,
+      "codigo": "SA332",
+      "nombre_curso": "Anatomía y fisiología humana",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA312"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-pi111-26",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 4,
+      "codigo": "PI111",
+      "nombre_curso": "Balance de materia y energía",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA233"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ahc35-27",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 4,
+      "codigo": "AHC35",
+      "nombre_curso": "Psicología de la seguridad",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AS141"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa226-28",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 5,
+      "codigo": "AA226",
+      "nombre_curso": "Teoría económica",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA232"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-se101-29",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 5,
+      "codigo": "SE101",
+      "nombre_curso": "Ingeniería de seguridad I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AHC35"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-fs160-30",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 5,
+      "codigo": "FS160",
+      "nombre_curso": "Tecnología de materiales de seguridad",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FS145"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-sp110-31",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 5,
+      "codigo": "SP110",
+      "nombre_curso": "Salud Pública",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA332"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-sa132-32",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 5,
+      "codigo": "SA132",
+      "nombre_curso": "Saneamiento industrial",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-sa633-33",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 5,
+      "codigo": "SA633",
+      "nombre_curso": "Higiene industrial",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ahk05-34",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 5,
+      "codigo": "AHK05",
+      "nombre_curso": "Relaciones Humanas",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AS141"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ep305-35",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 6,
+      "codigo": "EP305",
+      "nombre_curso": "Ingeniería económica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA226"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-se102-36",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 6,
+      "codigo": "SE102",
+      "nombre_curso": "Ingeniería de seguridad II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SE101"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ga141-37",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 6,
+      "codigo": "GA141",
+      "nombre_curso": "Ingeniería de procesos productivos más limpios",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI111",
+        "FS145"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ga101-38",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 6,
+      "codigo": "GA101",
+      "nombre_curso": "Energías renovables",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403",
+        "HH221"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ho210-39",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 6,
+      "codigo": "HO210",
+      "nombre_curso": "Evaluación y control de agentes químicos",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA633"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-sa342-40",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 6,
+      "codigo": "SA342",
+      "nombre_curso": "Medicina del trabajo",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA633",
+        "SP110"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ahd65-41",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 7,
+      "codigo": "AHD65",
+      "nombre_curso": "Constitución y derechos humanos",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AHK05"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ga133-42",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 7,
+      "codigo": "GA133",
+      "nombre_curso": "Gestión y control de materiales peligrosos",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA141"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ho140-43",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 7,
+      "codigo": "HO140",
+      "nombre_curso": "Prevención y control de la contaminación industrial",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA633",
+        "SA132"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ho220-44",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 7,
+      "codigo": "HO220",
+      "nombre_curso": "Evaluación y control de agentes biológicos",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HO210"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ho230-45",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 7,
+      "codigo": "HO230",
+      "nombre_curso": "Evaluación y control de agentes físicos",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HO210"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ma085-46",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 7,
+      "codigo": "MA085",
+      "nombre_curso": "Matemáticas actuariales",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP305"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ahd93-47",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 8,
+      "codigo": "AHD93",
+      "nombre_curso": "Legislación industrial, laboral y tributaria",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AHD65"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ee344-48",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 8,
+      "codigo": "EE344",
+      "nombre_curso": "Ingeniería de iluminación",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-sa615-49",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 8,
+      "codigo": "SA615",
+      "nombre_curso": "Ventilación industrial",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH221"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-sa654-50",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 8,
+      "codigo": "SA654",
+      "nombre_curso": "Ergonomía",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HO230"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-sa725-51",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 8,
+      "codigo": "SA725",
+      "nombre_curso": "Prevención y control de incendios",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SE102",
+        "HH221"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ga163-52",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 9,
+      "codigo": "GA163",
+      "nombre_curso": "Innovación y tesis 1",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA141"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ga135-53",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 9,
+      "codigo": "GA135",
+      "nombre_curso": "Gestión de desastres",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA133"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ho310-54",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 9,
+      "codigo": "HO310",
+      "nombre_curso": "Diseño ergonómico del trabajo",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA654"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-pa425-55",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 9,
+      "codigo": "PA425",
+      "nombre_curso": "Diseño y evaluación de proyectos",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA141"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-sa746-56",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 9,
+      "codigo": "SA746",
+      "nombre_curso": "Protección y seguridad radiológica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-gi120-57",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "GI120",
+      "nombre_curso": "Gestión económico-financiera",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA085"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ga162-58",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "GA162",
+      "nombre_curso": "Sistemas integrados de gestión",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PA425"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ga164-59",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "GA164",
+      "nombre_curso": "Investigación y tesis 2",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA163"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ho320-60",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "HO320",
+      "nombre_curso": "Diseño de instalaciones industriales de higiene y seguridad",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HO310"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-sa835-61",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "SA835",
+      "nombre_curso": "Administración de programas de higiene y seguridad industrial",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AHD93",
+        "SA725"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-so321-62",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "SO321",
+      "nombre_curso": "Epidemiología del trabajo",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA342"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-so322-63",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "SO322",
+      "nombre_curso": "Toxicología industrial",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA342"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-so330-64",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "SO330",
+      "nombre_curso": "Servicios de salud ocupacional",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA342"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-so331-65",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "SO331",
+      "nombre_curso": "Sistema de gestión de la seguridad y salud en el trabajo",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA342"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ga136-66",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "GA136",
+      "nombre_curso": "Evaluación y control de contaminación sonora",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-sa745-67",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "SA745",
+      "nombre_curso": "Equipos de protección personal",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SE101"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-se211-68",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "SE211",
+      "nombre_curso": "Seguridad integral en actividades extractivas",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SE102"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-se212-69",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "SE212",
+      "nombre_curso": "Seguridad integral en actividades de producción.",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SE102"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-se213-70",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "SE213",
+      "nombre_curso": "Seguridad integral en la construcción.",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SE102"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-se214-71",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "SE214",
+      "nombre_curso": "Seguridad eléctrica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SE102"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ga142-72",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "GA142",
+      "nombre_curso": "Ecoeficiencia",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA141"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-pa140-73",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "PA140",
+      "nombre_curso": "Gestión empresarial",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP305"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-au411-74",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "AU411",
+      "nombre_curso": "Planeamiento urbano y regional",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA226"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa215-75",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "AA215",
+      "nombre_curso": "Geología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA223"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-hh501-76",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "HH501",
+      "nombre_curso": "Meteorología",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH221"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ge132-77",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "GE132",
+      "nombre_curso": "Cambio climático",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH501"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa235-78",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "AA235",
+      "nombre_curso": "Topografía",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA227"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ge142-79",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "GE142",
+      "nombre_curso": "Geodesia",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA235"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ds104-80",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "DS104",
+      "nombre_curso": "Diseño gráfico digital",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA227"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa216-81",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "AA216",
+      "nombre_curso": "Computación I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa236-82",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "AA236",
+      "nombre_curso": "Computación II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA216"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-ahd85-83",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "AHD85",
+      "nombre_curso": "Informes técnicos",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-aa242-84",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "AA242",
+      "nombre_curso": "Bioestadística aplicada",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA232"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-xa100-85",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "XA100",
+      "nombre_curso": "Extra-Curricular Activities",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-seguridad-salud-trabajo-xp200-86",
+      "carrera_id": "ingenieria-seguridad-salud-trabajo",
+      "ciclo": 10,
+      "codigo": "XP200",
+      "nombre_curso": "Co-op Experience",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

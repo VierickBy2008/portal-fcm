@@ -1,0 +1,518 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://www.utp.edu.pe/sites/default/files/mallas/MALLA_Nutricion_y_Dietetica.pdf",
+  "fuente_nota": "Malla curricular oficial PDF publicada por la Universidad Tecnológica del Perú (utp.edu.pe). Los créditos por curso no se detallan en el folleto.",
+  "creditos_publicados": false,
+  "cursos": [
+    {
+      "id": "utp-nutricion-c1-1",
+      "carrera_id": "nutricion",
+      "ciclo": 1,
+      "codigo": "UTP-C01-01",
+      "nombre_curso": "Comprensión y Redacción de Textos 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c1-2",
+      "carrera_id": "nutricion",
+      "ciclo": 1,
+      "codigo": "UTP-C01-02",
+      "nombre_curso": "Matemática para la CCSS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c1-3",
+      "carrera_id": "nutricion",
+      "ciclo": 1,
+      "codigo": "UTP-C01-03",
+      "nombre_curso": "Química General y Orgánica para CCSS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c1-4",
+      "carrera_id": "nutricion",
+      "ciclo": 1,
+      "codigo": "UTP-C01-04",
+      "nombre_curso": "Psicología para CCSS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c1-5",
+      "carrera_id": "nutricion",
+      "ciclo": 1,
+      "codigo": "UTP-C01-05",
+      "nombre_curso": "Tecnologías para el Aprendizaje en CCSS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c1-6",
+      "carrera_id": "nutricion",
+      "ciclo": 1,
+      "codigo": "UTP-C01-06",
+      "nombre_curso": "Introducción a la Vida Universitaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c2-7",
+      "carrera_id": "nutricion",
+      "ciclo": 2,
+      "codigo": "UTP-C02-07",
+      "nombre_curso": "Salud y Comunidad 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c2-8",
+      "carrera_id": "nutricion",
+      "ciclo": 2,
+      "codigo": "UTP-C02-08",
+      "nombre_curso": "Comprensión y Redacción de Textos 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c2-9",
+      "carrera_id": "nutricion",
+      "ciclo": 2,
+      "codigo": "UTP-C02-09",
+      "nombre_curso": "Física para CCSS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c2-10",
+      "carrera_id": "nutricion",
+      "ciclo": 2,
+      "codigo": "UTP-C02-10",
+      "nombre_curso": "Investigación Académica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c2-11",
+      "carrera_id": "nutricion",
+      "ciclo": 2,
+      "codigo": "UTP-C02-11",
+      "nombre_curso": "Biología Celular",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c2-12",
+      "carrera_id": "nutricion",
+      "ciclo": 2,
+      "codigo": "UTP-C02-12",
+      "nombre_curso": "Primer Trabaja ciclo.",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c2-13",
+      "carrera_id": "nutricion",
+      "ciclo": 2,
+      "codigo": "UTP-C02-13",
+      "nombre_curso": "Genera Capacit potenc",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c3-14",
+      "carrera_id": "nutricion",
+      "ciclo": 3,
+      "codigo": "UTP-C03-14",
+      "nombre_curso": "Individuo y Medio Ambiente",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c3-15",
+      "carrera_id": "nutricion",
+      "ciclo": 3,
+      "codigo": "UTP-C03-15",
+      "nombre_curso": "Salud y Comunidad 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c3-16",
+      "carrera_id": "nutricion",
+      "ciclo": 3,
+      "codigo": "UTP-C03-16",
+      "nombre_curso": "Bioquímica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c3-17",
+      "carrera_id": "nutricion",
+      "ciclo": 3,
+      "codigo": "UTP-C03-17",
+      "nombre_curso": "Bromatología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c3-18",
+      "carrera_id": "nutricion",
+      "ciclo": 3,
+      "codigo": "UTP-C03-18",
+      "nombre_curso": "Organización y Función Del Cuerpo Humano 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c4-20",
+      "carrera_id": "nutricion",
+      "ciclo": 4,
+      "codigo": "UTP-C04-20",
+      "nombre_curso": "Bases de la Nutrición",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c4-21",
+      "carrera_id": "nutricion",
+      "ciclo": 4,
+      "codigo": "UTP-C04-21",
+      "nombre_curso": "Técnicas Dietéticas, Gastronomía y Alimentos del Perú",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c4-22",
+      "carrera_id": "nutricion",
+      "ciclo": 4,
+      "codigo": "UTP-C04-22",
+      "nombre_curso": "Salud y Comunidad 3",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c4-23",
+      "carrera_id": "nutricion",
+      "ciclo": 4,
+      "codigo": "UTP-C04-23",
+      "nombre_curso": "Higiene y Microbiología Alimentaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c4-24",
+      "carrera_id": "nutricion",
+      "ciclo": 4,
+      "codigo": "UTP-C04-24",
+      "nombre_curso": "Organización y Función del Cuerpo Humano 2 NUT",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c4-25",
+      "carrera_id": "nutricion",
+      "ciclo": 4,
+      "codigo": "UTP-C04-25",
+      "nombre_curso": "Problemas y Desafíos en el Perú Actual",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c5-27",
+      "carrera_id": "nutricion",
+      "ciclo": 5,
+      "codigo": "UTP-C05-27",
+      "nombre_curso": "Ciudadanía y Reflexión Ética",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c5-28",
+      "carrera_id": "nutricion",
+      "ciclo": 5,
+      "codigo": "UTP-C05-28",
+      "nombre_curso": "Dietética",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c5-29",
+      "carrera_id": "nutricion",
+      "ciclo": 5,
+      "codigo": "UTP-C05-29",
+      "nombre_curso": "Bases Farmacológicas de la Terapéutica y Farmaconutrientes",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c5-30",
+      "carrera_id": "nutricion",
+      "ciclo": 5,
+      "codigo": "UTP-C05-30",
+      "nombre_curso": "Fisiopatología en Nutrición",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c5-31",
+      "carrera_id": "nutricion",
+      "ciclo": 5,
+      "codigo": "UTP-C05-31",
+      "nombre_curso": "Evaluación, Diagnóstico Nutricional y CRED",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c5-32",
+      "carrera_id": "nutricion",
+      "ciclo": 5,
+      "codigo": "UTP-C05-32",
+      "nombre_curso": "Bioestadística",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c6-36",
+      "carrera_id": "nutricion",
+      "ciclo": 6,
+      "codigo": "UTP-C06-36",
+      "nombre_curso": "Tecnología y Biotecnología de Alimentos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c6-37",
+      "carrera_id": "nutricion",
+      "ciclo": 6,
+      "codigo": "UTP-C06-37",
+      "nombre_curso": "Nutriterapia 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c6-38",
+      "carrera_id": "nutricion",
+      "ciclo": 6,
+      "codigo": "UTP-C06-38",
+      "nombre_curso": "Legislación en Nutrición",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c6-39",
+      "carrera_id": "nutricion",
+      "ciclo": 6,
+      "codigo": "UTP-C06-39",
+      "nombre_curso": "Salud Pública: Situación de Salud en el Perú, Sistemas de Salud",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c6-40",
+      "carrera_id": "nutricion",
+      "ciclo": 6,
+      "codigo": "UTP-C06-40",
+      "nombre_curso": "Epidemiología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c7-41",
+      "carrera_id": "nutricion",
+      "ciclo": 7,
+      "codigo": "UTP-C07-41",
+      "nombre_curso": "Nutrición en Actividad Física y Deporte",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c7-42",
+      "carrera_id": "nutricion",
+      "ciclo": 7,
+      "codigo": "UTP-C07-42",
+      "nombre_curso": "Nutriterapia 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c7-43",
+      "carrera_id": "nutricion",
+      "ciclo": 7,
+      "codigo": "UTP-C07-43",
+      "nombre_curso": "Coaching Nutricional",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c7-44",
+      "carrera_id": "nutricion",
+      "ciclo": 7,
+      "codigo": "UTP-C07-44",
+      "nombre_curso": "Formación para la Investigación en CCSS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c7-45",
+      "carrera_id": "nutricion",
+      "ciclo": 7,
+      "codigo": "UTP-C07-45",
+      "nombre_curso": "Gestión 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c7-46",
+      "carrera_id": "nutricion",
+      "ciclo": 7,
+      "codigo": "UTP-C07-46",
+      "nombre_curso": "Bioética",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c8-47",
+      "carrera_id": "nutricion",
+      "ciclo": 8,
+      "codigo": "UTP-C08-47",
+      "nombre_curso": "Alimentos Funcionales y Nutracéuticos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c8-48",
+      "carrera_id": "nutricion",
+      "ciclo": 8,
+      "codigo": "UTP-C08-48",
+      "nombre_curso": "Nutriterapia 3",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c8-49",
+      "carrera_id": "nutricion",
+      "ciclo": 8,
+      "codigo": "UTP-C08-49",
+      "nombre_curso": "Nutrición Estética y Anti Aging",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c8-50",
+      "carrera_id": "nutricion",
+      "ciclo": 8,
+      "codigo": "UTP-C08-50",
+      "nombre_curso": "Gestión 2: Empresa Propia",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c8-51",
+      "carrera_id": "nutricion",
+      "ciclo": 8,
+      "codigo": "UTP-C08-51",
+      "nombre_curso": "Taller de Investigación - Nutrición",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c9-52",
+      "carrera_id": "nutricion",
+      "ciclo": 9,
+      "codigo": "UTP-C09-52",
+      "nombre_curso": "Internado 1 - Nutrición",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c9-53",
+      "carrera_id": "nutricion",
+      "ciclo": 9,
+      "codigo": "UTP-C09-53",
+      "nombre_curso": "Taller de Tesis - Nutrición",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c9-54",
+      "carrera_id": "nutricion",
+      "ciclo": 9,
+      "codigo": "UTP-C09-54",
+      "nombre_curso": "Electivo 1",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c10-55",
+      "carrera_id": "nutricion",
+      "ciclo": 10,
+      "codigo": "UTP-C10-55",
+      "nombre_curso": "Internado 2 - Nutrición",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-nutricion-c10-56",
+      "carrera_id": "nutricion",
+      "ciclo": 10,
+      "codigo": "UTP-C10-56",
+      "nombre_curso": "Electivo 2",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+{
+  "plan_anio": "2023",
+  "fuente_oficial_url": "https://unac.edu.pe/wp-content/uploads/documentos/dugac/mallas_curriculares/pregrado/2023/P13%20-%20PLAN%20CURRICULAR%20DEL%20PROGRAMA%20DE%20ESTUDIOS%20DE%20INGENIER%C3%8DA%20DE%20SISTEMAS_.pdf",
+  "fuente_nota": "Plan curricular oficial 2023 publicado por la Oficina de Calidad / DUGAC de la UNAC (unac.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unac-ingenieria-de-sistemas-iseg101-1",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 1,
+      "codigo": "ISEG101",
+      "nombre_curso": "CÁLCULO I (G1)",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-iseg102-2",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 1,
+      "codigo": "ISEG102",
+      "nombre_curso": "MATEMÁTICA BÁSICA (G1)",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee101-3",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 1,
+      "codigo": "ISEE101",
+      "nombre_curso": "TEORÍA DE LA INFORMACIÓN Y CODIFICACIÓN (G3)",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-iseg103-4",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 1,
+      "codigo": "ISEG103",
+      "nombre_curso": "ECONOMÍA DE LA EMPRESA G1",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-iseg104-5",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 1,
+      "codigo": "ISEG104",
+      "nombre_curso": "IDIOMA I (G1)",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-iseg105-6",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 1,
+      "codigo": "ISEG105",
+      "nombre_curso": "ACTIVIDADES CULTURALES (G1)",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-iseg201-7",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 1,
+      "codigo": "ISEG201",
+      "nombre_curso": "FÍSICA I (G3) )",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-iseg202-8",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 1,
+      "codigo": "ISEG202",
+      "nombre_curso": "CONTABILIDAD EMPRESARIAL(G2)",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-iseg203-9",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 2,
+      "codigo": "ISEG203",
+      "nombre_curso": "CALCULO II(G3)",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee202-10",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 2,
+      "codigo": "ISEE202",
+      "nombre_curso": "INTRODUCCIÓN A LA INGENIERÍA DE SISTEMAS (G3)",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-iseg204-11",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 2,
+      "codigo": "ISEG204",
+      "nombre_curso": "IDIOMA II G1",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-iseg301-12",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 2,
+      "codigo": "ISEG301",
+      "nombre_curso": "FÍSICA II G3",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-iseg302-13",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 2,
+      "codigo": "ISEG302",
+      "nombre_curso": "CALCULO III G3 OBJETOS I G3",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee302-14",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 2,
+      "codigo": "ISEE302",
+      "nombre_curso": "BASE DE DATOS I G3 METODOLOGÍA DE IDIOMA III G1",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee401-15",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 3,
+      "codigo": "ISEE401",
+      "nombre_curso": "ORIENTADA A OBJETOS II G3 BASE DE DATOS II ELECTRÓNICOS G2 SISTEMAS G1 PROGRAMACIÓN WEB I (G3)",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee501-16",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 4,
+      "codigo": "ISEE501",
+      "nombre_curso": "COSTOS Y PRESUPUESTO G2",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee502-17",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 4,
+      "codigo": "ISEE502",
+      "nombre_curso": "INVESTIGACIÓN DE OPERACIONES G3",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee503-18",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 4,
+      "codigo": "ISEE503",
+      "nombre_curso": "PROGRAMACIÓN WEB II G3",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee504-19",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 4,
+      "codigo": "ISEE504",
+      "nombre_curso": "SISTEMAS DIGITALES G2",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee505-20",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 5,
+      "codigo": "ISEE505",
+      "nombre_curso": "BASE DE DATOS III G3",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee601-21",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 5,
+      "codigo": "ISEE601",
+      "nombre_curso": "ROBOTICA Y AUTOMATIZACIO N DE PROCESOS G3",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee602-22",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 5,
+      "codigo": "ISEE602",
+      "nombre_curso": "ANÁLISIS DE SISTEMAS DE INFORMACIÓN G2",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee603-23",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 5,
+      "codigo": "ISEE603",
+      "nombre_curso": "ARQUITECTURA Y ORGANIZACIÓN DE LA COMPUTADORA G2",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee604-24",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 5,
+      "codigo": "ISEE604",
+      "nombre_curso": "SIMULACIÓN DE SISTEMAS G3",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee605-25",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 5,
+      "codigo": "ISEE605",
+      "nombre_curso": "ESTADÍSTICA PARA LA INVESTIGACION CIENTIFICA G1",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee606-26",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 6,
+      "codigo": "ISEE606",
+      "nombre_curso": "MÉTODOS NUMÉRICOS G3",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee701-27",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 6,
+      "codigo": "ISEE701",
+      "nombre_curso": "DINÁMICA DE SISTEMAS G3",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee702-28",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 6,
+      "codigo": "ISEE702",
+      "nombre_curso": "SISTEMAS OPERATIVOS G2",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee703-29",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 6,
+      "codigo": "ISEE703",
+      "nombre_curso": "INGENIERÍA ECONÓMICA Y FINANCIERA G2",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee704-30",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 7,
+      "codigo": "ISEE704",
+      "nombre_curso": "DISEÑO DE SISTEMAS DE INFORMACIÓN. G2",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee705-31",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 7,
+      "codigo": "ISEE705",
+      "nombre_curso": "DISEÑO Y GESTIÓN DE PROCESOS ORGANIZACION ALESG2",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee791-32",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 7,
+      "codigo": "ISEE791",
+      "nombre_curso": "MODELO DE PROCESOS ORGANIZACION ALES(E1) G3 TELECOMUNICA CIONES Y REDES (E1) G3",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee793-33",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 7,
+      "codigo": "ISEE793",
+      "nombre_curso": "SEGURIDAD INFORMÁTICA (E1) G2",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee801-34",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 7,
+      "codigo": "ISEE801",
+      "nombre_curso": "GESTIÓN DEL CONOCIMIENTO G2",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee802-35",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 7,
+      "codigo": "ISEE802",
+      "nombre_curso": "TESIS I G1",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee803-36",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 7,
+      "codigo": "ISEE803",
+      "nombre_curso": "SEGURIDAD DE REDES I G2",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee804-37",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 7,
+      "codigo": "ISEE804",
+      "nombre_curso": "FORMULACIÓN Y EVALUACIÓN DE PROYECTOS DE INVERSIÓN G3",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee805-38",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 7,
+      "codigo": "ISEE805",
+      "nombre_curso": "SISTEMA DE GESTIÓN DE CALIDAD G3",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee891-39",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 7,
+      "codigo": "ISEE891",
+      "nombre_curso": "TEORÍA DE LENGUAJES Y COMPILADORES (E2)G3",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee892-40",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 7,
+      "codigo": "ISEE892",
+      "nombre_curso": "SISTEMAS DISTRIBUIDOS (E2) G3",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee893-41",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 8,
+      "codigo": "ISEE893",
+      "nombre_curso": "TALLER DE PROCESOS ORGANIZACIONA LES (E2) G3",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee1001-42",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 9,
+      "codigo": "ISEE1001",
+      "nombre_curso": "SISTEMAS BASADOS EN CONOCIMIENTO G2",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee1002-43",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 9,
+      "codigo": "ISEE1002",
+      "nombre_curso": "TESIS III G3",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee1003-44",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 9,
+      "codigo": "ISEE1003",
+      "nombre_curso": "AUDITORIA DE SISTEMAS G3",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee1004-45",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 9,
+      "codigo": "ISEE1004",
+      "nombre_curso": "SEGURIDAD DE LA INFORMACIÓN G3",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee1005-46",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 9,
+      "codigo": "ISEE1005",
+      "nombre_curso": "INTELIGENCIA DE NEGOCIOS G3",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee1091-47",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 9,
+      "codigo": "ISEE1091",
+      "nombre_curso": "ARTÍCULO CIENTÍFICO (E4)G3",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee1092-48",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 9,
+      "codigo": "ISEE1092",
+      "nombre_curso": "REALIDAD VIRTUAL (E4)G2",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee1093-49",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 10,
+      "codigo": "ISEE1093",
+      "nombre_curso": "PLANEAMIENTO ESTRATÉGICO DE SISTEMAS (E4) G3",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee201-57",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 1,
+      "codigo": "ISEE201",
+      "nombre_curso": "PROGRAMACIÓN ESTRUCTURADA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-iseg304-64",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 3,
+      "codigo": "ISEG304",
+      "nombre_curso": "IDIOMA III",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-de-sistemas-isee402-65",
+      "carrera_id": "ingenieria-de-sistemas",
+      "ciclo": 3,
+      "codigo": "ISEE402",
+      "nombre_curso": "BASE DE DATOS II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

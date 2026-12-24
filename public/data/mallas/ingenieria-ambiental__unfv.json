@@ -1,0 +1,798 @@
+{
+  "plan_anio": "2025",
+  "fuente_oficial_url": "https://www.unfv.edu.pe/transparencia_universitaria/informacion_academica/plan_estudio/pregrado/figae_ing_amb_p.pdf",
+  "fuente_nota": "Malla curricular oficial (Plan adecuado a la Ley N° 31803, 2025) publicada por Transparencia Universitaria de la UNFV (unfv.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unfv-ingenieria-ambiental-c1-1",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-01",
+      "nombre_curso": "INGLÉS I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c1-2",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-02",
+      "nombre_curso": "LENGUAJE COMUNICACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c1-3",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-03",
+      "nombre_curso": "FILOSOFÍA Y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c1-4",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-04",
+      "nombre_curso": "METODOLOGÍA TRABAJO UNIVERSITARIO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c1-5",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-05",
+      "nombre_curso": "ACTIVIDADES Y DEPORTIVAS",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c1-6",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-06",
+      "nombre_curso": "FUNDAMENTO INGENIERÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c1-7",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-07",
+      "nombre_curso": "QUÍMICA INORGÁNICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c1-8",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-08",
+      "nombre_curso": "FUNDAMENTO CÁLCULO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c2-9",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-09",
+      "nombre_curso": "INGLÉS II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c2-10",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-10",
+      "nombre_curso": "Y LIDERAZGO Y PERSONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c2-11",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-11",
+      "nombre_curso": "ÉTICA MEDIO AMBIENTE DESARROLLO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c2-12",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-12",
+      "nombre_curso": "TECNOLOGÍA DEL INFORMACIÓN COMUNICACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c2-13",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-13",
+      "nombre_curso": "CULTURALES SOCIOLOGÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c2-14",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-14",
+      "nombre_curso": "A LA DISEÑO TÉCNICO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c2-15",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-15",
+      "nombre_curso": "QUÍMICA ORGÁNICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c2-16",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-16",
+      "nombre_curso": "DE 08 CÁLCULO I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c3-17",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-17",
+      "nombre_curso": "INGLÉS III",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c3-18",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-18",
+      "nombre_curso": "DESARROLLO PSICOLOGÍA ORGANIZACIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c3-19",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-19",
+      "nombre_curso": "Y ESTADÍSTICA SOSTENIBLE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c3-20",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-20",
+      "nombre_curso": "DE METODOLOGÍA Y INVESTIGACIÓN CIENTÍFICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c3-21",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-21",
+      "nombre_curso": "GEOPOLÍTICA Y NACIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c3-22",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-22",
+      "nombre_curso": "TOPOGRAFÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c3-23",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-23",
+      "nombre_curso": "QUÍMICA ANALÍTICA CUALITATIVA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c3-24",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-24",
+      "nombre_curso": "CÁLCULO II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c4-25",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-25",
+      "nombre_curso": "BIOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c4-26",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-26",
+      "nombre_curso": "GEOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c4-27",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-27",
+      "nombre_curso": "ESTADÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c4-28",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-28",
+      "nombre_curso": "DE REQ. 24 FÍSICA I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c4-29",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-29",
+      "nombre_curso": "REALIDAD ECONOMÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c4-30",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-30",
+      "nombre_curso": "I TOPOGRAFÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c4-31",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-31",
+      "nombre_curso": "QUÍMICA ANALÍTICA CUANTITATIVA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c4-32",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-32",
+      "nombre_curso": "CÁLCULO III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c5-33",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-33",
+      "nombre_curso": "ECOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c5-34",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-34",
+      "nombre_curso": "GEOMORFOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c5-35",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-35",
+      "nombre_curso": "APLICADA 27 METEOROLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c5-36",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-36",
+      "nombre_curso": "FÍSICA II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c5-37",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-37",
+      "nombre_curso": "LEGISLACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c5-38",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-38",
+      "nombre_curso": "II CARTOGRAFÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c5-39",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-39",
+      "nombre_curso": "PROCESOS Y INDUSTRIALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c5-40",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-40",
+      "nombre_curso": "CÁLCULO IV",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c6-41",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-41",
+      "nombre_curso": "MONITOREO EVALUACIÓN DE FAUNA Y SISTEMAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c6-42",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-42",
+      "nombre_curso": "EDAFOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c6-43",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-43",
+      "nombre_curso": "CLIMATOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c6-44",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-44",
+      "nombre_curso": "FÍSICO - QUÍMICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c6-45",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-45",
+      "nombre_curso": "AMBIENTAL SISTEMAS INTEGRADOS DE GESTIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c6-46",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-46",
+      "nombre_curso": "SISTEMAS DE INFORMACIÓN GEOGRÁFICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c6-47",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-47",
+      "nombre_curso": "RIESGOS 39 BALANCE DE ENERGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c7-48",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-48",
+      "nombre_curso": "FLORA, Y 41 BIODIVERSIDAD DE ÁREAS NATURALES Y PROTEGIDAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c7-49",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-49",
+      "nombre_curso": "CALIDAD Y REMEDIACIÓN DEL SUELO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c7-50",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-50",
+      "nombre_curso": "HIDROLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c7-51",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-51",
+      "nombre_curso": "CALIDAD Y DISPERSIÓN DEL AIRE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c7-52",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-52",
+      "nombre_curso": "EVALUACIÓN DE AMBIENTAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c7-53",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-53",
+      "nombre_curso": "TELEDETECCIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c7-54",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-54",
+      "nombre_curso": "MATERIA Y 44 BIOQUÍMICA TOXICOLOGÍA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c8-55",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-55",
+      "nombre_curso": "MANEJO 50 OCEANOGRAFÍA RECURSOS HIDROBIOLÓGICOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c8-56",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-56",
+      "nombre_curso": "CALIDAD Y DE AGUA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c8-57",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-57",
+      "nombre_curso": "AGUAS SUBTERRÁNEAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c8-58",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-58",
+      "nombre_curso": "TESIS I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c8-59",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-59",
+      "nombre_curso": "IMPACTO GESTIÓN DE NATURALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c8-60",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-60",
+      "nombre_curso": "ESPACIAL MICROBIOLOGÍA AMBIENTAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c8-61",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-61",
+      "nombre_curso": "8vo",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c8-62",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-62",
+      "nombre_curso": "E8.2 37,52 DIRECCIÓN EMPRESAS Y GESTIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c8-63",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-63",
+      "nombre_curso": "E8.3 50 MECÁNICA DE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c9-64",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-64",
+      "nombre_curso": "Y 52 FORMULACIÓN EVALUACIÓN PROYECTOS AMBIENTALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c9-65",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-65",
+      "nombre_curso": "TRATAMIENTO 57 MINERÍA Y AMBIENTE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c9-66",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-66",
+      "nombre_curso": "ORDENAMIENTO MANEJO Y CUENCAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c9-67",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-67",
+      "nombre_curso": "TESIS II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c9-68",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-68",
+      "nombre_curso": "RIESGOS PLANIFICACIÓN Y AMBIENTAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c9-69",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-69",
+      "nombre_curso": "MODELIZACIÓN AMBIENTAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c9-70",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-70",
+      "nombre_curso": "GESTIÓN Y MANEJO RESIDUOS SÓLIDOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c10-71",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-71",
+      "nombre_curso": "GESTIÓN ENERGÉTICOS DE RECURSOS E HIDROCARBUROS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c10-72",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-72",
+      "nombre_curso": "DE 1-68 PRACTICAS P'RE PROFESIONALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c10-73",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-73",
+      "nombre_curso": "RESTAURACIÓN Y 64 COMPENSACIÓN AMBIENTAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c10-74",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-74",
+      "nombre_curso": "GESTIÓN ECONOMÍA AMBIENTAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c10-75",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-75",
+      "nombre_curso": "DISEÑO Y MANEJO DE PLANTAS DE TRATAMIENTO DE AGUAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c10-76",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-76",
+      "nombre_curso": "DE 65 TRABAJO DE INVESTIGACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c10-77",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-77",
+      "nombre_curso": "10mo",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c10-78",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-78",
+      "nombre_curso": "E10.2 68 EDUCACIÓN AMBIENTAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-ambiental-c10-79",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-79",
+      "nombre_curso": "E10.3 64 ORDENAMIENTO TERRITORIAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

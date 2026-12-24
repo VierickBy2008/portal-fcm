@@ -1,0 +1,952 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://file.urp.edu.pe/file-urp-20250628-053652-227-834685fc5c438173.pdf",
+  "fuente_nota": "Plan curricular oficial publicado por la Universidad Ricardo Palma (urp.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "urp-medicina-veterinaria-eb0001-1",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 1,
+      "codigo": "EB0001",
+      "nombre_curso": "Actividades Artísticas y Deportivas",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-eb0002-2",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 1,
+      "codigo": "EB0002",
+      "nombre_curso": "Taller de Método de Estudio Universitario",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-eb0003-3",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 1,
+      "codigo": "EB0003",
+      "nombre_curso": "Taller de Comunicación Oral y Escrita I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-eb0004-4",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 1,
+      "codigo": "EB0004",
+      "nombre_curso": "Matemática",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-eb0005-5",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 1,
+      "codigo": "EB0005",
+      "nombre_curso": "Inglés I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0105-6",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 1,
+      "codigo": "MV-0105",
+      "nombre_curso": "Química",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0108-7",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 1,
+      "codigo": "MV-0108",
+      "nombre_curso": "Introducción a las Ciencias Veterinarias",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0109-8",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 1,
+      "codigo": "MV-0109",
+      "nombre_curso": "Manejo de Animales Menores",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-eb0006-9",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 2,
+      "codigo": "EB0006",
+      "nombre_curso": "Psicología General",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0108"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-eb0007-10",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 2,
+      "codigo": "EB0007",
+      "nombre_curso": "Lógica y Filosofía",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-eb0008-11",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 2,
+      "codigo": "EB0008",
+      "nombre_curso": "Taller de Comunicación Oral y Escrita II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB0003"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-eb0009-12",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 2,
+      "codigo": "EB0009",
+      "nombre_curso": "Inglés II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB0005"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-eb0010-13",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 2,
+      "codigo": "EB0010",
+      "nombre_curso": "Formación Histórica del Perú",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0209-14",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 2,
+      "codigo": "MV-0209",
+      "nombre_curso": "Biología Celular y Molecular",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0210-15",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 2,
+      "codigo": "MV-0210",
+      "nombre_curso": "Zootecnia General",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0212-16",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 2,
+      "codigo": "MV-0212",
+      "nombre_curso": "Bioquímica Animal",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0105"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-eb0011-17",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 3,
+      "codigo": "EB0011",
+      "nombre_curso": "Recursos Naturales y Medio Ambiente",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-eb0012-18",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 3,
+      "codigo": "EB0012",
+      "nombre_curso": "Realidad Nacional",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-eb0013-19",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 3,
+      "codigo": "EB0013",
+      "nombre_curso": "Historia de la Civilización",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0305-20",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 3,
+      "codigo": "MV-0305",
+      "nombre_curso": "Bioestadística",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB0004"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0308-21",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 3,
+      "codigo": "MV-0308",
+      "nombre_curso": "Anatomía Veterinaria",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0210"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0309-22",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 3,
+      "codigo": "MV-0309",
+      "nombre_curso": "Histología Veterinaria",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0209"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0310-23",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 3,
+      "codigo": "MV-0310",
+      "nombre_curso": "Biofísica Aplicada a las Ciencias Veterinarias",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0403-24",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 4,
+      "codigo": "MV-0403",
+      "nombre_curso": "Diseño Experimental",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0305"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0408-25",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 4,
+      "codigo": "MV-0408",
+      "nombre_curso": "Deontología y Legislación Veterinaria",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0409-26",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 4,
+      "codigo": "MV-0409",
+      "nombre_curso": "Gestión y Economía Veterinaria",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0410-27",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 4,
+      "codigo": "MV-0410",
+      "nombre_curso": "Fisiología Veterinaria",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0308"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0411-28",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 4,
+      "codigo": "MV-0411",
+      "nombre_curso": "Agrostología",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB0011"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0412-29",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 4,
+      "codigo": "MV-0412",
+      "nombre_curso": "Genética y Mejoramiento Animal",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0212"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0413-30",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 4,
+      "codigo": "MV-0413",
+      "nombre_curso": "Práctica Pre-Profesional I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0309"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0503-31",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 5,
+      "codigo": "MV-0503",
+      "nombre_curso": "Microbiología Veterinaria",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0403"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0504-32",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 5,
+      "codigo": "MV-0504",
+      "nombre_curso": "Inmunología Veterinaria",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0309"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0506-33",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 5,
+      "codigo": "MV-0506",
+      "nombre_curso": "Farmacología y Toxicología Veterinaria",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0410"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0507-34",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 5,
+      "codigo": "MV-0507",
+      "nombre_curso": "Alimentación y Nutrición Animal",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0411"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0509-35",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 5,
+      "codigo": "MV-0509",
+      "nombre_curso": "Teriogeniología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0412"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0510-36",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 5,
+      "codigo": "MV-0510",
+      "nombre_curso": "Industrialización de los Productos de Origen Animal",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0409"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv511-37",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 5,
+      "codigo": "MV-511",
+      "nombre_curso": "Cálculo Integral y Diferencial",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "EB0004"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv512-38",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 5,
+      "codigo": "MV-512",
+      "nombre_curso": "Acupuntura Veterinaria",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "MV-0308"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv513-39",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 5,
+      "codigo": "MV-513",
+      "nombre_curso": "Anatomía Aplicada",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "MV-0410"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv514-40",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 5,
+      "codigo": "MV-514",
+      "nombre_curso": "Cinología",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "MV-0308"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv515-41",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 5,
+      "codigo": "MV-515",
+      "nombre_curso": "Acceso a la Información Científica Veterinaria",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0605-42",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 6,
+      "codigo": "MV-0605",
+      "nombre_curso": "Patología Veterinaria I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0504"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0608-43",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 6,
+      "codigo": "MV-0608",
+      "nombre_curso": "Enfermedades Infecciosas de los Animales",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0503"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0609-44",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 6,
+      "codigo": "MV-0609",
+      "nombre_curso": "Formulación de Proyectos en Ciencias Veterinarias",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0409"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0610-45",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 6,
+      "codigo": "MV-0610",
+      "nombre_curso": "Parasitología y Enfermedades Parasitarias",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0410"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0612-46",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 6,
+      "codigo": "MV-0612",
+      "nombre_curso": "Anestesiología y Preoperatoria",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0506"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0613-47",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 6,
+      "codigo": "MV-0613",
+      "nombre_curso": "Práctica Pre-Profesional II*",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0413"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0614-48",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 6,
+      "codigo": "MV-0614",
+      "nombre_curso": "Manejo de Fauna Silvestre",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv615-49",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 6,
+      "codigo": "MV-615",
+      "nombre_curso": "Oftalmología veterinaria",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "MV-0410"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv616-50",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 6,
+      "codigo": "MV-616",
+      "nombre_curso": "Principios Básicos de Cardiología Veterinaria",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "MV-0410"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv617-51",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 6,
+      "codigo": "MV-617",
+      "nombre_curso": "Dermatología Veterinaria",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "MV-0504"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv618-52",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 6,
+      "codigo": "MV-618",
+      "nombre_curso": "Urgencias Veterinarias",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "MV-0506"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv619-53",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 6,
+      "codigo": "MV-619",
+      "nombre_curso": "Neurología Veterinaria",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "MV-0410"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0704-54",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 7,
+      "codigo": "MV-0704",
+      "nombre_curso": "Patología Veterinaria II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0605"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0709-55",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 7,
+      "codigo": "MV-0709",
+      "nombre_curso": "Epidemiología Veterinaria y Control de Zoonosis",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0610"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0710-56",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 7,
+      "codigo": "MV-0710",
+      "nombre_curso": "Patología Clínica Veterinaria",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0503"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0711-57",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 7,
+      "codigo": "MV-0711",
+      "nombre_curso": "Control de Calidad e Inocuidad de las Alimentos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0510"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0712-58",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 7,
+      "codigo": "MV-0712",
+      "nombre_curso": "Clínica Quirúrgica de Animales Menores",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0612"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0713-59",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 7,
+      "codigo": "MV-0713",
+      "nombre_curso": "Semiología Veterinaria",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0608"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0714-60",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 7,
+      "codigo": "MV-0714",
+      "nombre_curso": "Taller de Tesis",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0609"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv715-61",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 7,
+      "codigo": "MV-715",
+      "nombre_curso": "Medicina en Felinos",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "MV-0506"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv716-62",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 7,
+      "codigo": "MV-716",
+      "nombre_curso": "Etología Clínica del Perro y el Gato",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "MV-0506"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv717-63",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 7,
+      "codigo": "MV-717",
+      "nombre_curso": "Estadística Aplicada para la Investigación Científica",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "MV-0609"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv718-64",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 7,
+      "codigo": "MV-718",
+      "nombre_curso": "Endoscopia Veterinaria",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "MV-0605"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv719-65",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 7,
+      "codigo": "MV-719",
+      "nombre_curso": "Responsabilidad Social y Elaboración de Proyectos",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0808-66",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 8,
+      "codigo": "MV-0808",
+      "nombre_curso": "Etología y Bienestar Animal",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0809-67",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 8,
+      "codigo": "MV-0809",
+      "nombre_curso": "Sanidad y Producción de Cuyes y Conejos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0711"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0810-68",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 8,
+      "codigo": "MV-0810",
+      "nombre_curso": "Diagnóstico por Imágenes",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0713"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0811-69",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 8,
+      "codigo": "MV-0811",
+      "nombre_curso": "Clínica Quirúgica de Animales Mayores",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0712"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0812-70",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 8,
+      "codigo": "MV-0812",
+      "nombre_curso": "Sanidad y Producción Acuícola",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0710"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0813-71",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 8,
+      "codigo": "MV-0813",
+      "nombre_curso": "Práctica Pre-Profesional III*",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0613"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0814-72",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 8,
+      "codigo": "MV-0814",
+      "nombre_curso": "Clínica de Animales Silvestres y Exóticos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0704"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0908-73",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 9,
+      "codigo": "MV-0908",
+      "nombre_curso": "Sanidad y Producción Avícola",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0704"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0909-74",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 9,
+      "codigo": "MV-0909",
+      "nombre_curso": "Salud Pública Veterinaria",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0709"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0910-75",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 9,
+      "codigo": "MV-0910",
+      "nombre_curso": "Sanidad y Producción de Porcinos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0608"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0911-76",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 9,
+      "codigo": "MV-0911",
+      "nombre_curso": "Sanidad y Producción de Bovinos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0713"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0912-77",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 9,
+      "codigo": "MV-0912",
+      "nombre_curso": "Sanidad y Producción de Rumiantes Menores",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0710"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0913-78",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 9,
+      "codigo": "MV-0913",
+      "nombre_curso": "Medicina de Animales de Compañía",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0810"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv0914-79",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 9,
+      "codigo": "MV-0914",
+      "nombre_curso": "Sanidad y Producción de Equinos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MV-0610"
+      ]
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv1009-80",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 10,
+      "codigo": "MV-1009",
+      "nombre_curso": "Internado I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv1010-81",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 10,
+      "codigo": "MV-1010",
+      "nombre_curso": "Internado II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv1011-82",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 10,
+      "codigo": "MV-1011",
+      "nombre_curso": "Internado III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-medicina-veterinaria-mv1012-83",
+      "carrera_id": "medicina-veterinaria",
+      "ciclo": 10,
+      "codigo": "MV-1012",
+      "nombre_curso": "Internado IV",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

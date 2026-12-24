@@ -1,0 +1,1689 @@
+{
+  "plan_anio": "2021",
+  "fuente_oficial_url": "https://facder.unitru.edu.pe/media/documentos/Plan_de_Estudios_Curr%C3%ADculo_Derecho_2021_FINAL_27.03.25.pdf",
+  "fuente_nota": "Plan de Estudios oficial 2021 de la Facultad de Derecho y Ciencia Política (UNT, unitru.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unt-derecho-3653-1",
+      "carrera_id": "derecho",
+      "ciclo": 1,
+      "codigo": "UNT-3653",
+      "nombre_curso": "FUNDAMENTOS DE FILOSOFIA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-3654-2",
+      "carrera_id": "derecho",
+      "ciclo": 1,
+      "codigo": "UNT-3654",
+      "nombre_curso": "HISTORIA GENERAL DEL DERECHO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-3655-3",
+      "carrera_id": "derecho",
+      "ciclo": 1,
+      "codigo": "UNT-3655",
+      "nombre_curso": "INTRODUCCIÓN A LAS CIENCIAS JURÍDICAS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-3646-4",
+      "carrera_id": "derecho",
+      "ciclo": 1,
+      "codigo": "UNT-3646",
+      "nombre_curso": "DESARROLLO DEL PENSAMIENTO MATEMÁTICO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-3647-5",
+      "carrera_id": "derecho",
+      "ciclo": 1,
+      "codigo": "UNT-3647",
+      "nombre_curso": "COMUNICACIÓN Y ARGUMENTACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-3648-6",
+      "carrera_id": "derecho",
+      "ciclo": 1,
+      "codigo": "UNT-3648",
+      "nombre_curso": "DESARROLLO PERSONAL Y SOCIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-3649-7",
+      "carrera_id": "derecho",
+      "ciclo": 1,
+      "codigo": "UNT-3649",
+      "nombre_curso": "ACTIVIDAD EXTRACURRICULAR: LIDERAZGO Y TRABAJO EN EQUIPO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4463-8",
+      "carrera_id": "derecho",
+      "ciclo": 2,
+      "codigo": "UNT-4463",
+      "nombre_curso": "DERECHO CIVIL I: PRINCIPIOS GENERALES Y DERECHO DE PERSONAS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-3655"
+      ]
+    },
+    {
+      "id": "unt-derecho-4464-9",
+      "carrera_id": "derecho",
+      "ciclo": 2,
+      "codigo": "UNT-4464",
+      "nombre_curso": "DERECHO CONSTITUCIONAL I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4465-10",
+      "carrera_id": "derecho",
+      "ciclo": 2,
+      "codigo": "UNT-4465",
+      "nombre_curso": "FILOSOFÍA DEL DERECHO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4105-11",
+      "carrera_id": "derecho",
+      "ciclo": 2,
+      "codigo": "UNT-4105",
+      "nombre_curso": "LECTURA Y PRODUCCIÓN DE TEXTOS ACADÉMICOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4106-12",
+      "carrera_id": "derecho",
+      "ciclo": 2,
+      "codigo": "UNT-4106",
+      "nombre_curso": "GESTIÓN DE LOS APRENDIZAJES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4107-13",
+      "carrera_id": "derecho",
+      "ciclo": 2,
+      "codigo": "UNT-4107",
+      "nombre_curso": "ANÁLISIS CRÍTICO DE LA REALIDAD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4108-14",
+      "carrera_id": "derecho",
+      "ciclo": 2,
+      "codigo": "UNT-4108",
+      "nombre_curso": "ACTIVIDAD EXTRACURRICULAR: INTRODUCCIÓN AL USO DE TIC",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4597-15",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4597",
+      "nombre_curso": "DERECHO CIVIL II: ACTO JURÍDICO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4463"
+      ]
+    },
+    {
+      "id": "unt-derecho-4598-16",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4598",
+      "nombre_curso": "ÉTICA PROFESIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4463"
+      ]
+    },
+    {
+      "id": "unt-derecho-4599-17",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4599",
+      "nombre_curso": "DERECHO CONSTITUCIONAL II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4464"
+      ]
+    },
+    {
+      "id": "unt-derecho-4600-18",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4600",
+      "nombre_curso": "TEORÍA JURÍDICA DEL DELITO I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4595-19",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4595",
+      "nombre_curso": "INTRODUCCIÓN A LA INVESTIGACIÓN CIENTÍFICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4596-20",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4596",
+      "nombre_curso": "DESARROLLO SOSTENIBLE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4646-21",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4646",
+      "nombre_curso": "TÓPICOS PROBLEMAS JURÍDICO CIVILES: MEDIO AMBIENTE, INFORMÁTICOS Y OTROS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4647-22",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4647",
+      "nombre_curso": "TÓPICOS PROBLEMAS JURÍDICO CIVILES: ACTO JURÍDICO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4648-23",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4648",
+      "nombre_curso": "TÓPICOS PROBLEMAS JURÍDICOS PENALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4649-24",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4649",
+      "nombre_curso": "TÓPICOS PROBLEMAS JURÍDICO DELITOS INFORMÁTICOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4650-25",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4650",
+      "nombre_curso": "TÓPICOS PROBLEMAS JURÍDICO CONSTITUCIONALES PERUANOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4651-26",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4651",
+      "nombre_curso": "TÓPICOS PROBLEMAS JURÍDICO DERECHOS FUNDAMENTALES DE LA PERSONA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4601-27",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4601",
+      "nombre_curso": "TALLER DE FÚTBOL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4602-28",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4602",
+      "nombre_curso": "TALLER DE BÁSQUET",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4603-29",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4603",
+      "nombre_curso": "TALLER DE VÓLEY",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4604-30",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4604",
+      "nombre_curso": "TALLER DE ATLETISMO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4605-31",
+      "carrera_id": "derecho",
+      "ciclo": 3,
+      "codigo": "UNT-4605",
+      "nombre_curso": "TALLER DE AJEDREZ",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4688-32",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4688",
+      "nombre_curso": "DERECHO CIVIL III: DERECHOS REALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4597"
+      ]
+    },
+    {
+      "id": "unt-derecho-4689-33",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4689",
+      "nombre_curso": "DERECHO PROCESAL CIVIL I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4690-34",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4690",
+      "nombre_curso": "TEORÍA JURÍDICA DEL DELITO II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4600"
+      ]
+    },
+    {
+      "id": "unt-derecho-4674-35",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4674",
+      "nombre_curso": "LÓGICA Y DESARROLLO DEL CONOCIMIENTO CIENTÍFICO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4675-36",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4675",
+      "nombre_curso": "CULTURA POLÍTICA Y PROBLEMÁTICA DE LA REALIDAD NACIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4695-37",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4695",
+      "nombre_curso": "TÓPICOS PROBLEMAS JURÍDICO CIVIL: DERECHOS REALES PRINCIPALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4696-38",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4696",
+      "nombre_curso": "TÓPICOS PROBLEMAS JURÍDICO CIVIL: DERECHOS REALES DE GARANTÍA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4697-39",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4697",
+      "nombre_curso": "TÓPICOS PROBLEMAS JURÍDICO PENALES ESPECIALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4698-40",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4698",
+      "nombre_curso": "TÓPICOS PROBLEMAS JURÍDICO DEONTOLÓGICOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4699-41",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4699",
+      "nombre_curso": "TÓPICOS DE PROBLEMAS JURIDICOS - PROCESAL CIVIL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4700-42",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4700",
+      "nombre_curso": "TÓPICOS PROBLEMAS JURÍDICO INTERNACIONAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4691-43",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4691",
+      "nombre_curso": "PERSONAS JURÍDICAS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4692-44",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4692",
+      "nombre_curso": "DERECHO PENITENCIARIO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4693-45",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4693",
+      "nombre_curso": "DERECHO A LA COMPETENCIA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4694-46",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4694",
+      "nombre_curso": "DERECHO GENÉTICO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4683-47",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4683",
+      "nombre_curso": "TALLER DE FÚTBOL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4684-48",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4684",
+      "nombre_curso": "TALLER DE BÁSQUET",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4685-49",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4685",
+      "nombre_curso": "TALLER DE VÓLEY",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4686-50",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4686",
+      "nombre_curso": "TALLER DE ATLETISMO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4687-51",
+      "carrera_id": "derecho",
+      "ciclo": 4,
+      "codigo": "UNT-4687",
+      "nombre_curso": "TALLER DE AJEDREZ",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4748-52",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNT-4748",
+      "nombre_curso": "DERECHO CIVIL IV: LAS OBLIGACIONES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4688"
+      ]
+    },
+    {
+      "id": "unt-derecho-4749-53",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNT-4749",
+      "nombre_curso": "DERECHO ADMINISTRATIVO I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4750-54",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNT-4750",
+      "nombre_curso": "DERECHO PROCESAL CIVIL II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4689"
+      ]
+    },
+    {
+      "id": "unt-derecho-4751-55",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNT-4751",
+      "nombre_curso": "DERECHO PENAL: ESPECIAL I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4690"
+      ]
+    },
+    {
+      "id": "unt-derecho-4736-56",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNT-4736",
+      "nombre_curso": "IDENTIDAD CULTURAL REGIONAL Y NACIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4737-57",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNT-4737",
+      "nombre_curso": "ECONOMÍA Y EMPRENDEDURISMO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4752-58",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNT-4752",
+      "nombre_curso": "DERECHOS INTELECTUALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4753-59",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNT-4753",
+      "nombre_curso": "CRIMINOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4754-60",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNT-4754",
+      "nombre_curso": "CONTRATOS ADMINISTRATIVOS Y CONCESIONES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4755-61",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNT-4755",
+      "nombre_curso": "MEDICINA FORENSE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4738-62",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNT-4738",
+      "nombre_curso": "TALLER DE DANZAS TÍPICAS Y REGIONALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4739-63",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNT-4739",
+      "nombre_curso": "TALLER DANZAS TÍPICAS PERUANAS Y LATINOAMERICANAS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4740-64",
+      "carrera_id": "derecho",
+      "ciclo": 5,
+      "codigo": "UNT-4740",
+      "nombre_curso": "TALLER DE DANZAS MODERNAS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4764-65",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4764",
+      "nombre_curso": "ARGUMENTACIÓN JURÍDICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4765-66",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4765",
+      "nombre_curso": "DERECHO CIVIL V: CONTRATOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4748"
+      ]
+    },
+    {
+      "id": "unt-derecho-4766-67",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4766",
+      "nombre_curso": "DERECHO ADMINISTRATIVO II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4749"
+      ]
+    },
+    {
+      "id": "unt-derecho-4767-68",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4767",
+      "nombre_curso": "DERECHO PROCESAL CIVIL III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4768-69",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4768",
+      "nombre_curso": "DERECHO PENAL: ESPECIAL II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4751"
+      ]
+    },
+    {
+      "id": "unt-derecho-4756-70",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4756",
+      "nombre_curso": "ÉTICA Y DERECHOS HUMANOS",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4769-71",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4769",
+      "nombre_curso": "DERECHO INFORMÁTICO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4770-72",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4770",
+      "nombre_curso": "PSIQUIATRÍA FORENSE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4771-73",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4771",
+      "nombre_curso": "POTESTAD SANCIONADORA EN LA ADMINISTRACIÓN PÚBLICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4772-74",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4772",
+      "nombre_curso": "PROCESOS CONSTITUCIONALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4757-75",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4757",
+      "nombre_curso": "APRECIACIÓN MUSICAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4758-76",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4758",
+      "nombre_curso": "CANTO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4759-77",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4759",
+      "nombre_curso": "EJECUCIÓN INSTRUMENTAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4760-78",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4760",
+      "nombre_curso": "TEATRO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4761-79",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4761",
+      "nombre_curso": "ARTES PLÁSTICAS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4762-80",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4762",
+      "nombre_curso": "CREACIÓN LITERARIA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4763-81",
+      "carrera_id": "derecho",
+      "ciclo": 6,
+      "codigo": "UNT-4763",
+      "nombre_curso": "TALLER DE ORATORIA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4773-82",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNT-4773",
+      "nombre_curso": "DERECHO CIVIL VI: DERECHO DE FAMILIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4765"
+      ]
+    },
+    {
+      "id": "unt-derecho-4774-83",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNT-4774",
+      "nombre_curso": "DERECHO PROCESAL PENAL I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4768"
+      ]
+    },
+    {
+      "id": "unt-derecho-4775-84",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNT-4775",
+      "nombre_curso": "MEDIOS ALTERNATIVOS DE RESOLUCIÓN DE CONFLICTOS: MARCS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4776-85",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNT-4776",
+      "nombre_curso": "DERECHO DEL TRABAJO I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4778-86",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNT-4778",
+      "nombre_curso": "DERECHO PENAL : ESPECIAL III",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4768"
+      ]
+    },
+    {
+      "id": "unt-derecho-4787-87",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNT-4787",
+      "nombre_curso": "DERECHO INTERNACIONAL PÚBLICO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4599"
+      ]
+    },
+    {
+      "id": "unt-derecho-4779-88",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNT-4779",
+      "nombre_curso": "SISTEMA NACIONAL DE CONTROL EN EL SECTOR PÚBLICO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4780-89",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNT-4780",
+      "nombre_curso": "CRIMINALÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4781-90",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNT-4781",
+      "nombre_curso": "DERECHO DEL NIÑO Y DEL ADOLESCENTE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4782-91",
+      "carrera_id": "derecho",
+      "ciclo": 7,
+      "codigo": "UNT-4782",
+      "nombre_curso": "DERECHO REGULATORIO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4777-92",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNT-4777",
+      "nombre_curso": "CONTRATOS MODERNOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4765"
+      ]
+    },
+    {
+      "id": "unt-derecho-4783-93",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNT-4783",
+      "nombre_curso": "DERECHO CIVIL VII: DERECHO DE SUCESIONES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4773"
+      ]
+    },
+    {
+      "id": "unt-derecho-4784-94",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNT-4784",
+      "nombre_curso": "DERECHO PROCESAL PENAL II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4774"
+      ]
+    },
+    {
+      "id": "unt-derecho-4785-95",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNT-4785",
+      "nombre_curso": "CONTENCIOSO ADMINISTRATIVO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4766"
+      ]
+    },
+    {
+      "id": "unt-derecho-4786-96",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNT-4786",
+      "nombre_curso": "DERECHO DEL TRABAJO II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4776"
+      ]
+    },
+    {
+      "id": "unt-derecho-4788-97",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNT-4788",
+      "nombre_curso": "DERECHO AMBIENTAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4789-98",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNT-4789",
+      "nombre_curso": "DERECHO DE LOS CONSUMIDORES Y USUARIOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4790-99",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNT-4790",
+      "nombre_curso": "DERECHO DE CONTRATOS ESPECIALES DE TRABAJO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4791-100",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNT-4791",
+      "nombre_curso": "LITIGACIÓN ORAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4792-101",
+      "carrera_id": "derecho",
+      "ciclo": 8,
+      "codigo": "UNT-4792",
+      "nombre_curso": "CONTRATACIONES DEL ESTADO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4793-102",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNT-4793",
+      "nombre_curso": "METODOLOGÍA DE LA INVESTIGACIÓN JURÍDICA I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-3655"
+      ]
+    },
+    {
+      "id": "unt-derecho-4794-103",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNT-4794",
+      "nombre_curso": "DERECHO PROCESAL DEL TRABAJO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4786"
+      ]
+    },
+    {
+      "id": "unt-derecho-4795-104",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNT-4795",
+      "nombre_curso": "DERECHO TRIBUTARIO I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4796-105",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNT-4796",
+      "nombre_curso": "PRACTICAS INTERNAS CEPEJUP",
+      "creditos": 8,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4767"
+      ]
+    },
+    {
+      "id": "unt-derecho-4797-106",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNT-4797",
+      "nombre_curso": "DERECHO SOCIETARIO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4798-107",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNT-4798",
+      "nombre_curso": "LABORATORIO DE PROCESOS ADMINISTRATIVOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4799-108",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNT-4799",
+      "nombre_curso": "LABORATORIO DE PROCESOS PENALES ESPECIALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4800-109",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNT-4800",
+      "nombre_curso": "LABORATORIO DE DERECHO LABORAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4801-110",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNT-4801",
+      "nombre_curso": "LABORATORIO DE PROCESOS CIVILES DE CONOCIMIENTO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4802-111",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNT-4802",
+      "nombre_curso": "LABORATORIO DE PROCESOS CIVILES DE FAMILIA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4803-112",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNT-4803",
+      "nombre_curso": "LABORATORIO DE PROCESOS CIVILES COMERCIALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4804-113",
+      "carrera_id": "derecho",
+      "ciclo": 9,
+      "codigo": "UNT-4804",
+      "nombre_curso": "LABORATORIO DE DERECHO INTERNACIONAL PÚBLICO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4805-114",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4805",
+      "nombre_curso": "METODOLOGÍA DE LA INVESTIGACIÓN JURÍDICA II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4793"
+      ]
+    },
+    {
+      "id": "unt-derecho-4806-115",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4806",
+      "nombre_curso": "TÍTULOS VALORES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4807-116",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4807",
+      "nombre_curso": "DERECHO TRIBUTARIO II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4795"
+      ]
+    },
+    {
+      "id": "unt-derecho-4808-117",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4808",
+      "nombre_curso": "PRACTICAS EXTERNAS CEPEJUP",
+      "creditos": 7,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4767",
+        "UNT-4784"
+      ]
+    },
+    {
+      "id": "unt-derecho-4809-118",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4809",
+      "nombre_curso": "DERECHO PROCESAL CONSTITUCIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4599"
+      ]
+    },
+    {
+      "id": "unt-derecho-4814-119",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4814",
+      "nombre_curso": "LABORATORIO DE PROCESAL LABORAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4815-120",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4815",
+      "nombre_curso": "LABORATORIO DE PROCESO DE CIVILES VARIOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4816-121",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4816",
+      "nombre_curso": "LABORATORIO DE PROCESOS CONSURSALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4817-122",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4817",
+      "nombre_curso": "LABORATORIO DE PROCESOS PENALES - CON INCIDENCIA EN DELITOS CONTRA LA ADMINISTRATIVOS PÚBLICA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4818-123",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4818",
+      "nombre_curso": "LABORATORIO DE PROCESOS CONSTITUCIONALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4819-124",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4819",
+      "nombre_curso": "LABORATORIO DE PROCESOS EN DERECHO TRIBUTARIO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4820-125",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4820",
+      "nombre_curso": "LABORATORIO DE TITULO VALORES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4810-126",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4810",
+      "nombre_curso": "MYPES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4811-127",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4811",
+      "nombre_curso": "DERECHO DE LA SEGURIDAD SOCIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4812-128",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4812",
+      "nombre_curso": "DERECHO FINANCIERO, BANCARIO Y BURSÁTIL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4813-129",
+      "carrera_id": "derecho",
+      "ciclo": 10,
+      "codigo": "UNT-4813",
+      "nombre_curso": "REGULACIÓN DE INSTRUMENTOS DE GESTIÓN PÚBLICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4821-130",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4821",
+      "nombre_curso": "PRACTICAS PRE PROFESIONALES I",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4796",
+        "UNT-4808"
+      ]
+    },
+    {
+      "id": "unt-derecho-4822-131",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4822",
+      "nombre_curso": "PROYECTO DE TESIS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4805"
+      ]
+    },
+    {
+      "id": "unt-derecho-4823-132",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4823",
+      "nombre_curso": "DERECHO INTERNACIONAL PRIVADO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4824-133",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4824",
+      "nombre_curso": "TEORÍA GENERAL DE LOS DERECHOS HUMANOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4809"
+      ]
+    },
+    {
+      "id": "unt-derecho-4825-134",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4825",
+      "nombre_curso": "DERECHO NOTARIAL Y REGISTRAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4830-135",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4830",
+      "nombre_curso": "CONVERSATORIO DE CONTRATOS ADMINISTRATIVOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4831-136",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4831",
+      "nombre_curso": "CONVERSATORIO SOBRE PROCEDIMIENTOS SANCIONADORES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4832-137",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4832",
+      "nombre_curso": "CONVERSATORIO SOBRE PROCESOS LABORALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4833-138",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4833",
+      "nombre_curso": "CONVERSATORIO SOBRE CONTRATACIÓN LABORAL INDIVIDUAL Y COLECTIVA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4834-139",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4834",
+      "nombre_curso": "CONVERSATORIO SOBRE LEYES PENALES ESPECIALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4835-140",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4835",
+      "nombre_curso": "CONVERSATORIO SOBRE PROBLEMAS DE DERECHO COMERCIAL EMPRESARIAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4836-141",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4836",
+      "nombre_curso": "CONVERSATORIO SOBRE PROCESOS NO CONTENCIOSOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4826-142",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4826",
+      "nombre_curso": "DELITOS INFORMÁTICOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4827-143",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4827",
+      "nombre_curso": "MERCADO DE VALORES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4828-144",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4828",
+      "nombre_curso": "DERECHO REGIONAL Y MUNICIPAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4829-145",
+      "carrera_id": "derecho",
+      "ciclo": 11,
+      "codigo": "UNT-4829",
+      "nombre_curso": "DERECHO CONCURSAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4837-146",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-4837",
+      "nombre_curso": "PRACTICAS PRE PROFESIONALES II",
+      "creditos": 8,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4796",
+        "UNT-4808"
+      ]
+    },
+    {
+      "id": "unt-derecho-4839-147",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-4839",
+      "nombre_curso": "DERECHO DE INTEGRACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4840-148",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-4840",
+      "nombre_curso": "DERECHO ECONÓMICO Y ANÁLISIS ECONÓMICO DEL DERECHO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4807"
+      ]
+    },
+    {
+      "id": "unt-derecho-5229-149",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-5229",
+      "nombre_curso": "TRABAJO DE INVESTIGACIÓN",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "UNT-4822"
+      ]
+    },
+    {
+      "id": "unt-derecho-4846-150",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-4846",
+      "nombre_curso": "CONVERSATORIO DE SISTEMAS ADMINISTRATIVOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4847-151",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-4847",
+      "nombre_curso": "CONVERSATORIO SOBRE PROCESOS ADMINISTRATIVOS LABORALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4848-152",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-4848",
+      "nombre_curso": "CONVERSATORIO SOBRE PROCESOS LABORALES COLECTIVOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4849-153",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-4849",
+      "nombre_curso": "CONVERSATORIO SOBRE PROCESOS ARBITRALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4850-154",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-4850",
+      "nombre_curso": "CONVERSATORIO SOBRE PROCESOS DE CONTRATACIONES CON EL ESTADO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4851-155",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-4851",
+      "nombre_curso": "CONVERSATORIO SOBRE CRIMINALISTICA Y CRIMINOLOGÍA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4852-156",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-4852",
+      "nombre_curso": "CONVERSATORIO SOBRE DERECHO INTERNACIONAL PRIVADO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4841-157",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-4841",
+      "nombre_curso": "DERECHO COMERCIAL INTERNACIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4842-158",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-4842",
+      "nombre_curso": "DERECHO INMOBILIARIO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4843-159",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-4843",
+      "nombre_curso": "DERECHO DE LA MAGISTRATURA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4844-160",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-4844",
+      "nombre_curso": "DERECHO PENAL ECONÓMICO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-derecho-4845-161",
+      "carrera_id": "derecho",
+      "ciclo": 12,
+      "codigo": "UNT-4845",
+      "nombre_curso": "GARANTÍAS CONSTITUCIONALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

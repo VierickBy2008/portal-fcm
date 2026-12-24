@@ -1,0 +1,618 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://cayetano.edu.pe/pregrado/carreras/farmacia-y-bioquimica/#malla-curricular",
+  "fuente_nota": "Malla curricular oficial publicada en cayetano.edu.pe. (P): Presencial, (SP): Semipresencial, (NP): No presencial. Los créditos individuales por asignatura no se publican en la vista web.",
+  "creditos_publicados": false,
+  "cursos": [
+    {
+      "id": "upch-farmacia-y-bioquimica-c1-1",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-01",
+      "nombre_curso": "BIOLOGÍA I (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c1-2",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-02",
+      "nombre_curso": "QUÍMICA I (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c1-3",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-03",
+      "nombre_curso": "MATEMÁTICAS I (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c1-4",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-04",
+      "nombre_curso": "COMUNICACIÓN Y REDACCIÓN I (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c1-5",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-05",
+      "nombre_curso": "CIENCIAS SOCIALES (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c1-6",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-06",
+      "nombre_curso": "INGLÉS 1 (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c1-7",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-07",
+      "nombre_curso": "ACTIVIDAD COMPLEMENTARIA I (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c2-8",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-08",
+      "nombre_curso": "BOTÁNICA FARMACÉUTICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c2-9",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-09",
+      "nombre_curso": "QUÍMICA II (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c2-10",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-10",
+      "nombre_curso": "MATEMÁTICAS II (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c2-11",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-11",
+      "nombre_curso": "FILOSOFÍA Y ÉTICA (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c2-12",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-12",
+      "nombre_curso": "COMUNICACIÓN Y REDACCIÓN II (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c2-13",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-13",
+      "nombre_curso": "CULTURA AMBIENTAL Y DESARROLLO SOSTENIBLE (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c2-14",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-14",
+      "nombre_curso": "INGLÉS 2 (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c3-15",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-15",
+      "nombre_curso": "QUÍMICA ORGÁNICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c3-16",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-16",
+      "nombre_curso": "FÍSICA I (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c3-17",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-17",
+      "nombre_curso": "ESTADÍSTICA Y PROBABILIDADES (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c3-18",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-18",
+      "nombre_curso": "COMPUTACIÓN (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c3-19",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-19",
+      "nombre_curso": "HISTORIA DEL PENSAMIENTO CIENTÍFICO (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c3-20",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-20",
+      "nombre_curso": "INGLÉS 3 (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c3-21",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-21",
+      "nombre_curso": "ASIGNATURA ELECTIVA I (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c4-22",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-22",
+      "nombre_curso": "FISICOQUÍMICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c4-23",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-23",
+      "nombre_curso": "QUÍMICA ORGÁNICA II (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c4-24",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-24",
+      "nombre_curso": "ANATOMÍA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c4-25",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-25",
+      "nombre_curso": "HUMANA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c4-26",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-26",
+      "nombre_curso": "FARMACOGNOSIA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c4-27",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-27",
+      "nombre_curso": "INGLÉS 4 (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c4-28",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-28",
+      "nombre_curso": "ACTIVIDAD",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c4-29",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-29",
+      "nombre_curso": "COMPLEMENTARIA II (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c5-30",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-30",
+      "nombre_curso": "FISICOQUÍMICA II (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c5-31",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-31",
+      "nombre_curso": "OPERACIONES Y PROCESOS FARMACÉUTICOS (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c5-32",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-32",
+      "nombre_curso": "BIOQUÍMICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c5-33",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-33",
+      "nombre_curso": "QUÍMICA ANALÍTICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c5-34",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-34",
+      "nombre_curso": "INVESTIGACIÓN CIENTÍFICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c6-35",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-35",
+      "nombre_curso": "FARMACIA MAGISTRAL Y OFICINAL (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c6-36",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-36",
+      "nombre_curso": "BIOLOGÍA MOLECULAR DE LA CÉLULA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c6-37",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-37",
+      "nombre_curso": "FISIOLOGÍA HUMANA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c6-38",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-38",
+      "nombre_curso": "MICROBIOLOGÍA GENERAL (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c6-39",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-39",
+      "nombre_curso": "ACTIVIDAD COMPLEMENTARIA III (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c7-40",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-40",
+      "nombre_curso": "BIOFARMACIA Y FARMACOCINÉTICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c7-41",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-41",
+      "nombre_curso": "FISIOPATOLOGÍA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c7-42",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-42",
+      "nombre_curso": "PARASITOLOGÍA HUMANA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c7-43",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-43",
+      "nombre_curso": "QUÍMICA FARMACÉUTICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c7-44",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-44",
+      "nombre_curso": "ANALÍTICA E INSTRUMENTACIÓN FARMACÉUTICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c8-45",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-45",
+      "nombre_curso": "PHARMACOEPIDEMIOLOGY (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c8-46",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-46",
+      "nombre_curso": "LEGISLACIÓN Y DEONTOLOGÍA FARMACÉUTICA (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c8-47",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-47",
+      "nombre_curso": "FARMACOLOGÍA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c8-48",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-48",
+      "nombre_curso": "BROMATOLOGÍA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c8-49",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-49",
+      "nombre_curso": "SEMIOLOGÍA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c8-50",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-50",
+      "nombre_curso": "ASIGNATURA ELECTIVA II (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c8-51",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-51",
+      "nombre_curso": "ACTIVIDAD COMPLEMENTARIA IV (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c9-52",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-52",
+      "nombre_curso": "INDUSTRIA FARMACÉUTICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c9-53",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-53",
+      "nombre_curso": "TOXICOLOGÍA Y QUÍMICA LEGAL (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c9-54",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-54",
+      "nombre_curso": "GESTIÓN Y CONTROL DE CALIDAD FARMACÉUTICA (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c9-55",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-55",
+      "nombre_curso": "SEGUIMIENTO FARMACOTERAPÉUTICO (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c9-56",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-56",
+      "nombre_curso": "PROYECTO DE TESIS (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c9-57",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-57",
+      "nombre_curso": "FARMACIA HOSPITALARIA Y ATENCIÓN FARMACÉUTICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c10-58",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-58",
+      "nombre_curso": "SALUD PÚBLICA (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c10-59",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-59",
+      "nombre_curso": "ADMINISTRACIÓN Y GERENCIA ESTRATÉGICA FARMACÉUTICA (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c10-60",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-60",
+      "nombre_curso": "PRÁCTICAS PRE PROFESIONALES O INTERNADO FARMACÉUTICO/HOSPITALARIO (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-farmacia-y-bioquimica-c10-61",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-61",
+      "nombre_curso": "TRABAJO DE INVESTIGACIÓN (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

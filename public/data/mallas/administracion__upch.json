@@ -1,0 +1,838 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://cayetano.edu.pe/pregrado/carreras/administracion/#malla-curricular",
+  "fuente_nota": "Malla curricular oficial publicada en cayetano.edu.pe. (P): Presencial, (SP): Semipresencial, (NP): No presencial. Los créditos individuales no se publican en la vista web.",
+  "creditos_publicados": false,
+  "cursos": [
+    {
+      "id": "upch-administracion-c1-1",
+      "carrera_id": "administracion",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-01",
+      "nombre_curso": "INTRODUCTION TO MANAGEMENT (SP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c1-2",
+      "carrera_id": "administracion",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-02",
+      "nombre_curso": "DESARROLLO PERSONAL Y AUTONOMÍA (SP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c1-3",
+      "carrera_id": "administracion",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-03",
+      "nombre_curso": "FILOSOFÍA Y ÉTICA (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c1-4",
+      "carrera_id": "administracion",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-04",
+      "nombre_curso": "FUNDAMENTOS PARA LA INNOVACIÓN TECNOLÓGICA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c1-5",
+      "carrera_id": "administracion",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-05",
+      "nombre_curso": "COMUNICACIÓN Y REDACCIÓN I (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c1-6",
+      "carrera_id": "administracion",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-06",
+      "nombre_curso": "MATEMÁTICA BÁSICA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c1-7",
+      "carrera_id": "administracion",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-07",
+      "nombre_curso": "ACTIVIDAD COMPLEMENTARIA I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c1-8",
+      "carrera_id": "administracion",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-08",
+      "nombre_curso": "INGLÉS I (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c2-9",
+      "carrera_id": "administracion",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-09",
+      "nombre_curso": "ORGANIZATIONAL DESIGN AND PROCESS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c2-10",
+      "carrera_id": "administracion",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-10",
+      "nombre_curso": "CULTURA AMBIENTAL Y DESARROLLO SOSTENIBLE (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c2-11",
+      "carrera_id": "administracion",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-11",
+      "nombre_curso": "CIENCIAS SOCIALES EN EL CONTEXTO ACTUAL (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c2-12",
+      "carrera_id": "administracion",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-12",
+      "nombre_curso": "PENSAMIENTO CIENTÍFICO E INVESTIGACIÓN (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c2-13",
+      "carrera_id": "administracion",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-13",
+      "nombre_curso": "COMUNICACIÓN Y REDACCIÓN II (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c2-14",
+      "carrera_id": "administracion",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-14",
+      "nombre_curso": "ESTADÍSTICA PARA LOS NEGOCIOS I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c2-15",
+      "carrera_id": "administracion",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-15",
+      "nombre_curso": "ACTIVIDAD COMPLEMENTARIA II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c2-16",
+      "carrera_id": "administracion",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-16",
+      "nombre_curso": "INGLÉS II (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c3-17",
+      "carrera_id": "administracion",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-17",
+      "nombre_curso": "MICROECONOMÍA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c3-18",
+      "carrera_id": "administracion",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-18",
+      "nombre_curso": "INNOVATION AND BUSINESS LAB I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c3-19",
+      "carrera_id": "administracion",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-19",
+      "nombre_curso": "CONTABILIDAD GENERAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c3-20",
+      "carrera_id": "administracion",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-20",
+      "nombre_curso": "MARKETING",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c3-21",
+      "carrera_id": "administracion",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-21",
+      "nombre_curso": "ESTADÍSTICA PARA LOS NEGOCIOS II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c3-22",
+      "carrera_id": "administracion",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-22",
+      "nombre_curso": "ACTIVIDAD COMPLEMENTARIA II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c3-23",
+      "carrera_id": "administracion",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-23",
+      "nombre_curso": "INGLÉS III (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c4-24",
+      "carrera_id": "administracion",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-24",
+      "nombre_curso": "MACROECONOMÍA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c4-25",
+      "carrera_id": "administracion",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-25",
+      "nombre_curso": "INNOVATION AND BUSINESS LAB II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c4-26",
+      "carrera_id": "administracion",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-26",
+      "nombre_curso": "INTRODUCCIÓN A LAS FINANZAS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c4-27",
+      "carrera_id": "administracion",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-27",
+      "nombre_curso": "COSTOS Y PRESUPUESTOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c4-28",
+      "carrera_id": "administracion",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-28",
+      "nombre_curso": "INVESTIGACIÓN Y ANÁLISIS DE MERCADO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c4-29",
+      "carrera_id": "administracion",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-29",
+      "nombre_curso": "ASIGNATURA ELECTIVA I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c4-30",
+      "carrera_id": "administracion",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-30",
+      "nombre_curso": "INGLÉS IV (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c5-31",
+      "carrera_id": "administracion",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-31",
+      "nombre_curso": "STRATEGIC MANAGEMENT",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c5-32",
+      "carrera_id": "administracion",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-32",
+      "nombre_curso": "DERECHO EMPRESARIAL I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c5-33",
+      "carrera_id": "administracion",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-33",
+      "nombre_curso": "INNOVATION AND TECHNOLOGY MANAGEMENT",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c5-34",
+      "carrera_id": "administracion",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-34",
+      "nombre_curso": "GESTIÓN FINANCIERA I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c5-35",
+      "carrera_id": "administracion",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-35",
+      "nombre_curso": "CONTABILIDAD GERENCIAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c5-36",
+      "carrera_id": "administracion",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-36",
+      "nombre_curso": "GESTIÓN COMERCIAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c5-37",
+      "carrera_id": "administracion",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-37",
+      "nombre_curso": "ACTIVIDAD COMPLEMENTARIA IV",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c6-38",
+      "carrera_id": "administracion",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-38",
+      "nombre_curso": "GERENCIA DE RECURSOS HUMANOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c6-39",
+      "carrera_id": "administracion",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-39",
+      "nombre_curso": "DERECHO EMPRESARIAL II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c6-40",
+      "carrera_id": "administracion",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-40",
+      "nombre_curso": "GERENCIA DE OPERACIONES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c6-41",
+      "carrera_id": "administracion",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-41",
+      "nombre_curso": "INNOVATION AND BUSINESS LAB III",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c6-42",
+      "carrera_id": "administracion",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-42",
+      "nombre_curso": "GESTIÓN FINANCIERA II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c6-43",
+      "carrera_id": "administracion",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-43",
+      "nombre_curso": "BUSINESS ANALYTICS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c7-44",
+      "carrera_id": "administracion",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-44",
+      "nombre_curso": "GLOBAL BUSINESS & ECONOMIC",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c7-45",
+      "carrera_id": "administracion",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-45",
+      "nombre_curso": "TRANSFORMACIÓN DIGITAL DE LAS ORGANIZACIONES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c7-46",
+      "carrera_id": "administracion",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-46",
+      "nombre_curso": "SUPPLY CHAIN MANAGEMENT",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c7-47",
+      "carrera_id": "administracion",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-47",
+      "nombre_curso": "MERCADOS FINANCIEROS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c7-48",
+      "carrera_id": "administracion",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-48",
+      "nombre_curso": "INVESTIGACIÓN I (SP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c7-49",
+      "carrera_id": "administracion",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-49",
+      "nombre_curso": "Gestión de la Información en Salud",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c7-50",
+      "carrera_id": "administracion",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-50",
+      "nombre_curso": "Gestión de Medicamentos, Equipos e Insumos Médicos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c7-51",
+      "carrera_id": "administracion",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-51",
+      "nombre_curso": "Health Innovation Landscape",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c7-52",
+      "carrera_id": "administracion",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-52",
+      "nombre_curso": "Sistemas de Salud",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c7-53",
+      "carrera_id": "administracion",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-53",
+      "nombre_curso": "Investigación I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c7-54",
+      "carrera_id": "administracion",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-54",
+      "nombre_curso": "Epidemiología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c8-55",
+      "carrera_id": "administracion",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-55",
+      "nombre_curso": "LEADERSHIP AND ORGANIZATIONAL BEHAVIOR",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c8-56",
+      "carrera_id": "administracion",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-56",
+      "nombre_curso": "INTERNATIONAL BUSINESS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c8-57",
+      "carrera_id": "administracion",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-57",
+      "nombre_curso": "GESTIÓN DE LA SOSTENIBILIDAD ORGANIZACIONAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c8-58",
+      "carrera_id": "administracion",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-58",
+      "nombre_curso": "FORMULACIÓN Y EVALUACIÓN DE PROYECTOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c8-59",
+      "carrera_id": "administracion",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-59",
+      "nombre_curso": "INVESTIGACIÓN II (SP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c8-60",
+      "carrera_id": "administracion",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-60",
+      "nombre_curso": "Leadership and Organizational Behavior",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c8-61",
+      "carrera_id": "administracion",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-61",
+      "nombre_curso": "Gestión de la Calidad en Organizaciones de Salud",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c8-62",
+      "carrera_id": "administracion",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-62",
+      "nombre_curso": "Formulación y Evaluación de Proyectos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c8-63",
+      "carrera_id": "administracion",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-63",
+      "nombre_curso": "Health Insurance Management",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c8-64",
+      "carrera_id": "administracion",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-64",
+      "nombre_curso": "Investigación II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c8-65",
+      "carrera_id": "administracion",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-65",
+      "nombre_curso": "Asignatura Electiva II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c9-66",
+      "carrera_id": "administracion",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-66",
+      "nombre_curso": "STRATEGIC DIRECTION",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c9-67",
+      "carrera_id": "administracion",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-67",
+      "nombre_curso": "PROJECT MANAGEMENT",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c9-68",
+      "carrera_id": "administracion",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-68",
+      "nombre_curso": "BUSINESS PLAN I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c9-69",
+      "carrera_id": "administracion",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-69",
+      "nombre_curso": "INVESTIGACIÓN III (SP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c9-70",
+      "carrera_id": "administracion",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-70",
+      "nombre_curso": "Dirección de Organizaciones de Salud",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c9-71",
+      "carrera_id": "administracion",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-71",
+      "nombre_curso": "Project Management",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c9-72",
+      "carrera_id": "administracion",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-72",
+      "nombre_curso": "Business Plan I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c9-73",
+      "carrera_id": "administracion",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-73",
+      "nombre_curso": "Salud Ocupacional",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c9-74",
+      "carrera_id": "administracion",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-74",
+      "nombre_curso": "Investigación III",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c9-75",
+      "carrera_id": "administracion",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-75",
+      "nombre_curso": "Asignatura Electiva III",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c10-76",
+      "carrera_id": "administracion",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-76",
+      "nombre_curso": "GESTIÓN PÚBLICA (SP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c10-77",
+      "carrera_id": "administracion",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-77",
+      "nombre_curso": "BUSINESS PLAN II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c10-78",
+      "carrera_id": "administracion",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-78",
+      "nombre_curso": "TRABAJO DE INVESTIGACIÓN (SP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c10-79",
+      "carrera_id": "administracion",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-79",
+      "nombre_curso": "Control de Gestión en Salud",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c10-80",
+      "carrera_id": "administracion",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-80",
+      "nombre_curso": "Externado",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c10-81",
+      "carrera_id": "administracion",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-81",
+      "nombre_curso": "Business Plan II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c10-82",
+      "carrera_id": "administracion",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-82",
+      "nombre_curso": "Asignatura Electiva IV (virtual)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-administracion-c10-83",
+      "carrera_id": "administracion",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-83",
+      "nombre_curso": "Investigación IV (semi presencial)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

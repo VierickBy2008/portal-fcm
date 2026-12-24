@@ -1,0 +1,1226 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/environmental/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-ingenieria-ambiental-as101-1",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 1,
+      "codigo": "AS101",
+      "nombre_curso": "Antropología socio-cultural",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-ambiental-bo101-2",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 1,
+      "codigo": "BO101",
+      "nombre_curso": "Introducción a la metodología del aprendizaje e investigación",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-ambiental-sa301-3",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 1,
+      "codigo": "SA301",
+      "nombre_curso": "Biología general",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa211-4",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 1,
+      "codigo": "AA211",
+      "nombre_curso": "Matemática I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa212-5",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 1,
+      "codigo": "AA212",
+      "nombre_curso": "Matemática básica I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa213-6",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 1,
+      "codigo": "AA213",
+      "nombre_curso": "Química I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa227-7",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 1,
+      "codigo": "AA227",
+      "nombre_curso": "Dibujo",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-ambiental-as121-8",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 2,
+      "codigo": "AS121",
+      "nombre_curso": "Sociología y ambiente",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA211"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-bo112-9",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 2,
+      "codigo": "BO112",
+      "nombre_curso": "Microbiología ambiental",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA222"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa224-10",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 2,
+      "codigo": "AA224",
+      "nombre_curso": "Física I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA213"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa221-11",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 2,
+      "codigo": "AA221",
+      "nombre_curso": "Matemática II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA211",
+        "AA212"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa222-12",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 2,
+      "codigo": "AA222",
+      "nombre_curso": "Matemática básica II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA211"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa223-13",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 2,
+      "codigo": "AA223",
+      "nombre_curso": "Química II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-ambiental-as141-14",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "AS141",
+      "nombre_curso": "Lengua y comunicación",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AS121"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-sa312-15",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "SA312",
+      "nombre_curso": "Ecología",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BO112"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ds111-16",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "DS111",
+      "nombre_curso": "Geometría descriptiva",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA227"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa234-17",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "AA234",
+      "nombre_curso": "Física II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA224"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa233-18",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "AA233",
+      "nombre_curso": "Físico-química",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA223",
+        "AA224"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa231-19",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "AA231",
+      "nombre_curso": "Matemática III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA221",
+        "AA222"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa232-20",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "AA232",
+      "nombre_curso": "Bioestadística",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA221"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-fs145-21",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "FS145",
+      "nombre_curso": "Termodinámica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA233"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-fi403-22",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "FI403",
+      "nombre_curso": "Física III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA234"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ma143-23",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "MA143",
+      "nombre_curso": "Matemática IV",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA231"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-bo131-24",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "BO131",
+      "nombre_curso": "Biodiversidad",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA312"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ge102-25",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "GE102",
+      "nombre_curso": "Geografía",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA312"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-hh223-26",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 3,
+      "codigo": "HH223",
+      "nombre_curso": "Mecánica de fluidos I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA231"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa226-27",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 5,
+      "codigo": "AA226",
+      "nombre_curso": "Teoría económica",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA232"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-hh221-28",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 5,
+      "codigo": "HH221",
+      "nombre_curso": "Dinámica de Fluidos",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH223"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-pi111-29",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 5,
+      "codigo": "PI111",
+      "nombre_curso": "Balance de Materia y Energía",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA233"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-qu115-30",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 5,
+      "codigo": "QU115",
+      "nombre_curso": "Cinética bioquímica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA233"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa215-31",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 5,
+      "codigo": "AA215",
+      "nombre_curso": "Geología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA223",
+        "GE102"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ge111-32",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 5,
+      "codigo": "GE111",
+      "nombre_curso": "Edafología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE102"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ma141-33",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 5,
+      "codigo": "MA141",
+      "nombre_curso": "Métodos Numéricos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA231",
+        "AA222"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ep305-34",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 6,
+      "codigo": "EP305",
+      "nombre_curso": "Ingeniería económica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA226"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ahk05-35",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 6,
+      "codigo": "AHK05",
+      "nombre_curso": "Relaciones Humanas",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AS141"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga101-36",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 6,
+      "codigo": "GA101",
+      "nombre_curso": "Energías renovables",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403",
+        "HH221"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa214-37",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 6,
+      "codigo": "AA214",
+      "nombre_curso": "Recursos naturales",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BO131",
+        "GE102"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ge121-38",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 6,
+      "codigo": "GE121",
+      "nombre_curso": "Hidrogeología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA215"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-hh113-39",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 6,
+      "codigo": "HH113",
+      "nombre_curso": "Hidrología General",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH223"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-hh501-40",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 6,
+      "codigo": "HH501",
+      "nombre_curso": "Meteorología",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH221"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ahd65-41",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 7,
+      "codigo": "AHD65",
+      "nombre_curso": "Constitución y derechos humanos",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AHK05"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga112-42",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 7,
+      "codigo": "GA112",
+      "nombre_curso": "Áreas naturales protegidas y bosques.",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA214"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga131-43",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 7,
+      "codigo": "GA131",
+      "nombre_curso": "Gestión e ingeniería de residuos sólidos",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA101"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga132-44",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 7,
+      "codigo": "GA132",
+      "nombre_curso": "Gestión e ingeniería de recursos hídricos",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA101"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga141-45",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 7,
+      "codigo": "GA141",
+      "nombre_curso": "Ingeniería de procesos productivos más limpios",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI111",
+        "FS145"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga151-46",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 7,
+      "codigo": "GA151",
+      "nombre_curso": "Vigilancia y monitoreo ambiental",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH501"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-as152-47",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 8,
+      "codigo": "AS152",
+      "nombre_curso": "Derecho ambiental",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AHD65"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga113-48",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 8,
+      "codigo": "GA113",
+      "nombre_curso": "Servicios ambientales",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA112"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga133-49",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 8,
+      "codigo": "GA133",
+      "nombre_curso": "Gestión y control de materiales peligrosos.",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA141"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga142-50",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 8,
+      "codigo": "GA142",
+      "nombre_curso": "Ecoeficiencia",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA141"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga152-51",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 8,
+      "codigo": "GA152",
+      "nombre_curso": "Sistemas de Información Geográfica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA112"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga114-52",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 9,
+      "codigo": "GA114",
+      "nombre_curso": "Paisajismo",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga122-53",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 9,
+      "codigo": "GA122",
+      "nombre_curso": "Calidad, contaminación y conflictos ambientales",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH501",
+        "AS152"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-pa425-54",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 9,
+      "codigo": "PA425",
+      "nombre_curso": "Diseño y evaluación de proyectos",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA141"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga153-55",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 9,
+      "codigo": "GA153",
+      "nombre_curso": "Ordenamiento ambiental y territorial",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA152"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-sa921-56",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 9,
+      "codigo": "SA921",
+      "nombre_curso": "Evaluación del impacto ambiental",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA152"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga163-57",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 9,
+      "codigo": "GA163",
+      "nombre_curso": "Innovación y tesis 1",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA141"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga135-58",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "GA135",
+      "nombre_curso": "Gestión de desastres",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA153"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga158-59",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "GA158",
+      "nombre_curso": "Simulación y modelamiento ambiental",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA153"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga161-60",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "GA161",
+      "nombre_curso": "Evaluación ambiental estratégica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA921"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga162-61",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "GA162",
+      "nombre_curso": "Sistemas integrados de gestión",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PA425"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga164-62",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "GA164",
+      "nombre_curso": "Investigación y tesis 2",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA163"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-bo122-63",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "BO122",
+      "nombre_curso": "Epidemiología ambiental",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA312"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-bo141-64",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "BO141",
+      "nombre_curso": "Biogeoquímica",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BO131",
+        "AA215"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-bo142-65",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "BO142",
+      "nombre_curso": "Eco toxicología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BO131"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-bo150-66",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "BO150",
+      "nombre_curso": "Biotecnología ambiental",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BO131",
+        "GA141"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ge151-67",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "GE151",
+      "nombre_curso": "Geotecnia ambiental",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE102"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ge132-68",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "GE132",
+      "nombre_curso": "Cambio climático",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH501"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ge133-69",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "GE133",
+      "nombre_curso": "Control de desertificación",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH501"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-au411-70",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "AU411",
+      "nombre_curso": "Planeamiento urbano y regional",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA226"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga121-71",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "GA121",
+      "nombre_curso": "Valoración económica de recursos naturales",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA113"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga154-72",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "GA154",
+      "nombre_curso": "Gestión integrada de cuencas",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA153"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga156-73",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "GA156",
+      "nombre_curso": "Ecoturismo",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA153"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga136-74",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "GA136",
+      "nombre_curso": "Evaluación y control de contaminación sonora",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga134-75",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "GA134",
+      "nombre_curso": "Remediación ambiental",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA131",
+        "GA132"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ga123-76",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "GA123",
+      "nombre_curso": "Ciudadanía ambiental",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA122"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-as153-77",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "AS153",
+      "nombre_curso": "Fiscalización ambiental",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AS152"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-sa413-78",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "SA413",
+      "nombre_curso": "Análisis de agua y desagüe",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BO112"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-sa116-79",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "SA116",
+      "nombre_curso": "Saneamiento ambiental rural",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA413",
+        "HH223"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-sa132-80",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "SA132",
+      "nombre_curso": "Saneamiento industrial",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-sa465-81",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "SA465",
+      "nombre_curso": "Tratamiento de desagües",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GA132"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-sa466-82",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "SA466",
+      "nombre_curso": "Tratamiento de desechos industriales",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-sa633-83",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "SA633",
+      "nombre_curso": "Higiene industrial",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ee344-84",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "EE344",
+      "nombre_curso": "Ingeniería de iluminación",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI403"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-sa615-85",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "SA615",
+      "nombre_curso": "Ventilación industrial",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "HH221"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-sa746-86",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "SA746",
+      "nombre_curso": "Protección y seguridad radiológica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PI111"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-sa654-87",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "SA654",
+      "nombre_curso": "Ergonomía",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SA633"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ec115-88",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "EC115",
+      "nombre_curso": "Mecánica del cuerpo rígido",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA234",
+        "AA221"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ec123-89",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "EC123",
+      "nombre_curso": "Resistencia de materiales",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC115"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa235-90",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "AA235",
+      "nombre_curso": "Topografía",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA227"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ge142-91",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "GE142",
+      "nombre_curso": "Geodesia",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA235"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ds104-92",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "DS104",
+      "nombre_curso": "Diseño gráfico digital",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA227"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa216-93",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "AA216",
+      "nombre_curso": "Computación I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa236-94",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "AA236",
+      "nombre_curso": "Computación II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA216"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ahd85-95",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "AHD85",
+      "nombre_curso": "Informes técnicos",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ma074-96",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "MA074",
+      "nombre_curso": "Matemática financiera",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA221"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ma085-97",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "MA085",
+      "nombre_curso": "Matemáticas actuariales",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP305"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-aa242-98",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "AA242",
+      "nombre_curso": "Bioestadística aplicada",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA232"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ep801-99",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "EP801",
+      "nombre_curso": "Principios y procedimientos contables",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AA221"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-pa140-100",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "PA140",
+      "nombre_curso": "Gestión empresarial",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP305"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-pa415-101",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "PA415",
+      "nombre_curso": "Diagnóstico de empresas",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EP801"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-ambiental-ahd93-102",
+      "carrera_id": "ingenieria-ambiental",
+      "ciclo": 10,
+      "codigo": "AHD93",
+      "nombre_curso": "Legislación industrial, laboral y tributaria",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AHD65"
+      ]
+    }
+  ]
+}

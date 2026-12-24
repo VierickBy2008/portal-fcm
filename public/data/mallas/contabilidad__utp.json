@@ -1,0 +1,548 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://www.utp.edu.pe/sites/default/files/mallas/MALLA_Contabilidad.pdf",
+  "fuente_nota": "Malla curricular oficial PDF publicada por la Universidad Tecnológica del Perú (utp.edu.pe). Los créditos por curso no se detallan en el folleto.",
+  "creditos_publicados": false,
+  "cursos": [
+    {
+      "id": "utp-contabilidad-c1-1",
+      "carrera_id": "contabilidad",
+      "ciclo": 1,
+      "codigo": "UTP-C01-01",
+      "nombre_curso": "Introducción a la Administración",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c1-2",
+      "carrera_id": "contabilidad",
+      "ciclo": 1,
+      "codigo": "UTP-C01-02",
+      "nombre_curso": "Introducción a la Vida Universitaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c1-3",
+      "carrera_id": "contabilidad",
+      "ciclo": 1,
+      "codigo": "UTP-C01-03",
+      "nombre_curso": "Matemática para los Negocios 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c1-4",
+      "carrera_id": "contabilidad",
+      "ciclo": 1,
+      "codigo": "UTP-C01-04",
+      "nombre_curso": "Introducción a la Contabilidad",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c1-5",
+      "carrera_id": "contabilidad",
+      "ciclo": 1,
+      "codigo": "UTP-C01-05",
+      "nombre_curso": "Comprensión y Redacción de Textos 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c1-6",
+      "carrera_id": "contabilidad",
+      "ciclo": 1,
+      "codigo": "UTP-C01-06",
+      "nombre_curso": "Individuo y Medio Ambiente",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c1-7",
+      "carrera_id": "contabilidad",
+      "ciclo": 1,
+      "codigo": "UTP-C01-07",
+      "nombre_curso": "PROG",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c2-8",
+      "carrera_id": "contabilidad",
+      "ciclo": 2,
+      "codigo": "UTP-C02-08",
+      "nombre_curso": "Gestión del Potencial Humano y Estrategias",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c2-9",
+      "carrera_id": "contabilidad",
+      "ciclo": 2,
+      "codigo": "UTP-C02-09",
+      "nombre_curso": "Matemática para los Negocios 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c2-10",
+      "carrera_id": "contabilidad",
+      "ciclo": 2,
+      "codigo": "UTP-C02-10",
+      "nombre_curso": "Comprensión y Redacción de Textos 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c2-11",
+      "carrera_id": "contabilidad",
+      "ciclo": 2,
+      "codigo": "UTP-C02-11",
+      "nombre_curso": "Informática Aplicada",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c2-12",
+      "carrera_id": "contabilidad",
+      "ciclo": 2,
+      "codigo": "UTP-C02-12",
+      "nombre_curso": "Primer Em Trabaja de ciclo.",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c2-13",
+      "carrera_id": "contabilidad",
+      "ciclo": 2,
+      "codigo": "UTP-C02-13",
+      "nombre_curso": "Generaci Capacitac potenciar",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c3-14",
+      "carrera_id": "contabilidad",
+      "ciclo": 3,
+      "codigo": "UTP-C03-14",
+      "nombre_curso": "Desarrollo de Habilidades Personales Contabilidad de Sociedades Matemática Financiera",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c3-15",
+      "carrera_id": "contabilidad",
+      "ciclo": 3,
+      "codigo": "UTP-C03-15",
+      "nombre_curso": "Problemas y desafíos en el Perú Actual",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c3-16",
+      "carrera_id": "contabilidad",
+      "ciclo": 3,
+      "codigo": "UTP-C03-16",
+      "nombre_curso": "CERT",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c3-18",
+      "carrera_id": "contabilidad",
+      "ciclo": 3,
+      "codigo": "UTP-C03-18",
+      "nombre_curso": "INGL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c4-19",
+      "carrera_id": "contabilidad",
+      "ciclo": 4,
+      "codigo": "UTP-C04-19",
+      "nombre_curso": "Estadística Aplicada para los Negocios",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c4-20",
+      "carrera_id": "contabilidad",
+      "ciclo": 4,
+      "codigo": "UTP-C04-20",
+      "nombre_curso": "Estados Financieros",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c4-21",
+      "carrera_id": "contabilidad",
+      "ciclo": 4,
+      "codigo": "UTP-C04-21",
+      "nombre_curso": "Microeconomía y Macroeconomía",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c4-22",
+      "carrera_id": "contabilidad",
+      "ciclo": 4,
+      "codigo": "UTP-C04-22",
+      "nombre_curso": "Ciudadanía y Reflexión Ética",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c4-23",
+      "carrera_id": "contabilidad",
+      "ciclo": 4,
+      "codigo": "UTP-C04-23",
+      "nombre_curso": "Legislación Comercial y Laboral",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c5-25",
+      "carrera_id": "contabilidad",
+      "ciclo": 5,
+      "codigo": "UTP-C05-25",
+      "nombre_curso": "Legislación Tributaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c5-26",
+      "carrera_id": "contabilidad",
+      "ciclo": 5,
+      "codigo": "UTP-C05-26",
+      "nombre_curso": "Contabilidad de MYPES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c5-27",
+      "carrera_id": "contabilidad",
+      "ciclo": 5,
+      "codigo": "UTP-C05-27",
+      "nombre_curso": "Investigación Académica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c5-28",
+      "carrera_id": "contabilidad",
+      "ciclo": 5,
+      "codigo": "UTP-C05-28",
+      "nombre_curso": "Costos Comerciales y de Servicios",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c5-29",
+      "carrera_id": "contabilidad",
+      "ciclo": 5,
+      "codigo": "UTP-C05-29",
+      "nombre_curso": "Análisis de la Información Financiera",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c5-30",
+      "carrera_id": "contabilidad",
+      "ciclo": 5,
+      "codigo": "UTP-C05-30",
+      "nombre_curso": "Matemática y Nivelac La Universidad podrá",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c6-31",
+      "carrera_id": "contabilidad",
+      "ciclo": 6,
+      "codigo": "UTP-C06-31",
+      "nombre_curso": "Costos Industriales",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c6-32",
+      "carrera_id": "contabilidad",
+      "ciclo": 6,
+      "codigo": "UTP-C06-32",
+      "nombre_curso": "Normas Internacionales de Información Financiera",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c6-33",
+      "carrera_id": "contabilidad",
+      "ciclo": 6,
+      "codigo": "UTP-C06-33",
+      "nombre_curso": "Gestión Financiera",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c6-34",
+      "carrera_id": "contabilidad",
+      "ciclo": 6,
+      "codigo": "UTP-C06-34",
+      "nombre_curso": "Electivo 1",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c7-35",
+      "carrera_id": "contabilidad",
+      "ciclo": 7,
+      "codigo": "UTP-C07-35",
+      "nombre_curso": "Gestión de Costos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c7-36",
+      "carrera_id": "contabilidad",
+      "ciclo": 7,
+      "codigo": "UTP-C07-36",
+      "nombre_curso": "Gestión Financiera Avanzada Tributación Aduanera y",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c7-37",
+      "carrera_id": "contabilidad",
+      "ciclo": 7,
+      "codigo": "UTP-C07-37",
+      "nombre_curso": "Gestión Logística y Producción",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c7-38",
+      "carrera_id": "contabilidad",
+      "ciclo": 7,
+      "codigo": "UTP-C07-38",
+      "nombre_curso": "Control Interno",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c7-39",
+      "carrera_id": "contabilidad",
+      "ciclo": 7,
+      "codigo": "UTP-C07-39",
+      "nombre_curso": "Contabilidad Informática",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c8-40",
+      "carrera_id": "contabilidad",
+      "ciclo": 8,
+      "codigo": "UTP-C08-40",
+      "nombre_curso": "Impacto Tributario de las NIIF",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c8-41",
+      "carrera_id": "contabilidad",
+      "ciclo": 8,
+      "codigo": "UTP-C08-41",
+      "nombre_curso": "Auditoría Financiera 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c8-42",
+      "carrera_id": "contabilidad",
+      "ciclo": 8,
+      "codigo": "UTP-C08-42",
+      "nombre_curso": "Gestión de Procesos y Base de Datos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c8-43",
+      "carrera_id": "contabilidad",
+      "ciclo": 8,
+      "codigo": "UTP-C08-43",
+      "nombre_curso": "Mercado de Capitales",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c8-44",
+      "carrera_id": "contabilidad",
+      "ciclo": 8,
+      "codigo": "UTP-C08-44",
+      "nombre_curso": "Banca y Seguros",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c8-45",
+      "carrera_id": "contabilidad",
+      "ciclo": 8,
+      "codigo": "UTP-C08-45",
+      "nombre_curso": "Contabilidad Gubernamental",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c9-46",
+      "carrera_id": "contabilidad",
+      "ciclo": 9,
+      "codigo": "UTP-C09-46",
+      "nombre_curso": "Formación para la Investigación - Contabilidad",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c9-47",
+      "carrera_id": "contabilidad",
+      "ciclo": 9,
+      "codigo": "UTP-C09-47",
+      "nombre_curso": "Finanzas Corporativas",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c9-48",
+      "carrera_id": "contabilidad",
+      "ciclo": 9,
+      "codigo": "UTP-C09-48",
+      "nombre_curso": "ERP - Planificación Recursos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c9-49",
+      "carrera_id": "contabilidad",
+      "ciclo": 9,
+      "codigo": "UTP-C09-49",
+      "nombre_curso": "Contabilidad",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c9-50",
+      "carrera_id": "contabilidad",
+      "ciclo": 9,
+      "codigo": "UTP-C09-50",
+      "nombre_curso": "Auditoría Financiera 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c10-51",
+      "carrera_id": "contabilidad",
+      "ciclo": 10,
+      "codigo": "UTP-C10-51",
+      "nombre_curso": "Auditoría Gubernamental",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c10-52",
+      "carrera_id": "contabilidad",
+      "ciclo": 10,
+      "codigo": "UTP-C10-52",
+      "nombre_curso": "Peritaje Contable",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c10-53",
+      "carrera_id": "contabilidad",
+      "ciclo": 10,
+      "codigo": "UTP-C10-53",
+      "nombre_curso": "Formulación y Evaluación de Proyectos - CC",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c10-54",
+      "carrera_id": "contabilidad",
+      "ciclo": 10,
+      "codigo": "UTP-C10-54",
+      "nombre_curso": "Contabilidad Internacional",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c10-55",
+      "carrera_id": "contabilidad",
+      "ciclo": 10,
+      "codigo": "UTP-C10-55",
+      "nombre_curso": "Taller de Investigación - Contabilidad",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-contabilidad-c10-56",
+      "carrera_id": "contabilidad",
+      "ciclo": 10,
+      "codigo": "UTP-C10-56",
+      "nombre_curso": "Ética Profesional - CC",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

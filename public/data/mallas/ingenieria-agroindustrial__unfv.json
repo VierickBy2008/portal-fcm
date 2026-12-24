@@ -1,0 +1,768 @@
+{
+  "plan_anio": "2025",
+  "fuente_oficial_url": "https://www.unfv.edu.pe/transparencia_universitaria/informacion_academica/plan_estudio/pregrado/fiis_ing_agr_p.pdf",
+  "fuente_nota": "Malla curricular oficial (Plan adecuado a la Ley N° 31803, 2025) publicada por Transparencia Universitaria de la UNFV (unfv.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unfv-ingenieria-agroindustrial-c1-1",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-01",
+      "nombre_curso": "INGLÉS I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c1-2",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-02",
+      "nombre_curso": "LENGUAJE Y COMUNICACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c1-3",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-03",
+      "nombre_curso": "FILOSOFIA Y ETICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c1-4",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-04",
+      "nombre_curso": "FUNDAMENTOS DE CALCULO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c1-5",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-05",
+      "nombre_curso": "METODOLOGIA DEL TRABAJO UNIVERSITARIO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c1-6",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-06",
+      "nombre_curso": "ACTIVIDADES CULTURALES Y DEPORTES",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c1-7",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-07",
+      "nombre_curso": "FUNDAMENTOS DE INGENIERIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c1-8",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-08",
+      "nombre_curso": "BIOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c2-9",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-09",
+      "nombre_curso": "INGLÉS II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c2-10",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-10",
+      "nombre_curso": "LIDERAZGO Y DESARRO PERSONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c2-11",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-11",
+      "nombre_curso": "MEDIO AMBIENTE Y DESARROLLO SOSTENIBLE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c2-12",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-12",
+      "nombre_curso": "CALCULO I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c2-13",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-13",
+      "nombre_curso": "TECNOLOGIAS DE LA INFORMACION COMUNICACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c2-14",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-14",
+      "nombre_curso": "SOCIOLOGIA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c2-15",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-15",
+      "nombre_curso": "QUIMICA GENERAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c2-16",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-16",
+      "nombre_curso": "GENETICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c3-17",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-17",
+      "nombre_curso": "INGLÉS III",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c3-18",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-18",
+      "nombre_curso": "PSICOLOGIA ORGANIZACIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c3-19",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-19",
+      "nombre_curso": "ESTADISTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c3-20",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-20",
+      "nombre_curso": "CALCULO II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c3-21",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-21",
+      "nombre_curso": "Y 13 METODOLOGIA DE LA INVESTIGACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c3-22",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-22",
+      "nombre_curso": "GEOPOLÍTICA Y REALIDAD NACIONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c3-23",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-23",
+      "nombre_curso": "FISICA I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c3-24",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-24",
+      "nombre_curso": "QUÍMICA ORGANICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c4-25",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-25",
+      "nombre_curso": "ADMINISTRACIÓN GENERAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c4-26",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-26",
+      "nombre_curso": "ESTADISTICA INFERENCIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c4-27",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-27",
+      "nombre_curso": "FÍSICA II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c4-28",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-28",
+      "nombre_curso": "ECONOMÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c4-29",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-29",
+      "nombre_curso": "FISICO QUÍMICA 23",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c4-30",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-30",
+      "nombre_curso": "BIOQUÍMICA I 24",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c4-31",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-31",
+      "nombre_curso": "MICROBIOLOGÍA GENERAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c5-32",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-32",
+      "nombre_curso": "INVESTIGACIÓN OPERATIVA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c5-33",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-33",
+      "nombre_curso": "MICROBIOLOGÍA APLICADA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c5-34",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-34",
+      "nombre_curso": "CONTABILIDAD PARA INGENIEROS",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c5-35",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-35",
+      "nombre_curso": "TERMODINÁMICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c5-36",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-36",
+      "nombre_curso": "BALANCE DE MATERIA Y ENERGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c5-37",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-37",
+      "nombre_curso": "BIOQUÍMICA II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c6-38",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-38",
+      "nombre_curso": "CONTROL DE CALIDAD 33",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c6-39",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-39",
+      "nombre_curso": "INGENIERÍA DE COSTOS Y PRESUPUESTOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c6-40",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-40",
+      "nombre_curso": "INGENIERÍA DE METODOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c6-41",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-41",
+      "nombre_curso": "OPERACIONES UNITARIAS I 36",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c6-42",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-42",
+      "nombre_curso": "AGROTECNIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c6-43",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-43",
+      "nombre_curso": "PRODUCCIÓN PECUARIA E 37 HIDROBIOLÓGICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c7-44",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-44",
+      "nombre_curso": "SISTEMAS INTEGRADOS DE GESTIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c7-45",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-45",
+      "nombre_curso": "MARKETING",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c7-46",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-46",
+      "nombre_curso": "INGENIERIA ECONÓMICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c7-47",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-47",
+      "nombre_curso": "INNOVACIÓN TECNOLÓGICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c7-48",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-48",
+      "nombre_curso": "OPERACIONES UNITARIAS II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c7-49",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-49",
+      "nombre_curso": "INGENIERIA DE POS COSECHA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c7-50",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-50",
+      "nombre_curso": "LABORATORIO DE ANÁLISIS 44 AGROINDUSTRIALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c8-51",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-51",
+      "nombre_curso": "GESTION AMBIENTAL EN LA AGROIDUSTRIA 46",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c8-52",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-52",
+      "nombre_curso": "SEMINARIO DE TESIS I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c8-53",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-53",
+      "nombre_curso": "EMPAQUES, ENVASES Y EMBALAJES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c8-54",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-54",
+      "nombre_curso": "INGENIERIA FINANCIERA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c8-55",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-55",
+      "nombre_curso": "TECNOLOGÍA AGROINDUSTRIAL 51",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c8-56",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-56",
+      "nombre_curso": "INGENIERÍA Y TECNOLOGÍA DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c8-57",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-57",
+      "nombre_curso": "BIOTECNOLOGIA 43",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c9-58",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-58",
+      "nombre_curso": "GESTIÓN ESTRATÉGICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c9-59",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-59",
+      "nombre_curso": "PLANEAMIENTO DE LAS OPERACIONES AGROINDUSTRIALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c9-60",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-60",
+      "nombre_curso": "FORMULACIÓN DE PROYECTOS AGROINDUSTRIALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c9-61",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-61",
+      "nombre_curso": "LOGISTICA AGROINDUSTRIAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c9-62",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-62",
+      "nombre_curso": "I TECNOLOGÍA AGROINDUSTRIAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c9-63",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-63",
+      "nombre_curso": "FRÍO PRÁCTICAS PRE PROFESIONALES",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c9-64",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-64",
+      "nombre_curso": "ELECTIVO 2 (E9 1.2) NUTRICION Y ALIMENTACION HUMANA",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c9-65",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-65",
+      "nombre_curso": "ELECTIVO 3 (E9 1.3) MARKETING INTERNACIONAL",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c9-66",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-66",
+      "nombre_curso": "ELECTIVO 3 (E9 1.4) PLAN DE NEGOCIOS AGROINDUSTRIALES",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c10-67",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-67",
+      "nombre_curso": "TRABAJO DE INVESTIGACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c10-68",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-68",
+      "nombre_curso": "AGROEXPORTACION Y COMERCIO INTERNACIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c10-69",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-69",
+      "nombre_curso": "EVALUACION Y ADMINISTRACION DE PROYECTOS AGROINDUSTRIALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c10-70",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-70",
+      "nombre_curso": "MODELAMIENTO DE PROCESOS A TRAVES DE SOFTWARE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c10-71",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-71",
+      "nombre_curso": "II TECNOLOGÍA AGROINDUSTRIAL III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c10-72",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-72",
+      "nombre_curso": "I PRÁCTICAS PRE PROFESIONALES II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c10-73",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-73",
+      "nombre_curso": "ELECTIVO 1 (E10 1.1) GESTION DE LA PRODUCCIÓN Y LA CALIDAD",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c10-74",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-74",
+      "nombre_curso": "ELECTIVO 2 (E10 1.2) GESTION DE RECURSOS HIDROBIOLOGICOS",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c10-75",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-75",
+      "nombre_curso": "ELECTIVO 3 (E10 1.3) DISEÑO Y DESARROLLO DE NUEVOS PRODUCTOS",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-ingenieria-agroindustrial-c10-76",
+      "carrera_id": "ingenieria-agroindustrial",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-76",
+      "nombre_curso": "ELECTIVO 3 (E10 1.4) CADENAS AGROINDUSTRIALES",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    }
+  ]
+}

@@ -1,0 +1,708 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://cayetano.edu.pe/pregrado/carreras/medicina/#malla-curricular",
+  "fuente_nota": "Malla curricular oficial publicada en cayetano.edu.pe. (P): Presencial, (SP): Semipresencial, (NP): No presencial. Los créditos individuales por asignatura no se publican en la vista web.",
+  "creditos_publicados": false,
+  "cursos": [
+    {
+      "id": "upch-medicina-humana-c1-1",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-01",
+      "nombre_curso": "MATEMÁTICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c1-2",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-02",
+      "nombre_curso": "QUÍMICA GENERAL (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c1-3",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-03",
+      "nombre_curso": "PRINCIPIOS DE BIOLOGÍA INTEGRATIVA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c1-4",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-04",
+      "nombre_curso": "TÉCNICAS BÁSICAS DE ATENCIÓN EN SALUD (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c1-5",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-05",
+      "nombre_curso": "FILOSOFÍA Y ÉTICA (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c1-6",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-06",
+      "nombre_curso": "DESARROLLO PERSONAL Y AUTONOMÍA (SP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c1-7",
+      "carrera_id": "medicina-humana",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-07",
+      "nombre_curso": "INGLÉS 1 (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c2-8",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-08",
+      "nombre_curso": "FÍSICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c2-9",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-09",
+      "nombre_curso": "QUÍMICA ORGÁNICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c2-10",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-10",
+      "nombre_curso": "INTRODUCCIÓN A LA BIOLOGÍA CELULAR (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c2-11",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-11",
+      "nombre_curso": "CIENCIAS SOCIALES EN EL CONTEXTO ACTUAL (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c2-12",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-12",
+      "nombre_curso": "COMUNICACIÓN Y REDACCIÓN II (AD)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c2-13",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-13",
+      "nombre_curso": "INGLÉS 2 (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c2-14",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-14",
+      "nombre_curso": "ACTIVIDAD COMPLEMENTARIA I (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c2-15",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-15",
+      "nombre_curso": "PENSAMIENTO CIENTÍFICO E INVESTIGACIÓN (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c2-16",
+      "carrera_id": "medicina-humana",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-16",
+      "nombre_curso": "CULTURA AMBIENTAL Y DESARROLLO SOSTENIBLE (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c3-17",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-17",
+      "nombre_curso": "BIOQUÍMICA Y BIOLOGÍA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c3-18",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-18",
+      "nombre_curso": "MOLECULAR (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c3-19",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-19",
+      "nombre_curso": "MICROBIOLOGÍA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c3-20",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-20",
+      "nombre_curso": "FARMACOLOGÍA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c3-21",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-21",
+      "nombre_curso": "HUMANIDADES EN MEDICINA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c3-22",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-22",
+      "nombre_curso": "INGLÉS 3 (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c3-23",
+      "carrera_id": "medicina-humana",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-23",
+      "nombre_curso": "ACTIVIDAD COMPLEMENTARIA II (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c4-24",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-24",
+      "nombre_curso": "INMUNOLOGÍA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c4-25",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-25",
+      "nombre_curso": "HEMATOLOGÍA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c4-26",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-26",
+      "nombre_curso": "APARATO LOCOMOTOR (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c4-27",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-27",
+      "nombre_curso": "SISTEMA ENDOCRINO Y REPRODUCTOR (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c4-28",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-28",
+      "nombre_curso": "SISTEMA DIGESTIVO (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c4-29",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-29",
+      "nombre_curso": "CULTURA Y PROMOCIÓN DE LA SALUD EN EL TRABAJO COMUNITARIO (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c4-30",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-30",
+      "nombre_curso": "INGLÉS 4 (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c4-31",
+      "carrera_id": "medicina-humana",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-31",
+      "nombre_curso": "ACTIVIDAD COMPLEMENTARIA III (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c5-32",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-32",
+      "nombre_curso": "INTRODUCCIÓN A LA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c5-33",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-33",
+      "nombre_curso": "INVESTIGACIÓN (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c5-34",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-34",
+      "nombre_curso": "SISTEMA NERVIOSO (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c5-35",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-35",
+      "nombre_curso": "SISTEMA CARDIOVASCULAR (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c5-36",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-36",
+      "nombre_curso": "SISTEMA RESPIRATORIO (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c5-37",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-37",
+      "nombre_curso": "APARATO EXCRETOR (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c5-38",
+      "carrera_id": "medicina-humana",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-38",
+      "nombre_curso": "ACTIVIDAD COMPLEMENTARIA IV (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c6-39",
+      "carrera_id": "medicina-humana",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-39",
+      "nombre_curso": "EPIDEMIOLOGÍA BÁSICA Y SALUD COMUNITARIA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c6-40",
+      "carrera_id": "medicina-humana",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-40",
+      "nombre_curso": "PATOLOGÍA Y MECANISMOS DE ENFERMEDAD (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c6-41",
+      "carrera_id": "medicina-humana",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-41",
+      "nombre_curso": "PSICOLOGÍA MÉDICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c6-42",
+      "carrera_id": "medicina-humana",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-42",
+      "nombre_curso": "ACTIVIDAD COMPLEMENTARIA V (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c7-43",
+      "carrera_id": "medicina-humana",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-43",
+      "nombre_curso": "INTRODUCCIÓN A CLÍNICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c8-44",
+      "carrera_id": "medicina-humana",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-44",
+      "nombre_curso": "EPIDEMIOLOGÍA CLÍNICA (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c8-45",
+      "carrera_id": "medicina-humana",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-45",
+      "nombre_curso": "CLÍNICA MÉDICA I (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c8-46",
+      "carrera_id": "medicina-humana",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-46",
+      "nombre_curso": "CLÍNICA PEDIÁTRICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c8-47",
+      "carrera_id": "medicina-humana",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-47",
+      "nombre_curso": "CLÍNICA QUIRÚRGICA I (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c9-48",
+      "carrera_id": "medicina-humana",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-48",
+      "nombre_curso": "CLÍNICA NEUROLÓGICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c9-49",
+      "carrera_id": "medicina-humana",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-49",
+      "nombre_curso": "ENFERMEDADES INFECCIOSAS Y TROPICALES (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c9-50",
+      "carrera_id": "medicina-humana",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-50",
+      "nombre_curso": "CLÍNICA DERMATOLÓGICA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c9-51",
+      "carrera_id": "medicina-humana",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-51",
+      "nombre_curso": "CLÍNICA GINECO- OBSTÉTRICA II (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c9-52",
+      "carrera_id": "medicina-humana",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-52",
+      "nombre_curso": "PSYCHIATRIC CLINIC (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c10-53",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-53",
+      "nombre_curso": "INTRODUCCIÓN A LA PRÁCTICA PROFESIONAL (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c10-54",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-54",
+      "nombre_curso": "EXTERNADO DE MEDICINA INTERNA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c10-55",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-55",
+      "nombre_curso": "EXTERNADO DE MEDICINA FAMILIAR Y PRÁCTICA AMBULATORIA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c10-56",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-56",
+      "nombre_curso": "EXTERNADO DE PSIQUIATRÍA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c10-57",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-57",
+      "nombre_curso": "EXTERNADO DE PEDIATRÍA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c10-58",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-58",
+      "nombre_curso": "EXTERNADO DE CIRUGÍA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c10-59",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-59",
+      "nombre_curso": "EXTERNADO DE GINECOLOGÍA - OBSTETRICIA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c10-60",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-60",
+      "nombre_curso": "ELECTIVO DE EXTERNADO I (P)",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c10-61",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-61",
+      "nombre_curso": "ELECTIVO DE EXTERNADO II (P)",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c10-62",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-62",
+      "nombre_curso": "ELECTIVO DE EXTERNADO III (P)",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c10-63",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-63",
+      "nombre_curso": "ELECTIVO DE EXTERNADO IV (P)",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c10-64",
+      "carrera_id": "medicina-humana",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-64",
+      "nombre_curso": "GESTIÓN (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c11-65",
+      "carrera_id": "medicina-humana",
+      "ciclo": 11,
+      "codigo": "UPCH-C11-65",
+      "nombre_curso": "INTERNADO DE MEDICINA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c11-66",
+      "carrera_id": "medicina-humana",
+      "ciclo": 11,
+      "codigo": "UPCH-C11-66",
+      "nombre_curso": "INTERNADO DE PEDIATRÍA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c11-67",
+      "carrera_id": "medicina-humana",
+      "ciclo": 11,
+      "codigo": "UPCH-C11-67",
+      "nombre_curso": "INTERNADO DE CIRUGÍA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c11-68",
+      "carrera_id": "medicina-humana",
+      "ciclo": 11,
+      "codigo": "UPCH-C11-68",
+      "nombre_curso": "INTERNADO DE GINECOLOGÍA - OBSTETRICIA (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c11-69",
+      "carrera_id": "medicina-humana",
+      "ciclo": 11,
+      "codigo": "UPCH-C11-69",
+      "nombre_curso": "INTERNADO EN EL PRIMER NIVEL DE ATENCIÓN (P)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-medicina-humana-c11-70",
+      "carrera_id": "medicina-humana",
+      "ciclo": 11,
+      "codigo": "UPCH-C11-70",
+      "nombre_curso": "TRABAJO DE INVESTIGACIÓN (NP)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

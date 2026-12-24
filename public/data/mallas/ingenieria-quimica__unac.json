@@ -1,0 +1,568 @@
+{
+  "plan_anio": "2023",
+  "fuente_oficial_url": "https://unac.edu.pe/wp-content/uploads/documentos/dugac/mallas_curriculares/pregrado/2023/P17-%20PLAN%20CURRICULAR%20DEL%20PROGRAMA%20DE%20ESTUDIOS%20DE%20INGENIERIA%20QUIMICA.pdf",
+  "fuente_nota": "Plan curricular oficial 2023 publicado por DUGAC - UNAC.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unac-ingqui-iegm01-1",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "IEGM01",
+      "nombre_curso": "MATEMÁTICA I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-iegm02-2",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "IEGM02",
+      "nombre_curso": "MATEMÁTICA BÁSICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-iegq03-3",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "IEGQ03",
+      "nombre_curso": "QUÍMICA GENERAL I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-iegh04-4",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "IEGH04",
+      "nombre_curso": "RECURSOS NATURALES DEL PERÚ",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-iegh05-5",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "IEGH05",
+      "nombre_curso": "",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-iegh06-6",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "IEGH06",
+      "nombre_curso": "",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-iegm07-7",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "IEGM07",
+      "nombre_curso": "MATEMÁTICA II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieeb08-8",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "IEEB08",
+      "nombre_curso": "QUÍMICA GENERAL II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-iegf09-9",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 1,
+      "codigo": "IEGF09",
+      "nombre_curso": "FÍSICA I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-iegh10-10",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 2,
+      "codigo": "IEGH10",
+      "nombre_curso": "PSICOLOGÍA INDUSTRIAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-iftc11-11",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 2,
+      "codigo": "IFTC11",
+      "nombre_curso": "",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-iegm12-12",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 2,
+      "codigo": "IEGM12",
+      "nombre_curso": "MATEMÁTICA III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-iegf13-13",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 2,
+      "codigo": "IEGF13",
+      "nombre_curso": "FÍSICA II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieeb14-14",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 2,
+      "codigo": "IEEB14",
+      "nombre_curso": "QUÍMICA ORGÁNICA I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieeb15-15",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 2,
+      "codigo": "IEEB15",
+      "nombre_curso": "QUÍMICA INORGÁNICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieei16-16",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 3,
+      "codigo": "IEEI16",
+      "nombre_curso": "ESTADÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieet17-17",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 3,
+      "codigo": "IEET17",
+      "nombre_curso": "",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieeb18-18",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 3,
+      "codigo": "IEEB18",
+      "nombre_curso": "QUÍMICA ORGÁNICA II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep19-19",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 3,
+      "codigo": "IEEP19",
+      "nombre_curso": "ELECTRICIDAD Y ELECTRÓNICA APLICADA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep20-20",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 3,
+      "codigo": "IEEP20",
+      "nombre_curso": "FISICOQUÍMICA I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieeb21-21",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 4,
+      "codigo": "IEEB21",
+      "nombre_curso": "QUÍMICA ANALÍTICA CUALITATIVA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep22-22",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 4,
+      "codigo": "IEEP22",
+      "nombre_curso": "MÉTODOS NUMÉRICOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep23-23",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 4,
+      "codigo": "IEEP23",
+      "nombre_curso": "FISICOQUÍMICA II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep24-24",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 4,
+      "codigo": "IEEP24",
+      "nombre_curso": "BALANCE DE MATERIA Y ENERGÍA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieeb25-25",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 4,
+      "codigo": "IEEB25",
+      "nombre_curso": "QUÍMICA ANALÍTICA CUANTITATIVA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep26-26",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 5,
+      "codigo": "IEEP26",
+      "nombre_curso": "TERMODINÁMICA I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep27-27",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 5,
+      "codigo": "IEEP27",
+      "nombre_curso": "MATERIALES DE INGENIERÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieet28-28",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 5,
+      "codigo": "IEET28",
+      "nombre_curso": "ANÁLISIS INSTRUMENTAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep29-29",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 5,
+      "codigo": "IEEP29",
+      "nombre_curso": "FENÓMENOS DE TRANSPORTE",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieei30-30",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 5,
+      "codigo": "IEEI30",
+      "nombre_curso": "METODOLOGÍA DE LA INVESTIGACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep31-31",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 5,
+      "codigo": "IEEP31",
+      "nombre_curso": "TERMODINÁMICA II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieeo32-32",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 6,
+      "codigo": "IEEO32",
+      "nombre_curso": "TRATAMIENTO DE AGUAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieee33-33",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 6,
+      "codigo": "IEEE33",
+      "nombre_curso": "MICROBIOLOGÍA INDUSTRIAL ( E )",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieee34-34",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 6,
+      "codigo": "IEEE34",
+      "nombre_curso": "QUIMICA Y TECNOLOGÍA DE ALIMENTOS ( E )",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep35-35",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 6,
+      "codigo": "IEEP35",
+      "nombre_curso": "MECANICA DE FLUIDOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep36-36",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 6,
+      "codigo": "IEEP36",
+      "nombre_curso": "TRANSFERENCIA DE CALOR",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieeo37-37",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 6,
+      "codigo": "IEEO37",
+      "nombre_curso": "PROCESOS BIOTECNOLÓGICOS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep38-38",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 6,
+      "codigo": "IEEP38",
+      "nombre_curso": "INGENIERÍA DE PROCESOS I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieee39-39",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 7,
+      "codigo": "IEEE39",
+      "nombre_curso": "METALURGIA ( E )",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieee40-40",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 7,
+      "codigo": "IEEE40",
+      "nombre_curso": "QUÍMICA Y TECNOLOGÍA TEXTIL ( E )",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieet41-41",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 7,
+      "codigo": "IEET41",
+      "nombre_curso": "LABORATORIO DE INGENIERÍA QUÍMICA I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep42-42",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 7,
+      "codigo": "IEEP42",
+      "nombre_curso": "TRANSFERENCIA DE MASA I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep44-43",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 8,
+      "codigo": "IEEP44",
+      "nombre_curso": "MECÁNICA DE PARTÍCULAS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieeo45-44",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 8,
+      "codigo": "IEEO45",
+      "nombre_curso": "MODELAMIENTO Y SIMULACIÓN DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep46-45",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 8,
+      "codigo": "IEEP46",
+      "nombre_curso": "INGENIERÍA DE PROCESOS II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep47-46",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 8,
+      "codigo": "IEEP47",
+      "nombre_curso": "TRANSFERENCIA DE MASA II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep50-47",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 9,
+      "codigo": "IEEP50",
+      "nombre_curso": "INGENIERÍA ECONÓMICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieet51-48",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 9,
+      "codigo": "IEET51",
+      "nombre_curso": "LABORATORIO DE INGENIERÍA QUÍMICA II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieee52-49",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 9,
+      "codigo": "IEEE52",
+      "nombre_curso": "SISTEMAS DE GESTIÓN DE LA CALIDAD (E)",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieee53-50",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 9,
+      "codigo": "IEEE53",
+      "nombre_curso": "ADMINISTRACIÓN Y GESTIÓN",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieet54-51",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 9,
+      "codigo": "IEET54",
+      "nombre_curso": "LABORATORIO DE INGENIERÍA QUÍMICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieeo55-52",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 9,
+      "codigo": "IEEO55",
+      "nombre_curso": "INGENIERÍA AMBIENTAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep56-53",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 9,
+      "codigo": "IEEP56",
+      "nombre_curso": "DISEÑO DE PLANTAS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieeo57-54",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "IEEO57",
+      "nombre_curso": "SEGURIDAD INDUSTRIAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieei58-55",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "IEEI58",
+      "nombre_curso": "TESIS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingqui-ieep59-56",
+      "carrera_id": "ingenieria-quimica",
+      "ciclo": 10,
+      "codigo": "IEEP59",
+      "nombre_curso": "FORMULACIÓN Y EVALUACIÓN DE",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

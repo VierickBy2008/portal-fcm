@@ -1,0 +1,538 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://www.utp.edu.pe/sites/default/files/mallas/MALLA_Psicologia.pdf",
+  "fuente_nota": "Malla curricular oficial PDF publicada por la Universidad Tecnológica del Perú (utp.edu.pe). Los créditos por curso no se detallan en el folleto.",
+  "creditos_publicados": false,
+  "cursos": [
+    {
+      "id": "utp-psicologia-c1-1",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "UTP-C01-01",
+      "nombre_curso": "Comprensión y Redacción de Textos 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c1-2",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "UTP-C01-02",
+      "nombre_curso": "Individuo y Medio Ambiente",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c1-3",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "UTP-C01-03",
+      "nombre_curso": "Introducción a la Vida Universitaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c1-4",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "UTP-C01-04",
+      "nombre_curso": "Introducción a la Psicología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c1-5",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "UTP-C01-05",
+      "nombre_curso": "Observación del Comportamiento",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c2-6",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UTP-C02-06",
+      "nombre_curso": "Comprensión y Redacción de Textos 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c2-7",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UTP-C02-07",
+      "nombre_curso": "Bases Biológicas del Comportamiento",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c2-8",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UTP-C02-08",
+      "nombre_curso": "Tecnologías del Aprendizaje",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c2-9",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UTP-C02-09",
+      "nombre_curso": "Psicología del Desarrollo 1: Aprendizaje de Servicio",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c2-10",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UTP-C02-10",
+      "nombre_curso": "Observación y Entrevista",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c2-11",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UTP-C02-11",
+      "nombre_curso": "Prime Trabaj ciclo.",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c2-12",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UTP-C02-12",
+      "nombre_curso": "Gener Capac potenc",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c3-13",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "UTP-C03-13",
+      "nombre_curso": "Problemas y Desafíos en el Perú Actual",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c3-14",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "UTP-C03-14",
+      "nombre_curso": "Neuropsicología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c3-15",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "UTP-C03-15",
+      "nombre_curso": "Personalidad",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c3-16",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "UTP-C03-16",
+      "nombre_curso": "Psicología del Desarrollo 2: Aprendizaje de Servicio",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c3-17",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "UTP-C03-17",
+      "nombre_curso": "Psicología Experimental",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c3-19",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "UTP-C03-19",
+      "nombre_curso": "Progra",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c4-20",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "UTP-C04-20",
+      "nombre_curso": "Ciudadanía y Reflexión Ética",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c4-21",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "UTP-C04-21",
+      "nombre_curso": "Motivación y Emoción",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c4-22",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "UTP-C04-22",
+      "nombre_curso": "Psicopatología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c4-23",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "UTP-C04-23",
+      "nombre_curso": "Estadística Descriptiva para Psicología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c4-24",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "UTP-C04-24",
+      "nombre_curso": "Psicología Social - Comunitaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c5-26",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "UTP-C05-26",
+      "nombre_curso": "Investigación Académica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c5-27",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "UTP-C05-27",
+      "nombre_curso": "Psicología de las Organizaciones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c5-28",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "UTP-C05-28",
+      "nombre_curso": "Estadística Inferencial para Psicología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c5-29",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "UTP-C05-29",
+      "nombre_curso": "Pruebas Psicológicas 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c5-30",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "UTP-C05-30",
+      "nombre_curso": "Curso Integrador 1: Portafolio 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c5-31",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "UTP-C05-31",
+      "nombre_curso": "Electivo 1",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c6-34",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UTP-C06-34",
+      "nombre_curso": "Gestión Humana en las Organizaciones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c6-35",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UTP-C06-35",
+      "nombre_curso": "Creatividad e Innovación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c6-36",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UTP-C06-36",
+      "nombre_curso": "Diagnóstico Diferencial",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c6-37",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UTP-C06-37",
+      "nombre_curso": "Psicología Educativa",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c6-38",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UTP-C06-38",
+      "nombre_curso": "Diagnostico Vocacional y Educacional",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c6-39",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UTP-C06-39",
+      "nombre_curso": "Pruebas Psicológicas 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c7-40",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UTP-C07-40",
+      "nombre_curso": "Dificultades del Aprendizaje",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c7-41",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UTP-C07-41",
+      "nombre_curso": "Diagnóstico Organizacional",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c7-42",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UTP-C07-42",
+      "nombre_curso": "Psicología Cultural",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c7-43",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UTP-C07-43",
+      "nombre_curso": "Dinámica de Grupos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c7-44",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UTP-C07-44",
+      "nombre_curso": "Técnicas Psicoterapéuticas",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c7-45",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UTP-C07-45",
+      "nombre_curso": "Electivo 2",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c8-46",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "UTP-C08-46",
+      "nombre_curso": "Cambio y Transformación Organizacional",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c8-47",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "UTP-C08-47",
+      "nombre_curso": "Ética en Psicología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c8-48",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "UTP-C08-48",
+      "nombre_curso": "Intervención Psicoeducativa",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c8-49",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "UTP-C08-49",
+      "nombre_curso": "Formación para la Investigación en Psicología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c8-50",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "UTP-C08-50",
+      "nombre_curso": "Taller de Rehabilitación Social",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c8-51",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "UTP-C08-51",
+      "nombre_curso": "Curso Integrador 2: Portafolio 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c9-52",
+      "carrera_id": "psicologia",
+      "ciclo": 9,
+      "codigo": "UTP-C09-52",
+      "nombre_curso": "Consultoría en Organizaciones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c9-53",
+      "carrera_id": "psicologia",
+      "ciclo": 9,
+      "codigo": "UTP-C09-53",
+      "nombre_curso": "Investigación Aplicada a la Psicología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c9-54",
+      "carrera_id": "psicologia",
+      "ciclo": 9,
+      "codigo": "UTP-C09-54",
+      "nombre_curso": "Internado 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c10-55",
+      "carrera_id": "psicologia",
+      "ciclo": 10,
+      "codigo": "UTP-C10-55",
+      "nombre_curso": "Formación para la",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c10-56",
+      "carrera_id": "psicologia",
+      "ciclo": 10,
+      "codigo": "UTP-C10-56",
+      "nombre_curso": "Taller de Investigación - Psicología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-psicologia-c10-57",
+      "carrera_id": "psicologia",
+      "ciclo": 10,
+      "codigo": "UTP-C10-57",
+      "nombre_curso": "Internado 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

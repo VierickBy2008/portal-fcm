@@ -1,0 +1,438 @@
+{
+  "plan_anio": "2023",
+  "fuente_oficial_url": "https://unac.edu.pe/wp-content/uploads/documentos/dugac/mallas_curriculares/pregrado/2023/P12-%20PLAN%20CURRICULAR%20DEL%20PROGRAMA%20DE%20ESTUDIOS%20DE%20INGENIER%C3%8DA%20INDUSTRIAL_.pdf",
+  "fuente_nota": "Plan curricular oficial 2023 publicado por la Oficina de Calidad / DUGAC de la UNAC (unac.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unac-ingenieria-industrial-iieg101-1",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "IIEG101",
+      "nombre_curso": "IDIOMA I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iieg102-2",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "IIEG102",
+      "nombre_curso": "CÁLCULO I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iieg103-3",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "IIEG103",
+      "nombre_curso": "MATEMÁTICA BÁSICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee101-4",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "IIEE101",
+      "nombre_curso": "QUÍMICA GENERAL",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iieg104-5",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "IIEG104",
+      "nombre_curso": "ECONOMÍA DE EMPRESAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iieg105-6",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "IIEG105",
+      "nombre_curso": "ACTIVIDADES CULTURALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iieg201-7",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "IIEG201",
+      "nombre_curso": "IDIOMA II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iieg202-8",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "IIEG202",
+      "nombre_curso": "CÁLCULO II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iieg203-9",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "IIEG203",
+      "nombre_curso": "FÍSICA I CONTABILIDAD",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iieg204-10",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "IIEG204",
+      "nombre_curso": "EMPRESARIAL DIBUJO Y GEOMETRÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iieg205-11",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "IIEG205",
+      "nombre_curso": "DESCRIPTIVA INTRODUCCIÓN A LA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee201-12",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "IIEE201",
+      "nombre_curso": "INGENIERÍA INDUSTRIAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iieg301-13",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "IIEG301",
+      "nombre_curso": "IDIOMA III",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iieg302-14",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "IIEG302",
+      "nombre_curso": "CÁLCULO III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iieg303-15",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "IIEG303",
+      "nombre_curso": "FÍSICA II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee301-16",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "IIEE301",
+      "nombre_curso": "QUÍMICA INDUSTRIAL METODOLOGÍA DE LA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iieg304-17",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "IIEG304",
+      "nombre_curso": "INVESTIGACIÓN Y REDACCIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iieg305-18",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "IIEG305",
+      "nombre_curso": "ESTADÍSTICA BÁSICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee401-19",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "IIEE401",
+      "nombre_curso": "ESTRUCTURADA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee402-20",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "IIEE402",
+      "nombre_curso": "MECÁNICA APLICADA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee403-21",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "IIEE403",
+      "nombre_curso": "INGENIERÍA DE COSTOS I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee404-22",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "IIEE404",
+      "nombre_curso": "ESTUDIO DEL TRABAJO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee405-23",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "IIEE405",
+      "nombre_curso": "APLICACIÓN DE LAS TIC´S EMPRENDEDURISMO E",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee406-24",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "IIEE406",
+      "nombre_curso": "INNOVACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee501-25",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "IIEE501",
+      "nombre_curso": "INDUSTRIA INGENIERÍA DE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee502-26",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "IIEE502",
+      "nombre_curso": "PLANTAS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee503-27",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "IIEE503",
+      "nombre_curso": "ESTADÍSTICA APLICADA PROCESO DE",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee504-28",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "IIEE504",
+      "nombre_curso": "MANUFACTURA I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee505-29",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "IIEE505",
+      "nombre_curso": "INGENIERÍA DE COSTOS II INVESTIGACIÓN DE",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee506-30",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "IIEE506",
+      "nombre_curso": "OPERACIONES",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee601-31",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "IIEE601",
+      "nombre_curso": "MANUFACTURA II LOGISTICA INTEGRAL Y SUMINISTRO",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee603-32",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "IIEE603",
+      "nombre_curso": "INGENIERÍA ELÉCTRICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee604-33",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "IIEE604",
+      "nombre_curso": "INGENIERÍA FINANCIERA I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee605-34",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "IIEE605",
+      "nombre_curso": "DISEÑO DE OPERACIONES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee606-35",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "IIEE606",
+      "nombre_curso": "CONTROL DE PROCESOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee701-36",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "IIEE701",
+      "nombre_curso": "",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee702-37",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "IIEE702",
+      "nombre_curso": "",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee801-38",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "IIEE801",
+      "nombre_curso": "",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee902-39",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "IIEE902",
+      "nombre_curso": "• ROBÓTICA INDUSTRIAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee1001-40",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "IIEE1001",
+      "nombre_curso": "ERGONOMÍA INDUSTRIAL INGENIERÍA Y GESTIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee1002-41",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "IIEE1002",
+      "nombre_curso": "AMBIENTAL PSICOLOGÍA INDUSTRIAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee1003-42",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "IIEE1003",
+      "nombre_curso": "Y ORGANIZACIONAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unac-ingenieria-industrial-iiee1004-43",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "IIEE1004",
+      "nombre_curso": "TESIS III • FINANZAS CORPORATIVAS • PATENTES Y MARCAS • PROSPECTIVA • COMERCIO ELECTRÓNICO • ENERGÍAS ALTERNATIVAS",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

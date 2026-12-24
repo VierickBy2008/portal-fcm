@@ -1,0 +1,390 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://file.urp.edu.pe/file-urp-20261014-022835-211-8366acfd7e366552.pdf",
+  "fuente_nota": "Plan curricular oficial publicado por la Universidad Ricardo Palma (urp.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "urp-administracion-negocios-internacionales-eb0005-1",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 1,
+      "codigo": "EB-0005",
+      "nombre_curso": "Matemática",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-bc0111-2",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 1,
+      "codigo": "BC-0111",
+      "nombre_curso": "Administración",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-bc0112-3",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 1,
+      "codigo": "BC-0112",
+      "nombre_curso": "Economía I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-eb0008-4",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 2,
+      "codigo": "EB-0008",
+      "nombre_curso": "Filosofía y Ética",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-eb0009-5",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 2,
+      "codigo": "EB-0009",
+      "nombre_curso": "Psicología General",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-eb0010-6",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 2,
+      "codigo": "EB-0010",
+      "nombre_curso": "Formación Histórica del Perú",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-bc0212-7",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 2,
+      "codigo": "BC-0212",
+      "nombre_curso": "Economía II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BC-0112"
+      ]
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-bc0213-8",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 2,
+      "codigo": "BC-0213",
+      "nombre_curso": "Matemática II",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "EB-0005"
+      ]
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-eb0013-9",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 3,
+      "codigo": "EB-0013",
+      "nombre_curso": "Realidad Nacional",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-eb0014-10",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 3,
+      "codigo": "EB-0014",
+      "nombre_curso": "Globalización e Integración",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-bc0311-11",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 3,
+      "codigo": "BC-0311",
+      "nombre_curso": "Estadística General",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BC-0213"
+      ]
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-bc0312-12",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 3,
+      "codigo": "BC-0312",
+      "nombre_curso": "Planeamiento Estratégico",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-bc0313-13",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 3,
+      "codigo": "BC-0313",
+      "nombre_curso": "Matemática Financiera",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BC-0213"
+      ]
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-bc0314-14",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 3,
+      "codigo": "BC-0314",
+      "nombre_curso": "Economía Global",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BC-0212"
+      ]
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-ng0401-15",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 4,
+      "codigo": "NG-0401",
+      "nombre_curso": "Comercio Global",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BC-0314"
+      ]
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-bc0411-16",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 4,
+      "codigo": "BC-0411",
+      "nombre_curso": "Estadística Aplicada",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-bc0413-17",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 4,
+      "codigo": "BC-0413",
+      "nombre_curso": "Contabilidad",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-ng0501-18",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 5,
+      "codigo": "NG-0501",
+      "nombre_curso": "Administración Aduanera",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-ng0502-19",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 5,
+      "codigo": "NG-0502",
+      "nombre_curso": "Logística Global",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-bc0511-20",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 5,
+      "codigo": "BC-0511",
+      "nombre_curso": "Derecho Empresarial",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-bc0512-21",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 5,
+      "codigo": "BC-0512",
+      "nombre_curso": "Costos y Presupuestos",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BC-0413"
+      ]
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-bc0513-22",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 5,
+      "codigo": "BC-0513",
+      "nombre_curso": "Investigación de Mercados",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BC-0411"
+      ]
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-ng0601-23",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 6,
+      "codigo": "NG-0601",
+      "nombre_curso": "Finanzas Corporativas (Inglés)",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BC-0512"
+      ]
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-ng0603-24",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 6,
+      "codigo": "NG-0603",
+      "nombre_curso": "Derecho Empresarial II (Inglés)",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BC-0511"
+      ]
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-bc0611-25",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 6,
+      "codigo": "BC-0611",
+      "nombre_curso": "Marketing",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-bc0612-26",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 6,
+      "codigo": "BC-0612",
+      "nombre_curso": "Gestión del Talento Humano",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BC-0111"
+      ]
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-ng0703-27",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 7,
+      "codigo": "NG-0703",
+      "nombre_curso": "Tributación del Comercio Exterior",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-ng0801-28",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 8,
+      "codigo": "NG-0801",
+      "nombre_curso": "Metodología de la Investigación",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-ng0904-29",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 9,
+      "codigo": "NG-0904",
+      "nombre_curso": "Plan de Negocios Globales (Inglés)",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-ng1004-30",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 10,
+      "codigo": "NG-1004",
+      "nombre_curso": "Ética y Responsabilidad Social en",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-ng0605-31",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 6,
+      "codigo": "NG-0605",
+      "nombre_curso": "Tecnologías Disruptivas para los",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-ng0706-32",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 6,
+      "codigo": "NG-0706",
+      "nombre_curso": "y Neuromarketing (Inglés)",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-ng0707-33",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 6,
+      "codigo": "NG-0707",
+      "nombre_curso": "Cargas Especiales (Inglés)",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-ng0806-34",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 8,
+      "codigo": "NG-0806",
+      "nombre_curso": "Comercio Global (Inglés) (Electivo",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-ng0807-35",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 8,
+      "codigo": "NG-0807",
+      "nombre_curso": "Internacionales (Inglés) (Electivo",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-administracion-negocios-internacionales-ng1006-36",
+      "carrera_id": "administracion-negocios-internacionales",
+      "ciclo": 10,
+      "codigo": "NG-1006",
+      "nombre_curso": "Económica del Asia Pacífico",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

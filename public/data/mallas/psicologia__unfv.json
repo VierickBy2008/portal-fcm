@@ -1,0 +1,1018 @@
+{
+  "plan_anio": "2025",
+  "fuente_oficial_url": "https://www.unfv.edu.pe/transparencia_universitaria/informacion_academica/plan_estudio/pregrado/fps_psi_p.pdf",
+  "fuente_nota": "Malla curricular oficial (Plan adecuado a la Ley N° 31803, 2025) publicada por Transparencia Universitaria de la UNFV (unfv.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unfv-psicologia-c1-1",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-01",
+      "nombre_curso": "BIOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c1-2",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-02",
+      "nombre_curso": "TEORÍAS Y ENFOQUES DELA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c1-3",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-03",
+      "nombre_curso": "BASES SOCIALES DEL COMPORTAMIENTO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c1-4",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-04",
+      "nombre_curso": "PENSAMIENTO FILOSÓFICO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c1-5",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-05",
+      "nombre_curso": "ACTIVIDADES CULTURALES Y",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c1-6",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-06",
+      "nombre_curso": "DESARROLLO PERSONAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c1-7",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-07",
+      "nombre_curso": "ESTRATEGIAS DE APRENDIZAJE UNIVERSITARIO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c1-8",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-08",
+      "nombre_curso": "TALLERDE EXPRESIÓNORAL Y",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c1-9",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-09",
+      "nombre_curso": "INGLÉS I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c1-10",
+      "carrera_id": "psicologia",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-10",
+      "nombre_curso": "PROYECTO INTEGRADOR I: DEL DESARROLLO DE LA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c2-11",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-11",
+      "nombre_curso": "EPISTEMOLOGÍA DE LA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c2-12",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-12",
+      "nombre_curso": "PSICOLOGÍA PSICOFISIOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c2-13",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-13",
+      "nombre_curso": "PROCESOS COGNITIVOS",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c2-14",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-14",
+      "nombre_curso": "METODOLOGÍA DE INVESTIGACIÓN CIENTÍFICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c2-15",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-15",
+      "nombre_curso": "DEPORTIVAS PSICOBIOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c2-16",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-16",
+      "nombre_curso": "GLOBALIZACIÓN Y REALIDAD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c2-17",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-17",
+      "nombre_curso": "RAZONAMIENTO MATEMÁTICO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c2-18",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-18",
+      "nombre_curso": "ESCRITA INGLÉS II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c2-19",
+      "carrera_id": "psicologia",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-19",
+      "nombre_curso": "PROYECTO INTEGRADOR II: UN PROGRAMA DE ESTRATEGIAS ESTUDIOS",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c3-20",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-20",
+      "nombre_curso": "PSICOLOGÍA PSICOLOGÍA DEL APRENDIZAJE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c3-21",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-21",
+      "nombre_curso": "MOTIVACIÓN Y EMOCIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c3-22",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-22",
+      "nombre_curso": "PSICOLOGÍA MATEMÁTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c3-23",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-23",
+      "nombre_curso": "TALLERDELIDERAZGO Y SOCIAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c3-24",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-24",
+      "nombre_curso": "INNOVACIÓN Y EMPRENDIMIENTO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c3-25",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-25",
+      "nombre_curso": "NACIONAL MEDIOAMBIENTE Y SALUD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c3-26",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-26",
+      "nombre_curso": "BIOÉTICA EN EL EJERCICIO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c3-27",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-27",
+      "nombre_curso": "INGLÉS III",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c3-28",
+      "carrera_id": "psicologia",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-28",
+      "nombre_curso": "APLICACIÓN DE 19 DE PROYECTO INTEGRADOR III: EN CAMPAÑA AMBIENTE DE MEJORA DEL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c4-29",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-29",
+      "nombre_curso": "I PSICOLOGÍA DEL APRENDIZAJE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c4-30",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-30",
+      "nombre_curso": "TEORÍAS DE LA PERSONALIDAD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c4-31",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-31",
+      "nombre_curso": "I TEORÍA CONDUCTUAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c4-32",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-32",
+      "nombre_curso": "RESPONSABILIDAD TEORÍA PSICODINÁMICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c4-33",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-33",
+      "nombre_curso": "PSICOLOGÍA DEL DESARROLLO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c4-34",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-34",
+      "nombre_curso": "PSICOLOGÍA MATEMÁTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c4-35",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-35",
+      "nombre_curso": "PROFESIONAL PSICOLOGÍA ECONÓMICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c4-36",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-36",
+      "nombre_curso": "FUNDAMENTOSPSICOLÓGICOS GESTIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c4-37",
+      "carrera_id": "psicologia",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-37",
+      "nombre_curso": "PARTICIPACIÓN PROYECTO INTEGRADOR IV: MEDIO DE UNA CAMPAÑA DE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c5-38",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-38",
+      "nombre_curso": "ANÁLISIS EXPERIMENTAL II COMPORTAMIENTO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c5-39",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-39",
+      "nombre_curso": "TEORÍA COGNITIVA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c5-40",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-40",
+      "nombre_curso": "TEORÍA HUMANISTA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c5-41",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-41",
+      "nombre_curso": "EVALUACIÓN PSICOLÓGICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c5-42",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-42",
+      "nombre_curso": "I PSICOLOGÍA DEL DESARROLLO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c5-43",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-43",
+      "nombre_curso": "II PSICOMETRÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c5-44",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-44",
+      "nombre_curso": "LIDERAZGO EN LAS ORGANIZACIONES",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c5-45",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-45",
+      "nombre_curso": "DE LA COMPORTAMIENTO DEL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c5-46",
+      "carrera_id": "psicologia",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-46",
+      "nombre_curso": "PARTICIPACIÓN PROYECTO INTEGRADOR V: PARTICIPA SALUD CAMPAÑADE EVALUACIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c6-47",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-47",
+      "nombre_curso": "DEL 12 PSICOLOGÍA DE LA SEXUALIDAD",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c6-48",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-48",
+      "nombre_curso": "PSICOLOGÍA DE LA FAMILIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c6-49",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-49",
+      "nombre_curso": "EVALUACIÓN PSICOLÓGICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c6-50",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-50",
+      "nombre_curso": "I GESTIÓN ESTRATÉGICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c6-51",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-51",
+      "nombre_curso": "II INVESTIGACIÓN CUANTITATIVA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c6-52",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-52",
+      "nombre_curso": "PROYECTO INTEGRADOR VI: UNA CAMPAÑA SOBRE FAMILIA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c6-53",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-53",
+      "nombre_curso": "53-54 1 CP6 1.1 REQ. 41 EVALUACIÓN PSICOLÓGICA EN EDUCATIVO GI CA EN EL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c6-54",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-54",
+      "nombre_curso": "CP6 2.1 REQ. 6 PROYECTO DEVIDA I PSICOLÓGICO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c6-55",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-55",
+      "nombre_curso": "CP6 3.1 34 ESTADÍSTICA APLICADAA LA I CIENTÍFICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c6-56",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-56",
+      "nombre_curso": "CP6 4.1 41 EVALUACIÓN PSICOLÓGICA EN CLÍNICA I GI CA EN EL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c6-57",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-57",
+      "nombre_curso": "CP6 5.1 REQ. 41 PRUEBAS PSICOLÓGICAS ORGANIZACIONES GI CA EN EL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c6-58",
+      "carrera_id": "psicologia",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-58",
+      "nombre_curso": "E6.3 REQ. 31 ANÁLISIS FUNCIONAL DE LA LA CREATIVIDAD",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c7-59",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-59",
+      "nombre_curso": "NEUROPSICOLOGÍA I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c7-60",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-60",
+      "nombre_curso": "CONDUCTAANORMAL I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c7-61",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-61",
+      "nombre_curso": "II PSICOLOGÍACLÍNICA Y SALUD",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c7-62",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-62",
+      "nombre_curso": "PSICOLOGÍA EDUCATIVA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c7-63",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-63",
+      "nombre_curso": "I INVESTIGACIÓN CUANTITATIVA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c7-64",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-64",
+      "nombre_curso": "PARTICIPA EN 50 SEXUALIDAD Y GESTIÓN BASADA EN PROCESOS",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c7-65",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-65",
+      "nombre_curso": "PROYECTO INTEGRADOR VII: EN LA IMPLEMENTACIÓN DE UN DE ORIENTACIÓN Y CONSEJERÍA PSICOLÓGICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c7-66",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-66",
+      "nombre_curso": "63-64 CP7 1.2 REQ. CP6 EL ÁMBITO DIAGNÓSTICO E INFORME EN 1.1 EDUCATIVA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c7-67",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-67",
+      "nombre_curso": "CP7 2.2 REQ. CP6 2.1 PROYECTO DE VIDA II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c7-68",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-68",
+      "nombre_curso": "CP7 3.2 CP6 INVESTIGACIÓN ESTADÍSTICA APLICADAA LA 3.1 II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c7-69",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-69",
+      "nombre_curso": "CP7 4.2 CP6 PSICOLOGÍA 4.1 EVALUACIÓN PSICOLÓGICA EN CLÍNICA II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c7-70",
+      "carrera_id": "psicologia",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-70",
+      "nombre_curso": "CP7 5.2 REQ. CP6 EN 5.1 EVALUACIÓN PSICOLÓGICA EN EL ORGANIZACIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c8-71",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-71",
+      "nombre_curso": "NEUROPSICOLOGÍA II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c8-72",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-72",
+      "nombre_curso": "CONDUCTAANORMAL II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c8-73",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-73",
+      "nombre_curso": "PÚBLICA PSICOLOGÍA COMUNITARIA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c8-74",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-74",
+      "nombre_curso": "PSICOLOGÍA ORGANIZACIONAL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c8-75",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-75",
+      "nombre_curso": "II INVESTIGACIÓN CUALITATIVA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c8-76",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-76",
+      "nombre_curso": "GESTIÓN DE LA CALIDAD",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c8-77",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-77",
+      "nombre_curso": "PARTICIPACIÓN 62 SERVICIO PROYECTO INTEGRADOR VIII: EMPODERA A LÍDERES DE UNA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c8-78",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-78",
+      "nombre_curso": "CP8. 3.3 CP7 INVESTIGACIÓN CONSTRUCCIÓN DE INSTRUMENTOS 3.2 EVALUACIÓN PSICOLÓGICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c8-79",
+      "carrera_id": "psicologia",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-79",
+      "nombre_curso": "CP8 4.3 PSICOLOGÍA CP7 4.2 DIAGNÓSTICO E INFORME EN CLÍNICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c9-80",
+      "carrera_id": "psicologia",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-80",
+      "nombre_curso": "PROGRAMAS DEPROMOCIÓN PSICOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c9-81",
+      "carrera_id": "psicologia",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-81",
+      "nombre_curso": "PSICOLOGÍA DELAANSIEDAD DEPRESIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c9-82",
+      "carrera_id": "psicologia",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-82",
+      "nombre_curso": "DINÁMICAS DEGRUPO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c9-83",
+      "carrera_id": "psicologia",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-83",
+      "nombre_curso": "INVESTIGACIÓN CUALITATIVA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c9-84",
+      "carrera_id": "psicologia",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-84",
+      "nombre_curso": "I CREACIÓNY GESTIÓN DEORGANIZACIONES DE SERVICIOSPSICOLÓGICOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c9-85",
+      "carrera_id": "psicologia",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-85",
+      "nombre_curso": "PROYECTO INTEGRADOR IX: CREA DE SERVICIOSPSICOLÓGICOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c9-86",
+      "carrera_id": "psicologia",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-86",
+      "nombre_curso": "E9.3 REQ. 69 EVALUACIÓN DEL DESEMPEÑO ENTORNOS LABORALES",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c9-87",
+      "carrera_id": "psicologia",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-87",
+      "nombre_curso": "E9.5 31 FORENSE MODIFICACIÓN Y COMPORTAMIENTO",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c10-88",
+      "carrera_id": "psicologia",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-88",
+      "nombre_curso": "EN 76 PSICOLOGÍA DELAS CRISIS, EMERGENCIAS DESASTRES",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c10-89",
+      "carrera_id": "psicologia",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-89",
+      "nombre_curso": "YLA PREVENCIÓN DE PROBLEMAS PSICOSOCIALES",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c10-90",
+      "carrera_id": "psicologia",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-90",
+      "nombre_curso": "NEGOCIACIÓN YRESOLUCIÓN CONFLICTOS",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c10-91",
+      "carrera_id": "psicologia",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-91",
+      "nombre_curso": "DESARROLLO DE LA CULTURA II ORGANIZACIONAL LABORAL Y GESTIÓNDEL",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c10-92",
+      "carrera_id": "psicologia",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-92",
+      "nombre_curso": "PROYECTO INTEGRADORX: APLICACIÓN UN PROGRAMADE INTERVENCIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c10-93",
+      "carrera_id": "psicologia",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-93",
+      "nombre_curso": "YPROFESIONAL REQ. CP10 11.5 CP9 DISEÑO YEVACLRUÉADCITIOÓSN: 11.4 FAMILIA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c10-94",
+      "carrera_id": "psicologia",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-94",
+      "nombre_curso": "ELECTIVA 15 - 16 92-93",
+      "creditos": 2,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c10-95",
+      "carrera_id": "psicologia",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-95",
+      "nombre_curso": "E10.2 59 PROGRAMAS SOCIAL-EMOCIONAL DE DESARROLLO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c10-96",
+      "carrera_id": "psicologia",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-96",
+      "nombre_curso": "E10.3 REQ. 77 EN INTERVENCIÓN PSICOLÓGICA EN Y DEPRESIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c10-97",
+      "carrera_id": "psicologia",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-97",
+      "nombre_curso": "PSICOTERAPIA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c11-98",
+      "carrera_id": "psicologia",
+      "ciclo": 11,
+      "codigo": "UNFV-C11-98",
+      "nombre_curso": "Y 79 TESIS I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c11-99",
+      "carrera_id": "psicologia",
+      "ciclo": 11,
+      "codigo": "UNFV-C11-99",
+      "nombre_curso": "PRÁCTICA PRE PROFESIONALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c12-100",
+      "carrera_id": "psicologia",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-100",
+      "nombre_curso": "TRABAJO DE INVESTIGACIÓN",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-psicologia-c12-101",
+      "carrera_id": "psicologia",
+      "ciclo": 12,
+      "codigo": "UNFV-C12-101",
+      "nombre_curso": "I PRÁCTICA PRE PROFESIONALES II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

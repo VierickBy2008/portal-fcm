@@ -1,0 +1,858 @@
+{
+  "plan_anio": "2025",
+  "fuente_oficial_url": "https://industrial.unitru.edu.pe/wp-content/uploads/2025/03/MALLA-CURRICULAR-DE-INGENIERIA-INDUSTRIAL.pdf",
+  "fuente_nota": "Malla curricular oficial publicada por la Escuela de Ingeniería Industrial (UNT, unitru.edu.pe). Los créditos por curso no se detallan en el resumen.",
+  "creditos_publicados": false,
+  "cursos": [
+    {
+      "id": "unt-ingind-c1-1",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "UNT-IND-0101",
+      "nombre_curso": "INTRODUCCION A LA INGENIERIA INDUSTRIAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c1-2",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "UNT-IND-0102",
+      "nombre_curso": "EXPRESION GRAFICA EN INGENIERIA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c1-3",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "UNT-IND-0103",
+      "nombre_curso": "DESARROLLO PERSONAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c1-4",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "UNT-IND-0104",
+      "nombre_curso": "DESARROLLO DEL PENSAMIENTO LÓGICO MATEMÁTICO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c1-5",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "UNT-IND-0105",
+      "nombre_curso": "LECTURA CRÍTICA Y REDACCIÓN DE TEXTOS ACADÉMICOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c1-6",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "UNT-IND-0106",
+      "nombre_curso": "INTRODUCCION AL ANALISIS MATEMATICO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c1-7",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "UNT-IND-0107",
+      "nombre_curso": "QUÍMICA GENERAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c1-8",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "UNT-IND-0108",
+      "nombre_curso": "TALLER DE TECNICAS DE COMUNICACION EFICAZ",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c1-9",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "UNT-IND-0109",
+      "nombre_curso": "TALLER DE MÚSICA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c1-10",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "UNT-IND-0110",
+      "nombre_curso": "TALLER DE LIDERAZGO Y TRABAJO EN EQUIPO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c1-11",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "UNT-IND-0111",
+      "nombre_curso": "TALLER DE DEPORTE",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c1-12",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 1,
+      "codigo": "UNT-IND-0112",
+      "nombre_curso": "TALLER DE TEATRO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c2-13",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "UNT-IND-0213",
+      "nombre_curso": "ALGEBRA LINEAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c2-14",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "UNT-IND-0214",
+      "nombre_curso": "SOCIEDAD CULTURA Y ECOLOGÍA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c2-15",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "UNT-IND-0215",
+      "nombre_curso": "CULTURA INVESTIGATIVA Y PENSAMIENTO CRÍTICO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c2-16",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "UNT-IND-0216",
+      "nombre_curso": "ETICA, CONVIVENCIA HUMANA Y CIUDADANÍA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c2-17",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "UNT-IND-0217",
+      "nombre_curso": "ANÁLISIS MATEMÁTICO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c2-18",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "UNT-IND-0218",
+      "nombre_curso": "FÍSICA GENERAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c2-19",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "UNT-IND-0219",
+      "nombre_curso": "TALLER DE MANEJO DE TIC",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c2-20",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "UNT-IND-0220",
+      "nombre_curso": "TALLER DE DANZAS FOLCLÓRICAS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c2-21",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "UNT-IND-0221",
+      "nombre_curso": "TALLER DE DEPORTE",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c2-22",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 2,
+      "codigo": "UNT-IND-0222",
+      "nombre_curso": "TALLER DE MÚSICA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c3-23",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "UNT-IND-0323",
+      "nombre_curso": "DISEÑO DE INGENIERÍA I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c3-24",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "UNT-IND-0324",
+      "nombre_curso": "QUÍMICA INDUSTRIAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c3-25",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "UNT-IND-0325",
+      "nombre_curso": "FÍSICA GENERAL II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c3-26",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "UNT-IND-0326",
+      "nombre_curso": "ANÁLISIS MATEMÁTICO II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c3-27",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "UNT-IND-0327",
+      "nombre_curso": "LENGUAJES DE PROGRAMACIÓN",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c3-28",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 3,
+      "codigo": "UNT-IND-0328",
+      "nombre_curso": "MICROECONOMÍA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c4-29",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "UNT-IND-0429",
+      "nombre_curso": "DISEÑO DE INGENIERÍA II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c4-30",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "UNT-IND-0430",
+      "nombre_curso": "ESTADÍSTICA I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c4-31",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "UNT-IND-0431",
+      "nombre_curso": "MECANICA DE SOLIDOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c4-32",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "UNT-IND-0432",
+      "nombre_curso": "ECUACIONES DIFERENCIALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c4-33",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "UNT-IND-0433",
+      "nombre_curso": "MACROECONOMÍA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c4-34",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 4,
+      "codigo": "UNT-IND-0434",
+      "nombre_curso": "TERMODINÁMICA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c5-35",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "UNT-IND-0535",
+      "nombre_curso": "INGENIERÍA ELÉCTRICA INDUSTRIAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c5-36",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "UNT-IND-0536",
+      "nombre_curso": "ESTADÍSTICA II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c5-37",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "UNT-IND-0537",
+      "nombre_curso": "METODOLOGÍA DE LA INVESTIGACIÓN",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c5-38",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "UNT-IND-0538",
+      "nombre_curso": "MATERIALES INDUSTRIALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c5-39",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "UNT-IND-0539",
+      "nombre_curso": "CONTABILIDAD EMPRESARIAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c5-40",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "UNT-IND-0540",
+      "nombre_curso": "OPERACIONES Y PROCESOS UNITARIOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c5-41",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "UNT-IND-0541",
+      "nombre_curso": "EL SOCIOLOGÍA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c5-42",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 5,
+      "codigo": "UNT-IND-0542",
+      "nombre_curso": "EL COMPORTAMIENTO ORGANIZACIONAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c6-43",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "UNT-IND-0643",
+      "nombre_curso": "ESTUDIO DE TRABAJO I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c6-44",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "UNT-IND-0644",
+      "nombre_curso": "INVESTIGACIÓN DE MERCADOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c6-45",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "UNT-IND-0645",
+      "nombre_curso": "MAQUINARIAS Y EQUIPOS INDUSTRIALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c6-46",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "UNT-IND-0646",
+      "nombre_curso": "BASE DE DATOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c6-47",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "UNT-IND-0647",
+      "nombre_curso": "COSTOS INDUSTRIALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c6-48",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "UNT-IND-0648",
+      "nombre_curso": "PROCESOS INDUSTRIALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c6-49",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "UNT-IND-0649",
+      "nombre_curso": "MÉTODOS NUMÉRICOS COMPUTACIONALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c6-50",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "UNT-IND-0650",
+      "nombre_curso": "RESPONSABILIDAD SOCIAL CORPORATIVA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c6-51",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 6,
+      "codigo": "UNT-IND-0651",
+      "nombre_curso": "LEGISLACIÓN EMPRESARIAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c7-52",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "UNT-IND-0752",
+      "nombre_curso": "MARKETING",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c7-53",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "UNT-IND-0753",
+      "nombre_curso": "INVESTIGACIÓN DE OPERACIONES I",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c7-54",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "UNT-IND-0754",
+      "nombre_curso": "SEGURIDAD Y SALUD OCUPACIONAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c7-55",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "UNT-IND-0755",
+      "nombre_curso": "ESTUDIO DEL TRABAJO II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c7-56",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "UNT-IND-0756",
+      "nombre_curso": "GESTIÓN DE PROCESOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c7-57",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "UNT-IND-0757",
+      "nombre_curso": "INGENIERÍA ECONÓMICA Y FINANCIERA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c7-58",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "UNT-IND-0758",
+      "nombre_curso": "GESTIÓN DE PYMES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c7-59",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 7,
+      "codigo": "UNT-IND-0759",
+      "nombre_curso": "ERGONOMÍA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c8-60",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "UNT-IND-0860",
+      "nombre_curso": "LOGÍSTICA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c8-61",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "UNT-IND-0861",
+      "nombre_curso": "INVESTIGACIÓN DE OPERACIONES II",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c8-62",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "UNT-IND-0862",
+      "nombre_curso": "INGENIERÍA AMBIENTAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c8-63",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "UNT-IND-0863",
+      "nombre_curso": "PLANEAMIENTO Y CONTROL DE OPERACIONES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c8-64",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "UNT-IND-0864",
+      "nombre_curso": "CONTROL DE CALIDAD",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c8-65",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "UNT-IND-0865",
+      "nombre_curso": "DISEÑO DE PRODUCTOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c8-66",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "UNT-IND-0866",
+      "nombre_curso": "PRÁCTICAS PRE PROFESIONALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c8-67",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "UNT-IND-0867",
+      "nombre_curso": "INNOVACIÓN Y EMPRENDIMIENTO DE EMPRESAS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c8-68",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 8,
+      "codigo": "UNT-IND-0868",
+      "nombre_curso": "TECNOLOGÍAS INDUSTRIALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c9-69",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "UNT-IND-0969",
+      "nombre_curso": "SIMULACIÓN DE SISTEMAS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c9-70",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "UNT-IND-0970",
+      "nombre_curso": "GESTIÓN DE LA CALIDAD",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c9-71",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "UNT-IND-0971",
+      "nombre_curso": "INGENIERÍA DE SOFTWARE",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c9-72",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "UNT-IND-0972",
+      "nombre_curso": "FORMULACIÓN Y EVALUACIÓN DE PROYECTOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c9-73",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "UNT-IND-0973",
+      "nombre_curso": "SISTEMAS INTEGRADOS DE GESTIÓN",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c9-74",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "UNT-IND-0974",
+      "nombre_curso": "SISTEMAS DE PRODUCCIÓN AVANZADOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c9-75",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "UNT-IND-0975",
+      "nombre_curso": "GESTIÓN DE MANTENIMIENTO",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c9-76",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 9,
+      "codigo": "UNT-IND-0976",
+      "nombre_curso": "COMERCIO INTERNACIONAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c10-77",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "UNT-IND-1077",
+      "nombre_curso": "GESTIÓN ESTRATÉGICA DE ORGANIZACIONES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c10-78",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "UNT-IND-1078",
+      "nombre_curso": "ADMINISTRACIÓN DE RECURSOS HUMANOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c10-79",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "UNT-IND-1079",
+      "nombre_curso": "DISEÑO DE PLANTAS INDUSTRIALES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c10-80",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "UNT-IND-1080",
+      "nombre_curso": "GERENCIA DE PROYECTOS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c10-81",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "UNT-IND-1081",
+      "nombre_curso": "SEMINARIO DE TESIS DE INGENIERÍA INDUSTRIAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c10-82",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "UNT-IND-1082",
+      "nombre_curso": "SISTEMAS DE INFORMACIÓN GERENCIAL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c10-83",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "UNT-IND-1083",
+      "nombre_curso": "GERENCIA DE OPERACIONES",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c10-84",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "UNT-IND-1084",
+      "nombre_curso": "AUTOMATIZACIÓN Y ROBÓTICA",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unt-ingind-c10-85",
+      "carrera_id": "ingenieria-industrial",
+      "ciclo": 10,
+      "codigo": "UNT-IND-1085",
+      "nombre_curso": "TALLER DE PROCESOS ERP",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

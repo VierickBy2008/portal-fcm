@@ -1,0 +1,538 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://www.utp.edu.pe/sites/default/files/mallas/MALLA_Economia.pdf",
+  "fuente_nota": "Malla curricular oficial PDF publicada por la Universidad Tecnológica del Perú (utp.edu.pe). Los créditos por curso no se detallan en el folleto.",
+  "creditos_publicados": false,
+  "cursos": [
+    {
+      "id": "utp-economia-c1-1",
+      "carrera_id": "economia",
+      "ciclo": 1,
+      "codigo": "UTP-C01-01",
+      "nombre_curso": "Problemas y Desafíos en el Perú Actual",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c1-2",
+      "carrera_id": "economia",
+      "ciclo": 1,
+      "codigo": "UTP-C01-02",
+      "nombre_curso": "Introducción a la Vida Universitaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c1-3",
+      "carrera_id": "economia",
+      "ciclo": 1,
+      "codigo": "UTP-C01-03",
+      "nombre_curso": "Matemática para los Negocios 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c1-4",
+      "carrera_id": "economia",
+      "ciclo": 1,
+      "codigo": "UTP-C01-04",
+      "nombre_curso": "Introducción a la Economía",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c1-5",
+      "carrera_id": "economia",
+      "ciclo": 1,
+      "codigo": "UTP-C01-05",
+      "nombre_curso": "Comprensión y Redacción de Textos 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c2-6",
+      "carrera_id": "economia",
+      "ciclo": 2,
+      "codigo": "UTP-C02-06",
+      "nombre_curso": "Lógica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c2-7",
+      "carrera_id": "economia",
+      "ciclo": 2,
+      "codigo": "UTP-C02-07",
+      "nombre_curso": "Gestión General",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c2-8",
+      "carrera_id": "economia",
+      "ciclo": 2,
+      "codigo": "UTP-C02-08",
+      "nombre_curso": "Matemática para los Negocios 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c2-9",
+      "carrera_id": "economia",
+      "ciclo": 2,
+      "codigo": "UTP-C02-09",
+      "nombre_curso": "Historia del Pensamiento Económico",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c2-10",
+      "carrera_id": "economia",
+      "ciclo": 2,
+      "codigo": "UTP-C02-10",
+      "nombre_curso": "Comprensión y Redacción de Textos 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c2-11",
+      "carrera_id": "economia",
+      "ciclo": 2,
+      "codigo": "UTP-C02-11",
+      "nombre_curso": "Primer E Trabaja d ciclo.",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c2-12",
+      "carrera_id": "economia",
+      "ciclo": 2,
+      "codigo": "UTP-C02-12",
+      "nombre_curso": "Generac Capacita potencia",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c3-13",
+      "carrera_id": "economia",
+      "ciclo": 3,
+      "codigo": "UTP-C03-13",
+      "nombre_curso": "Matemática para Economistas 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c3-14",
+      "carrera_id": "economia",
+      "ciclo": 3,
+      "codigo": "UTP-C03-14",
+      "nombre_curso": "Fundamentos de Contabilidad",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c3-15",
+      "carrera_id": "economia",
+      "ciclo": 3,
+      "codigo": "UTP-C03-15",
+      "nombre_curso": "Individuo y Medio Ambiente",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c3-16",
+      "carrera_id": "economia",
+      "ciclo": 3,
+      "codigo": "UTP-C03-16",
+      "nombre_curso": "Estadística Aplicada para los Negocios",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c4-18",
+      "carrera_id": "economia",
+      "ciclo": 4,
+      "codigo": "UTP-C04-18",
+      "nombre_curso": "Matemáticas para Economistas 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c4-19",
+      "carrera_id": "economia",
+      "ciclo": 4,
+      "codigo": "UTP-C04-19",
+      "nombre_curso": "Matemática Financiera",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c4-20",
+      "carrera_id": "economia",
+      "ciclo": 4,
+      "codigo": "UTP-C04-20",
+      "nombre_curso": "Microeconomía 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c4-21",
+      "carrera_id": "economia",
+      "ciclo": 4,
+      "codigo": "UTP-C04-21",
+      "nombre_curso": "Ciudadanía y Reflexión Ética",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c4-22",
+      "carrera_id": "economia",
+      "ciclo": 4,
+      "codigo": "UTP-C04-22",
+      "nombre_curso": "Contabilidad Financiera",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c5-24",
+      "carrera_id": "economia",
+      "ciclo": 5,
+      "codigo": "UTP-C05-24",
+      "nombre_curso": "Informática Aplicada",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c5-25",
+      "carrera_id": "economia",
+      "ciclo": 5,
+      "codigo": "UTP-C05-25",
+      "nombre_curso": "Microeconomía 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c5-26",
+      "carrera_id": "economia",
+      "ciclo": 5,
+      "codigo": "UTP-C05-26",
+      "nombre_curso": "Investigación Académica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c5-27",
+      "carrera_id": "economia",
+      "ciclo": 5,
+      "codigo": "UTP-C05-27",
+      "nombre_curso": "Macroeconomía 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c5-28",
+      "carrera_id": "economia",
+      "ciclo": 5,
+      "codigo": "UTP-C05-28",
+      "nombre_curso": "Contabilidad Gerencial y de Costos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c5-30",
+      "carrera_id": "economia",
+      "ciclo": 5,
+      "codigo": "UTP-C05-30",
+      "nombre_curso": "Matemática y Nivela La Universidad pod",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c6-31",
+      "carrera_id": "economia",
+      "ciclo": 6,
+      "codigo": "UTP-C06-31",
+      "nombre_curso": "Macroeconomía 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c6-32",
+      "carrera_id": "economia",
+      "ciclo": 6,
+      "codigo": "UTP-C06-32",
+      "nombre_curso": "Inferencia Estadística",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c6-33",
+      "carrera_id": "economia",
+      "ciclo": 6,
+      "codigo": "UTP-C06-33",
+      "nombre_curso": "Derecho y Economía",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c6-35",
+      "carrera_id": "economia",
+      "ciclo": 6,
+      "codigo": "UTP-C06-35",
+      "nombre_curso": "Finanzas Corporativas 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c6-36",
+      "carrera_id": "economia",
+      "ciclo": 6,
+      "codigo": "UTP-C06-36",
+      "nombre_curso": "Organización Industrial",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c7-37",
+      "carrera_id": "economia",
+      "ciclo": 7,
+      "codigo": "UTP-C07-37",
+      "nombre_curso": "Econometría 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c7-38",
+      "carrera_id": "economia",
+      "ciclo": 7,
+      "codigo": "UTP-C07-38",
+      "nombre_curso": "Economía del Comportamiento Economía Internacional",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c7-39",
+      "carrera_id": "economia",
+      "ciclo": 7,
+      "codigo": "UTP-C07-39",
+      "nombre_curso": "Teoría Monetaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c7-40",
+      "carrera_id": "economia",
+      "ciclo": 7,
+      "codigo": "UTP-C07-40",
+      "nombre_curso": "Finanzas Corporativas 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c7-41",
+      "carrera_id": "economia",
+      "ciclo": 7,
+      "codigo": "UTP-C07-41",
+      "nombre_curso": "Teoría de la Regulación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c8-42",
+      "carrera_id": "economia",
+      "ciclo": 8,
+      "codigo": "UTP-C08-42",
+      "nombre_curso": "Econometría 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c8-43",
+      "carrera_id": "economia",
+      "ciclo": 8,
+      "codigo": "UTP-C08-43",
+      "nombre_curso": "Instrumentos de Inversión",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c8-44",
+      "carrera_id": "economia",
+      "ciclo": 8,
+      "codigo": "UTP-C08-44",
+      "nombre_curso": "Análisis de Datos 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c8-45",
+      "carrera_id": "economia",
+      "ciclo": 8,
+      "codigo": "UTP-C08-45",
+      "nombre_curso": "Economía del Desarrollo",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c8-46",
+      "carrera_id": "economia",
+      "ciclo": 8,
+      "codigo": "UTP-C08-46",
+      "nombre_curso": "Electivo 1",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c9-47",
+      "carrera_id": "economia",
+      "ciclo": 9,
+      "codigo": "UTP-C09-47",
+      "nombre_curso": "Economía Pública",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c9-48",
+      "carrera_id": "economia",
+      "ciclo": 9,
+      "codigo": "UTP-C09-48",
+      "nombre_curso": "Análisis de Datos 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c9-49",
+      "carrera_id": "economia",
+      "ciclo": 9,
+      "codigo": "UTP-C09-49",
+      "nombre_curso": "Formulación y Evaluación de Proyectos de Inversión",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c9-50",
+      "carrera_id": "economia",
+      "ciclo": 9,
+      "codigo": "UTP-C09-50",
+      "nombre_curso": "Formación para la Investigación - Economía",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c9-51",
+      "carrera_id": "economia",
+      "ciclo": 9,
+      "codigo": "UTP-C09-51",
+      "nombre_curso": "Electivo 2",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c10-52",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "UTP-C10-52",
+      "nombre_curso": "Dirección Estratégica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c10-53",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "UTP-C10-53",
+      "nombre_curso": "Dirección Financiera",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c10-54",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "UTP-C10-54",
+      "nombre_curso": "Ética Profesional y Responsabilidad Social",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c10-55",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "UTP-C10-55",
+      "nombre_curso": "Habilidades Gerenciales",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c10-56",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "UTP-C10-56",
+      "nombre_curso": "Taller de Investigación - Economía",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-economia-c10-57",
+      "carrera_id": "economia",
+      "ciclo": 10,
+      "codigo": "UTP-C10-57",
+      "nombre_curso": "Electivo 3",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    }
+  ]
+}

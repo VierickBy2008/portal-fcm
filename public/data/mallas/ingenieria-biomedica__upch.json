@@ -1,0 +1,698 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://cayetano.edu.pe/pregrado/carreras/ingenieria-biomedica/#malla-curricular",
+  "fuente_nota": "Malla curricular oficial publicada en cayetano.edu.pe. (P): Presencial, (SP): Semipresencial, (NP): No presencial. Los créditos individuales por asignatura no se publican en la vista web.",
+  "creditos_publicados": false,
+  "cursos": [
+    {
+      "id": "upch-ingenieria-biomedica-c1-1",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-01",
+      "nombre_curso": "Introducción a Ingeniería Biomédica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c1-2",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-02",
+      "nombre_curso": "Comunicación y Redacción 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c1-3",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-03",
+      "nombre_curso": "Filosofía y Ética",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c1-4",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-04",
+      "nombre_curso": "Inglés 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c1-5",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-05",
+      "nombre_curso": "Fundamentos de cálculo",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c1-6",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-06",
+      "nombre_curso": "Álgebra matricial y geometría analítica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c1-7",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 1,
+      "codigo": "UPCH-C01-07",
+      "nombre_curso": "Fundamentos de programación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c2-8",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-08",
+      "nombre_curso": "Física para ingeniería 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c2-9",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-09",
+      "nombre_curso": "Cultura ambiental y desarrollo sostenible",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c2-10",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-10",
+      "nombre_curso": "Ciencias sociales en el contexto actual",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c2-11",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-11",
+      "nombre_curso": "Inglés 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c2-12",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-12",
+      "nombre_curso": "Química General",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c2-13",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-13",
+      "nombre_curso": "Cálculo diferencial para ingeniería",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c2-14",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-14",
+      "nombre_curso": "Actividad complementaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c2-15",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 2,
+      "codigo": "UPCH-C02-15",
+      "nombre_curso": "Procesos de Innovación en ingeniería",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c3-16",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-16",
+      "nombre_curso": "Química Orgánica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c3-17",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-17",
+      "nombre_curso": "Física para ingeniería 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c3-18",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-18",
+      "nombre_curso": "Inglés 3",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c3-19",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-19",
+      "nombre_curso": "Cálculo integral para ingeniería",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c3-20",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-20",
+      "nombre_curso": "Programación avanzada",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c3-21",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 3,
+      "codigo": "UPCH-C03-21",
+      "nombre_curso": "Morfofisiología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c4-22",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-22",
+      "nombre_curso": "Inglés 4",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c4-23",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-23",
+      "nombre_curso": "Cálculo vectorial para ingeniería",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c4-24",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-24",
+      "nombre_curso": "Electrónica básica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c4-25",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-25",
+      "nombre_curso": "Bioquímica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c4-26",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-26",
+      "nombre_curso": "Morfofisiología 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c4-27",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-27",
+      "nombre_curso": "Electrostática y electromagnetismo",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c4-28",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 4,
+      "codigo": "UPCH-C04-28",
+      "nombre_curso": "Fundamentos de fabricación digital",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c5-29",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-29",
+      "nombre_curso": "Actividad complementaria 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c5-30",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-30",
+      "nombre_curso": "Circuitos electrónicos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c5-31",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-31",
+      "nombre_curso": "Bioestadística",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c5-32",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-32",
+      "nombre_curso": "Diseño en ingeniería",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c5-33",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-33",
+      "nombre_curso": "Instrumentación biomédica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c5-34",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-34",
+      "nombre_curso": "Tratamiento digital de señales",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c5-35",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-35",
+      "nombre_curso": "Ciencia e ingeniería de materiales",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c5-36",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 5,
+      "codigo": "UPCH-C05-36",
+      "nombre_curso": "Molecular biology for engineers",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c6-37",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-37",
+      "nombre_curso": "Fisiopatología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c6-38",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-38",
+      "nombre_curso": "Proyectos de Ingeniería 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c6-39",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-39",
+      "nombre_curso": "Ingeniería clínica 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c6-40",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-40",
+      "nombre_curso": "Procesamiento de señales biomédicas",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c6-41",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-41",
+      "nombre_curso": "Artificial intelligence in healthcare",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c6-42",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-42",
+      "nombre_curso": "Fundamentos de biomecánica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c6-43",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 6,
+      "codigo": "UPCH-C06-43",
+      "nombre_curso": "Biomateriales",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c7-44",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-44",
+      "nombre_curso": "Actividad complementaria 3",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c7-45",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-45",
+      "nombre_curso": "Proyectos de Ingeniería 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c7-46",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-46",
+      "nombre_curso": "Normas y regulaciones en bioingeniería",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c7-47",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-47",
+      "nombre_curso": "Ingeniería clínica 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c7-48",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-48",
+      "nombre_curso": "Fundamentos of tiny machine learning",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c7-49",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-49",
+      "nombre_curso": "Teoría de control",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c7-50",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-50",
+      "nombre_curso": "Mecánica y transporte de fluidos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c7-51",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 7,
+      "codigo": "UPCH-C07-51",
+      "nombre_curso": "Ingeniería de tejidos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c8-52",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-52",
+      "nombre_curso": "Desarrollo profesional",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c8-53",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-53",
+      "nombre_curso": "Modelo de negocios en ingeniería biomédica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c8-54",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-54",
+      "nombre_curso": "Gestión del ciclo de vida de dispositivos médicos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c8-55",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-55",
+      "nombre_curso": "Mantenimiento de equipos médicos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c8-56",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-56",
+      "nombre_curso": "Computer vision for biomedicalimaging",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c8-57",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 8,
+      "codigo": "UPCH-C08-57",
+      "nombre_curso": "Mecánica de los biomateriales (Virtual)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c9-58",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-58",
+      "nombre_curso": "Proyecto de Tesis en Ingeniería",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c9-59",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-59",
+      "nombre_curso": "Health technology assessment",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c9-60",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-60",
+      "nombre_curso": "Arquitectura e Ingeniería Hospitalaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c9-61",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-61",
+      "nombre_curso": "IA generativa y LLMS en salud",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c9-62",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-62",
+      "nombre_curso": "Ingeniería de Rehabilitación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c9-63",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 9,
+      "codigo": "UPCH-C09-63",
+      "nombre_curso": "Electivo 1",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c10-64",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-64",
+      "nombre_curso": "Actividad complementaria 4",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c10-65",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-65",
+      "nombre_curso": "Trabajo de investigación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c10-66",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-66",
+      "nombre_curso": "Equipos de soporte vital",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c10-67",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-67",
+      "nombre_curso": "Electivo 2",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c10-68",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-68",
+      "nombre_curso": "Electivo 3",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "upch-ingenieria-biomedica-c10-69",
+      "carrera_id": "ingenieria-biomedica",
+      "ciclo": 10,
+      "codigo": "UPCH-C10-69",
+      "nombre_curso": "Electivo 4",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    }
+  ]
+}

@@ -1,0 +1,847 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/electrical/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-ingenieria-electrica-bma01-1",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 1,
+      "codigo": "BMA01",
+      "nombre_curso": "Differential Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electrica-bfi01-2",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 1,
+      "codigo": "BFI01",
+      "nombre_curso": "Physics I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electrica-bma03-3",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 1,
+      "codigo": "BMA03",
+      "nombre_curso": "Linear Algebra",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electrica-bmt01-4",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 1,
+      "codigo": "BMT01",
+      "nombre_curso": "Introduction to University Work",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee150-5",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 1,
+      "codigo": "EE150",
+      "nombre_curso": "Introduction to Computer Engineering",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electrica-brc01-6",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 1,
+      "codigo": "BRC01",
+      "nombre_curso": "Communication and Writing",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electrica-bma02-7",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 2,
+      "codigo": "BMA02",
+      "nombre_curso": "Integral Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA01"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-bfi02-8",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 2,
+      "codigo": "BFI02",
+      "nombre_curso": "Electromagnetism and Optics",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BFI01",
+        "BMA01"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-bqu01-9",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 2,
+      "codigo": "BQU01",
+      "nombre_curso": "Chemistry I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee250-10",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 2,
+      "codigo": "EE250",
+      "nombre_curso": "Technical Drawing",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE150"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-bic01-11",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 2,
+      "codigo": "BIC01",
+      "nombre_curso": "Introduction to Computing",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electrica-brn01-12",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 2,
+      "codigo": "BRN01",
+      "nombre_curso": "National Reality and Human Rights",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electrica-bma04-13",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 3,
+      "codigo": "BMA04",
+      "nombre_curso": "Advanced Calculus I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA02"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-beg01-14",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 3,
+      "codigo": "BEG01",
+      "nombre_curso": "General Economy",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee320-15",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 3,
+      "codigo": "EE320",
+      "nombre_curso": "Electrical Circuits I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BFI02"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-bma05-16",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 3,
+      "codigo": "BMA05",
+      "nombre_curso": "Statistics and Probabilities",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA02"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-bma07-17",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 3,
+      "codigo": "BMA07",
+      "nombre_curso": "Algorithms and Data Structures",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BIC01"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-bie01-18",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 3,
+      "codigo": "BIE01",
+      "nombre_curso": "Foreign Language",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electrica-bma06-19",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 4,
+      "codigo": "BMA06",
+      "nombre_curso": "Advanced Calculus II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA04"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee410-20",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 4,
+      "codigo": "EE410",
+      "nombre_curso": "Analysis of Signals and Systems",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA04"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee420-21",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 4,
+      "codigo": "EE420",
+      "nombre_curso": "Electrical Circuits II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE320"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee461-22",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 4,
+      "codigo": "EE461",
+      "nombre_curso": "Electronic Circuits I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE320"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee430-23",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 4,
+      "codigo": "EE430",
+      "nombre_curso": "Digital Systems",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA07",
+        "EE320"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee520-24",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 5,
+      "codigo": "EE520",
+      "nombre_curso": "Theory of Electromagnetic Fields",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA06",
+        "EE320"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee621-25",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 5,
+      "codigo": "EE621",
+      "nombre_curso": "Electric Control and Automation",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE430"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee581-26",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 5,
+      "codigo": "EE581",
+      "nombre_curso": "Introduction to Electrical Design",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE420"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee532-27",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 5,
+      "codigo": "EE532",
+      "nombre_curso": "Thermodynamics and Turbomachinery",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA06"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-bma08-28",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 5,
+      "codigo": "BMA08",
+      "nombre_curso": "Numerical Methods",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA07",
+        "EE410"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee325-29",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 6,
+      "codigo": "EE325",
+      "nombre_curso": "Power Transmision Lines",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE420",
+        "EE520"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee211-30",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 6,
+      "codigo": "EE211",
+      "nombre_curso": "Electrical Machines I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA08",
+        "EE520"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee603-31",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 6,
+      "codigo": "EE603",
+      "nombre_curso": "Dynamic Systems",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA08"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee637-32",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 6,
+      "codigo": "EE637",
+      "nombre_curso": "Microprocessor Based Digital Systems",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA08",
+        "EE430"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee384-33",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 6,
+      "codigo": "EE384",
+      "nombre_curso": "Economic Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BEG01",
+        "BMA08"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-bef01-34",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 6,
+      "codigo": "BEF01",
+      "nombre_curso": "Ethics and Political Philosophy",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee353-35",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 7,
+      "codigo": "EE353",
+      "nombre_curso": "Analysis of Power Systems I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE325"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee214-36",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 7,
+      "codigo": "EE214",
+      "nombre_curso": "Electrical Machines II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE211"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee345-37",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 7,
+      "codigo": "EE345",
+      "nombre_curso": "Electrical Installations I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE325"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee615-38",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 7,
+      "codigo": "EE615",
+      "nombre_curso": "Control I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE603"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee705-39",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 7,
+      "codigo": "EE705",
+      "nombre_curso": "Management and Leadership",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BEF01"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee706-40",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 7,
+      "codigo": "EE706",
+      "nombre_curso": "Innovation and Entrepreneurship",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE637"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee354-41",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 8,
+      "codigo": "EE354",
+      "nombre_curso": "Analysis of Power Systems II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE353"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee225-42",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 8,
+      "codigo": "EE225",
+      "nombre_curso": "Electrical Machines III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE214"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee346-43",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 8,
+      "codigo": "EE346",
+      "nombre_curso": "Electrical Installations II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE345"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee811-44",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 8,
+      "codigo": "EE811",
+      "nombre_curso": "Power Electronics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE461",
+        "EE615"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee805-45",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 8,
+      "codigo": "EE805",
+      "nombre_curso": "Selected Topics in Engineering",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE706"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee806-46",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 8,
+      "codigo": "EE806",
+      "nombre_curso": "Project Formulation and Management",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE706"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee445-47",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 9,
+      "codigo": "EE445",
+      "nombre_curso": "Final Design Project",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE806"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee315-48",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 9,
+      "codigo": "EE315",
+      "nombre_curso": "Power Plant I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE225",
+        "EE532"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee446-49",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE446",
+      "nombre_curso": "Research Project",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE445"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-xp101-50",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "XP101",
+      "nombre_curso": "Co-Op Education",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electrica-bae01-51",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "BAE01",
+      "nombre_curso": "Extra-Curriculum Activities",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee316-52",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE316",
+      "nombre_curso": "Power Plant II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE315"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee113-53",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE113",
+      "nombre_curso": "Theory of Electrical Networks",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE112",
+        "MA185"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee400-54",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE400",
+      "nombre_curso": "Business Development",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE421"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee384-55",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE384",
+      "nombre_curso": "Economics Engineering",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE353"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee616-56",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE616",
+      "nombre_curso": "Control II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE615"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee435-57",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE435",
+      "nombre_curso": "Industrial Electronics",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE615"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee235-58",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE235",
+      "nombre_curso": "Design of Electrical Machines",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE225"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee335-59",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE335",
+      "nombre_curso": "High Voltage I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE354",
+        "EE521"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee344-60",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE344",
+      "nombre_curso": "Lighting Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE345"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee375-61",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE375",
+      "nombre_curso": "Stability of Power Systems",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE354",
+        "EE225"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee376-62",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE376",
+      "nombre_curso": "Protection of Power Systems",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE354"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee389-63",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE389",
+      "nombre_curso": "Energy Economics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE384"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee625-64",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE625",
+      "nombre_curso": "Control III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE616"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee641-65",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE641",
+      "nombre_curso": "Control Laboratory",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE616"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee347-66",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE347",
+      "nombre_curso": "Rural Electrification",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE346"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee385-67",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE385",
+      "nombre_curso": "Electricity Valuation and Pricing",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE315",
+        "EE384"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee386-68",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE386",
+      "nombre_curso": "Evaluation of Electrical Engineering Projects",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE424"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee387-69",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE387",
+      "nombre_curso": "Planning of Electrical Engineering Projects",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE424"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee388-70",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE388",
+      "nombre_curso": "Design of Medium and High Voltage Transformation Stations",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE346",
+        "EE325"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-electrica-ee626-71",
+      "carrera_id": "ingenieria-electrica",
+      "ciclo": 10,
+      "codigo": "EE626",
+      "nombre_curso": "Control IV",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EE625"
+      ]
+    }
+  ]
+}

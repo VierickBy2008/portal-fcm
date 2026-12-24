@@ -1,0 +1,930 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/statistical/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-estadistica-es111-1",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "ES111",
+      "nombre_curso": "Statistics I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-ea112-2",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "EA112",
+      "nombre_curso": "Economic Theory I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-eb111-3",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "EB111",
+      "nombre_curso": "Introduction to Technological Processes I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-ec213-4",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "EC213",
+      "nombre_curso": "Differential Calculus",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-ec212-5",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "EC212",
+      "nombre_curso": "Computing I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-ed110-6",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "ED110",
+      "nombre_curso": "History of Civilization",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-ed113-7",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "ED113",
+      "nombre_curso": "Language and Literature",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-ed131-8",
+      "carrera_id": "estadistica",
+      "ciclo": 1,
+      "codigo": "ED131",
+      "nombre_curso": "English I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-es211-9",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "ES211",
+      "nombre_curso": "Statistics II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES111"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ea113-10",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "EA113",
+      "nombre_curso": "Economic Theory II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA112"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec214-11",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "EC214",
+      "nombre_curso": "Integral Calculus",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC213"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec215-12",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "EC215",
+      "nombre_curso": "Computing II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC212"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ed111-13",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "ED111",
+      "nombre_curso": "Sociology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-ed114-14",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "ED114",
+      "nombre_curso": "Introduction to Philosophy",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ED113"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ed132-15",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "ED132",
+      "nombre_curso": "English II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ED131"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ef110-16",
+      "carrera_id": "estadistica",
+      "ciclo": 2,
+      "codigo": "EF110",
+      "nombre_curso": "Introduction to Scientific Research",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ED110"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es311-17",
+      "carrera_id": "estadistica",
+      "ciclo": 3,
+      "codigo": "ES311",
+      "nombre_curso": "Statistics III",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES211"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es312-18",
+      "carrera_id": "estadistica",
+      "ciclo": 3,
+      "codigo": "ES312",
+      "nombre_curso": "Probabilities I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES211",
+        "EC214"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec312-19",
+      "carrera_id": "estadistica",
+      "ciclo": 3,
+      "codigo": "EC312",
+      "nombre_curso": "Financial Mathematics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-ec313-20",
+      "carrera_id": "estadistica",
+      "ciclo": 3,
+      "codigo": "EC313",
+      "nombre_curso": "Computer Programming I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC215"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec314-21",
+      "carrera_id": "estadistica",
+      "ciclo": 3,
+      "codigo": "EC314",
+      "nombre_curso": "Advanced Calculus",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC214"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec315-22",
+      "carrera_id": "estadistica",
+      "ciclo": 3,
+      "codigo": "EC315",
+      "nombre_curso": "Linear Algebra I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC214"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es411-23",
+      "carrera_id": "estadistica",
+      "ciclo": 4,
+      "codigo": "ES411",
+      "nombre_curso": "Probabilities II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES312",
+        "EC314"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es412-24",
+      "carrera_id": "estadistica",
+      "ciclo": 4,
+      "codigo": "ES412",
+      "nombre_curso": "Sampling I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC314",
+        "ES312"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es414-25",
+      "carrera_id": "estadistica",
+      "ciclo": 4,
+      "codigo": "ES414",
+      "nombre_curso": "Costs, Accounting and Budgets",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC312"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ea415-26",
+      "carrera_id": "estadistica",
+      "ciclo": 4,
+      "codigo": "EA415",
+      "nombre_curso": "Analysis of Economic Indicators",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC314"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec417-27",
+      "carrera_id": "estadistica",
+      "ciclo": 4,
+      "codigo": "EC417",
+      "nombre_curso": "Computer Programming II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC313"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec418-28",
+      "carrera_id": "estadistica",
+      "ciclo": 4,
+      "codigo": "EC418",
+      "nombre_curso": "Linear Algebra II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC315"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec416-29",
+      "carrera_id": "estadistica",
+      "ciclo": 4,
+      "codigo": "EC416",
+      "nombre_curso": "Analysis of Real Functions",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC314"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es512-30",
+      "carrera_id": "estadistica",
+      "ciclo": 5,
+      "codigo": "ES512",
+      "nombre_curso": "Parametric Statistical Inference",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES411",
+        "ES412"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ea514-31",
+      "carrera_id": "estadistica",
+      "ciclo": 5,
+      "codigo": "EA514",
+      "nombre_curso": "Financial Analysis",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA414"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec513-32",
+      "carrera_id": "estadistica",
+      "ciclo": 5,
+      "codigo": "EC513",
+      "nombre_curso": "Differential Equations",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC418"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec514-33",
+      "carrera_id": "estadistica",
+      "ciclo": 5,
+      "codigo": "EC514",
+      "nombre_curso": "Operations Research",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC314"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec515-34",
+      "carrera_id": "estadistica",
+      "ciclo": 5,
+      "codigo": "EC515",
+      "nombre_curso": "Data Base I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC417"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ef512-35",
+      "carrera_id": "estadistica",
+      "ciclo": 5,
+      "codigo": "EF512",
+      "nombre_curso": "Scientific Research Methodology",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EF110"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es611-36",
+      "carrera_id": "estadistica",
+      "ciclo": 6,
+      "codigo": "ES611",
+      "nombre_curso": "Sampling II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES412"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es612-37",
+      "carrera_id": "estadistica",
+      "ciclo": 6,
+      "codigo": "ES612",
+      "nombre_curso": "Linear Modeling",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES512",
+        "EC418"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es613-38",
+      "carrera_id": "estadistica",
+      "ciclo": 6,
+      "codigo": "ES613",
+      "nombre_curso": "Non Parametric Statistical Inference",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES512"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ea615-39",
+      "carrera_id": "estadistica",
+      "ciclo": 6,
+      "codigo": "EA615",
+      "nombre_curso": "Administration and Management",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA414"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec613-40",
+      "carrera_id": "estadistica",
+      "ciclo": 6,
+      "codigo": "EC613",
+      "nombre_curso": "Numerical Methods in Engineering",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC513"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec614-41",
+      "carrera_id": "estadistica",
+      "ciclo": 6,
+      "codigo": "EC614",
+      "nombre_curso": "Introducion to Systems Theory",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC417"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es712-42",
+      "carrera_id": "estadistica",
+      "ciclo": 7,
+      "codigo": "ES712",
+      "nombre_curso": "Regression Analysis",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES612"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es713-43",
+      "carrera_id": "estadistica",
+      "ciclo": 7,
+      "codigo": "ES713",
+      "nombre_curso": "Design and Analysis of Experiments",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES612"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es714-44",
+      "carrera_id": "estadistica",
+      "ciclo": 7,
+      "codigo": "ES714",
+      "nombre_curso": "Quality Statistical Control I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES611"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ea713-45",
+      "carrera_id": "estadistica",
+      "ciclo": 7,
+      "codigo": "EA713",
+      "nombre_curso": "Market Research",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES512"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ea715-46",
+      "carrera_id": "estadistica",
+      "ciclo": 7,
+      "codigo": "EA715",
+      "nombre_curso": "Project Formulation and Evaluation",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA514"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es811-47",
+      "carrera_id": "estadistica",
+      "ciclo": 8,
+      "codigo": "ES811",
+      "nombre_curso": "Multivariant Analysis I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES712"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es813-48",
+      "carrera_id": "estadistica",
+      "ciclo": 8,
+      "codigo": "ES813",
+      "nombre_curso": "Statistical Decisions",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES512"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es814-49",
+      "carrera_id": "estadistica",
+      "ciclo": 8,
+      "codigo": "ES814",
+      "nombre_curso": "Quality Statistical Control II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES714"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es815-50",
+      "carrera_id": "estadistica",
+      "ciclo": 8,
+      "codigo": "ES815",
+      "nombre_curso": "Stochastic Processes",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES411",
+        "ES512"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ef811-51",
+      "carrera_id": "estadistica",
+      "ciclo": 8,
+      "codigo": "EF811",
+      "nombre_curso": "Research Workshop",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EF512"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es911-52",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "ES911",
+      "nombre_curso": "Multivariant Analysis II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES811"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es912-53",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "ES912",
+      "nombre_curso": "Computational Statistics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-es913-54",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "ES913",
+      "nombre_curso": "National Statistical System",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-es914-55",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "ES914",
+      "nombre_curso": "Time Series",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES815"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ea911-56",
+      "carrera_id": "estadistica",
+      "ciclo": 9,
+      "codigo": "EA911",
+      "nombre_curso": "Strategic Planning",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA615"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es011-57",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "ES011",
+      "nombre_curso": "Actuarial Analysis",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES813"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ed011-58",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "ED011",
+      "nombre_curso": "Constitution and Deontology",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-ef012-59",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "EF012",
+      "nombre_curso": "Project Workshop",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-es721-60",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "ES721",
+      "nombre_curso": "Demography I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES611"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es722-61",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "ES722",
+      "nombre_curso": "Bayesian Statistics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES512"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es723-62",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "ES723",
+      "nombre_curso": "Information Theory",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES411",
+        "ES613"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec724-63",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "EC724",
+      "nombre_curso": "Data Bases II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC614"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ed723-64",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "ED723",
+      "nombre_curso": "National Reality",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-es822-65",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "ES822",
+      "nombre_curso": "Measurement Theory",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC416"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es823-66",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "ES823",
+      "nombre_curso": "Structure of Sample Surveys",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES611"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es824-67",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "ES824",
+      "nombre_curso": "Demography",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES721"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec823-68",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "EC823",
+      "nombre_curso": "Econometric Methods I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES712"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec824-69",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "EC824",
+      "nombre_curso": "Systems Design and Analysis",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC724"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es921-70",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "ES921",
+      "nombre_curso": "Theory of Probabilities",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES822"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es922-71",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "ES922",
+      "nombre_curso": "Data Analysis",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-ea925-72",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "EA925",
+      "nombre_curso": "Performance Evaluation of Public and Private Services",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-estadistica-ec922-73",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "EC922",
+      "nombre_curso": "Econometric Methods II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC823"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec923-74",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "EC923",
+      "nombre_curso": "Information Integrated Systems",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC824"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es021-75",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "ES021",
+      "nombre_curso": "Statistical Methods for Market Research",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA713",
+        "ES911"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es022-76",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "ES022",
+      "nombre_curso": "Re-Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES814"
+      ]
+    },
+    {
+      "id": "uni-estadistica-es024-77",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "ES024",
+      "nombre_curso": "Biostatistics",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ES911"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ea021-78",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "EA021",
+      "nombre_curso": "Business Planning",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EA911"
+      ]
+    },
+    {
+      "id": "uni-estadistica-ec022-79",
+      "carrera_id": "estadistica",
+      "ciclo": 10,
+      "codigo": "EC022",
+      "nombre_curso": "Management Information Systems",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EC923"
+      ]
+    }
+  ]
+}

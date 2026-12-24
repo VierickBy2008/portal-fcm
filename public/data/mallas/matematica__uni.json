@@ -1,0 +1,1070 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/mathematics/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-matematica-cc101-1",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "CC101",
+      "nombre_curso": "Introduction to Computer Science",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-matematica-cf121-2",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "CF121",
+      "nombre_curso": "Physics I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-matematica-cm131-3",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "CM131",
+      "nombre_curso": "Differential Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-matematica-cm141-4",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "CM141",
+      "nombre_curso": "Vector Calculus I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-matematica-cq111-5",
+      "carrera_id": "matematica",
+      "ciclo": 1,
+      "codigo": "CQ111",
+      "nombre_curso": "Chemistry I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-matematica-cc102-6",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "CC102",
+      "nombre_curso": "Programming Languages",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CC101"
+      ]
+    },
+    {
+      "id": "uni-matematica-cf122-7",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "CF122",
+      "nombre_curso": "Physics II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF121"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm132-8",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "CM132",
+      "nombre_curso": "Integral Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM131"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm142-9",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "CM142",
+      "nombre_curso": "Vector Calculus II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM141"
+      ]
+    },
+    {
+      "id": "uni-matematica-cq112-10",
+      "carrera_id": "matematica",
+      "ciclo": 2,
+      "codigo": "CQ112",
+      "nombre_curso": "Chemistry II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CQ111"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm211-11",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "CM211",
+      "nombre_curso": "Advanced Differential and Integral Calculus",
+      "creditos": 7,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM132",
+        "CM142"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm254-12",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "CM254",
+      "nombre_curso": "Introduction to Discrete Mathematics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM132",
+        "CM142"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm261-13",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "CM261",
+      "nombre_curso": "Linear Algebra I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM132",
+        "CM142"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm274-14",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "CM274",
+      "nombre_curso": "Statistics and Probabilities",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM132",
+        "CM142"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm298-15",
+      "carrera_id": "matematica",
+      "ciclo": 3,
+      "codigo": "CM298",
+      "nombre_curso": "Scientific Text Processor",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CC102"
+      ]
+    },
+    {
+      "id": "uni-matematica-cf221-16",
+      "carrera_id": "matematica",
+      "ciclo": 4,
+      "codigo": "CF221",
+      "nombre_curso": "Physics III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF122",
+        "CM211"
+      ]
+    },
+    {
+      "id": "uni-matematica-cl002-17",
+      "carrera_id": "matematica",
+      "ciclo": 4,
+      "codigo": "CL002",
+      "nombre_curso": "English I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-matematica-cm214-18",
+      "carrera_id": "matematica",
+      "ciclo": 4,
+      "codigo": "CM214",
+      "nombre_curso": "Real Variable Functions",
+      "creditos": 7,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM211"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm224-19",
+      "carrera_id": "matematica",
+      "ciclo": 4,
+      "codigo": "CM224",
+      "nombre_curso": "Introduction to Convex Analysis",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM211",
+        "CM261"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm262-20",
+      "carrera_id": "matematica",
+      "ciclo": 4,
+      "codigo": "CM262",
+      "nombre_curso": "Linear Algebra II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM261"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm313-21",
+      "carrera_id": "matematica",
+      "ciclo": 5,
+      "codigo": "CM313",
+      "nombre_curso": "Multivariable Real Functions I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM214"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm314-22",
+      "carrera_id": "matematica",
+      "ciclo": 5,
+      "codigo": "CM314",
+      "nombre_curso": "Introduction to Topology",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM214"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm321-23",
+      "carrera_id": "matematica",
+      "ciclo": 5,
+      "codigo": "CM321",
+      "nombre_curso": "Introduction to Ordinary Differential Equations",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM214",
+        "CM261"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm334-24",
+      "carrera_id": "matematica",
+      "ciclo": 5,
+      "codigo": "CM334",
+      "nombre_curso": "Numerical Analysis I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM298",
+        "CM214",
+        "CM262"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm361-25",
+      "carrera_id": "matematica",
+      "ciclo": 5,
+      "codigo": "CM361",
+      "nombre_curso": "Introduction to Algebraic Structures",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM262"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm394-26",
+      "carrera_id": "matematica",
+      "ciclo": 6,
+      "codigo": "CM394",
+      "nombre_curso": "Multivariable Real Functions II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM313"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm312-27",
+      "carrera_id": "matematica",
+      "ciclo": 6,
+      "codigo": "CM312",
+      "nombre_curso": "Analysis of Complex-Valued Functions",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM314"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm322-28",
+      "carrera_id": "matematica",
+      "ciclo": 6,
+      "codigo": "CM322",
+      "nombre_curso": "Partial Differential Equations I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM321"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm342-29",
+      "carrera_id": "matematica",
+      "ciclo": 6,
+      "codigo": "CM342",
+      "nombre_curso": "Surfaces Theory",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM313",
+        "CM314"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm355-30",
+      "carrera_id": "matematica",
+      "ciclo": 6,
+      "codigo": "CM355",
+      "nombre_curso": "Linear Programming",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM214",
+        "CM224",
+        "CM261"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm411-31",
+      "carrera_id": "matematica",
+      "ciclo": 7,
+      "codigo": "CM411",
+      "nombre_curso": "Measurement Theory",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM312",
+        "CM394"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm413-32",
+      "carrera_id": "matematica",
+      "ciclo": 7,
+      "codigo": "CM413",
+      "nombre_curso": "Functional Analysis I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM314"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm421-33",
+      "carrera_id": "matematica",
+      "ciclo": 7,
+      "codigo": "CM421",
+      "nombre_curso": "Ordinary Differential Equations I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM321"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm431-34",
+      "carrera_id": "matematica",
+      "ciclo": 7,
+      "codigo": "CM431",
+      "nombre_curso": "Numerical Analysis II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM334"
+      ]
+    },
+    {
+      "id": "uni-matematica-ch061-35",
+      "carrera_id": "matematica",
+      "ciclo": 7,
+      "codigo": "CH061",
+      "nombre_curso": "Biology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-matematica-cm414-36",
+      "carrera_id": "matematica",
+      "ciclo": 8,
+      "codigo": "CM414",
+      "nombre_curso": "Functional Analysis II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM413"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm424-37",
+      "carrera_id": "matematica",
+      "ciclo": 8,
+      "codigo": "CM424",
+      "nombre_curso": "Introduction to Dynamic Systems",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM421"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm454-38",
+      "carrera_id": "matematica",
+      "ciclo": 8,
+      "codigo": "CM454",
+      "nombre_curso": "Nonlinear Programming",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM355",
+        "CM413"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm474-39",
+      "carrera_id": "matematica",
+      "ciclo": 8,
+      "codigo": "CM474",
+      "nombre_curso": "Stochastic Processes",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM274",
+        "CM411"
+      ]
+    },
+    {
+      "id": "uni-matematica-ahd65-40",
+      "carrera_id": "matematica",
+      "ciclo": 9,
+      "codigo": "AHD65",
+      "nombre_curso": "Constitution and Human Rights",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-matematica-cm577-41",
+      "carrera_id": "matematica",
+      "ciclo": 9,
+      "codigo": "CM577",
+      "nombre_curso": "Research Project I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM411",
+        "CM414",
+        "CM424",
+        "CM431",
+        "CM454",
+        "CM474"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm578-42",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM578",
+      "nombre_curso": "Research Project II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM577"
+      ]
+    },
+    {
+      "id": "uni-matematica-ch007-43",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CH007",
+      "nombre_curso": "Science, Technology And Society",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-matematica-cm008-44",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM008",
+      "nombre_curso": "Differential Geometry",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM342"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm009-45",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM009",
+      "nombre_curso": "Introduction to Distribution Theory",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM413"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm012-46",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM012",
+      "nombre_curso": "Topology I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM314"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm022-47",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM022",
+      "nombre_curso": "Ordinary Differential Equations II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM421"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm025-48",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM025",
+      "nombre_curso": "Partial Differential Equations II",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM322"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm026-49",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM026",
+      "nombre_curso": "Dynamic Systems",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM424"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm029-50",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM029",
+      "nombre_curso": "Nonlinear Differential Equations",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM026"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm030-51",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM030",
+      "nombre_curso": "Advanced Complex-Valued Functions",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM411"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm050-52",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM050",
+      "nombre_curso": "Functional Analysis III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM411",
+        "CM414"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm058-53",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM058",
+      "nombre_curso": "Vector Optimization",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM454"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm060-54",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM060",
+      "nombre_curso": "Algebraic Structures I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM361"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm062-55",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM062",
+      "nombre_curso": "Number Theory",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM361"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm066-56",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM066",
+      "nombre_curso": "Theoretical Arithmetics",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM062"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm071-57",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM071",
+      "nombre_curso": "Fixed-Point Theory",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM411"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm015-58",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM015",
+      "nombre_curso": "Time Series",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM274"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm019-59",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM019",
+      "nombre_curso": "Queueing Theory",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM474"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm031-60",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM031",
+      "nombre_curso": "Numeric Methods for Ordinary Differential Equations",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM334",
+        "CM421"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm032-61",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM032",
+      "nombre_curso": "Numeric Methods for Partial Differential Equations",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM322",
+        "CM334"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm034-62",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM034",
+      "nombre_curso": "Simulation Theory",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM334"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm054-63",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM054",
+      "nombre_curso": "Numeric Methods for Optimization I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM454",
+        "CM431"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm055-64",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM055",
+      "nombre_curso": "Numeric Methods for Optimization II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM054"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm077-65",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM077",
+      "nombre_curso": "Microeconomy",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM321",
+        "CM454"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm079-66",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM079",
+      "nombre_curso": "Non-Parametric Statistical Inference",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM214",
+        "CM274"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm080-67",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM080",
+      "nombre_curso": "Parametric Statistical Inference",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM214",
+        "CM274"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm083-68",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM083",
+      "nombre_curso": "Linear Models and Regression Analysis",
+      "creditos": 7,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM080",
+        "CM262"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm084-69",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM084",
+      "nombre_curso": "Econometrics",
+      "creditos": 7,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM083"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm092-70",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM092",
+      "nombre_curso": "Introduction to Fluid Mechanics",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF221",
+        "CM321",
+        "CM313"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm096-71",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM096",
+      "nombre_curso": "Graph Theory and Algorithms",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM095"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm099-72",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM099",
+      "nombre_curso": "Mathematical Models for Fluid Dynamics",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM092",
+        "CM312",
+        "CM322"
+      ]
+    },
+    {
+      "id": "uni-matematica-cm090-73",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CM090",
+      "nombre_curso": "Introduction to Finite Elements",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM413"
+      ]
+    },
+    {
+      "id": "uni-matematica-cc441-74",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CC441",
+      "nombre_curso": "Artificial Intelligence",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM274"
+      ]
+    },
+    {
+      "id": "uni-matematica-ch003-75",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CH003",
+      "nombre_curso": "Economy",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM132",
+        "CM142"
+      ]
+    },
+    {
+      "id": "uni-matematica-ch020-76",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CH020",
+      "nombre_curso": "History of Science and Technology",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CM413"
+      ]
+    },
+    {
+      "id": "uni-matematica-ch033-77",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CH033",
+      "nombre_curso": "Methodology of Scientific Research",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-matematica-ch044-78",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CH044",
+      "nombre_curso": "National Reality",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-matematica-ch046-79",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CH046",
+      "nombre_curso": "Science and Technology Management",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-matematica-if271-80",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "IF271",
+      "nombre_curso": "Oral and Written Communication",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-matematica-cf302-81",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CF302",
+      "nombre_curso": "Quantum Mechanics I",
+      "creditos": 6,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF371",
+        "CF381",
+        "CM312"
+      ]
+    },
+    {
+      "id": "uni-matematica-cf371-82",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CF371",
+      "nombre_curso": "Theoretical Mechanics I",
+      "creditos": 8,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF121",
+        "CM321"
+      ]
+    },
+    {
+      "id": "uni-matematica-cf372-83",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CF372",
+      "nombre_curso": "Electromagnetism I",
+      "creditos": 8,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF221",
+        "CM322"
+      ]
+    },
+    {
+      "id": "uni-matematica-cf381-84",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CF381",
+      "nombre_curso": "Introduction to Modern Physics",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CF221",
+        "CM361"
+      ]
+    },
+    {
+      "id": "uni-matematica-cl004-85",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "CL004",
+      "nombre_curso": "English III",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CL003"
+      ]
+    },
+    {
+      "id": "uni-matematica-xp200-86",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "XP200",
+      "nombre_curso": "Co-Op Education II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-matematica-ya100-87",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "YA100",
+      "nombre_curso": "Teaching Assistanship",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-matematica-xa100-88",
+      "carrera_id": "matematica",
+      "ciclo": 10,
+      "codigo": "XA100",
+      "nombre_curso": "Diverse Activities I Exposcience Administrative Assitanship Congress Research Assistanship Sportive Activities National Census",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

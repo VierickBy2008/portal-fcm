@@ -1,0 +1,568 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://www.utp.edu.pe/sites/default/files/mallas/MALLA_Educacion_Inicial.pdf",
+  "fuente_nota": "Malla curricular oficial PDF publicada por la Universidad Tecnológica del Perú (utp.edu.pe). Los créditos por curso no se detallan en el folleto.",
+  "creditos_publicados": false,
+  "cursos": [
+    {
+      "id": "utp-educacion-inicial-c1-1",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 1,
+      "codigo": "UTP-C01-01",
+      "nombre_curso": "Introducción a la Vida Universitaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c1-2",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 1,
+      "codigo": "UTP-C01-02",
+      "nombre_curso": "Individuo y Medio Ambiente",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c1-3",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 1,
+      "codigo": "UTP-C01-03",
+      "nombre_curso": "Teorías y Corrientes de la Educación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c1-4",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 1,
+      "codigo": "UTP-C01-04",
+      "nombre_curso": "Desarrollo Humano",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c1-5",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 1,
+      "codigo": "UTP-C01-05",
+      "nombre_curso": "Comprensión y Redacción de Textos 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c2-6",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 2,
+      "codigo": "UTP-C02-06",
+      "nombre_curso": "Fundamentos de Pedagogía",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c2-7",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 2,
+      "codigo": "UTP-C02-07",
+      "nombre_curso": "Filosofía de la Educación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c2-8",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 2,
+      "codigo": "UTP-C02-08",
+      "nombre_curso": "Salud y Bienestar Infantil",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c2-9",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 2,
+      "codigo": "UTP-C02-09",
+      "nombre_curso": "Tecnologías para el Aprendizaje",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c2-10",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 2,
+      "codigo": "UTP-C02-10",
+      "nombre_curso": "Comprensión y Redacción de Textos 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c2-11",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 2,
+      "codigo": "UTP-C02-11",
+      "nombre_curso": "Trabaj ciclo.",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c2-12",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 2,
+      "codigo": "UTP-C02-12",
+      "nombre_curso": "Gener Capac poten",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c3-13",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 3,
+      "codigo": "UTP-C03-13",
+      "nombre_curso": "Problemas y Desafíos en el Perú Actual",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c3-14",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 3,
+      "codigo": "UTP-C03-14",
+      "nombre_curso": "Liderazgo para el Cambio Educativo",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c3-15",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 3,
+      "codigo": "UTP-C03-15",
+      "nombre_curso": "Políticas y Gestión Educativa",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c3-16",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 3,
+      "codigo": "UTP-C03-16",
+      "nombre_curso": "Psicología del Desarrollo Infantil",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c3-17",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 3,
+      "codigo": "UTP-C03-17",
+      "nombre_curso": "Didáctica General",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c3-18",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 3,
+      "codigo": "UTP-C03-18",
+      "nombre_curso": "Atención Oportuna",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c3-20",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 3,
+      "codigo": "UTP-C03-20",
+      "nombre_curso": "Progra",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c4-21",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 4,
+      "codigo": "UTP-C04-21",
+      "nombre_curso": "Planificación Curricular y Diversificación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c4-22",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 4,
+      "codigo": "UTP-C04-22",
+      "nombre_curso": "Psicología del Aprendizaje",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c4-23",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 4,
+      "codigo": "UTP-C04-23",
+      "nombre_curso": "Desarrollo de la Expresión Artística",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c4-24",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 4,
+      "codigo": "UTP-C04-24",
+      "nombre_curso": "Didáctica de La Educación Infantil 1: Aprender a través del Juego",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c4-25",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 4,
+      "codigo": "UTP-C04-25",
+      "nombre_curso": "Práctica Educativa 1: Psicomo- tricidad para Educación Inicial",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c5-26",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 5,
+      "codigo": "UTP-C05-26",
+      "nombre_curso": "Ciudadanía y Reflexión Ética",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c5-27",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 5,
+      "codigo": "UTP-C05-27",
+      "nombre_curso": "Investigación Académica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c5-28",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 5,
+      "codigo": "UTP-C05-28",
+      "nombre_curso": "Planificando y Evaluando el Desarrollo de Competencias en Inicial",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c5-29",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 5,
+      "codigo": "UTP-C05-29",
+      "nombre_curso": "Electivo 1",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c5-30",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 5,
+      "codigo": "UTP-C05-30",
+      "nombre_curso": "Enseñanza de una Segunda Lengua",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c5-31",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 5,
+      "codigo": "UTP-C05-31",
+      "nombre_curso": "Neurociencia Aplicada al Aprendizaje",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c5-32",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 5,
+      "codigo": "UTP-C05-32",
+      "nombre_curso": "Didáctica de la Educación Infantil 2: Aprendizaje Basado en Proyectos y Problemas",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c5-33",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 5,
+      "codigo": "UTP-C05-33",
+      "nombre_curso": "CICL",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c6-35",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 6,
+      "codigo": "UTP-C06-35",
+      "nombre_curso": "Pensamiento Matemático y su Didáctica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c6-36",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 6,
+      "codigo": "UTP-C06-36",
+      "nombre_curso": "Pensamiento Crítico y",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c6-37",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 6,
+      "codigo": "UTP-C06-37",
+      "nombre_curso": "Indagación del Entorno Natural del Niño",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c6-38",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 6,
+      "codigo": "UTP-C06-38",
+      "nombre_curso": "Problemas de Aprendizaje y de Conducta",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c6-39",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 6,
+      "codigo": "UTP-C06-39",
+      "nombre_curso": "Desarrollo Social y Ciudadanía del Niño",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c6-40",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 6,
+      "codigo": "UTP-C06-40",
+      "nombre_curso": "Habilidades Previas para la Lectoescritura",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c7-41",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 7,
+      "codigo": "UTP-C07-41",
+      "nombre_curso": "Interacciones 1 a 1 (Nivel Inicial)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c7-42",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 7,
+      "codigo": "UTP-C07-42",
+      "nombre_curso": "Métodos Cualitativos para la Educación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c7-43",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 7,
+      "codigo": "UTP-C07-43",
+      "nombre_curso": "Tecnología y Comunicación en la Educación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c7-44",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 7,
+      "codigo": "UTP-C07-44",
+      "nombre_curso": "Diseño de Proyectos Educativos Innovadores",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c7-45",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 7,
+      "codigo": "UTP-C07-45",
+      "nombre_curso": "Didáctica de la Competencia de Lectoescritura Práctica Educativa 2: Educación en Contextos No Formales para Educación Inicial",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c8-46",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 8,
+      "codigo": "UTP-C08-46",
+      "nombre_curso": "Métodos de Facilitación y Mediación de Grupos (Inicial)",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c8-47",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 8,
+      "codigo": "UTP-C08-47",
+      "nombre_curso": "Implementación y Evaluación de Proyectos Educativos Innovadores",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c8-48",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 8,
+      "codigo": "UTP-C08-48",
+      "nombre_curso": "Métodos Cuantitativos para la Educación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c8-49",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 8,
+      "codigo": "UTP-C08-49",
+      "nombre_curso": "Promover Vínculos Sanos:",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c8-50",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 8,
+      "codigo": "UTP-C08-50",
+      "nombre_curso": "Ética Profesional en Educación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c8-51",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 8,
+      "codigo": "UTP-C08-51",
+      "nombre_curso": "Práctica Educativa 3: Desarrollo De Habilidades Diferentes Para Educación Inicial",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c9-52",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 9,
+      "codigo": "UTP-C09-52",
+      "nombre_curso": "Formación para la Investigación en Educación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c9-53",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 9,
+      "codigo": "UTP-C09-53",
+      "nombre_curso": "Práctica Pre-Profesional 1: Educación Inicial",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c9-54",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 9,
+      "codigo": "UTP-C09-54",
+      "nombre_curso": "Electivo 2",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c10-55",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 10,
+      "codigo": "UTP-C10-55",
+      "nombre_curso": "Tutoría y Acompañamiento a Estudiantes",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c10-56",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 10,
+      "codigo": "UTP-C10-56",
+      "nombre_curso": "Taller de Investigación en Educación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c10-57",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 10,
+      "codigo": "UTP-C10-57",
+      "nombre_curso": "Trabajo con la Familia y Comunidad",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-educacion-inicial-c10-58",
+      "carrera_id": "educacion-inicial",
+      "ciclo": 10,
+      "codigo": "UTP-C10-58",
+      "nombre_curso": "Práctica Pre-Profesional 2: Educación Inicial",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

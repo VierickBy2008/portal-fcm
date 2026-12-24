@@ -1,0 +1,748 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://www.utp.edu.pe/sites/default/files/mallas/MALLA_Ingenieria_Electronica.pdf",
+  "fuente_nota": "Malla curricular oficial PDF publicada por la Universidad Tecnológica del Perú (utp.edu.pe). Los créditos por curso no se detallan en el folleto.",
+  "creditos_publicados": false,
+  "cursos": [
+    {
+      "id": "utp-ingenieria-electronica-c1-1",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-01",
+      "nombre_curso": "Introducción a la Vida Universitaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c1-2",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-02",
+      "nombre_curso": "Química General",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c1-3",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-03",
+      "nombre_curso": "Laboratorio de Química General",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c1-4",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-04",
+      "nombre_curso": "Matemática 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c1-5",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-05",
+      "nombre_curso": "Comprensión y Redacción de Textos 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c1-6",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-06",
+      "nombre_curso": "Individuo y Medio Ambiente",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c1-7",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-07",
+      "nombre_curso": "Herramientas Informáticas para la Toma de Decisiones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c1-8",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-08",
+      "nombre_curso": "CERTIF",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c1-10",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-10",
+      "nombre_curso": "1ra Cert Tutor ST",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c1-11",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-11",
+      "nombre_curso": "2da Cer",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c2-12",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 2,
+      "codigo": "UTP-C02-12",
+      "nombre_curso": "Dibujo para Ingeniería",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c2-13",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 2,
+      "codigo": "UTP-C02-13",
+      "nombre_curso": "Matemática 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c2-14",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 2,
+      "codigo": "UTP-C02-14",
+      "nombre_curso": "Principios de Algoritmos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c2-15",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 2,
+      "codigo": "UTP-C02-15",
+      "nombre_curso": "Comprensión y Redacción de Textos 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c2-16",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 2,
+      "codigo": "UTP-C02-16",
+      "nombre_curso": "Investigación Académica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c2-17",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 2,
+      "codigo": "UTP-C02-17",
+      "nombre_curso": "3ra Cert Excel In",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c2-18",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 2,
+      "codigo": "UTP-C02-18",
+      "nombre_curso": "4ta Cert Diseñad Embebi",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c2-19",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 2,
+      "codigo": "UTP-C02-19",
+      "nombre_curso": "INGLÉ",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c3-20",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 3,
+      "codigo": "UTP-C03-20",
+      "nombre_curso": "Programación Estructurada Aplicada",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c3-21",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 3,
+      "codigo": "UTP-C03-21",
+      "nombre_curso": "Cálculo 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c3-22",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 3,
+      "codigo": "UTP-C03-22",
+      "nombre_curso": "Estadística Descriptiva y Probabilidades",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c3-23",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 3,
+      "codigo": "UTP-C03-23",
+      "nombre_curso": "Ciudadanía y Reflexión Ética",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c3-24",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 3,
+      "codigo": "UTP-C03-24",
+      "nombre_curso": "Mecánica Clásica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c3-25",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 3,
+      "codigo": "UTP-C03-25",
+      "nombre_curso": "Laboratorio de Mecánica Clásica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c3-26",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 3,
+      "codigo": "UTP-C03-26",
+      "nombre_curso": "Programa d para que o",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c4-28",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 4,
+      "codigo": "UTP-C04-28",
+      "nombre_curso": "Circuitos Lógicos Digitales",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c4-29",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 4,
+      "codigo": "UTP-C04-29",
+      "nombre_curso": "Cálculo 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c4-30",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 4,
+      "codigo": "UTP-C04-30",
+      "nombre_curso": "Programación Avanzada",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c4-31",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 4,
+      "codigo": "UTP-C04-31",
+      "nombre_curso": "Redes y Comunicación de Datos 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c4-32",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 4,
+      "codigo": "UTP-C04-32",
+      "nombre_curso": "Fundamentos de Electromagnetismo",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c4-33",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 4,
+      "codigo": "UTP-C04-33",
+      "nombre_curso": "Estadística Inferencial",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c4-34",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 4,
+      "codigo": "UTP-C04-34",
+      "nombre_curso": "Laboratorio de Fundamentos de Electromagnetismo",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c5-35",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 5,
+      "codigo": "UTP-C05-35",
+      "nombre_curso": "Análisis de Circuitos en Corriente Continua",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c5-36",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 5,
+      "codigo": "UTP-C05-36",
+      "nombre_curso": "Microcontroladores",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c5-37",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 5,
+      "codigo": "UTP-C05-37",
+      "nombre_curso": "Dispositivos y Circuitos Electrónicos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c5-38",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 5,
+      "codigo": "UTP-C05-38",
+      "nombre_curso": "Programación de Computadoras",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c5-39",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 5,
+      "codigo": "UTP-C05-39",
+      "nombre_curso": "Redes y Comunicación de Datos 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c5-40",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 5,
+      "codigo": "UTP-C05-40",
+      "nombre_curso": "Cálculo Avanzado para Ingeniería",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c5-41",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 5,
+      "codigo": "UTP-C05-41",
+      "nombre_curso": "Cálculo para la Toma de Decisiones",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c5-43",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 5,
+      "codigo": "UTP-C05-43",
+      "nombre_curso": "Matemática y Nivel Universidad podrá",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c5-44",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 5,
+      "codigo": "UTP-C05-44",
+      "nombre_curso": "Primera opción par",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c6-45",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 6,
+      "codigo": "UTP-C06-45",
+      "nombre_curso": "Arquitectura del Procesador Digital de Señales",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c6-46",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 6,
+      "codigo": "UTP-C06-46",
+      "nombre_curso": "Circuitos Electrónicos Amplificadores",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c6-47",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 6,
+      "codigo": "UTP-C06-47",
+      "nombre_curso": "Series y Transformadas",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c6-48",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 6,
+      "codigo": "UTP-C06-48",
+      "nombre_curso": "Electrónico",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c6-49",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 6,
+      "codigo": "UTP-C06-49",
+      "nombre_curso": "Análisis de Circuitos en Corriente Alterna",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c6-50",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 6,
+      "codigo": "UTP-C06-50",
+      "nombre_curso": "Teoría de Campos Electromagnéticos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c7-51",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 7,
+      "codigo": "UTP-C07-51",
+      "nombre_curso": "Circuitos de Radio y Alta Frecuencia",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c7-52",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 7,
+      "codigo": "UTP-C07-52",
+      "nombre_curso": "Maquinas Eléctricas Estáticas y Rotativas",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c7-53",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 7,
+      "codigo": "UTP-C07-53",
+      "nombre_curso": "Electivo 1",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c7-54",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 7,
+      "codigo": "UTP-C07-54",
+      "nombre_curso": "Diseño Electrónico Digital",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c7-55",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 7,
+      "codigo": "UTP-C07-55",
+      "nombre_curso": "Sistemas de Control Continuo",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c7-56",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 7,
+      "codigo": "UTP-C07-56",
+      "nombre_curso": "Instrumentación Industrial",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c7-57",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 7,
+      "codigo": "UTP-C07-57",
+      "nombre_curso": "Problemas y Desafíos en el Perú Actual",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c8-58",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 8,
+      "codigo": "UTP-C08-58",
+      "nombre_curso": "Dispositivos Electrónicos para Alta Tensión",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c8-59",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 8,
+      "codigo": "UTP-C08-59",
+      "nombre_curso": "Herramientas para la Comunicación Efectiva",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c8-60",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 8,
+      "codigo": "UTP-C08-60",
+      "nombre_curso": "Procesamiento Digital de Señales",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c8-61",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 8,
+      "codigo": "UTP-C08-61",
+      "nombre_curso": "Sistemas de Comunicaciones Ópticas - Electrónicas",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c8-62",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 8,
+      "codigo": "UTP-C08-62",
+      "nombre_curso": "Controlador Lógico Programable PLC",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c8-63",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 8,
+      "codigo": "UTP-C08-63",
+      "nombre_curso": "Ética Profesional",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c8-64",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 8,
+      "codigo": "UTP-C08-64",
+      "nombre_curso": "Sistemas de Comunicación Analógica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c9-65",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 9,
+      "codigo": "UTP-C09-65",
+      "nombre_curso": "Procesamiento Digital de Imágenes y Visión Artificial",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c9-66",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 9,
+      "codigo": "UTP-C09-66",
+      "nombre_curso": "Formación para la Investigación - Electrónica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c9-67",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 9,
+      "codigo": "UTP-C09-67",
+      "nombre_curso": "Antenas y Propagación",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c9-68",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 9,
+      "codigo": "UTP-C09-68",
+      "nombre_curso": "Sistemas de Control Discreto",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c9-69",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 9,
+      "codigo": "UTP-C09-69",
+      "nombre_curso": "Electrónica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c9-70",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 9,
+      "codigo": "UTP-C09-70",
+      "nombre_curso": "Formación para la",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c9-71",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 9,
+      "codigo": "UTP-C09-71",
+      "nombre_curso": "Sistemas de Comunicación Digital",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c10-72",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "UTP-C10-72",
+      "nombre_curso": "Microondas y Comunicación Satelital",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c10-73",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "UTP-C10-73",
+      "nombre_curso": "Ingeniería de Control Industrial",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c10-74",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "UTP-C10-74",
+      "nombre_curso": "Inteligencia Artificial para Ingeniería",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c10-75",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "UTP-C10-75",
+      "nombre_curso": "Taller de Investigación - Electrónica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c10-76",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "UTP-C10-76",
+      "nombre_curso": "Gestión de Proyectos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-ingenieria-electronica-c10-77",
+      "carrera_id": "ingenieria-electronica",
+      "ciclo": 10,
+      "codigo": "UTP-C10-77",
+      "nombre_curso": "Controladores de Alta Tensión",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

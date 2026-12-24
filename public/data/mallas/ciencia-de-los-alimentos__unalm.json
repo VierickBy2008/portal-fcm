@@ -1,0 +1,608 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://www.lamolina.edu.pe/rectorado/transparencia_universitaria/Programa_estudios/malla_curricular_FIAL_2019.pdf",
+  "fuente_nota": "Malla curricular oficial de Ingeniería en Industrias Alimentarias (FIAL - UNALM, lamolina.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unalm-alimentos-c1-1",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "UNALM-IA-0101",
+      "nombre_curso": "Análisis Matemático I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c1-2",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "UNALM-IA-0102",
+      "nombre_curso": "Química general",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c1-3",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "UNALM-IA-0103",
+      "nombre_curso": "Biología general",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c1-4",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "UNALM-IA-0104",
+      "nombre_curso": "Ecología general",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c1-5",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "UNALM-IA-0105",
+      "nombre_curso": "Introd. ind. alimentaria",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c1-6",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "UNALM-IA-0106",
+      "nombre_curso": "Actividades culturales y deportivas",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c1-7",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 1,
+      "codigo": "UNALM-IA-0107",
+      "nombre_curso": "Sociedad y cultura peruana",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c2-8",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "UNALM-IA-0208",
+      "nombre_curso": "Análisis matemático II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c2-9",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "UNALM-IA-0209",
+      "nombre_curso": "Física general",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c2-10",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "UNALM-IA-0210",
+      "nombre_curso": "Química orgánica",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c2-11",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "UNALM-IA-0211",
+      "nombre_curso": "Estadística general",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c2-12",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "UNALM-IA-0212",
+      "nombre_curso": "Lenguaje y comunicación",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c2-13",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "UNALM-IA-0213",
+      "nombre_curso": "Economía general",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c2-14",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 2,
+      "codigo": "UNALM-IA-0214",
+      "nombre_curso": "Perú en el contexto internacional",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c3-15",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "UNALM-IA-0315",
+      "nombre_curso": "Análisis matemático III",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c3-16",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "UNALM-IA-0316",
+      "nombre_curso": "Físicoquímica general",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c3-17",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "UNALM-IA-0317",
+      "nombre_curso": "Química analítica",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c3-18",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "UNALM-IA-0318",
+      "nombre_curso": "Bioquímica",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c3-19",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "UNALM-IA-0319",
+      "nombre_curso": "Lab. bioquímica",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c3-20",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "UNALM-IA-0320",
+      "nombre_curso": "Redacción y argumentación",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c3-21",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 3,
+      "codigo": "UNALM-IA-0321",
+      "nombre_curso": "Administración",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c4-22",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "UNALM-IA-0422",
+      "nombre_curso": "Análisis matemático IV",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c4-23",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "UNALM-IA-0423",
+      "nombre_curso": "Termodinámica",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c4-24",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "UNALM-IA-0424",
+      "nombre_curso": "Fisicoquímica de alimentos",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c4-25",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "UNALM-IA-0425",
+      "nombre_curso": "Química de alimentos",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c4-26",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "UNALM-IA-0426",
+      "nombre_curso": "Microbiología general",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c4-27",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 4,
+      "codigo": "UNALM-IA-0427",
+      "nombre_curso": "Lab. Microbiología",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c5-28",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "UNALM-IA-0528",
+      "nombre_curso": "Transferencia de calor y masa",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c5-29",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "UNALM-IA-0529",
+      "nombre_curso": "Microbiología de alimentos",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c5-30",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "UNALM-IA-0530",
+      "nombre_curso": "Análisis de alimentos",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c5-31",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "UNALM-IA-0531",
+      "nombre_curso": "Geometría descriptiva",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c5-32",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "UNALM-IA-0532",
+      "nombre_curso": "Reología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c5-33",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 5,
+      "codigo": "UNALM-IA-0533",
+      "nombre_curso": "Mecánica de fluidos",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c6-34",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "UNALM-IA-0634",
+      "nombre_curso": "Métodos estadísticos en ingeniería",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c6-35",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "UNALM-IA-0635",
+      "nombre_curso": "Ingeniería de alimentos I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c6-36",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "UNALM-IA-0636",
+      "nombre_curso": "Ingeniería de alimentos II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c6-37",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "UNALM-IA-0637",
+      "nombre_curso": "Circuitos eléctricos y motores",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c6-38",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "UNALM-IA-0638",
+      "nombre_curso": "Dibujo en ingeniería",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c6-39",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 6,
+      "codigo": "UNALM-IA-0639",
+      "nombre_curso": "DITOS Contabilidad y finanzas",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c7-40",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "UNALM-IA-0740",
+      "nombre_curso": "Ética y ciudadanía",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c7-41",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "UNALM-IA-0741",
+      "nombre_curso": "Maquinaria para la ind. alimentaria",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c7-42",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "UNALM-IA-0742",
+      "nombre_curso": "Tecnologías de conservación",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c7-43",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "UNALM-IA-0743",
+      "nombre_curso": "Alimentación y nutrición humana",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c7-44",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "UNALM-IA-0744",
+      "nombre_curso": "Tecnología poscosecha",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c7-45",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 7,
+      "codigo": "UNALM-IA-0745",
+      "nombre_curso": "Metodología de la investigación",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c8-46",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "UNALM-IA-0846",
+      "nombre_curso": "Evaluación sensorial de alimentos",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c8-47",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "UNALM-IA-0847",
+      "nombre_curso": "Tecnologías de alim. pecuarios",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c8-48",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "UNALM-IA-0848",
+      "nombre_curso": "Fundamentos de control y automat.",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c8-49",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "UNALM-IA-0849",
+      "nombre_curso": "Fermentaciones industriales",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c8-50",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 8,
+      "codigo": "UNALM-IA-0850",
+      "nombre_curso": "Tecnologías de extracción",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c9-51",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "UNALM-IA-0951",
+      "nombre_curso": "Ingeniería del frío",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c9-52",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "UNALM-IA-0952",
+      "nombre_curso": "Control de calidad e inocuidad de alimentos",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c9-53",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "UNALM-IA-0953",
+      "nombre_curso": "Diseño en ingeniería",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c9-54",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "UNALM-IA-0954",
+      "nombre_curso": "Seminario I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c9-55",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 9,
+      "codigo": "UNALM-IA-0955",
+      "nombre_curso": "Ingeniería de la producción",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c10-56",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "UNALM-IA-1056",
+      "nombre_curso": "Ingeniería de proyecto",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c10-57",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "UNALM-IA-1057",
+      "nombre_curso": "Sistemas integrados de gestión",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c10-58",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "UNALM-IA-1058",
+      "nombre_curso": "Seminario II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c10-59",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "UNALM-IA-1059",
+      "nombre_curso": "Taller de ingeniería de proyecto",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unalm-alimentos-c10-60",
+      "carrera_id": "ciencia-de-los-alimentos",
+      "ciclo": 10,
+      "codigo": "UNALM-IA-1060",
+      "nombre_curso": "Agronegocios",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

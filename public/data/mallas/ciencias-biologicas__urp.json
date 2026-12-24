@@ -1,0 +1,952 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://file.urp.edu.pe/file-urp-20250628-053648-227-406685fc5c077783.pdf",
+  "fuente_nota": "Plan curricular oficial publicado por la Universidad Ricardo Palma (urp.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "urp-ciencias-biologicas-eb0001-1",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 1,
+      "codigo": "EB0001",
+      "nombre_curso": "Actividades Artísticas y Deportivas",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ciencias-biologicas-eb0002-2",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 1,
+      "codigo": "EB0002",
+      "nombre_curso": "Taller de Método de Estudio Universitario",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ciencias-biologicas-eb0003-3",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 1,
+      "codigo": "EB0003",
+      "nombre_curso": "Taller de Comunicación Oral y Escrita I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ciencias-biologicas-eb0004-4",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 1,
+      "codigo": "EB0004",
+      "nombre_curso": "Matemática",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ciencias-biologicas-eb0005-5",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 1,
+      "codigo": "EB0005",
+      "nombre_curso": "Inglés I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0161-6",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 1,
+      "codigo": "CB-0161",
+      "nombre_curso": "Química",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0163-7",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 1,
+      "codigo": "CB-0163",
+      "nombre_curso": "Biología",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ciencias-biologicas-eb0006-8",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 2,
+      "codigo": "EB0006",
+      "nombre_curso": "Psicología General",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ciencias-biologicas-eb0007-9",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 2,
+      "codigo": "EB0007",
+      "nombre_curso": "Lógica y Filosofía",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ciencias-biologicas-eb0008-10",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 2,
+      "codigo": "EB0008",
+      "nombre_curso": "Taller de Comunicación Oral y Escrita II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB0003"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-eb0009-11",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 2,
+      "codigo": "EB0009",
+      "nombre_curso": "Inglés II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB0005"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-eb0010-12",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 2,
+      "codigo": "EB0010",
+      "nombre_curso": "Formación Histórica del Perú",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0207-13",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 2,
+      "codigo": "CB-0207",
+      "nombre_curso": "Física",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB0004"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0261-14",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 2,
+      "codigo": "CB-0261",
+      "nombre_curso": "Química Orgánica",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0161"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0263-15",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 2,
+      "codigo": "CB-0263",
+      "nombre_curso": "Estructura y Función Animal",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0163"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-eb0011-16",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 3,
+      "codigo": "EB0011",
+      "nombre_curso": "Recursos Naturales y Medio Ambiente",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ciencias-biologicas-eb0012-17",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 3,
+      "codigo": "EB0012",
+      "nombre_curso": "Realidad Nacional",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB0010"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-eb0013-18",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 3,
+      "codigo": "EB0013",
+      "nombre_curso": "Historia de la Civilización",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB0010"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0306-19",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 3,
+      "codigo": "CB-0306",
+      "nombre_curso": "Protozoología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0263"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0361-20",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 3,
+      "codigo": "CB-0361",
+      "nombre_curso": "Estructura y Función Vegetal",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0163"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0362-21",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 3,
+      "codigo": "CB-0362",
+      "nombre_curso": "Bioestadística",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB0004"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0363-22",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 3,
+      "codigo": "CB-0363",
+      "nombre_curso": "Fisicoquímica",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0261"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0402-23",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 4,
+      "codigo": "CB-0402",
+      "nombre_curso": "Ecología",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "EB0011"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0403-24",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 4,
+      "codigo": "CB-0403",
+      "nombre_curso": "Ficología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0361"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0404-25",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 4,
+      "codigo": "CB-0404",
+      "nombre_curso": "Helmintología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0306"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0461-26",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 4,
+      "codigo": "CB-0461",
+      "nombre_curso": "Bioquímica",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0363"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0463-27",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 4,
+      "codigo": "CB-0463",
+      "nombre_curso": "Metodos Estadísticos",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0362"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0464-28",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 4,
+      "codigo": "CB-0464",
+      "nombre_curso": "Histología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0263"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0501-29",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 5,
+      "codigo": "CB-0501",
+      "nombre_curso": "Biología Molecular y Celular",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0461"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0502-30",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 5,
+      "codigo": "CB-0502",
+      "nombre_curso": "Micología y Criptogamas Vasculares",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0403"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0503-31",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 5,
+      "codigo": "CB-0503",
+      "nombre_curso": "Malacología y Carcinología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0404"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0506-32",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 5,
+      "codigo": "CB-0506",
+      "nombre_curso": "Nutrición",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0461"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0561-33",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 5,
+      "codigo": "CB-0561",
+      "nombre_curso": "Dinámica de Poblaciones",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0402"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0562-34",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 5,
+      "codigo": "CB-0562",
+      "nombre_curso": "Fisiología Animal",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0404"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0602-35",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 6,
+      "codigo": "CB-0602",
+      "nombre_curso": "Fanerogamas",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0403"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0603-36",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 6,
+      "codigo": "CB-0603",
+      "nombre_curso": "Entomología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0503"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0604-37",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 6,
+      "codigo": "CB-0604",
+      "nombre_curso": "Biología del Desarrollo",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0501"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0605-38",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 6,
+      "codigo": "CB-0605",
+      "nombre_curso": "Microbiología General",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0506"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0661-39",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 6,
+      "codigo": "CB-0661",
+      "nombre_curso": "Fisiología Vegetal",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0502"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0662-40",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 6,
+      "codigo": "CB-0662",
+      "nombre_curso": "Genética",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0501"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1602-41",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1602",
+      "nombre_curso": "Bioseguridad",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0861"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1603-42",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1603",
+      "nombre_curso": "Manejo de Fauna Silvestre",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0704"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1604-43",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1604",
+      "nombre_curso": "Reproducción y Producción de Organismos",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0962"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1605-44",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1605",
+      "nombre_curso": "Botanica Económica",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0602"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1606-45",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1606",
+      "nombre_curso": "Bioética",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0964"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1607-46",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1607",
+      "nombre_curso": "Ecotoxicología",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0562"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1608-47",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1608",
+      "nombre_curso": "Biología Forense",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0562"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1610-48",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1610",
+      "nombre_curso": "Control Biológico",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0603"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1612-49",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1612",
+      "nombre_curso": "Modelos Matemáticos en Biológia",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0463"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1616-50",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1616",
+      "nombre_curso": "Microbiología de los Alimentos y agua",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0761"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1618-51",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1618",
+      "nombre_curso": "Citogenetica",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0662"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1619-52",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1619",
+      "nombre_curso": "Genética Bacteriana",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0963"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1620-53",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1620",
+      "nombre_curso": "Genética Humana",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0662"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1621-54",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1621",
+      "nombre_curso": "Enzimología",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0461"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1622-55",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1622",
+      "nombre_curso": "Ecología de Comunidades y Ecosistemas",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0766"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1623-56",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1623",
+      "nombre_curso": "Legislacion Biológica",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0766"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1624-57",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-1624",
+      "nombre_curso": "Administración y Gestión Empresarial",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": [
+        "CB-0967"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0262-58",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-0262",
+      "nombre_curso": "Taller de Sistemática y Filogenia",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0704-59",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-0704",
+      "nombre_curso": "Cordados",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0603"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0761-60",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-0761",
+      "nombre_curso": "Microbiología Aplicada",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0605"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0762-61",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-0762",
+      "nombre_curso": "Inmunología",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0604"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0763-62",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-0763",
+      "nombre_curso": "Química de Productos Naturales",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0602"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0766-63",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 7,
+      "codigo": "CB-0766",
+      "nombre_curso": "Gestión Ambiental",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0561"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0804-64",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 8,
+      "codigo": "CB-0804",
+      "nombre_curso": "Biologia Marina y Continental",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0704"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0861-65",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 8,
+      "codigo": "CB-0861",
+      "nombre_curso": "Taller de Biotecnología Vegetal",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0661"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0862-66",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 8,
+      "codigo": "CB-0862",
+      "nombre_curso": "Genética Cuantitativa",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0662"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0864-67",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 8,
+      "codigo": "CB-0864",
+      "nombre_curso": "Virología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0761"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0866-68",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 8,
+      "codigo": "CB-0866",
+      "nombre_curso": "Tesis I",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0867-69",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 8,
+      "codigo": "CB-0867",
+      "nombre_curso": "Control de Calidad e Inocuidad",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0761"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0962-70",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 9,
+      "codigo": "CB-0962",
+      "nombre_curso": "Biología de la Conservación",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0804"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0963-71",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 9,
+      "codigo": "CB-0963",
+      "nombre_curso": "Genética Molecular",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0862"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0964-72",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 9,
+      "codigo": "CB-0964",
+      "nombre_curso": "Taller de Biotecnología Animal",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0861"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0966-73",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 9,
+      "codigo": "CB-0966",
+      "nombre_curso": "Acuicultura",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0804"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0967-74",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 9,
+      "codigo": "CB-0967",
+      "nombre_curso": "Evaluación del Impacto y Auditoría Ambiental",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0766"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0968-75",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 9,
+      "codigo": "CB-0968",
+      "nombre_curso": "Tesis II",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0866"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb0969-76",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 9,
+      "codigo": "CB-0969",
+      "nombre_curso": "Paleontología",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0704"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1062-77",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 10,
+      "codigo": "CB-1062",
+      "nombre_curso": "Evaluación y Valoración de la Biodiversidad",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0962"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1063-78",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 10,
+      "codigo": "CB-1063",
+      "nombre_curso": "Taller de Bioinformática",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0963"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1064-79",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 10,
+      "codigo": "CB-1064",
+      "nombre_curso": "Etnobiología",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0967"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1065-80",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 10,
+      "codigo": "CB-1065",
+      "nombre_curso": "Taller de Biotecnología Ambiental",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "CB-0964"
+      ]
+    },
+    {
+      "id": "urp-ciencias-biologicas-cb1067-81",
+      "carrera_id": "ciencias-biologicas",
+      "ciclo": 10,
+      "codigo": "CB-1067",
+      "nombre_curso": "Practicas Pre Profesional",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

@@ -1,0 +1,942 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://acreditacion.uni.edu.pe/es/mining/curriculum/",
+  "fuente_nota": "Plan de estudios oficial publicado por la Dirección de Acreditación UNI (acreditacion.uni.edu.pe, versión en inglés). Los cursos electivos se agrupan como referencia en el ciclo 10.",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "uni-ingenieria-de-minas-bma01-1",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 1,
+      "codigo": "BMA01",
+      "nombre_curso": "Differential Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-minas-bma12-2",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 1,
+      "codigo": "BMA12",
+      "nombre_curso": "Vector Calculus",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-minas-bfi01-3",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 1,
+      "codigo": "BFI01",
+      "nombre_curso": "Physics I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-minas-bqu01-4",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 1,
+      "codigo": "BQU01",
+      "nombre_curso": "Chemistry I",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-minas-brn01-5",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 1,
+      "codigo": "BRN01",
+      "nombre_curso": "National Reality, Constitution, and Human Rights",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-minas-brc01-6",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 1,
+      "codigo": "BRC01",
+      "nombre_curso": "Communication and Writing",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-minas-bma03-7",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 2,
+      "codigo": "BMA03",
+      "nombre_curso": "Linear Algebra",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-minas-bma02-8",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 2,
+      "codigo": "BMA02",
+      "nombre_curso": "Integral Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA01"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-bef01-9",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 2,
+      "codigo": "BEF01",
+      "nombre_curso": "Ethics and Political Philosophy",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-minas-bfi22-10",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 2,
+      "codigo": "BFI22",
+      "nombre_curso": "Physics II",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BFI01"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-bdi21-11",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 2,
+      "codigo": "BDI21",
+      "nombre_curso": "Descriptive Geometry",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA12"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-bic01-12",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 2,
+      "codigo": "BIC01",
+      "nombre_curso": "Introduction to Computing",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-minas-bqu22-13",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 2,
+      "codigo": "BQU22",
+      "nombre_curso": "Chemistry II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BQU01"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-me212-14",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 3,
+      "codigo": "ME212",
+      "nombre_curso": "Chemical Analysis",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BQU01"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ma352-15",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 3,
+      "codigo": "MA352",
+      "nombre_curso": "Multivariable Calculus",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA02"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ma363-16",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 3,
+      "codigo": "MA363",
+      "nombre_curso": "Statistics and Probabilities",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BMA03"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-fi334-17",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 3,
+      "codigo": "FI334",
+      "nombre_curso": "Statics and Dynamics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BFI22"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-fi345-18",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 3,
+      "codigo": "FI345",
+      "nombre_curso": "Physics III",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BFI22"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ge001-19",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 3,
+      "codigo": "GE001",
+      "nombre_curso": "Geology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BFI22"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-bae01-20",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 4,
+      "codigo": "BAE01",
+      "nombre_curso": "Extra-Academic Activities",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ge413-21",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 4,
+      "codigo": "GE413",
+      "nombre_curso": "Cristalography",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE001"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ma473-22",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 4,
+      "codigo": "MA473",
+      "nombre_curso": "Differential Equations",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA352"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-me211-23",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 4,
+      "codigo": "ME211",
+      "nombre_curso": "Physical-Chemistry",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME212"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-fi456-24",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 4,
+      "codigo": "FI456",
+      "nombre_curso": "Strength of Materials",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI334"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-me315-25",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 4,
+      "codigo": "ME315",
+      "nombre_curso": "Electrical Engineering",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI345"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-tm417-26",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 4,
+      "codigo": "TM417",
+      "nombre_curso": "Topography",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE001",
+        "MA363"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-beg01-27",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 5,
+      "codigo": "BEG01",
+      "nombre_curso": "Economy",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ge511-28",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 5,
+      "codigo": "GE511",
+      "nombre_curso": "Structural Geology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE413"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-bie01-29",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 5,
+      "codigo": "BIE01",
+      "nombre_curso": "Foreign Language / Native Language",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-minas-mi514-30",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 5,
+      "codigo": "MI514",
+      "nombre_curso": "Introduction to Mining",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA473",
+        "TM417"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-fi565-31",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 5,
+      "codigo": "FI565",
+      "nombre_curso": "Fluid Mechanics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME211",
+        "FI456"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ge323-32",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 5,
+      "codigo": "GE323",
+      "nombre_curso": "Descriptive Mineralogy",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE413"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-tm527-33",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 5,
+      "codigo": "TM527",
+      "nombre_curso": "Mining Topography",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TM417"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ma681-34",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 6,
+      "codigo": "MA681",
+      "nombre_curso": "Operations Research",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MI514"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-mi622-35",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 6,
+      "codigo": "MI622",
+      "nombre_curso": "Non-Metallics and their Marketing",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "BEG01",
+        "TM527"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ge153-36",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 6,
+      "codigo": "GE153",
+      "nombre_curso": "Petrography",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE323"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-mi634-37",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 6,
+      "codigo": "MI634",
+      "nombre_curso": "Minerals Processing",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI565"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-fi675-38",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 6,
+      "codigo": "FI675",
+      "nombre_curso": "Thermodynamics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "FI345"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-mi636-39",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 6,
+      "codigo": "MI636",
+      "nombre_curso": "Tunnels and Materials Movement",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MI514",
+        "ME315"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-gm711-40",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 7,
+      "codigo": "GM711",
+      "nombre_curso": "Geostatistics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA681"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-mi742-41",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 7,
+      "codigo": "MI742",
+      "nombre_curso": "Rock Mechanics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE511",
+        "MI636"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-mi753-42",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 7,
+      "codigo": "MI753",
+      "nombre_curso": "Underground Mining Exploitation Methods",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MI636"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-sm714-43",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 7,
+      "codigo": "SM714",
+      "nombre_curso": "Mining Support Services",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MI622",
+        "FI675"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ge701-44",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 7,
+      "codigo": "GE701",
+      "nombre_curso": "Mineral Deposits",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE153"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-mi861-45",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 8,
+      "codigo": "MI861",
+      "nombre_curso": "Design of Mining Plants",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MI742"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-mi872-46",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 8,
+      "codigo": "MI872",
+      "nombre_curso": "Surface Mining Exploitation Methods",
+      "creditos": 5,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MI753",
+        "MI742"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-sm823-47",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 8,
+      "codigo": "SM823",
+      "nombre_curso": "Mining Safety and Hygiene",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SM714"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-gm824-48",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 8,
+      "codigo": "GM824",
+      "nombre_curso": "Mineral and Metals Marketing",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MI634",
+        "GM711"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-sm835-49",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 8,
+      "codigo": "SM835",
+      "nombre_curso": "Mine Ventilation",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SM714"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-gm931-50",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 9,
+      "codigo": "GM931",
+      "nombre_curso": "Analysis of Mining Systems",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE701",
+        "GM824"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-gm942-51",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 9,
+      "codigo": "GM942",
+      "nombre_curso": "Control of Mining Operations",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MI872"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-sm943-52",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 9,
+      "codigo": "SM943",
+      "nombre_curso": "Mines Closure",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SM823",
+        "SM835"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-sm954-53",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 9,
+      "codigo": "SM954",
+      "nombre_curso": "Mining and Environment",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SM823"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-mi565-54",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 9,
+      "codigo": "MI565",
+      "nombre_curso": "Rock Blasting",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MI861",
+        "MI872"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-gm105-55",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "GM105",
+      "nombre_curso": "Mining Projects Management",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GM931"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-gm106-56",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "GM106",
+      "nombre_curso": "Mining Planning",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GM942",
+        "GM931"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-gm107-57",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "GM107",
+      "nombre_curso": "Business and Social Responsibility",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SM943",
+        "SM954"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-mi109-58",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "MI109",
+      "nombre_curso": "Mines Valuation",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GM942",
+        "GM931"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-sm051-59",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "SM051",
+      "nombre_curso": "Automation Applied to Mining",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "ME315"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-sm072-60",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "SM072",
+      "nombre_curso": "Equipment Reliability and Replacement",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SM714"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-gm083-61",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "GM083",
+      "nombre_curso": "Statistics Applied to Mining Problems",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MI872"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-gm094-62",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "GM094",
+      "nombre_curso": "Applied Geostatistics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GM711"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ge102-63",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "GE102",
+      "nombre_curso": "Field Geology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE001"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ge801-64",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "GE801",
+      "nombre_curso": "Mining Geology",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "GE701"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-mi010-65",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "MI010",
+      "nombre_curso": "Mining Geotechnics and Numerical Modeling",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MI742"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-gm010-66",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "GM010",
+      "nombre_curso": "Risk Management",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "SM823"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-gm011-67",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "GM011",
+      "nombre_curso": "Mining and Environmental Legislation",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MI514"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-mi011-68",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "MI011",
+      "nombre_curso": "Applied Rock Mechanics",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MI742"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-gm012-69",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "GM012",
+      "nombre_curso": "Operations Management",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MI872",
+        "BEG01"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ti011-70",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "TI011",
+      "nombre_curso": "Data Processing Systems",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA473"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ti021-71",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "TI021",
+      "nombre_curso": "Mining Software Workshop",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "TI011"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ado11-72",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "ADO11",
+      "nombre_curso": "Costs",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AD035"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ps012-73",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "PS012",
+      "nombre_curso": "Organizational Behavior",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "PS026"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ad023-74",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "AD023",
+      "nombre_curso": "Introduction to Production Engineering",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ma094-75",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "MA094",
+      "nombre_curso": "Numerical Methods",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MA473"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ad035-76",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "AD035",
+      "nombre_curso": "Accounting Principles and Procedures",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ps026-77",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "PS026",
+      "nombre_curso": "Industrial Psychology",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ad047-78",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "AD047",
+      "nombre_curso": "Thesis I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "MI872"
+      ]
+    },
+    {
+      "id": "uni-ingenieria-de-minas-ad058-79",
+      "carrera_id": "ingenieria-de-minas",
+      "ciclo": 10,
+      "codigo": "AD058",
+      "nombre_curso": "Thesis II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": [
+        "AD047"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,728 @@
+{
+  "plan_anio": "2025",
+  "fuente_oficial_url": "https://www.unfv.edu.pe/transparencia_universitaria/informacion_academica/plan_estudio/pregrado/fh_lin_p.pdf",
+  "fuente_nota": "Malla curricular oficial (Plan adecuado a la Ley N° 31803, 2025) publicada por Transparencia Universitaria de la UNFV (unfv.edu.pe).",
+  "creditos_publicados": true,
+  "cursos": [
+    {
+      "id": "unfv-linguistica-c1-1",
+      "carrera_id": "linguistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-01",
+      "nombre_curso": "INGLÉS I",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c1-2",
+      "carrera_id": "linguistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-02",
+      "nombre_curso": "LENGUAJE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c1-3",
+      "carrera_id": "linguistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-03",
+      "nombre_curso": "METODOLOGÍA DEL TRABAJO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c1-4",
+      "carrera_id": "linguistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-04",
+      "nombre_curso": "FILOSOFÍA GENERAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c1-5",
+      "carrera_id": "linguistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-05",
+      "nombre_curso": "MATEMÁTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c1-6",
+      "carrera_id": "linguistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-06",
+      "nombre_curso": "SOCIOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c1-7",
+      "carrera_id": "linguistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-07",
+      "nombre_curso": "SEMIÓTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c1-8",
+      "carrera_id": "linguistica",
+      "ciclo": 1,
+      "codigo": "UNFV-C01-08",
+      "nombre_curso": "APRECIACIÓN ESTÉTICA Y",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c2-9",
+      "carrera_id": "linguistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-09",
+      "nombre_curso": "INGLÉS II",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c2-10",
+      "carrera_id": "linguistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-10",
+      "nombre_curso": "LÓGICA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c2-11",
+      "carrera_id": "linguistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-11",
+      "nombre_curso": "UNIVERSITARIO COMUNICACIÓN Y REDACCIÓN",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c2-12",
+      "carrera_id": "linguistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-12",
+      "nombre_curso": "ECONOMÍA",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c2-13",
+      "carrera_id": "linguistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-13",
+      "nombre_curso": "ECOLOGÍA Y MEDIO AMBIENTE",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c2-14",
+      "carrera_id": "linguistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-14",
+      "nombre_curso": "LINGÜÍSTICA GENERAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c2-15",
+      "carrera_id": "linguistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-15",
+      "nombre_curso": "FUNDAMENTOS DE LAS CIENCIAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c2-16",
+      "carrera_id": "linguistica",
+      "ciclo": 2,
+      "codigo": "UNFV-C02-16",
+      "nombre_curso": "MUSICAL LITERATURA GENERAL",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c3-17",
+      "carrera_id": "linguistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-17",
+      "nombre_curso": "INGLÉS III",
+      "creditos": 1,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c3-18",
+      "carrera_id": "linguistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-18",
+      "nombre_curso": "METODOLOGÍA CIENTÍFICA DE LA INVESTIGACIÓN",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c3-19",
+      "carrera_id": "linguistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-19",
+      "nombre_curso": "ACADÉMICA CONSTITUCIÓN Y DERECHOS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c3-20",
+      "carrera_id": "linguistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-20",
+      "nombre_curso": "ÉTICA Y RESPONSABILIDAD",
+      "creditos": 2,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c3-21",
+      "carrera_id": "linguistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-21",
+      "nombre_curso": "PROCESO H ISTÓRICO PERUANO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c3-22",
+      "carrera_id": "linguistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-22",
+      "nombre_curso": "FONÉTICA I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c3-23",
+      "carrera_id": "linguistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-23",
+      "nombre_curso": "HUMANAS 14 TEORÍAS LINGÜÍSTICAS CONTEMPORÁNEAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c3-24",
+      "carrera_id": "linguistica",
+      "ciclo": 3,
+      "codigo": "UNFV-C03-24",
+      "nombre_curso": "NEUROBIOLOGÍA DEL LENGUAJE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c4-25",
+      "carrera_id": "linguistica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-25",
+      "nombre_curso": "FONÉTICA II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c4-26",
+      "carrera_id": "linguistica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-26",
+      "nombre_curso": "FONOLOGÍA I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c4-27",
+      "carrera_id": "linguistica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-27",
+      "nombre_curso": "HUMANOS LENGUAS Y CULTURAS ANDINAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c4-28",
+      "carrera_id": "linguistica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-28",
+      "nombre_curso": "SOCIAL 18 INVESTIGACIÓN LINGÜÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c4-29",
+      "carrera_id": "linguistica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-29",
+      "nombre_curso": "DIALE CTOLOGÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c4-30",
+      "carrera_id": "linguistica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-30",
+      "nombre_curso": "LINGÜÍSTICA ANTROPOLÓGICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c4-31",
+      "carrera_id": "linguistica",
+      "ciclo": 4,
+      "codigo": "UNFV-C04-31",
+      "nombre_curso": "GRAMÁTICA LATINA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c5-32",
+      "carrera_id": "linguistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-32",
+      "nombre_curso": "MORFOLOGÍA I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c5-33",
+      "carrera_id": "linguistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-33",
+      "nombre_curso": "FONOLOGÍA II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c5-34",
+      "carrera_id": "linguistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-34",
+      "nombre_curso": "GRAMÁTICA DE UNA LENGUA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c5-35",
+      "carrera_id": "linguistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-35",
+      "nombre_curso": "SICOLINGÜÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c5-36",
+      "carrera_id": "linguistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-36",
+      "nombre_curso": "PROCESAMIENTO Y SISTEM ATIZACIÓN DATOS LINGÜÍSTICOS ( CP5",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c5-37",
+      "carrera_id": "linguistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-37",
+      "nombre_curso": "QUECHUA I (CP5 2.1",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c5-38",
+      "carrera_id": "linguistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-38",
+      "nombre_curso": "HISTORIA DEL ESPAÑOL (CP5",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c5-39",
+      "carrera_id": "linguistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-39",
+      "nombre_curso": "PROGRESIVA 37 QUECHUA I (CP5 2.1) DE",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c5-40",
+      "carrera_id": "linguistica",
+      "ciclo": 5,
+      "codigo": "UNFV-C05-40",
+      "nombre_curso": "PROGRESIVA REQ. 38 31 HISTORIA DEL ESPAÑOL (CP5 ESTILO",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c6-41",
+      "carrera_id": "linguistica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-41",
+      "nombre_curso": "MORFOLOGÍA II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c6-42",
+      "carrera_id": "linguistica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-42",
+      "nombre_curso": "SINTAXIS I",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c6-43",
+      "carrera_id": "linguistica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-43",
+      "nombre_curso": "ANDINA LENGUAS Y CULTURAS AMAZÓNICAS",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c6-44",
+      "carrera_id": "linguistica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-44",
+      "nombre_curso": "SOCIOLINGÜÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c6-45",
+      "carrera_id": "linguistica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-45",
+      "nombre_curso": "DE TRABAJO DE CAMPO LINGÜÍSTICO I 1.1",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c6-46",
+      "carrera_id": "linguistica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-46",
+      "nombre_curso": "QUECHUA II (CP6 2.2",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c6-47",
+      "carrera_id": "linguistica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-47",
+      "nombre_curso": "3.1) 38 GRAMÁTICA DE LA LENGUA ESPAÑOLA 3.2",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c6-48",
+      "carrera_id": "linguistica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-48",
+      "nombre_curso": "QUECHUA II ((CP6 2.2",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c6-49",
+      "carrera_id": "linguistica",
+      "ciclo": 6,
+      "codigo": "UNFV-C06-49",
+      "nombre_curso": "3.1) GRAMÁTICA DE LA LENGUA ESPAÑOLA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c7-50",
+      "carrera_id": "linguistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-50",
+      "nombre_curso": "SINTAXIS II",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c7-51",
+      "carrera_id": "linguistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-51",
+      "nombre_curso": "SEMÁNTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c7-52",
+      "carrera_id": "linguistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-52",
+      "nombre_curso": "GRAMÁTICA DE UNA LENGUA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c7-53",
+      "carrera_id": "linguistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-53",
+      "nombre_curso": "LEXICOLOGÍA Y LEXICOGRAFÍA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c7-54",
+      "carrera_id": "linguistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-54",
+      "nombre_curso": "CP6 1.2) TRABAJO DE CAMPO LINGÜÍSTICO II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c7-55",
+      "carrera_id": "linguistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-55",
+      "nombre_curso": "QUECHUA III (CP7 2.3",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c7-56",
+      "carrera_id": "linguistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-56",
+      "nombre_curso": "CP6 45 NORMATIVA DEL ESPAÑOL (CP7",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c7-57",
+      "carrera_id": "linguistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-57",
+      "nombre_curso": "VII",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c7-59",
+      "carrera_id": "linguistica",
+      "ciclo": 7,
+      "codigo": "UNFV-C07-59",
+      "nombre_curso": "CP6 3.2) NORMATIVA DEL ESPAÑOL (CP7",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c8-60",
+      "carrera_id": "linguistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-60",
+      "nombre_curso": "LINGÜÍSTICA HISTÓRICA",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c8-61",
+      "carrera_id": "linguistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-61",
+      "nombre_curso": "PRAGMÁTICA Y ANÁLISIS DEL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c8-62",
+      "carrera_id": "linguistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-62",
+      "nombre_curso": "AMAZÓNICA SEMINARIO DE TESIS I",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c8-63",
+      "carrera_id": "linguistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-63",
+      "nombre_curso": "POLÍTICA Y PLANIFICACIÓN",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c8-64",
+      "carrera_id": "linguistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-64",
+      "nombre_curso": "CP7 1.3) ESTADÍSTICA APLICADA A LA INVESTIGACIÓN LINGÜÍSTICA",
+      "creditos": 3,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c8-65",
+      "carrera_id": "linguistica",
+      "ciclo": 8,
+      "codigo": "UNFV-C08-65",
+      "nombre_curso": "ELECTIVO 2 (E8 1.2) 51 QUECHUA IV",
+      "creditos": 3,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c9-66",
+      "carrera_id": "linguistica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-66",
+      "nombre_curso": "SEMINARIO DE TESIS II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c9-67",
+      "carrera_id": "linguistica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-67",
+      "nombre_curso": "DISCURSO INTERCULTURALIDAD Y EDUCACIÓN EN",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c9-68",
+      "carrera_id": "linguistica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-68",
+      "nombre_curso": "PRÁCTICA PRE PROFESIONAL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c9-69",
+      "carrera_id": "linguistica",
+      "ciclo": 9,
+      "codigo": "UNFV-C09-69",
+      "nombre_curso": "ELECTIVO 2 (E9 2.2) 56 LINGÜÍSTICA Y TRADUCCIÓN",
+      "creditos": 4,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c10-70",
+      "carrera_id": "linguistica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-70",
+      "nombre_curso": "SEMINARIO DE DIALECTOLOGÍA PERUANO DEL ESPAÑOL",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c10-71",
+      "carrera_id": "linguistica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-71",
+      "nombre_curso": "EL PERÚ PRÁCTICA PRE PROFESIONAL II",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c10-72",
+      "carrera_id": "linguistica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-72",
+      "nombre_curso": "I TRABAJO DE INVESTIGACIÓN",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "unfv-linguistica-c10-73",
+      "carrera_id": "linguistica",
+      "ciclo": 10,
+      "codigo": "UNFV-C10-73",
+      "nombre_curso": "ESTRATEGIAS LINGÜÍSTICA DE REVITALIZACIÓN",
+      "creditos": 4,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    }
+  ]
+}

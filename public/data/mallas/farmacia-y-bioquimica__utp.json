@@ -1,0 +1,568 @@
+{
+  "plan_anio": "Vigente",
+  "fuente_oficial_url": "https://www.utp.edu.pe/sites/default/files/mallas/MALLA_Farmacia_y_Bioquimica.pdf",
+  "fuente_nota": "Malla curricular oficial PDF publicada por la Universidad Tecnológica del Perú (utp.edu.pe). Los créditos por curso no se detallan en el folleto.",
+  "creditos_publicados": false,
+  "cursos": [
+    {
+      "id": "utp-farmacia-y-bioquimica-c1-1",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-01",
+      "nombre_curso": "Comprensión y Redacción de Textos 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c1-2",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-02",
+      "nombre_curso": "Tecnologías para el Aprendizaje en CCSS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c1-3",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-03",
+      "nombre_curso": "Matemática para CCSS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c1-4",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-04",
+      "nombre_curso": "Psicología para CCSS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c1-5",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-05",
+      "nombre_curso": "Introducción a la Vida Universitaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c1-6",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-06",
+      "nombre_curso": "Biología Celular y Molecular",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c1-7",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 1,
+      "codigo": "UTP-C01-07",
+      "nombre_curso": "Inglés 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c2-8",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 2,
+      "codigo": "UTP-C02-08",
+      "nombre_curso": "Comprensión y Redacción de Textos 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c2-9",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 2,
+      "codigo": "UTP-C02-09",
+      "nombre_curso": "Investigación Académica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c2-10",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 2,
+      "codigo": "UTP-C02-10",
+      "nombre_curso": "Química General e Inorgánica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c2-11",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 2,
+      "codigo": "UTP-C02-11",
+      "nombre_curso": "Salud y Comunidad 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c2-12",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 2,
+      "codigo": "UTP-C02-12",
+      "nombre_curso": "Inglés 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c3-13",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 3,
+      "codigo": "UTP-C03-13",
+      "nombre_curso": "Ciudadanía y Reflexión Ética",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c3-14",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 3,
+      "codigo": "UTP-C03-14",
+      "nombre_curso": "Problemas y Desafíos en el Perú Actual",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c3-15",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 3,
+      "codigo": "UTP-C03-15",
+      "nombre_curso": "Organización y Función del Cuerpo Humano",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c3-16",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 3,
+      "codigo": "UTP-C03-16",
+      "nombre_curso": "Salud y Comunidad 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c3-17",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 3,
+      "codigo": "UTP-C03-17",
+      "nombre_curso": "Inglés 3",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c3-18",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 3,
+      "codigo": "UTP-C03-18",
+      "nombre_curso": "Química y Analítica e Instrumental",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c3-19",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 3,
+      "codigo": "UTP-C03-19",
+      "nombre_curso": "Bioquímica Básica y Funcional",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c4-20",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 4,
+      "codigo": "UTP-C04-20",
+      "nombre_curso": "Individuo y Medio Ambiente",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c4-21",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 4,
+      "codigo": "UTP-C04-21",
+      "nombre_curso": "Inglés 4",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c4-22",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 4,
+      "codigo": "UTP-C04-22",
+      "nombre_curso": "Bioquímica Molecular",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c4-23",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 4,
+      "codigo": "UTP-C04-23",
+      "nombre_curso": "Salud y Comunidad 3",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c4-24",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 4,
+      "codigo": "UTP-C04-24",
+      "nombre_curso": "Química Orgánica 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c4-25",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 4,
+      "codigo": "UTP-C04-25",
+      "nombre_curso": "Fisicoquímica Farmacéutica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c4-26",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 4,
+      "codigo": "UTP-C04-26",
+      "nombre_curso": "Semiología y Fisiopatología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c5-27",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 5,
+      "codigo": "UTP-C05-27",
+      "nombre_curso": "Formación para la",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c5-28",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 5,
+      "codigo": "UTP-C05-28",
+      "nombre_curso": "Inmunología, Microbiología e Infección",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c5-29",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 5,
+      "codigo": "UTP-C05-29",
+      "nombre_curso": "Farmacología 1",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c5-30",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 5,
+      "codigo": "UTP-C05-30",
+      "nombre_curso": "Bioestadística",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c5-31",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 5,
+      "codigo": "UTP-C05-31",
+      "nombre_curso": "Química Orgánica 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c5-32",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 5,
+      "codigo": "UTP-C05-32",
+      "nombre_curso": "Bromatología y Nutrición",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c6-33",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 6,
+      "codigo": "UTP-C06-33",
+      "nombre_curso": "Biotecnología Alimentaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c6-34",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 6,
+      "codigo": "UTP-C06-34",
+      "nombre_curso": "Salud Pública y Epidemiología",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c6-35",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 6,
+      "codigo": "UTP-C06-35",
+      "nombre_curso": "Farmacología 2",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c6-36",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 6,
+      "codigo": "UTP-C06-36",
+      "nombre_curso": "Quimioinformática",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c6-37",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 6,
+      "codigo": "UTP-C06-37",
+      "nombre_curso": "Administración y Logística Farmacéutica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c6-38",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 6,
+      "codigo": "UTP-C06-38",
+      "nombre_curso": "Biotecnología Farmacéutica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c7-39",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 7,
+      "codigo": "UTP-C07-39",
+      "nombre_curso": "Formación para la Investigación en CCSS",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c7-40",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 7,
+      "codigo": "UTP-C07-40",
+      "nombre_curso": "Farmacognosia",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c7-41",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 7,
+      "codigo": "UTP-C07-41",
+      "nombre_curso": "Atención Farmacéutica y Farmacovigilancia",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c7-42",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 7,
+      "codigo": "UTP-C07-42",
+      "nombre_curso": "Biofarmacia y Bioequivalencia",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c7-43",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 7,
+      "codigo": "UTP-C07-43",
+      "nombre_curso": "Farmacocinética Clínica",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c7-44",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 7,
+      "codigo": "UTP-C07-44",
+      "nombre_curso": "Legislación Farmacéutica, Comercial y Tributaria",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c8-45",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 8,
+      "codigo": "UTP-C08-45",
+      "nombre_curso": "Bioética",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c8-46",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 8,
+      "codigo": "UTP-C08-46",
+      "nombre_curso": "Taller de Investigación Farmacia",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c8-47",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 8,
+      "codigo": "UTP-C08-47",
+      "nombre_curso": "Aseguramiento de la Calidad y Suministro de Productos Farmacéuticos",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c8-48",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 8,
+      "codigo": "UTP-C08-48",
+      "nombre_curso": "Marketing Farmacéutico",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c8-49",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 8,
+      "codigo": "UTP-C08-49",
+      "nombre_curso": "Farmacia Magistral y Patentes",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c8-50",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 8,
+      "codigo": "UTP-C08-50",
+      "nombre_curso": "Toxicología y Criminalística",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c8-51",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 8,
+      "codigo": "UTP-C08-51",
+      "nombre_curso": "Seguimiento Farmacoterapéutico",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c9-52",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 9,
+      "codigo": "UTP-C09-52",
+      "nombre_curso": "Taller de Tésis - Farmacia",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c9-53",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 9,
+      "codigo": "UTP-C09-53",
+      "nombre_curso": "Internado 1 - Farmacia",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c9-54",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 9,
+      "codigo": "UTP-C09-54",
+      "nombre_curso": "Electivo 1",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c10-55",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 10,
+      "codigo": "UTP-C10-55",
+      "nombre_curso": "Internado 2 - Farmacia",
+      "creditos": 0,
+      "tipo_curso": "O",
+      "prerequisitos": []
+    },
+    {
+      "id": "utp-farmacia-y-bioquimica-c10-56",
+      "carrera_id": "farmacia-y-bioquimica",
+      "ciclo": 10,
+      "codigo": "UTP-C10-56",
+      "nombre_curso": "Electivo 2",
+      "creditos": 0,
+      "tipo_curso": "E",
+      "prerequisitos": []
+    }
+  ]
+}
