@@ -8,7 +8,7 @@ const ContentSecurityPolicy = `
   default-src 'self';
   script-src 'self' 'unsafe-inline'${isProduction ? "" : " 'unsafe-eval'"};
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-  img-src 'self' blob: data: https://*.supabase.co https://images.unsplash.com https://*.unmsm.edu.pe https://*.gstatic.com https://*.wikimedia.org https://*.googleusercontent.com;
+  img-src 'self' blob: data: https://*.supabase.co https://images.unsplash.com https://*.unmsm.edu.pe https://*.gstatic.com https://*.wikimedia.org https://*.googleusercontent.com https://s3.amazonaws.com/files.pucp.edu.pe/ https://www.esan.edu.pe https://utec.edu.pe;
   font-src 'self' data: https://fonts.gstatic.com;
   connect-src 'self' https://*.supabase.co wss://*.supabase.co;
   media-src 'self' blob: data: https://*.supabase.co;

@@ -762,6 +762,17 @@ export function DocentesView({
                                             src={doc.foto_url}
                                             alt={formatearNombreDocente(doc)}
                                             className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                                            fallback={
+                                              <div
+                                                className={`w-full h-full ${
+                                                  esHarvard ? "bg-[#001a38]" : temaGrupo.headerBg
+                                                } flex items-center justify-center text-white text-3xl font-bold tracking-wider ${
+                                                  esHarvard ? "font-harvard-serif" : ""
+                                                }`}
+                                              >
+                                                {obtenerInicialesDocente(doc.nombre_completo)}
+                                              </div>
+                                            }
                                           />
                                         ) : (
                                           <div

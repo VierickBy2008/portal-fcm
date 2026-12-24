@@ -18,6 +18,7 @@ import {
   obtenerInicialesDocente,
   sanitizarTextoEnriquecido,
 } from "@/app/utils/portalFormatters";
+import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
 
 interface FormResenaDocenteState {
   puntuacion: number;
@@ -92,11 +93,19 @@ export function DocenteModal({
         >
           <div className="flex items-center gap-4">
             {docenteModalActivo.foto_url ? (
-              <img
-                src={docenteModalActivo.foto_url}
-                alt={docenteModalActivo.nombre_completo}
-                className="w-20 h-20 rounded-2xl object-cover border-2 border-white/80 shadow-md shrink-0"
-              />
+              <div className="relative w-20 h-20 rounded-2xl overflow-hidden border-2 border-white/80 shadow-md shrink-0 bg-black/25">
+                <OptimizedImage
+                  src={docenteModalActivo.foto_url}
+                  alt={formatearNombreDocente(docenteModalActivo)}
+                  className="w-full h-full object-cover object-top"
+                  sizes="80px"
+                  fallback={
+                    <div className="w-full h-full bg-black/30 flex items-center justify-center text-2xl font-bold text-white">
+                      {obtenerInicialesDocente(docenteModalActivo.nombre_completo)}
+                    </div>
+                  }
+                />
+              </div>
             ) : (
               <div className="w-20 h-20 rounded-2xl bg-black/30 border-2 border-white/60 flex items-center justify-center text-2xl font-bold text-white shrink-0">
                 {obtenerInicialesDocente(docenteModalActivo.nombre_completo)}

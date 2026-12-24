@@ -14,6 +14,7 @@ interface OptimizedImageProps {
   sizes?: string;
   priority?: boolean;
   style?: React.CSSProperties;
+  fallback?: React.ReactNode;
 }
 
 const OPTIMIZED_HOST_PATTERNS = [
@@ -59,6 +60,7 @@ export function OptimizedImage({
   sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
   priority = false,
   style,
+  fallback,
 }: OptimizedImageProps) {
   const [loaded, setLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -66,6 +68,7 @@ export function OptimizedImage({
   const cleanSrc = (src || "").trim();
 
   if (!cleanSrc || hasError) {
+    if (fallback) return <>{fallback}</>;
     return (
       <div
         className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#002855] via-slate-900 to-[#4d0713] text-white/70 p-4 text-center ${
