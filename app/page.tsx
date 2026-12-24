@@ -2453,6 +2453,7 @@ export default function PortalFacultadCienciasMatematicas() {
   );
 
   const docentesFiltradosHome = useMemo(() => {
+    if (vistaActual !== "/docentes") return [];
     const q = busquedaDocentes.trim().toLowerCase();
     return docentesCombinados.filter((doc) => {
       const univDoc = resolverUniversidadDeDocente(doc);
@@ -2475,7 +2476,7 @@ export default function PortalFacultadCienciasMatematicas() {
         doc.cursos_dictados.some((c) => c.toLowerCase().includes(q))
       );
     });
-  }, [docentesCombinados, filtroDocenteCarrera, filtroDocenteUniversidad, filtroCategoriaDocente, busquedaDocentes]);
+  }, [vistaActual, docentesCombinados, filtroDocenteCarrera, filtroDocenteUniversidad, filtroCategoriaDocente, busquedaDocentes]);
 
   const noticiasFiltradasHemeroteca = useMemo(() => {
     return noticias.filter((not) => {

@@ -77,20 +77,22 @@ export function DocentesView({
 
   const [univLocal, setUnivLocal] = useState<string>(filtroDocenteUniversidad);
   const [filtroCondicion, setFiltroCondicion] = useState<string>("TODAS");
-  const [carrerasColapsadas, setCarrerasColapsadas] = useState<Record<string, boolean>>({});
-  const [univsColapsadas, setUnivsColapsadas] = useState<Record<string, boolean>>({});
+  const [carrerasToggle, setCarrerasToggle] = useState<Record<string, boolean>>({});
+  const [univsToggle, setUnivsToggle] = useState<Record<string, boolean>>({});
+  const [limiteCarreras, setLimiteCarreras] = useState<number>(20);
 
-  const toggleCarrera = (carreraId: string) => {
-    setCarrerasColapsadas((prev) => ({ ...prev, [carreraId]: !prev[carreraId] }));
-  };
-
-  const toggleUniv = (clave: string) => {
-    setUnivsColapsadas((prev) => ({ ...prev, [clave]: !prev[clave] }));
-  };
+  const busquedaNorm = busquedaDocentes.trim().toLowerCase();
+  const hayBusquedaActiva = busquedaNorm.length >= 2;
 
   useEffect(() => {
     setUnivLocal(filtroDocenteUniversidad);
   }, [filtroDocenteUniversidad]);
+
+  useEffect(() => {
+    setLimiteCarreras(20);
+    setCarrerasToggle({});
+    setUnivsToggle({});
+  }, [filtroDocenteCarrera, filtroDocenteUniversidad, busquedaNorm]);
 
   const univActivaId = onCambiarUniversidad ? filtroDocenteUniversidad : univLocal;
   const cambiarUniv = (val: string) => {
@@ -103,9 +105,14 @@ export function DocentesView({
       ? null
       : UNIVERSIDADES_PERU.find((u) => u.id === univActivaId) || null;
 
+  const carreraPorId = useMemo(
+    () => new Map(carreras.map((c) => [c.id, c])),
+    [carreras]
+  );
+
   const carreraObj = esTodasCarreras
     ? null
-    : carreras.find((c) => c.id === filtroDocenteCarrera) || CARRERAS_INICIALES[0];
+    : carreraPorId.get(filtroDocenteCarrera) || CARRERAS_INICIALES[0];
   const temaCar = carreraObj ? obtenerTemaCarrera(carreraObj.id, carreraObj) : null;
 
   const [filtroAreaId, setFiltroAreaId] = useState<string>(() =>
@@ -118,87 +125,161 @@ export function DocentesView({
     }
   }, [carreraObj, facultades]);
 
+  // Resolver la universidad de cada docente UNA sola vez (evita O(N*M) en cada render)
+  const univPorDocenteId = useMemo(() => {
+    const mapa = new Map<string, (typeof UNIVERSIDADES_PERU)[number]>();
+    for (const d of docentes) {
+      mapa.set(d.id, resolverUniversidadDeDocente(d));
+    }
+    return mapa;
+  }, [docentes]);
+
+  // Conteos precalculados en una sola pasada O(N) para los <select> y pills
+  const { conteoPorUniv, conteoPorUnivEnCarrera, conteoPorCarrera } = useMemo(() => {
+    const cUniv = new Map<string, number>();
+    const cUnivCar = new Map<string, number>();
+    const cCar = new Map<string, number>();
+
+    for (const d of docentes) {
+      const uid = (univPorDocenteId.get(d.id) || UNIVERSIDADES_PERU[0]).id;
+      cUniv.set(uid, (cUniv.get(uid) || 0) + 1);
+      if (esTodasCarreras || d.carrera_id === filtroDocenteCarrera) {
+        cUnivCar.set(uid, (cUnivCar.get(uid) || 0) + 1);
+      }
+      if (univActivaId === "TODAS" || uid === univActivaId) {
+        cCar.set(d.carrera_id, (cCar.get(d.carrera_id) || 0) + 1);
+      }
+    }
+    return {
+      conteoPorUniv: cUniv,
+      conteoPorUnivEnCarrera: cUnivCar,
+      conteoPorCarrera: cCar,
+    };
+  }, [docentes, univPorDocenteId, esTodasCarreras, filtroDocenteCarrera, univActivaId]);
+
+  const areaPorCarreraId = useMemo(() => {
+    const mapa = new Map<string, string>();
+    for (const c of carreras) {
+      mapa.set(c.id, resolverAreaIdDeCarrera(c, facultades));
+    }
+    return mapa;
+  }, [carreras, facultades]);
+
   const carrerasDisponibles = useMemo(
     () =>
-      carreras.filter((c) => {
-        if (filtroAreaId !== "TODAS") {
-          return resolverAreaIdDeCarrera(c, facultades) === filtroAreaId;
-        }
-        return true;
-      }),
-    [carreras, facultades, filtroAreaId]
+      filtroAreaId === "TODAS"
+        ? carreras
+        : carreras.filter((c) => areaPorCarreraId.get(c.id) === filtroAreaId),
+    [carreras, areaPorCarreraId, filtroAreaId]
   );
 
   // Universidades que tienen docentes registrados (para accesos rápidos)
-  const univsConDocentes = useMemo(() => {
-    const mapa = new Map<string, number>();
-    for (const d of docentes) {
-      if (!esTodasCarreras && d.carrera_id !== filtroDocenteCarrera) continue;
-      const u = resolverUniversidadDeDocente(d);
-      mapa.set(u.id, (mapa.get(u.id) || 0) + 1);
-    }
-    return UNIVERSIDADES_PERU.filter((u) => mapa.has(u.id)).map((u) => ({
-      ...u,
-      total: mapa.get(u.id) || 0,
-    }));
-  }, [docentes, esTodasCarreras, filtroDocenteCarrera]);
+  const univsConDocentes = useMemo(
+    () =>
+      UNIVERSIDADES_PERU.filter((u) => conteoPorUnivEnCarrera.has(u.id)).map((u) => ({
+        ...u,
+        total: conteoPorUnivEnCarrera.get(u.id) || 0,
+      })),
+    [conteoPorUnivEnCarrera]
+  );
 
-  // Aplicar filtros adicionales: Universidad, Área y Condición
-  const docentesVisibles = docentesFiltradosHome.filter((d) => {
-    if (univActivaId !== "TODAS" && resolverUniversidadDeDocente(d).id !== univActivaId) {
-      return false;
-    }
-    if (filtroCondicion !== "TODAS" && d.condicion !== filtroCondicion) {
-      return false;
-    }
-    if (esTodasCarreras && filtroAreaId !== "TODAS") {
-      const car = carreras.find((c) => c.id === d.carrera_id);
-      if (!car || resolverAreaIdDeCarrera(car, facultades) !== filtroAreaId) return false;
-    }
-    return true;
-  });
-
-  const univsRepresentadasVisibles = new Set(
-    docentesVisibles.map((d) => resolverUniversidadDeDocente(d).id)
-  ).size;
-
-  // Agrupación jerárquica: Bloque Carrera -> Bloque Universidad -> Docentes
-  const gruposPorCarrera = useMemo(() => {
-    const carrerasOrdenadas = esTodasCarreras
-      ? carreras.filter((c) => docentesVisibles.some((d) => d.carrera_id === c.id))
-      : carreras.filter((c) => c.id === filtroDocenteCarrera);
-
-    return carrerasOrdenadas
-      .map((carrera) => {
-        const docsCarrera = docentesVisibles.filter((d) => d.carrera_id === carrera.id);
-        if (docsCarrera.length === 0) return null;
-
-        const mapaUniv = new Map<
-          string,
-          { universidad: (typeof UNIVERSIDADES_PERU)[number]; docentes: Docente[] }
-        >();
-        for (const doc of docsCarrera) {
-          const univ = resolverUniversidadDeDocente(doc);
-          const actual = mapaUniv.get(univ.id);
-          if (actual) actual.docentes.push(doc);
-          else mapaUniv.set(univ.id, { universidad: univ, docentes: [doc] });
+  // Aplicar filtros adicionales en una sola pasada memoizada
+  const docentesVisibles = useMemo(
+    () =>
+      docentesFiltradosHome.filter((d) => {
+        if (univActivaId !== "TODAS" && (univPorDocenteId.get(d.id) || UNIVERSIDADES_PERU[0]).id !== univActivaId) {
+          return false;
         }
+        if (filtroCondicion !== "TODAS" && d.condicion !== filtroCondicion) {
+          return false;
+        }
+        if (esTodasCarreras && filtroAreaId !== "TODAS") {
+          if (areaPorCarreraId.get(d.carrera_id) !== filtroAreaId) return false;
+        }
+        return true;
+      }),
+    [docentesFiltradosHome, univActivaId, univPorDocenteId, filtroCondicion, esTodasCarreras, filtroAreaId, areaPorCarreraId]
+  );
 
-        const universidades = Array.from(mapaUniv.values()).sort(
-          (a, b) =>
-            b.docentes.length - a.docentes.length ||
-            a.universidad.sigla.localeCompare(b.universidad.sigla)
-        );
+  const univsRepresentadasVisibles = useMemo(() => {
+    const s = new Set<string>();
+    for (const d of docentesVisibles) {
+      s.add((univPorDocenteId.get(d.id) || UNIVERSIDADES_PERU[0]).id);
+    }
+    return s.size;
+  }, [docentesVisibles, univPorDocenteId]);
 
-        return {
-          carrera,
-          tema: obtenerTemaCarrera(carrera.id, carrera),
-          totalDocentes: docsCarrera.length,
-          universidades,
-        };
-      })
-      .filter((g): g is NonNullable<typeof g> => g !== null);
-  }, [carreras, docentesVisibles, esTodasCarreras, filtroDocenteCarrera]);
+  // Agrupación jerárquica en una sola pasada O(N): Carrera -> Universidad -> Docentes
+  const gruposPorCarrera = useMemo(() => {
+    const mapaCarreras = new Map<
+      string,
+      Map<string, { universidad: (typeof UNIVERSIDADES_PERU)[number]; docentes: Docente[] }>
+    >();
+
+    for (const doc of docentesVisibles) {
+      if (!esTodasCarreras && doc.carrera_id !== filtroDocenteCarrera) continue;
+      if (!carreraPorId.has(doc.carrera_id)) continue;
+
+      let mapaUniv = mapaCarreras.get(doc.carrera_id);
+      if (!mapaUniv) {
+        mapaUniv = new Map();
+        mapaCarreras.set(doc.carrera_id, mapaUniv);
+      }
+
+      const univ = univPorDocenteId.get(doc.id) || UNIVERSIDADES_PERU[0];
+      let bucket = mapaUniv.get(univ.id);
+      if (!bucket) {
+        bucket = { universidad: univ, docentes: [] };
+        mapaUniv.set(univ.id, bucket);
+      }
+      bucket.docentes.push(doc);
+    }
+
+    const resultado = [];
+    for (const carrera of carreras) {
+      const mapaUniv = mapaCarreras.get(carrera.id);
+      if (!mapaUniv) continue;
+      const universidades = Array.from(mapaUniv.values()).sort(
+        (a, b) =>
+          b.docentes.length - a.docentes.length ||
+          a.universidad.sigla.localeCompare(b.universidad.sigla)
+      );
+      const totalDocentes = universidades.reduce((acc, u) => acc + u.docentes.length, 0);
+      resultado.push({
+        carrera,
+        tema: obtenerTemaCarrera(carrera.id, carrera),
+        totalDocentes,
+        universidades,
+      });
+    }
+    return resultado;
+  }, [carreras, carreraPorId, docentesVisibles, esTodasCarreras, filtroDocenteCarrera, univPorDocenteId]);
+
+  const estaCarreraExpandida = (carreraId: string): boolean => {
+    if (carreraId in carrerasToggle) return carrerasToggle[carreraId];
+    return !esTodasCarreras || hayBusquedaActiva;
+  };
+
+  const estaUnivExpandida = (clave: string, totalDocentes: number, totalUnivs: number): boolean => {
+    if (clave in univsToggle) return univsToggle[clave];
+    return univActivaId !== "TODAS" || hayBusquedaActiva || totalDocentes <= 12 || totalUnivs <= 2;
+  };
+
+  const toggleCarrera = (carreraId: string) => {
+    const actual = estaCarreraExpandida(carreraId);
+    setCarrerasToggle((prev) => ({ ...prev, [carreraId]: !actual }));
+  };
+
+  const toggleUniv = (clave: string, totalDocentes: number, totalUnivs: number) => {
+    const actual = estaUnivExpandida(clave, totalDocentes, totalUnivs);
+    setUnivsToggle((prev) => ({ ...prev, [clave]: !actual }));
+  };
+
+  const gruposMostrados = hayBusquedaActiva
+    ? gruposPorCarrera.slice(0, limiteCarreras)
+    : gruposPorCarrera;
+  const hayMasCarreras = hayBusquedaActiva && gruposPorCarrera.length > limiteCarreras;
+  const hayAlgunaExpandidaManual = Object.values(carrerasToggle).some(Boolean);
 
   return (
     <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8 view-transition-gpu">
@@ -335,19 +416,11 @@ export function DocentesView({
               className="w-full py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold text-slate-800 dark:text-white"
             >
               <option value="TODAS">Todas las Carreras ({carrerasDisponibles.length})</option>
-              {carrerasDisponibles.map((c) => {
-                const cnt = docentes.filter(
-                  (d) =>
-                    d.carrera_id === c.id &&
-                    (univActivaId === "TODAS" ||
-                      resolverUniversidadDeDocente(d).id === univActivaId)
-                ).length;
-                return (
-                  <option key={c.id} value={c.id}>
-                    {c.nombre} ({cnt})
-                  </option>
-                );
-              })}
+              {carrerasDisponibles.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.nombre} ({conteoPorCarrera.get(c.id) || 0})
+                </option>
+              ))}
             </select>
           </div>
 
@@ -361,16 +434,11 @@ export function DocentesView({
               className="w-full py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold text-slate-800 dark:text-white"
             >
               <option value="TODAS">Todas las Universidades ({docentes.length})</option>
-              {UNIVERSIDADES_PERU.map((u) => {
-                const cnt = docentes.filter(
-                  (d) => resolverUniversidadDeDocente(d).id === u.id
-                ).length;
-                return (
-                  <option key={u.id} value={u.id}>
-                    {u.sigla} — {u.nombre} ({cnt})
-                  </option>
-                );
-              })}
+              {UNIVERSIDADES_PERU.map((u) => (
+                <option key={u.id} value={u.id}>
+                  {u.sigla} — {u.nombre} ({conteoPorUniv.get(u.id) || 0})
+                </option>
+              ))}
             </select>
           </div>
 
@@ -535,28 +603,49 @@ export function DocentesView({
           </button>
         </div>
       ) : (
-        <div className="space-y-8">
-          {gruposPorCarrera.map(({ carrera: carreraGrupo, tema: temaGrupo, totalDocentes, universidades }) => {
-            const carreraColapsada = Boolean(carrerasColapsadas[carreraGrupo.id]);
+        <div className="space-y-4">
+          {esTodasCarreras && !hayBusquedaActiva && (
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500 dark:text-slate-400">
+              <span>
+                Mostrando <strong className="text-[#002855] dark:text-white">{gruposPorCarrera.length}</strong> bloques de carrera. Haz clic en una carrera para ver sus universidades y docentes.
+              </span>
+              {hayAlgunaExpandidaManual && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCarrerasToggle({});
+                    setUnivsToggle({});
+                  }}
+                  className="font-bold text-[#002855] dark:text-blue-300 hover:underline cursor-pointer"
+                >
+                  Contraer todas
+                </button>
+              )}
+            </div>
+          )}
+
+          {gruposMostrados.map(({ carrera: carreraGrupo, tema: temaGrupo, totalDocentes, universidades }) => {
+            const carreraExpandida = estaCarreraExpandida(carreraGrupo.id);
 
             return (
               /* BLOQUE 1: CARRERA PROFESIONAL */
               <section
                 key={carreraGrupo.id}
                 aria-label={`Carrera ${carreraGrupo.nombre}`}
-                className={`bg-white dark:bg-slate-900 border-2 border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden ${
+                style={{ contentVisibility: "auto", containIntrinsicSize: "0 88px" }}
+                className={`bg-white dark:bg-slate-900 border-2 border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden ${
                   esHarvard ? "rounded-none border-t-4 border-t-[#8B1515]" : "rounded-2xl"
                 }`}
               >
                 {!esHarvard && <div className={`h-1.5 w-full ${temaGrupo.headerBg}`} />}
 
                 {/* Cabecera del Bloque de Carrera */}
-                <div className="px-5 py-4 bg-slate-50/90 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div className={`px-5 py-4 bg-slate-50/90 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3 ${carreraExpandida ? "border-b border-slate-200 dark:border-slate-800" : ""}`}>
                   <button
                     type="button"
                     onClick={() => toggleCarrera(carreraGrupo.id)}
-                    aria-expanded={!carreraColapsada}
-                    className="flex items-center gap-3 text-left min-w-0 cursor-pointer group"
+                    aria-expanded={carreraExpandida}
+                    className="flex items-center gap-3 text-left min-w-0 cursor-pointer group flex-1"
                   >
                     <div
                       className={`w-10 h-10 shrink-0 flex items-center justify-center text-white shadow-xs ${
@@ -624,15 +713,15 @@ export function DocentesView({
                     <button
                       type="button"
                       onClick={() => toggleCarrera(carreraGrupo.id)}
-                      aria-expanded={!carreraColapsada}
-                      aria-label={carreraColapsada ? `Expandir ${carreraGrupo.nombre}` : `Contraer ${carreraGrupo.nombre}`}
+                      aria-expanded={carreraExpandida}
+                      aria-label={carreraExpandida ? `Contraer ${carreraGrupo.nombre}` : `Expandir ${carreraGrupo.nombre}`}
                       className={`p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-[#002855] dark:hover:text-white cursor-pointer ${
                         esHarvard ? "rounded-none" : "rounded-xl"
                       }`}
                     >
                       <ChevronDown
                         className={`w-4 h-4 transition-transform duration-200 ${
-                          carreraColapsada ? "-rotate-90" : "rotate-0"
+                          carreraExpandida ? "rotate-0" : "-rotate-90"
                         }`}
                       />
                     </button>
@@ -640,11 +729,11 @@ export function DocentesView({
                 </div>
 
                 {/* Contenido del Bloque de Carrera: BLOQUES DE UNIVERSIDADES */}
-                {!carreraColapsada && (
-                  <div className="p-4 sm:p-5 space-y-5">
+                {carreraExpandida && (
+                  <div className="p-4 sm:p-5 space-y-4">
                     {universidades.map(({ universidad: univGrupo, docentes: docsUniv }) => {
                       const claveUniv = `${carreraGrupo.id}::${univGrupo.id}`;
-                      const univColapsada = Boolean(univsColapsadas[claveUniv]);
+                      const univExpandida = estaUnivExpandida(claveUniv, totalDocentes, universidades.length);
 
                       return (
                         /* BLOQUE 2: UNIVERSIDAD */
@@ -659,12 +748,12 @@ export function DocentesView({
                           }`}
                         >
                           {/* Cabecera del Bloque de Universidad */}
-                          <div className="px-4 py-3 bg-white/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+                          <div className={`px-4 py-3 bg-white/90 dark:bg-slate-900/90 flex flex-wrap items-center justify-between gap-2.5 ${univExpandida ? "border-b border-slate-200/80 dark:border-slate-800" : ""}`}>
                             <button
                               type="button"
-                              onClick={() => toggleUniv(claveUniv)}
-                              aria-expanded={!univColapsada}
-                              className="flex items-center gap-3 text-left min-w-0 cursor-pointer"
+                              onClick={() => toggleUniv(claveUniv, totalDocentes, universidades.length)}
+                              aria-expanded={univExpandida}
+                              className="flex items-center gap-3 text-left min-w-0 cursor-pointer flex-1"
                             >
                               <span
                                 style={{ backgroundColor: univGrupo.color_hex }}
@@ -720,12 +809,12 @@ export function DocentesView({
 
                               <button
                                 type="button"
-                                onClick={() => toggleUniv(claveUniv)}
-                                aria-expanded={!univColapsada}
+                                onClick={() => toggleUniv(claveUniv, totalDocentes, universidades.length)}
+                                aria-expanded={univExpandida}
                                 aria-label={
-                                  univColapsada
-                                    ? `Expandir docentes de ${univGrupo.sigla}`
-                                    : `Contraer docentes de ${univGrupo.sigla}`
+                                  univExpandida
+                                    ? `Contraer docentes de ${univGrupo.sigla}`
+                                    : `Expandir docentes de ${univGrupo.sigla}`
                                 }
                                 className={`p-1.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-[#002855] dark:hover:text-white cursor-pointer ${
                                   esHarvard ? "rounded-none" : "rounded-lg"
@@ -733,7 +822,7 @@ export function DocentesView({
                               >
                                 <ChevronDown
                                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                                    univColapsada ? "-rotate-90" : "rotate-0"
+                                    univExpandida ? "rotate-0" : "-rotate-90"
                                   }`}
                                 />
                               </button>
@@ -741,7 +830,7 @@ export function DocentesView({
                           </div>
 
                           {/* NIVEL 3: PROFESORES DEL BLOQUE (CARRERA + UNIVERSIDAD) */}
-                          {!univColapsada && (
+                          {univExpandida && (
                             <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                               {docsUniv.map((doc) => {
                                 const statsDoc = obtenerEstadisticasDocente(doc.id);
@@ -749,10 +838,10 @@ export function DocentesView({
                                   <div
                                     key={doc.id}
                                     onClick={() => abrirModalDocente(doc)}
-                                    className={`group bg-white dark:bg-slate-900 border-2 border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden cursor-pointer flex flex-col justify-between text-center ${
+                                    className={`group bg-white dark:bg-slate-900 border-2 border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden cursor-pointer flex flex-col justify-between text-center transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-md ${
                                       esHarvard
-                                        ? "rounded-none border-t-4 border-t-[#8B1515] harvard-card-gpu"
-                                        : `rounded-2xl ${temaGrupo.cardHoverBorder} transition-all gpu-card`
+                                        ? "rounded-none border-t-4 border-t-[#8B1515]"
+                                        : `rounded-2xl ${temaGrupo.cardHoverBorder}`
                                     }`}
                                   >
                                     <div>
@@ -786,7 +875,7 @@ export function DocentesView({
                                           </div>
                                         )}
                                         <span
-                                          className={`absolute top-2.5 right-2.5 px-2.5 py-0.5 text-[10px] font-bold bg-black/75 text-white backdrop-blur-xs z-10 ${
+                                          className={`absolute top-2.5 right-2.5 px-2.5 py-0.5 text-[10px] font-bold bg-black/80 text-white z-10 ${
                                             esHarvard
                                               ? "rounded-none uppercase tracking-wider"
                                               : "rounded-md"
@@ -938,6 +1027,17 @@ export function DocentesView({
               </section>
             );
           })}
+          {hayMasCarreras && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setLimiteCarreras((prev) => prev + 20)}
+                className="px-6 py-2.5 rounded-xl bg-[#002855] hover:bg-blue-900 text-white text-xs font-bold shadow-sm cursor-pointer transition-colors"
+              >
+                Mostrar más carreras ({gruposPorCarrera.length - limiteCarreras} restantes)
+              </button>
+            </div>
+          )}
         </div>
       )}
     </main>
