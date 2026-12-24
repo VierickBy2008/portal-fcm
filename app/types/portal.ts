@@ -193,6 +193,14 @@ export interface UniversidadPeru {
   enfoque_resumen: string;
 }
 
+export interface MallaExternaVerificada {
+  plan_anio: string;
+  fuente_oficial_url: string;
+  fuente_nota?: string;
+  creditos_publicados?: boolean;
+  cursos: CursoMalla[];
+}
+
 export interface OfertaUniversidadCarrera {
   universidad: UniversidadPeru;
   nombre_programa: string;

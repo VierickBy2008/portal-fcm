@@ -1,21 +1,18 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import {
   Briefcase,
   Building2,
   CheckCircle2,
-  ChevronDown,
   Download,
   ExternalLink,
   FolderGit2,
   Globe,
   Lightbulb,
+  Loader2,
   MapPin,
-  Printer,
-  Sparkles,
   Target,
-  X,
 } from "lucide-react";
 import type {
   AreaAcademica,
@@ -24,6 +21,7 @@ import type {
   CursoMalla,
   DisenoPortadaId,
   FacultadUnmsm,
+  MallaExternaVerificada,
   VistaPortal,
 } from "@/app/types/portal";
 import { obtenerTemaCarrera } from "@/app/data/portalInitialData";
@@ -33,6 +31,8 @@ import {
   resolverAreaIdDeCarrera,
 } from "@/app/data/unmsmEstructuraData";
 import { obtenerOfertasPorCarrera } from "@/app/data/universidadesPeruData";
+import { obtenerMetaMallaExterna } from "@/app/data/mallasDisponiblesIndex";
+import { MallaCurricularInteractiva } from "./MallaCurricularInteractiva";
 
 interface CarreraMallaViewProps {
   disenoActivo?: DisenoPortadaId;
@@ -114,41 +114,89 @@ export function CarreraMallaView({
     [carreraActiva]
   );
   const [universidadActivaId, setUniversidadActivaId] = useState<string>("unmsm");
-
-  // Estado para el Resaltado Inteligente de Prerrequisitos (Hover en Desktop / Tap en Móvil)
-  const [cursoHoverCodigo, setCursoHoverCodigo] = useState<string | null>(null);
-  const [cursoFijadoCodigo, setCursoFijadoCodigo] = useState<string | null>(null);
+  const mallasCacheRef = useRef<Record<string, MallaExternaVerificada>>({});
+  const [mallaExternaActiva, setMallaExternaActiva] =
+    useState<MallaExternaVerificada | null>(null);
+  const [cargandoMallaExterna, setCargandoMallaExterna] = useState(false);
+  const [errorMallaExterna, setErrorMallaExterna] = useState<string | null>(null);
+  const [ciclosAbiertosExterna, setCiclosAbiertosExterna] = useState<number[]>([]);
 
   useEffect(() => {
     setUniversidadActivaId("unmsm");
-    setCursoFijadoCodigo(null);
-    setCursoHoverCodigo(null);
   }, [carreraSeleccionadaId]);
 
   const ofertaActiva =
     ofertasUniversidades.find((o) => o.universidad.id === universidadActivaId) ||
     ofertasUniversidades[0];
   const esUnmsm = ofertaActiva.universidad.id === "unmsm";
+  const metaMallaExternaActiva = !esUnmsm
+    ? obtenerMetaMallaExterna(carreraActiva.id, ofertaActiva.universidad.id)
+    : null;
 
-  const codigoActivo = cursoHoverCodigo || cursoFijadoCodigo;
-
-  const relacionCursos = useMemo(() => {
-    if (!codigoActivo) {
-      return {
-        cursoEnFoco: null as CursoMalla | null,
-        prerrequisitosSet: new Set<string>(),
-        desbloqueadosSet: new Set<string>(),
-      };
+  useEffect(() => {
+    if (esUnmsm || !metaMallaExternaActiva) {
+      setMallaExternaActiva(null);
+      setCargandoMallaExterna(false);
+      setErrorMallaExterna(null);
+      setCiclosAbiertosExterna([]);
+      return;
     }
-    const cursoEnFoco = cursosDeCarreraActiva.find((c) => c.codigo === codigoActivo) || null;
-    const prerrequisitosSet = new Set<string>(cursoEnFoco?.prerequisitos || []);
-    const desbloqueadosSet = new Set<string>(
-      cursosDeCarreraActiva
-        .filter((c) => c.prerequisitos.includes(codigoActivo))
-        .map((c) => c.codigo)
+
+    const cacheKey = `${carreraActiva.id}::${ofertaActiva.universidad.id}`;
+    const cached = mallasCacheRef.current[cacheKey];
+    if (cached) {
+      setMallaExternaActiva(cached);
+      setCargandoMallaExterna(false);
+      setErrorMallaExterna(null);
+      const primerCiclo = cached.cursos.reduce(
+        (min, c) => (c.ciclo < min ? c.ciclo : min),
+        cached.cursos[0]?.ciclo ?? 1
+      );
+      setCiclosAbiertosExterna([primerCiclo]);
+      return;
+    }
+
+    let cancelado = false;
+    setCargandoMallaExterna(true);
+    setErrorMallaExterna(null);
+    setMallaExternaActiva(null);
+
+    fetch(metaMallaExternaActiva.archivo)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<MallaExternaVerificada>;
+      })
+      .then((data) => {
+        if (cancelado) return;
+        mallasCacheRef.current[cacheKey] = data;
+        setMallaExternaActiva(data);
+        setCargandoMallaExterna(false);
+        const primerCiclo = data.cursos.reduce(
+          (min, c) => (c.ciclo < min ? c.ciclo : min),
+          data.cursos[0]?.ciclo ?? 1
+        );
+        setCiclosAbiertosExterna([primerCiclo]);
+      })
+      .catch(() => {
+        if (cancelado) return;
+        setErrorMallaExterna(
+          "No se pudo cargar la malla en este momento. Intenta nuevamente o consulta la fuente oficial."
+        );
+        setCargandoMallaExterna(false);
+      });
+
+    return () => {
+      cancelado = true;
+    };
+  }, [esUnmsm, carreraActiva.id, ofertaActiva.universidad.id, metaMallaExternaActiva]);
+
+  const toggleCicloExterna = (numCiclo: number) => {
+    setCiclosAbiertosExterna((prev) =>
+      prev.includes(numCiclo)
+        ? prev.filter((c) => c !== numCiclo)
+        : [...prev, numCiclo]
     );
-    return { cursoEnFoco, prerrequisitosSet, desbloqueadosSet };
-  }, [codigoActivo, cursosDeCarreraActiva]);
+  };
 
   const ciclosLista = useMemo(() => {
     if (cursosDeCarreraActiva.length === 0) {
@@ -165,10 +213,6 @@ export function CarreraMallaView({
     }
     return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   }, [cursosDeCarreraActiva]);
-
-  const handleToggleFijarCurso = (codigo: string) => {
-    setCursoFijadoCodigo((prev) => (prev === codigo ? null : codigo));
-  };
 
   return (
     <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8 view-transition-gpu">
@@ -242,8 +286,6 @@ export function CarreraMallaView({
                   (c) => resolverAreaIdDeCarrera(c, facultades) === newAreaId
                 );
                 if (firstCar) {
-                  setCursoFijadoCodigo(null);
-                  setCursoHoverCodigo(null);
                   navegar("/carreras/[id]", {
                     carreraId: firstCar.id,
                     skipScroll: true,
@@ -267,8 +309,6 @@ export function CarreraMallaView({
             <select
               value={carreraSeleccionadaId}
               onChange={(e) => {
-                setCursoFijadoCodigo(null);
-                setCursoHoverCodigo(null);
                 navegar("/carreras/[id]", {
                   carreraId: e.target.value,
                   skipScroll: true,
@@ -300,8 +340,6 @@ export function CarreraMallaView({
                   key={c.id}
                   type="button"
                   onClick={() => {
-                    setCursoFijadoCodigo(null);
-                    setCursoHoverCodigo(null);
                     navegar("/carreras/[id]", {
                       carreraId: c.id,
                       skipScroll: true,
@@ -377,6 +415,11 @@ export function CarreraMallaView({
           {ofertasUniversidades.map((oferta) => {
             const seleccionada =
               oferta.universidad.id === ofertaActiva.universidad.id;
+            const tieneMalla =
+              Boolean(oferta.tiene_malla_local) ||
+              Boolean(
+                obtenerMetaMallaExterna(carreraActiva.id, oferta.universidad.id)
+              );
             return (
               <button
                 key={oferta.universidad.id}
@@ -405,7 +448,7 @@ export function CarreraMallaView({
                   }}
                 />
                 <span>{oferta.universidad.sigla}</span>
-                {oferta.tiene_malla_local && (
+                {tieneMalla && (
                   <span
                     className={`px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wide ${
                       seleccionada
@@ -585,21 +628,32 @@ export function CarreraMallaView({
                     {ofertaActiva.enfoque}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/80 dark:bg-amber-950/30 p-4 text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
-                  <strong>Estado del plan de estudios:</strong> La malla detallada ciclo por ciclo de{" "}
-                  <strong>{ofertaActiva.universidad.sigla}</strong> está en proceso de indexación.
-                  Para evitar datos inexactos o desactualizados, revisa la estructura curricular,
-                  pensiones y modalidades de admisión directamente en su{" "}
-                  <a
-                    href={ofertaActiva.url_oficial}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline font-bold"
-                  >
-                    sitio web oficial
-                  </a>
-                  .
-                </div>
+                {metaMallaExternaActiva ? (
+                  <div className="rounded-2xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/80 dark:bg-emerald-950/30 p-4 text-xs text-emerald-950 dark:text-emerald-200 leading-relaxed flex flex-wrap items-center justify-between gap-2">
+                    <span>
+                      <strong>Malla curricular oficial cargada:</strong>{" "}
+                      {metaMallaExternaActiva.total_cursos} asignaturas registradas (Plan{" "}
+                      {metaMallaExternaActiva.plan_anio}). Explora los ciclos e interactúa con
+                      los prerrequisitos directamente abajo.
+                    </span>
+                  </div>
+                ) : (
+                  <div className="rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/80 dark:bg-amber-950/30 p-4 text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
+                    <strong>Estado del plan de estudios:</strong> La malla detallada ciclo por ciclo de{" "}
+                    <strong>{ofertaActiva.universidad.sigla}</strong> está en proceso de indexación.
+                    Para evitar datos inexactos o desactualizados, revisa la estructura curricular,
+                    pensiones y modalidades de admisión directamente en su{" "}
+                    <a
+                      href={ofertaActiva.url_oficial}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline font-bold"
+                    >
+                      sitio web oficial
+                    </a>
+                    .
+                  </div>
+                )}
               </div>
               <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-2 text-xs">
                 <p className="font-bold uppercase text-[#002855] dark:text-blue-300">
@@ -755,349 +809,65 @@ export function CarreraMallaView({
         </div>
       </section>
 
-      {/* MALLA CURRICULAR INTERACTIVA CON RESALTADO DE PRERREQUISITOS (PILAR 5) */}
-      <section className="space-y-5">
-        <div
-          className={`bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4 print:hidden ${
-            esHarvard ? "rounded-none border-t-4 border-t-[#8B1515]" : "rounded-2xl"
-          }`}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h2
-                className={`text-lg sm:text-xl font-bold text-[#002855] dark:text-white flex items-center gap-2 ${
-                  esHarvard ? "font-harvard-serif text-2xl" : ""
-                }`}
-              >
-                <span>
-                  Malla Curricular de {carreraActiva.nombre} — Plan {carreraActiva.plan_estudios_anio || "2026"} (Ciclo {ciclosLista[0]} al Ciclo {ciclosLista[ciclosLista.length - 1]})
-                </span>
-              </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-400">
-                Pasa el cursor o haz clic sobre cualquier asignatura para iluminar su cadena de prerrequisitos y los cursos futuros que desbloquea.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                onClick={() => setModoMalla("acordeon")}
-                className={`px-3.5 py-2 text-xs font-bold border cursor-pointer gpu-btn ${
-                  esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
-                } ${
-                  modoMalla === "acordeon"
-                    ? esHarvard
-                      ? "bg-[#8B1515] text-white border-[#8B1515]"
-                      : `${temaActivo.badgeSolid}`
-                    : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700"
-                }`}
-              >
-                Vista Acordeón
-              </button>
-              <button
-                onClick={() => setModoMalla("roadmap")}
-                className={`px-3.5 py-2 text-xs font-bold border cursor-pointer gpu-btn ${
-                  esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
-                } ${
-                  modoMalla === "roadmap"
-                    ? esHarvard
-                      ? "bg-[#8B1515] text-white border-[#8B1515]"
-                      : `${temaActivo.badgeSolid}`
-                    : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700"
-                }`}
-              >
-                Vista Columnas / Roadmap
-              </button>
-              <button
-                onClick={handleDescargarMallaPDF}
-                className={`px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm cursor-pointer gpu-btn ${
-                  esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
-                }`}
-              >
-                <Printer className="w-3.5 h-3.5" /> Exportar Malla PDF
-              </button>
-            </div>
-          </div>
-
-          {/* LEYENDA VISUAL EXPLICATIVA DE PRERREQUISITOS */}
-          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 font-bold text-[#002855] dark:text-blue-300">
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                <span>Mapa Interactivo:</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 border border-blue-400 dark:border-blue-600 text-[#002855] dark:text-blue-200 font-semibold text-[11px]">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#002855] dark:bg-blue-400" />
-                Curso seleccionado
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-500 text-emerald-800 dark:text-emerald-300 font-semibold text-[11px]">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                ⬅ Prerrequisito Previo (Requerido)
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 border border-amber-500 text-amber-800 dark:text-amber-300 font-semibold text-[11px]">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-                ➡ Curso Futuro Desbloqueado
-              </span>
-            </div>
-
-            {relacionCursos.cursoEnFoco && (
-              <div className="flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-[11px] font-semibold shadow-sm">
-                <span className="font-mono text-amber-300 font-bold">
-                  [{relacionCursos.cursoEnFoco.codigo}]
-                </span>
-                <span>
-                  Requiere:{" "}
-                  <strong className="text-emerald-300 font-mono">
-                    {relacionCursos.cursoEnFoco.prerequisitos.length > 0
-                      ? `[${relacionCursos.cursoEnFoco.prerequisitos.join(", ")}]`
-                      : "Ninguno"}
-                  </strong>{" "}
-                  • Desbloquea:{" "}
-                  <strong className="text-amber-300">
-                    {relacionCursos.desbloqueadosSet.size}{" "}
-                    {relacionCursos.desbloqueadosSet.size === 1 ? "curso futuro" : "cursos futuros"}
-                  </strong>
-                </span>
-                {cursoFijadoCodigo && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCursoFijadoCodigo(null);
-                      setCursoHoverCodigo(null);
-                    }}
-                    className="ml-1 p-0.5 rounded hover:bg-white/20 text-slate-300 hover:text-white cursor-pointer"
-                    title="Limpiar selección"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {modoMalla === "acordeon" ? (
-          <div className="space-y-4">
-            {ciclosLista.map((numCiclo) => {
-              const cursosCiclo = cursosDeCarreraActiva.filter((c) => c.ciclo === numCiclo);
-              const totalCreditos = cursosCiclo.reduce((acc, c) => acc + c.creditos, 0);
-              const abierto = ciclosAbiertos.includes(numCiclo);
-              return (
-                <div
-                  key={numCiclo}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden"
-                >
-                  <button
-                    onClick={() => toggleCicloAcordeon(numCiclo)}
-                    className={`w-full px-5 py-4 flex items-center justify-between ${temaActivo.cycleBtn} text-white transition-colors cursor-pointer`}
-                  >
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span
-                        className={`px-3 py-1 rounded-lg text-xs font-bold ${temaActivo.cyclePill} shadow-sm border border-white/20`}
-                      >
-                        CICLO {numCiclo}
-                      </span>
-                      <span className="text-xs sm:text-sm font-bold text-white">
-                        {cursosCiclo.length} Asignaturas
-                      </span>
-                      <span className="text-xs text-white/85 font-mono">
-                        • {totalCreditos.toFixed(1)} Créditos
-                      </span>
-                    </div>
-                    <ChevronDown
-                      className={`w-5 h-5 text-white transition-transform duration-300 ${
-                        abierto ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-
-                  <div className={`accordion-grid-gpu ${abierto ? "is-open" : "is-closed"}`}>
-                    <div className="accordion-inner-gpu">
-                      <div className="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 bg-slate-50/70 dark:bg-slate-950/40">
-                      {cursosCiclo.map((cur) => {
-                        const esEnFoco = codigoActivo === cur.codigo;
-                        const esPrereq = relacionCursos.prerrequisitosSet.has(cur.codigo);
-                        const esDesbloqueado = relacionCursos.desbloqueadosSet.has(cur.codigo);
-                        const atenuado = Boolean(codigoActivo && !esEnFoco && !esPrereq && !esDesbloqueado);
-                        const desbloqueaCount = cursosDeCarreraActiva.filter((x) =>
-                          x.prerequisitos.includes(cur.codigo)
-                        ).length;
-
-                        let cardClasses = `border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 ${temaActivo.cardHoverBorder}`;
-                        if (esEnFoco) {
-                          cardClasses =
-                            "border-[#002855] dark:border-blue-400 bg-blue-50/60 dark:bg-blue-950/40 ring-2 ring-[#002855]/30 dark:ring-blue-400/40 shadow-xl scale-[1.015] z-10";
-                        } else if (esPrereq) {
-                          cardClasses =
-                            "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 ring-2 ring-emerald-500/35 shadow-lg scale-[1.01] z-10";
-                        } else if (esDesbloqueado) {
-                          cardClasses =
-                            "border-amber-500 bg-amber-50/80 dark:bg-amber-950/40 ring-2 ring-amber-500/35 shadow-lg scale-[1.01] z-10";
-                        }
-
-                        return (
-                          <div
-                            key={cur.id}
-                            onMouseEnter={() => setCursoHoverCodigo(cur.codigo)}
-                            onMouseLeave={() => setCursoHoverCodigo(null)}
-                            onClick={() => handleToggleFijarCurso(cur.codigo)}
-                            className={`rounded-xl border-2 p-4 flex flex-col justify-between gap-3 shadow-sm cursor-pointer transform-gpu transition-all duration-300 ${cardClasses} ${
-                              atenuado ? "opacity-40" : "opacity-100"
-                            }`}
-                          >
-                            <div className="space-y-2">
-                              <div className="flex items-center justify-between gap-2">
-                                <span
-                                  className={`font-mono text-xs font-bold px-2.5 py-0.5 rounded border ${temaActivo.badgeSoft}`}
-                                >
-                                  {cur.codigo}
-                                </span>
-                                <div className="flex items-center gap-1.5">
-                                  <span
-                                    className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase ${
-                                      cur.tipo_curso === "O"
-                                        ? "bg-slate-900 text-white dark:bg-slate-800 dark:text-slate-100 dark:border dark:border-slate-700"
-                                        : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700"
-                                    }`}
-                                  >
-                                    {cur.tipo_curso === "O" ? "Obligatorio" : "Electivo"}
-                                  </span>
-                                  <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
-                                    {cur.creditos.toFixed(1)} cr.
-                                  </span>
-                                </div>
-                              </div>
-
-                              <h4 className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white leading-snug">
-                                {cur.nombre_curso}
-                              </h4>
-
-                              {/* Insignia interactiva de estado de relación */}
-                              {(esEnFoco || esPrereq || esDesbloqueado) && (
-                                <div className="pt-0.5">
-                                  {esEnFoco && (
-                                    <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-[#002855] dark:bg-blue-600 text-white shadow-2xs">
-                                      Requiere:{" "}
-                                      {cur.prerequisitos.length > 0
-                                        ? `[${cur.prerequisitos.join(", ")}]`
-                                        : "Ninguno"}{" "}
-                                      • Desbloquea: {desbloqueaCount}{" "}
-                                      {desbloqueaCount === 1 ? "curso futuro" : "cursos futuros"}
-                                    </span>
-                                  )}
-                                  {esPrereq && (
-                                    <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white shadow-2xs">
-                                      ⬅ Prerrequisito previo requerido
-                                    </span>
-                                  )}
-                                  {esDesbloqueado && (
-                                    <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-500 text-slate-950 shadow-2xs">
-                                      ➡ Desbloqueado por [{codigoActivo}]
-                                    </span>
-                                  )}
-                                </div>
-                              )}
-                            </div>
-
-                            <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
-                              <span className="text-slate-600 dark:text-slate-400">
-                                Pre-req:{" "}
-                                <strong className="text-slate-900 dark:text-slate-200 font-mono">
-                                  {cur.prerequisitos.length > 0 ? cur.prerequisitos.join(", ") : "Ninguno"}
-                                </strong>
-                              </span>
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  onIrRepositorioCurso(carreraActiva.id, cur.ciclo, cur.id);
-                                }}
-                                className={`${temaActivo.textAccent} dark:text-blue-300 hover:underline font-bold cursor-pointer`}
-                              >
-                                Materiales →
-                              </button>
-                            </div>
-                          </div>
-                        );
-                      })}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            {ciclosLista.map((numCiclo) => {
-              const cursosCiclo = cursosDeCarreraActiva.filter((c) => c.ciclo === numCiclo);
-              const totalCred = cursosCiclo.reduce((acc, c) => acc + c.creditos, 0);
-              return (
-                <div
-                  key={numCiclo}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden flex flex-col"
-                >
-                  <div
-                    className={`${temaActivo.cycleBtn} text-white px-4 py-2.5 flex items-center justify-between border-b-2 ${temaActivo.borderAccent}`}
-                  >
-                    <span className="text-xs font-bold">CICLO {numCiclo}</span>
-                    <span className="text-[11px] font-mono text-white/90">{totalCred.toFixed(0)} cr.</span>
-                  </div>
-                  <div className="p-3 space-y-2.5 flex-1 bg-slate-50/50 dark:bg-slate-950/40">
-                    {cursosCiclo.map((cur) => {
-                      const esEnFoco = codigoActivo === cur.codigo;
-                      const esPrereq = relacionCursos.prerrequisitosSet.has(cur.codigo);
-                      const esDesbloqueado = relacionCursos.desbloqueadosSet.has(cur.codigo);
-                      const atenuado = Boolean(codigoActivo && !esEnFoco && !esPrereq && !esDesbloqueado);
-
-                      let miniClass =
-                        "bg-white dark:bg-slate-800/80 border-slate-200 dark:border-slate-700/80";
-                      if (esEnFoco) {
-                        miniClass =
-                          "border-[#002855] dark:border-blue-400 bg-blue-50 dark:bg-blue-950/60 ring-2 ring-blue-500/40 scale-[1.02]";
-                      } else if (esPrereq) {
-                        miniClass =
-                          "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 ring-2 ring-emerald-500/40 scale-[1.02]";
-                      } else if (esDesbloqueado) {
-                        miniClass =
-                          "border-amber-500 bg-amber-50/80 dark:bg-amber-950/40 ring-2 ring-amber-500/40 scale-[1.02]";
-                      }
-
-                      return (
-                        <div
-                          key={cur.id}
-                          onMouseEnter={() => setCursoHoverCodigo(cur.codigo)}
-                          onMouseLeave={() => setCursoHoverCodigo(null)}
-                          onClick={() => handleToggleFijarCurso(cur.codigo)}
-                          className={`p-2.5 rounded-xl border-2 shadow-xs space-y-1 cursor-pointer transform-gpu transition-all duration-300 ${miniClass} ${
-                            atenuado ? "opacity-40" : "opacity-100"
-                          }`}
-                        >
-                          <div className="flex items-center justify-between text-[10px]">
-                            <span className={`font-mono font-bold ${temaActivo.textAccent} dark:text-blue-300`}>
-                              {cur.codigo}
-                            </span>
-                            <span className="font-semibold text-slate-600 dark:text-slate-400">
-                              {cur.creditos.toFixed(1)} cr.
-                            </span>
-                          </div>
-                          <p className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
-                            {cur.nombre_curso}
-                          </p>
-                          {cur.prerequisitos.length > 0 && (
-                            <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                              Pre: {cur.prerequisitos.join(", ")}
-                            </p>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </section>
+      {/* MALLA CURRICULAR INTERACTIVA (UNMSM) */}
+      <MallaCurricularInteractiva
+        claveReset={`unmsm-${carreraActiva.id}`}
+        titulo={`Malla Curricular de ${carreraActiva.nombre} — Plan ${carreraActiva.plan_estudios_anio || "2026"} (Ciclo ${ciclosLista[0]} al Ciclo ${ciclosLista[ciclosLista.length - 1]})`}
+        cursos={cursosDeCarreraActiva}
+        modoMalla={modoMalla}
+        setModoMalla={setModoMalla}
+        ciclosAbiertos={ciclosAbiertos}
+        toggleCicloAcordeon={toggleCicloAcordeon}
+        esHarvard={esHarvard}
+        tema={temaActivo}
+        univColorHex="#002855"
+        univSigla="UNMSM"
+        carreraId={carreraActiva.id}
+        mostrarCreditos={true}
+        handleDescargarMallaPDF={handleDescargarMallaPDF}
+        onIrRepositorioCurso={onIrRepositorioCurso}
+      />
         </>
+      )}
+
+      {/* MALLA CURRICULAR INTERACTIVA (UNIVERSIDADES EXTERNAS CON PLAN VERIFICADO) */}
+      {!esUnmsm && metaMallaExternaActiva && (
+        <div className="space-y-4">
+          {cargandoMallaExterna && (
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 flex items-center justify-center gap-3 text-sm font-semibold text-slate-600 dark:text-slate-300 shadow-sm">
+              <Loader2 className="w-5 h-5 animate-spin text-[#002855] dark:text-blue-300" />
+              <span>
+                Cargando malla oficial de {ofertaActiva.universidad.sigla}...
+              </span>
+            </div>
+          )}
+
+          {!cargandoMallaExterna && errorMallaExterna && (
+            <div className="rounded-2xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 p-5 text-xs text-red-800 dark:text-red-200">
+              {errorMallaExterna}
+            </div>
+          )}
+
+          {!cargandoMallaExterna && mallaExternaActiva && (
+            <MallaCurricularInteractiva
+              claveReset={`${ofertaActiva.universidad.id}-${carreraActiva.id}`}
+              titulo={`Malla Curricular de ${ofertaActiva.nombre_programa} — Plan ${mallaExternaActiva.plan_anio}`}
+              cursos={mallaExternaActiva.cursos}
+              modoMalla={modoMalla}
+              setModoMalla={setModoMalla}
+              ciclosAbiertos={ciclosAbiertosExterna}
+              toggleCicloAcordeon={toggleCicloExterna}
+              esHarvard={esHarvard}
+              univColorHex={ofertaActiva.universidad.color_hex}
+              univSigla={ofertaActiva.universidad.sigla}
+              carreraId={carreraActiva.id}
+              mostrarCreditos={mallaExternaActiva.creditos_publicados !== false}
+              fuenteUrl={mallaExternaActiva.fuente_oficial_url}
+              fuenteNota={mallaExternaActiva.fuente_nota}
+              onIrRepositorioCurso={onIrRepositorioCurso}
+            />
+          )}
+        </div>
       )}
 
       {/* TABLA COMPARATIVA DE UNIVERSIDADES DEL PERÚ */}
@@ -1191,11 +961,25 @@ export function CarreraMallaView({
                           <CheckCircle2 className="w-3 h-3" />
                           Cargada ({cursosDeCarreraActiva.length} cursos)
                         </span>
-                      ) : (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-                          En indexación
-                        </span>
-                      )}
+                      ) : (() => {
+                        const metaRow = obtenerMetaMallaExterna(
+                          carreraActiva.id,
+                          oferta.universidad.id
+                        );
+                        if (metaRow) {
+                          return (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+                              <CheckCircle2 className="w-3 h-3" />
+                              Cargada ({metaRow.total_cursos} cursos)
+                            </span>
+                          );
+                        }
+                        return (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                            En indexación
+                          </span>
+                        );
+                      })()}
                     </td>
                     <td className="py-3 pl-3 text-right whitespace-nowrap">
                       <a
