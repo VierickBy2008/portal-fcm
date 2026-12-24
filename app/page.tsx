@@ -3226,23 +3226,18 @@ Universidad Nacional Mayor de San Marcos`;
       {/* NAVBAR CON LOGO OFICIAL MATHUB */}
       <header className="sticky top-0 z-50 text-white shadow-lg print:hidden bg-[#002855] border-b-4 border-[#8B1515]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div onClick={() => navegar("/")} className="flex items-center gap-3 cursor-pointer shrink-0">
+          <div onClick={() => navegar("/")} className="flex items-center gap-2.5 sm:gap-3 cursor-pointer shrink-0">
             <img
               src={logoUrl}
               alt="Logo Oficial MATHUB"
-              className={`h-11 w-auto object-contain transition-opacity duration-200 ${cargandoConfig ? "opacity-90" : "opacity-100"}`}
+              className={`h-10 sm:h-11 w-auto object-contain transition-opacity duration-200 ${cargandoConfig ? "opacity-90" : "opacity-100"}`}
             />
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold tracking-tight text-base sm:text-lg text-white notranslate" translate="no">
-                  MATHUB
-                </span>
-                <span className="hidden xl:inline-block text-[10px] font-bold uppercase px-2 py-0.5 text-white bg-[#8B1515] rounded-md tracking-wider border border-amber-400/30">
-                  Campus 2026
-                </span>
-              </div>
-              <p className="text-[11px] text-blue-200 hidden md:block">Comunidad Académica Universitaria</p>
-            </div>
+            <span
+              className="font-black tracking-[0.03em] text-[1.45rem] sm:text-[1.75rem] leading-none text-white uppercase notranslate"
+              translate="no"
+            >
+              MATHUB
+            </span>
           </div>
 
           <nav
