@@ -585,3 +585,39 @@ html.reduce-motion-wcag .gpu-btn {
   opacity: 1 !important;
   scroll-behavior: auto !important;
 }
+
+/* =====================================================================
+   TRADUCTOR MULTILENGUAJE (OCULTA BARRA/TOOLTIP NATIVOS DE GOOGLE)
+   ===================================================================== */
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-tooltip,
+.goog-tooltip:hover,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-l4eHX-hSRGPd,
+.goog-te-spinner-pos {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+.goog-te-gadget {
+  font-size: 0 !important;
+  color: transparent !important;
+}
+
+/* Ajuste limpio de íconos/flechas en lectura RTL (Árabe) */
+html[dir="rtl"] .goog-te-combo {
+  direction: rtl;
+}

@@ -89,6 +89,7 @@ import {
   TUTORIAS_IA_INICIAL,
 } from "@/app/data/portalExtrasData";
 import { AccesibilidadWidget } from "@/app/components/ui/AccesibilidadWidget";
+import { LanguageSelector } from "@/app/components/ui/LanguageSelector";
 import { AsistenteVirtualIA } from "@/app/components/ui/AsistenteVirtualIA";
 import { CalendarioAcademicoSection } from "@/app/components/views/CalendarioAcademicoSection";
 import { AdminExtrasTab } from "@/app/components/admin/AdminExtrasTab";
@@ -3233,7 +3234,7 @@ Universidad Nacional Mayor de San Marcos`;
             />
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-extrabold tracking-tight text-base sm:text-lg text-white">
+                <span className="font-extrabold tracking-tight text-base sm:text-lg text-white notranslate" translate="no">
                   MATHUB
                 </span>
                 <span className="hidden xl:inline-block text-[10px] font-bold uppercase px-2 py-0.5 text-white bg-[#8B1515] rounded-md tracking-wider border border-amber-400/30">
@@ -3310,6 +3311,7 @@ Universidad Nacional Mayor de San Marcos`;
                 )}
               </button>
             )}
+            <LanguageSelector variant="navbar" />
             <button
               type="button"
               onClick={toggleModoOscuro}
@@ -3394,6 +3396,13 @@ Universidad Nacional Mayor de San Marcos`;
                 </button>
               ))}
             </nav>
+
+            <div className="pt-3 border-t border-white/10">
+              <LanguageSelector
+                variant="mobile"
+                onSelected={() => setMenuMovilAbierto(false)}
+              />
+            </div>
 
             <div className="pt-2 border-t border-white/10">
               {adminAutenticado ? (
