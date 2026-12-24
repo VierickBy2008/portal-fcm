@@ -423,6 +423,121 @@ html.dark .harvard-card-gpu:hover {
    ACCESIBILIDAD WCAG 2.1 Y PREFERS-REDUCED-MOTION (CUMPLIMIENTO 100%)
    ========================================================================== */
 
+/* ==========================================================================
+   CARRUSEL DE NOTICIAS ESTILO DISNEY+ (PEEK LATERAL + AUTO-AVANCE GPU)
+   ========================================================================== */
+
+.disney-news-stage {
+  --news-slide-w: min(calc(100vw - 44px), 1232px);
+  --news-slide-gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .disney-news-stage {
+    --news-slide-w: min(calc(100vw - 72px), 1232px);
+    --news-slide-gap: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .disney-news-stage {
+    --news-slide-w: min(calc(100vw - 96px), 1232px);
+    --news-slide-gap: 22px;
+  }
+}
+
+.disney-carousel-track {
+  will-change: transform;
+}
+
+.disney-slide {
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.disney-nav-btn {
+  position: absolute;
+  top: calc(50% - 18px);
+  transform: translateY(-50%);
+  z-index: 30;
+  padding: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.72));
+  opacity: 0.25;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  transition: opacity 220ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms ease;
+}
+
+.disney-nav-btn:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.disney-nav-btn:focus-visible {
+  opacity: 1;
+  outline: 2px solid rgba(251, 191, 36, 0.75);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group\/carousel:hover .disney-nav-btn {
+    opacity: 0.78;
+  }
+  .disney-nav-btn:hover {
+    opacity: 1 !important;
+    color: #fff;
+  }
+  .disney-slide[aria-hidden="true"]:hover {
+    opacity: 0.58;
+  }
+}
+
+.disney-dot {
+  transition: width 280ms cubic-bezier(0.32, 0.72, 0, 1), background-color 200ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.disney-dot:active {
+  transform: scale(0.92);
+}
+
+@keyframes newsProgressSweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.disney-dot-fill {
+  animation-name: newsProgressSweep;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disney-dot-fill {
+    animation: none !important;
+    transform: scaleX(1) !important;
+  }
+  .disney-carousel-track,
+  .disney-slide {
+    will-change: auto;
+  }
+}
+
+html.reduce-motion-wcag .disney-dot-fill {
+  animation: none !important;
+  transform: scaleX(1) !important;
+}
+
+html.reduce-motion-wcag .disney-carousel-track,
+html.reduce-motion-wcag .disney-slide {
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-on-scroll,
   .view-transition-gpu,

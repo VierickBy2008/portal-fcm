@@ -30,6 +30,7 @@ import { formatearFechaEspanol } from "@/app/utils/portalFormatters";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
 import { OfertaAcademicaExplorer } from "@/app/components/views/OfertaAcademicaExplorer";
 import { PlanaDocenteExplorer } from "@/app/components/views/PlanaDocenteExplorer";
+import { NoticiasCarruselDisney } from "@/app/components/views/NoticiasCarruselDisney";
 import {
   BentoSkeleton,
   DocentesSkeleton,
@@ -555,180 +556,11 @@ export function HomeViewAcademico({
             </div>
           </div>
 
-          {(() => {
-            const limpiarTextoNoticia = (not: (typeof noticias)[number]) =>
-              (not.resumen && not.resumen.trim()) ||
-              not.contenido
-                .replace(/^[#>*-\d.]+\s*/gm, "")
-                .replace(/\*\*/g, "")
-                .replace(/\n+/g, " ")
-                .trim();
-
-            const poolPrioridad = [
-              ...noticias.filter((n) => n.destacado),
-              ...noticias.filter((n) => !n.destacado),
-            ];
-
-            const noticiaPrincipal =
-              (heroConfigAcademico?.noticia_principal_id
-                ? noticias.find((n) => n.id === heroConfigAcademico.noticia_principal_id)
-                : undefined) || poolPrioridad[0];
-
-            const usadosIds = new Set<string>(noticiaPrincipal ? [noticiaPrincipal.id] : []);
-
-            const noticiaSecundaria1 =
-              (heroConfigAcademico?.noticia_secundaria_1_id
-                ? noticias.find(
-                    (n) =>
-                      n.id === heroConfigAcademico.noticia_secundaria_1_id && !usadosIds.has(n.id)
-                  )
-                : undefined) || poolPrioridad.find((n) => !usadosIds.has(n.id));
-
-            if (noticiaSecundaria1) usadosIds.add(noticiaSecundaria1.id);
-
-            const noticiaSecundaria2 =
-              (heroConfigAcademico?.noticia_secundaria_2_id
-                ? noticias.find(
-                    (n) =>
-                      n.id === heroConfigAcademico.noticia_secundaria_2_id && !usadosIds.has(n.id)
-                  )
-                : undefined) || poolPrioridad.find((n) => !usadosIds.has(n.id));
-
-            const noticiasSecundarias = [noticiaSecundaria1, noticiaSecundaria2].filter(
-              (item): item is (typeof noticias)[number] => Boolean(item)
-            );
-
-            if (!noticiaPrincipal) return null;
-
-            const resumenPrincipal = limpiarTextoNoticia(noticiaPrincipal);
-
-            return (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                {/* COLUMNA IZQUIERDA (OCUPA EL ESPACIO DE 2 NOTICIAS): NOTICIA PRINCIPAL HEROICA */}
-                <article
-                  onClick={() => abrirNoticiaDetalle(noticiaPrincipal.id)}
-                  className="lg:col-span-7 group rounded-2xl border-2 border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:!border-[#002855] dark:hover:!border-blue-400 hover:!shadow-[0_18px_36px_-10px_rgba(37,99,235,0.28)] shadow-sm overflow-hidden flex flex-col justify-between cursor-pointer transition-all gpu-card"
-                >
-                  <div>
-                    <div className="relative h-64 sm:h-80 lg:h-[320px] bg-slate-950 overflow-hidden">
-                      <OptimizedImage
-                        src={noticiaPrincipal.imagen_url}
-                        alt={noticiaPrincipal.titulo}
-                        priority={true}
-                        sizes="(max-width: 1024px) 100vw, 60vw"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-black/25 pointer-events-none" />
-
-                      <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 z-10">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="px-3 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-[#8B1515] to-red-700 text-white shadow-md border border-amber-400/40 flex items-center gap-1.5">
-                            <Sparkles className="w-3 h-3 text-amber-300" />
-                            Noticia Principal
-                          </span>
-                          <span className="px-3 py-1 rounded-lg text-[11px] font-bold bg-[#002855]/90 backdrop-blur-md text-white shadow-md border border-white/20">
-                            {noticiaPrincipal.categoria}
-                          </span>
-                        </div>
-                        {noticiaPrincipal.destacado && (
-                          <span className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-500 text-slate-950 shadow flex items-center gap-1">
-                            <Star className="w-3 h-3 fill-slate-950" /> Destacado
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="absolute bottom-4 left-5 right-5 z-10">
-                        <div className="flex flex-wrap items-center gap-3 text-xs text-amber-300 font-bold mb-1">
-                          <span className="flex items-center gap-1.5">
-                            <Calendar className="w-3.5 h-3.5" />
-                            {formatearFechaEspanol(noticiaPrincipal.fecha_publicacion)}
-                          </span>
-                          {noticiaPrincipal.modalidad && (
-                            <span className="px-2 py-0.5 rounded bg-white/15 backdrop-blur-md text-white text-[10px] border border-white/20">
-                              {noticiaPrincipal.modalidad}
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="text-xl sm:text-2xl font-extrabold text-white group-hover:text-amber-200 transition-colors leading-snug drop-shadow-md line-clamp-2">
-                          {noticiaPrincipal.titulo}
-                        </h3>
-                      </div>
-                    </div>
-
-                    <div className="p-6 space-y-3">
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
-                        {resumenPrincipal}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="px-6 py-4 bg-slate-50 dark:bg-slate-950/70 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-[#002855] dark:text-blue-300 group-hover:text-red-700 dark:group-hover:text-amber-400">
-                    <span>Leer nota académica principal completa</span>
-                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#002855] group-hover:bg-red-700 text-white text-[11px] transition-colors">
-                      <span>Abrir Comunicado</span>
-                      <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                    </span>
-                  </div>
-                </article>
-
-                {/* COLUMNA DERECHA: 2 NOTICIAS SECUNDARIAS ELEGIBLES */}
-                <div className="lg:col-span-5 flex flex-col justify-between gap-5">
-                  {noticiasSecundarias.map((not, idx) => {
-                    const resumenSec = limpiarTextoNoticia(not);
-                    return (
-                      <article
-                        key={not.id}
-                        onClick={() => abrirNoticiaDetalle(not.id)}
-                        className="group flex-1 rounded-2xl border-2 border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:!border-[#002855] dark:hover:!border-blue-400 hover:!shadow-[0_16px_32px_-10px_rgba(37,99,235,0.25)] shadow-xs overflow-hidden flex flex-col sm:flex-row cursor-pointer transition-all gpu-card"
-                      >
-                        <div className="relative w-full sm:w-44 md:w-48 h-44 sm:h-auto shrink-0 bg-slate-950 overflow-hidden">
-                          <OptimizedImage
-                            src={not.imagen_url}
-                            alt={not.titulo}
-                            priority={idx === 0}
-                            sizes="(max-width: 640px) 100vw, 220px"
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          />
-                          <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1">
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#002855]/95 text-white shadow">
-                              {not.categoria}
-                            </span>
-                            {not.destacado && (
-                              <span className="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-red-700 text-white shadow flex items-center gap-0.5">
-                                <Star className="w-2.5 h-2.5 fill-white" />
-                              </span>
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between min-w-0">
-                          <div className="space-y-1.5">
-                            <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                              <Calendar className="w-3.5 h-3.5 text-red-700 dark:text-red-400 shrink-0" />
-                              <span className="truncate">
-                                {formatearFechaEspanol(not.fecha_publicacion)}
-                              </span>
-                            </div>
-                            <h3 className="text-sm sm:text-base font-extrabold text-[#002855] dark:text-white group-hover:text-red-700 dark:group-hover:text-amber-400 transition-colors line-clamp-2 leading-snug">
-                              {not.titulo}
-                            </h3>
-                            <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                              {resumenSec}
-                            </p>
-                          </div>
-
-                          <div className="pt-3 mt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-[#002855] dark:text-blue-300 group-hover:text-red-700 dark:group-hover:text-amber-400">
-                            <span>Leer nota académica</span>
-                            <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                          </div>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })()}
+          <NoticiasCarruselDisney
+            noticias={noticias}
+            heroConfigAcademico={heroConfigAcademico}
+            abrirNoticiaDetalle={abrirNoticiaDetalle}
+          />
         </section>
 
         {/* 4. SECCIÓN: ORGULLO UNIVERSITARIO */}
