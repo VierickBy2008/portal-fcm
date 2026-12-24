@@ -113,7 +113,8 @@ export interface OrgulloItem {
   titulo: string;
   subtitulo_categoria: string;
   estudiante: string;
-  carrera_id: CarreraId | "fcm";
+  universidad?: string;
+  carrera_id: CarreraId | "fcm" | "unmsm" | "general";
   carrera_nombre?: string;
   descripcion: string;
   foto_url: string;
@@ -121,6 +122,9 @@ export interface OrgulloItem {
   enlace_nota?: string;
   anio: string;
   destacado?: boolean;
+  auto_publicado?: boolean;
+  fecha_publicacion?: string;
+  origen_rss_guid?: string;
 }
 
 export interface DocumentoTransparencia {

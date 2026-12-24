@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Trophy, Plus, Upload, X } from "lucide-react";
+import { Trophy, Plus, Upload, X, Sparkles, Loader2, RefreshCw } from "lucide-react";
 import {
   AreaAcademica,
   Carrera,
@@ -11,6 +11,7 @@ import {
   OrgulloItem,
 } from "../../types/portal";
 import { CARRERAS_INICIALES } from "../../data/portalInitialData";
+import { UNIVERSIDADES_PERU } from "../../data/universidadesPeruData";
 import {
   AREAS_UNMSM_INICIALES,
   FACULTADES_UNMSM_INICIALES,
@@ -61,8 +62,20 @@ export function AdminOrgulloTab({
   subirArchivoASupabaseStorage,
   lanzarToast,
 }: AdminOrgulloTabProps) {
+  const [autoPublicando, setAutoPublicando] = useState(false);
+  const [autoResumen, setAutoResumen] = useState<{
+    nuevosPublicados: number;
+    totalCandidatosRss: number;
+    totalFiltradosLogro: number;
+    duplicadosOmitidos: number;
+    modoCuracion: string;
+    ejecutadoEn: string;
+  } | null>(null);
+
   const esGeneralUnmsm =
-    formOrgullo.carrera_id === "unmsm" || formOrgullo.carrera_id === "fcm";
+    formOrgullo.carrera_id === "general" ||
+    formOrgullo.carrera_id === "unmsm" ||
+    formOrgullo.carrera_id === "fcm";
   const carreraSeleccionadaObj = esGeneralUnmsm
     ? undefined
     : carreras.find((c) => c.id === formOrgullo.carrera_id);
@@ -87,16 +100,52 @@ export function AdminOrgulloTab({
 
   const facsDelArea = facultades.filter((f) => f.area_id === formAreaId);
   const carsDeLaFac = carreras.filter((c) => resolverFacultadIdDeCarrera(c) === formFacId);
+  const handleAutoPublicarAhora = async () => {
+    setAutoPublicando(true);
+    try {
+      const res = await fetch("/api/cron/orgullo-auto", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ maxPublish: 6 }),
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        if (Array.isArray(data.orgullo_data)) {
+          setOrgulloItems(data.orgullo_data);
+          if (typeof window !== "undefined") {
+            window.localStorage.setItem(
+              "fcm_orgullo_data",
+              JSON.stringify(data.orgullo_data)
+            );
+          }
+        }
+        setAutoResumen(data.resumen || null);
+        const n = Number(data.resumen?.nuevosPublicados || 0);
+        lanzarToast(
+          n > 0
+            ? `✅ ${n} nuevo(s) logro(s) universitario(s) verificado(s) y auto-publicado(s).`
+            : "ℹ️ No se encontraron nuevos logros sin publicar hoy."
+        );
+      } else {
+        lanzarToast(`⚠️ ${data?.error || "No se pudo ejecutar la auto-publicación."}`);
+      }
+    } catch {
+      lanzarToast("⚠️ Error conectando con el servicio de auto-publicación.");
+    } finally {
+      setAutoPublicando(false);
+    }
+  };
+
   return (
     <div className="space-y-6 view-transition-gpu">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
         <div>
           <h3 className="font-bold text-base text-[#002855] dark:text-white flex items-center gap-2">
             <Trophy className="w-5 h-5 text-amber-500" />
-            Gestión de Historias de Éxito: Orgullo San Marquino
+            Gestión de Historias de Éxito: Orgullo Universitario
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Agrega o edita pósters, fotografías y reconocimientos de estudiantes destacados que impactan a nivel nacional e internacional.
+            Administra y auto-publica logros reales de estudiantes destacados de todas las universidades del Perú.
           </p>
         </div>
         <button
@@ -105,12 +154,13 @@ export function AdminOrgulloTab({
             setFormOrgullo({
               id: "",
               titulo: "",
-              subtitulo_categoria: "EXCELENCIA SANMARQUINA 2026",
+              subtitulo_categoria: "EXCELENCIA UNIVERSITARIA 2026",
               estudiante: "",
-              carrera_id: carreras[0]?.id || "computacion-cientifica",
+              universidad: "",
+              carrera_id: "general",
               descripcion: "",
               foto_url: "",
-              tipo_tarjeta: "afiche",
+              tipo_tarjeta: "delegacion",
               enlace_nota: "",
               anio: "2026",
               destacado: true,
@@ -122,6 +172,55 @@ export function AdminOrgulloTab({
         >
           <Plus className="w-4 h-4" />
           <span>➕ Añadir Nuevo Logro</span>
+        </button>
+      </div>
+
+      {/* PANEL DE AUTO-PUBLICACIÓN DIARIA CON VERIFICACIÓN */}
+      <div className="rounded-2xl border border-amber-300/70 dark:border-amber-800/70 bg-gradient-to-r from-[#001f42] via-[#002855] to-[#3f0a14] text-white p-5 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-bold uppercase tracking-wider">
+            <Sparkles className="w-3 h-3" />
+            <span>Auto-Publicación Diaria • Cero Alucinaciones</span>
+          </div>
+          <h4 className="text-sm sm:text-base font-extrabold">
+            Rastreo y Publicación Automática de Logros Estudiantiles
+          </h4>
+          <p className="text-xs text-blue-100/90 max-w-2xl leading-relaxed">
+            Busca noticias reales verificadas de estudiantes peruanos premiados en olimpiadas,
+            becas, hackathones y congresos internacionales, filtra con IA los de mayor impacto y
+            los publica automáticamente en <strong>Orgullo Universitario</strong> sin duplicados.
+            Programado diariamente a las 08:00 a.m. (hora Lima) vía Vercel Cron.
+          </p>
+          {autoResumen && (
+            <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold">
+              <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-300/40 text-emerald-200">
+                +{autoResumen.nuevosPublicados} publicados
+              </span>
+              <span className="px-2 py-0.5 rounded bg-white/10 text-blue-100">
+                {autoResumen.totalFiltradosLogro}/{autoResumen.totalCandidatosRss} logros detectados
+              </span>
+              <span className="px-2 py-0.5 rounded bg-white/10 text-blue-100">
+                {autoResumen.duplicadosOmitidos} duplicados omitidos
+              </span>
+              <span className="px-2 py-0.5 rounded bg-white/10 text-amber-200">
+                Motor: {autoResumen.modoCuracion}
+              </span>
+            </div>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={handleAutoPublicarAhora}
+          disabled={autoPublicando}
+          className="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shrink-0 cursor-pointer disabled:opacity-60 transition-all"
+        >
+          {autoPublicando ? (
+            <Loader2 className="w-4 h-4 animate-spin" />
+          ) : (
+            <RefreshCw className="w-4 h-4" />
+          )}
+          <span>{autoPublicando ? "Rastreando y publicando..." : "Buscar y Publicar Ahora"}</span>
         </button>
       </div>
 
@@ -147,8 +246,13 @@ export function AdminOrgulloTab({
                   👤 {item.estudiante}
                 </p>
                 <p className="text-[10px] font-semibold text-red-700 dark:text-red-400">
-                  {item.carrera_nombre} • {item.anio}
+                  {item.universidad || item.carrera_nombre} • {item.anio}
                 </p>
+                {item.auto_publicado && (
+                  <span className="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+                    Auto-publicado
+                  </span>
+                )}
               </div>
             </div>
 
@@ -173,7 +277,7 @@ export function AdminOrgulloTab({
                 onClick={async () => {
                   if (
                     window.confirm(
-                      `¿Estás seguro de eliminar "${item.titulo}" del Orgullo San Marquino?`
+                      `¿Estás seguro de eliminar "${item.titulo}" de Orgullo Universitario?`
                     )
                   ) {
                     const actualizados = orgulloItems.filter((x) => x.id !== item.id);
@@ -211,7 +315,7 @@ export function AdminOrgulloTab({
         ))}
       </div>
 
-      {/* MODAL CMS: CREAR / EDITAR LOGRO ORGULLO SAN MARQUINO */}
+      {/* MODAL CMS: CREAR / EDITAR LOGRO ORGULLO UNIVERSITARIO */}
       {modalOrgulloFormAbierto && (
         <div
           onClick={() => setModalOrgulloFormAbierto(false)}
@@ -226,8 +330,8 @@ export function AdminOrgulloTab({
                 <h3 className="font-bold text-base text-[#002855] dark:text-white flex items-center gap-2">
                   <Trophy className="w-5 h-5 text-amber-500" />
                   {editandoOrgulloId
-                    ? "Editar Logro en Orgullo San Marquino"
-                    : "Añadir Nuevo Logro en Orgullo San Marquino"}
+                    ? "Editar Logro en Orgullo Universitario"
+                    : "Añadir Nuevo Logro en Orgullo Universitario"}
                 </h3>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   Completa los campos para publicar un reconocimiento con fotografía o póster oficial.
@@ -252,13 +356,15 @@ export function AdminOrgulloTab({
 
                 const carMatch = carreras.find((c) => c.id === formOrgullo.carrera_id);
                 const resolvedCarreraNombre =
-                  formOrgullo.carrera_id === "unmsm"
+                  formOrgullo.carrera_id === "general"
+                    ? "Comunidad Universitaria"
+                    : formOrgullo.carrera_id === "unmsm"
                     ? "Comunidad General UNMSM"
                     : formOrgullo.carrera_id === "fcm"
                     ? "Facultad de Ciencias Matemáticas"
                     : carMatch
                     ? carMatch.nombre
-                    : "Universidad Nacional Mayor de San Marcos";
+                    : "Comunidad Universitaria";
 
                 const itemCompleto: OrgulloItem = {
                   ...formOrgullo,
@@ -304,7 +410,7 @@ export function AdminOrgulloTab({
                 setEditandoOrgulloId(null);
                 lanzarToast(
                   exito
-                    ? "✅ Logro de Orgullo San Marquino guardado y sincronizado en Supabase."
+                    ? "✅ Logro de Orgullo Universitario guardado y sincronizado en Supabase."
                     : "✅ Guardado localmente y en caché del portal."
                 );
               }}
@@ -353,12 +459,32 @@ export function AdminOrgulloTab({
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
                   />
                 </div>
+                <div className="sm:col-span-2">
+                  <label className="font-bold text-[#002855] dark:text-slate-200 block mb-1">
+                    Universidad:
+                  </label>
+                  <input
+                    type="text"
+                    list="mathub-universidades-orgullo"
+                    value={formOrgullo.universidad || ""}
+                    onChange={(e) =>
+                      setFormOrgullo({ ...formOrgullo, universidad: e.target.value })
+                    }
+                    placeholder="ej. UNMSM, UNI, PUCP, UTEC, UNSA..."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                  />
+                  <datalist id="mathub-universidades-orgullo">
+                    {UNIVERSIDADES_PERU.map((u) => (
+                      <option key={u.id} value={u.nombre} />
+                    ))}
+                  </datalist>
+                </div>
               </div>
 
               <div className="space-y-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label className="font-bold text-[#002855] dark:text-slate-200">
-                    Área, Facultad y Escuela Profesional (UNMSM):
+                    Área o Carrera (Opcional):
                   </label>
                   <button
                     type="button"
@@ -372,7 +498,7 @@ export function AdminOrgulloTab({
                           setFormOrgullo({ ...formOrgullo, carrera_id: firstCar.id });
                         }
                       } else {
-                        setFormOrgullo({ ...formOrgullo, carrera_id: "unmsm" });
+                        setFormOrgullo({ ...formOrgullo, carrera_id: "general" });
                       }
                     }}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${
@@ -382,8 +508,8 @@ export function AdminOrgulloTab({
                     }`}
                   >
                     {esGeneralUnmsm
-                      ? "✓ Alcance General UNMSM (Clic para elegir escuela)"
-                      : "Marcar como Delegación / General UNMSM"}
+                      ? "✓ Alcance General Universitario (Clic para elegir carrera)"
+                      : "Marcar como General Universitario"}
                   </button>
                 </div>
 

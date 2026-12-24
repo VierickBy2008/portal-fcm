@@ -67,7 +67,7 @@ export function AdminNavbar({
     { id: "docentes_cms", label: `👨‍🏫 Docentes (${docentesCount})` },
     { id: "moderacion", label: `🛡️ Moderación (${moderacionCount})` },
     { id: "storage", label: `🖼️ Storage (${storageCount})` },
-    { id: "orgullo", label: `🏆 Orgullo UNMSM (${orgulloCount})` },
+    { id: "orgullo", label: `🏆 Orgullo Universitario (${orgulloCount})` },
     { id: "malla", label: `🎓 Mallas (${mallaCount})` },
     { id: "transparencia", label: `📜 Transparencia (${transparenciaCount})` },
     { id: "soporte", label: `📬 Soporte (${ticketsCount})` },

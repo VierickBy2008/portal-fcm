@@ -260,8 +260,9 @@ export default function PortalFacultadCienciasMatematicas() {
   const [formOrgullo, setFormOrgullo] = useState<Omit<OrgulloItem, "carrera_nombre">>({
     id: "",
     titulo: "",
-    subtitulo_categoria: "EXCELENCIA SANMARQUINA 2026",
+    subtitulo_categoria: "EXCELENCIA UNIVERSITARIA 2026",
     estudiante: "",
+    universidad: "",
     carrera_id: "computacion-cientifica",
     descripcion: "",
     foto_url: "",
@@ -272,7 +273,7 @@ export default function PortalFacultadCienciasMatematicas() {
   });
   const [subiendoFotoOrgullo, setSubiendoFotoOrgullo] = useState<boolean>(false);
 
-  // Filtros de la Galería Completa de Orgullo San Marquino (/orgullo)
+  // Filtros de la Galería Completa de Orgullo Universitario (/orgullo)
   const [filtroOrgulloCarrera, setFiltroOrgulloCarrera] = useState<"TODAS" | CarreraId | "fcm" | "unmsm">("TODAS");
   const [busquedaOrgullo, setBusquedaOrgullo] = useState<string>("");
 
@@ -288,6 +289,7 @@ export default function PortalFacultadCienciasMatematicas() {
         !q ||
         item.titulo.toLowerCase().includes(q) ||
         item.estudiante.toLowerCase().includes(q) ||
+        (item.universidad && item.universidad.toLowerCase().includes(q)) ||
         (item.carrera_nombre && item.carrera_nombre.toLowerCase().includes(q)) ||
         item.subtitulo_categoria.toLowerCase().includes(q) ||
         item.descripcion.toLowerCase().includes(q);

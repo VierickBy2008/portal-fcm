@@ -24,7 +24,7 @@ export function RepositoriosHubBar({ activo, navegar }: RepositoriosHubBarProps)
     },
     {
       vista: "/tesis",
-      label: "Repositorio de Tesis IA",
+      label: "Repositorio de Tesis",
       sub: "Tesis por tema, autor y universidad",
       icon: <GraduationCap className="w-4 h-4" />,
     },

@@ -135,6 +135,7 @@ export const orgulloSchema = z
     titulo: z.string().min(1).max(300),
     subtitulo_categoria: z.string().max(200).optional(),
     estudiante: z.string().max(240).optional(),
+    universidad: z.string().max(240).optional(),
     carrera_id: z.string().min(1).max(120),
     carrera_nombre: z.string().max(240).optional(),
     descripcion: z.string().max(4000).optional(),
@@ -143,6 +144,9 @@ export const orgulloSchema = z
     enlace_nota: urlMultimediaSchema.optional(),
     anio: z.string().max(20).optional(),
     destacado: z.boolean().optional(),
+    auto_publicado: z.boolean().optional(),
+    fecha_publicacion: z.string().max(60).optional(),
+    origen_rss_guid: z.string().max(500).optional(),
   })
   .passthrough();
 

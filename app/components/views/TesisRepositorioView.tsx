@@ -11,7 +11,6 @@ import {
   Loader2,
   Plus,
   Search,
-  Sparkles,
   Tag,
   User,
   Users,
@@ -42,29 +41,6 @@ interface AiInterpretationResponse {
   explicacion: string;
   usedAI: boolean;
 }
-
-const FUENTE_BADGE: Record<TesisItem["fuente"], { label: string; color: string }> = {
-  cybertesis_unmsm: {
-    label: "Cybertesis UNMSM",
-    color: "bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300 border-red-200 dark:border-red-800",
-  },
-  alicia_concytec: {
-    label: "ALICIA CONCYTEC",
-    color: "bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300 border-blue-200 dark:border-blue-800",
-  },
-  openalex: {
-    label: "OpenAlex",
-    color: "bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 border-purple-200 dark:border-purple-800",
-  },
-  oai_pmh: {
-    label: "Repositorio OAI-PMH",
-    color: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
-  },
-  comunidad: {
-    label: "Aporte Verificado",
-    color: "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800",
-  },
-};
 
 export function TesisRepositorioView({
   disenoActivo = "academico_moderno",
@@ -98,7 +74,7 @@ export function TesisRepositorioView({
   const [facetAreas, setFacetAreas] = useState<string[]>([]);
   const [facetTemas, setFacetTemas] = useState<Array<{ nombre: string; total: number }>>([]);
 
-  // Modal de sugerencia con extracción IA por enlace
+  // Modal de sugerencia con autocompletado por enlace
   const [modalAbierto, setModalAbierto] = useState(false);
   const [urlInput, setUrlInput] = useState("");
   const [extrayendo, setExtrayendo] = useState(false);
@@ -218,9 +194,7 @@ export function TesisRepositorioView({
         setFormResumenIa(d.resumen_ia || "");
         setFormResumenOrig(d.resumen_original || "");
         lanzarToast(
-          data.usedAI
-            ? "✨ Agente IA extrajo y clasificó la ficha bibliográfica automáticamente."
-            : "✅ Metadatos académicos extraídos del enlace. Revisa y confirma."
+          "✅ Ficha bibliográfica autocompletada desde el enlace. Revisa y confirma."
         );
       } else {
         lanzarToast(`⚠️ ${data?.error || "No se pudo extraer automáticamente. Puedes llenar los campos manualmente."}`);
@@ -296,7 +270,7 @@ export function TesisRepositorioView({
       {/* Conmutador entre los 3 Repositorios Separados */}
       <RepositoriosHubBar activo="/tesis" navegar={navegar} />
 
-      {/* Banner Principal de Tesis IA */}
+      {/* Banner Principal de Tesis */}
       <div
         className={`${
           esHarvard
@@ -306,16 +280,15 @@ export function TesisRepositorioView({
       >
         <div className="space-y-2">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#8B1515]/85 border border-amber-400/35 text-[11px] font-mono uppercase tracking-widest text-amber-200 font-bold">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-            REPOSITORIO DE TESIS E INVESTIGACIÓN • AGENTE IA MATHUB
+            <GraduationCap className="w-3.5 h-3.5 text-amber-300" />
+            REPOSITORIO DE TESIS E INVESTIGACIÓN • MATHUB
           </span>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Buscador Inteligente de Tesis Universitarias
+            Buscador de Tesis Universitarias
           </h1>
           <p className="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
-            Explora tesis reales indexadas desde{" "}
-            <strong className="text-amber-300">Cybertesis UNMSM, ALICIA CONCYTEC y OpenAlex</strong>{" "}
-            por tema, autor, asesor, universidad, grado y año, con enlace directo a la universidad de origen.
+            Explora tesis reales por tema, autor, asesor, universidad, grado y año, con enlace
+            directo a la universidad de origen.
           </p>
         </div>
 
@@ -325,11 +298,11 @@ export function TesisRepositorioView({
           className="px-5 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg flex items-center gap-2 shrink-0 cursor-pointer transition-all active:scale-95"
         >
           <Plus className="w-4 h-4" />
-          <span>Sugerir Tesis con IA</span>
+          <span>Sugerir Tesis</span>
         </button>
       </div>
 
-      {/* Barra de Búsqueda Natural con IA */}
+      {/* Barra de Búsqueda */}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -347,7 +320,7 @@ export function TesisRepositorioView({
               onChange={(e) => setQuery(e.target.value)}
               placeholder={
                 aiMode
-                  ? 'Pregunta al Agente IA: ej. "tesis sobre redes neuronales o SVM de la UNMSM desde 2010"...'
+                  ? 'Busca por tema, autor, universidad o año: ej. "redes neuronales desde 2018"...'
                   : "Buscar por título, palabra clave, universidad, autor o tema..."
               }
               className="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-[#002855] dark:focus:border-blue-500"
@@ -362,10 +335,10 @@ export function TesisRepositorioView({
                 ? "bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-400"
                 : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700"
             }`}
-            title="Activa la interpretación de consultas en lenguaje natural con IA"
+            title="Activa la interpretación de consultas en lenguaje natural"
           >
-            <Sparkles className="w-4 h-4" />
-            <span>{aiMode ? "Modo IA Activo" : "Modo Exacto"}</span>
+            <Search className="w-4 h-4" />
+            <span>{aiMode ? "Búsqueda Flexible" : "Modo Exacto"}</span>
           </button>
 
           <button
@@ -380,11 +353,8 @@ export function TesisRepositorioView({
 
         {aiInfo && (
           <div className="flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-xs text-[#002855] dark:text-blue-200">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+            <Filter className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
             <span className="font-semibold">{aiInfo.explicacion}</span>
-            <span className="ml-auto text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-white/80 dark:bg-slate-900 border border-blue-200 dark:border-blue-800">
-              {aiInfo.usedAI ? "Gemini IA • Cero Alucinaciones" : "Motor Semántico Local"}
-            </span>
           </div>
         )}
       </form>
@@ -586,7 +556,7 @@ export function TesisRepositorioView({
               </h3>
               <p className="text-xs text-slate-500 max-w-md mx-auto">
                 Prueba quitando algún filtro, buscando otro tema o sugiere un enlace oficial con el botón{" "}
-                <strong>Sugerir Tesis con IA</strong>.
+                <strong>Sugerir Tesis</strong>.
               </p>
               <button
                 type="button"
@@ -599,16 +569,12 @@ export function TesisRepositorioView({
           ) : (
             <div className="space-y-4">
               {items.map((t) => {
-                const badge = FUENTE_BADGE[t.fuente] || FUENTE_BADGE.comunidad;
                 return (
                   <article
                     key={t.id}
                     className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm hover:border-[#002855] dark:hover:border-blue-500 transition-all space-y-3"
                   >
                     <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                      <span className={`px-2.5 py-0.5 rounded-full border ${badge.color}`}>
-                        {badge.label}
-                      </span>
                       <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
                         {t.grado}
                       </span>
@@ -644,8 +610,8 @@ export function TesisRepositorioView({
 
                     {t.resumen_ia && (
                       <div className="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-3.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                        <span className="font-extrabold text-[#002855] dark:text-amber-300 inline-flex items-center gap-1 mr-1.5">
-                          <Sparkles className="w-3.5 h-3.5" /> Síntesis IA:
+                        <span className="font-extrabold text-[#002855] dark:text-amber-300 mr-1.5">
+                          Resumen:
                         </span>
                         {t.resumen_ia}
                       </div>
@@ -723,18 +689,18 @@ export function TesisRepositorioView({
         </section>
       </div>
 
-      {/* Modal: Sugerir Tesis con Extracción IA por Enlace */}
+      {/* Modal: Sugerir Tesis por Enlace */}
       {modalAbierto && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-5 my-8 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <div>
                 <h3 className="text-base font-extrabold text-[#002855] dark:text-white flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-amber-500" />
-                  Sugerir Tesis al Repositorio con IA
+                  <GraduationCap className="w-5 h-5 text-amber-500" />
+                  Sugerir Tesis al Repositorio
                 </h3>
                 <p className="text-[11px] text-slate-500">
-                  Pega el enlace oficial (Cybertesis, ALICIA, DSpace, DOI) y la IA completará la ficha. Todo aporte pasa por moderación.
+                  Pega el enlace oficial de la tesis y completaremos la ficha automáticamente. Todo aporte pasa por moderación.
                 </p>
               </div>
               <button
@@ -746,7 +712,7 @@ export function TesisRepositorioView({
               </button>
             </div>
 
-            {/* Paso 1: Pegar enlace y analizar con IA */}
+            {/* Paso 1: Pegar enlace y autocompletar */}
             <div className="rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 p-4 space-y-2">
               <label className="text-xs font-bold text-[#002855] dark:text-blue-200 block">
                 1. Enlace oficial HTTPS de la tesis (sin subir PDF)
@@ -757,7 +723,7 @@ export function TesisRepositorioView({
                   required
                   value={urlInput}
                   onChange={(e) => setUrlInput(e.target.value)}
-                  placeholder="https://hdl.handle.net/20.500.12672/... o https://cybertesis.unmsm.edu.pe/..."
+                  placeholder="https://repositorio.tu-universidad.edu.pe/..."
                   className="flex-1 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs text-slate-900 dark:text-white"
                 />
                 <button
@@ -769,9 +735,9 @@ export function TesisRepositorioView({
                   {extrayendo ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
-                    <Sparkles className="w-4 h-4 text-amber-300" />
+                    <BookOpen className="w-4 h-4 text-amber-300" />
                   )}
-                  <span>{extrayendo ? "Analizando..." : "Extraer con IA"}</span>
+                  <span>{extrayendo ? "Consultando..." : "Autocompletar datos"}</span>
                 </button>
               </div>
             </div>
@@ -917,7 +883,7 @@ export function TesisRepositorioView({
 
               <div>
                 <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                  Resumen breve (completado por IA o manual)
+                  Resumen breve
                 </label>
                 <textarea
                   rows={3}

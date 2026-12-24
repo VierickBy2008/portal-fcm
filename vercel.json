@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/orgullo-auto",
+      "schedule": "0 13 * * *"
+    }
+  ]
+}

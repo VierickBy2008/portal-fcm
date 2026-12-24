@@ -87,7 +87,7 @@ export function OrgulloModal({
         </div>
       )}
 
-      {/* MODAL DE DETALLE AMPLIADO: ORGULLO SAN MARQUINO */}
+      {/* MODAL DE DETALLE AMPLIADO: ORGULLO UNIVERSITARIO */}
       {modalDetalleOrgullo && (
         <div
           onClick={onCerrarOrgullo}
@@ -105,10 +105,10 @@ export function OrgulloModal({
                 </div>
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-red-700 dark:text-red-400 block">
-                    Excelencia Estudiantil • UNMSM
+                    Excelencia Estudiantil • MATHUB
                   </span>
                   <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                    Detalle de Reconocimiento Oficial
+                    Detalle de Reconocimiento Universitario
                   </span>
                 </div>
               </div>
@@ -136,7 +136,7 @@ export function OrgulloModal({
                       ? "📜 Afiche Oficial"
                       : modalDetalleOrgullo.tipo_tarjeta === "estudiante"
                       ? "⭐ Reconocimiento"
-                      : "🏆 Delegación UNMSM"}
+                      : "🏆 Logro Universitario"}
                   </span>
                 </div>
               </div>
@@ -163,7 +163,10 @@ export function OrgulloModal({
                   <div className="text-xs text-red-700 dark:text-red-400 font-semibold flex items-center gap-1.5">
                     <span>🏛️</span>
                     <span>
-                      {modalDetalleOrgullo.carrera_nombre || "Universidad Nacional Mayor de San Marcos"}
+                      {modalDetalleOrgullo.universidad || "Universidad del Perú"}
+                      {modalDetalleOrgullo.carrera_nombre
+                        ? ` • ${modalDetalleOrgullo.carrera_nombre}`
+                        : ""}
                     </span>
                   </div>
                 </div>
@@ -191,7 +194,7 @@ export function OrgulloModal({
                     </a>
                   ) : (
                     <span className="text-xs text-slate-400 dark:text-slate-500 italic">
-                      Reconocimiento verificado por la Comunidad Académica UNMSM
+                      Reconocimiento publicado en Orgullo Universitario
                     </span>
                   )}
 

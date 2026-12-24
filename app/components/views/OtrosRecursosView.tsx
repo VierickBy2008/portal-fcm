@@ -177,8 +177,8 @@ export function OtrosRecursosView({
             Papers Científicos, Libros Abiertos, Datasets y Código
           </h1>
           <p className="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
-            Espacio separado de las tesis y materiales de curso. Incluye artículos científicos enrutados
-            automáticamente desde OpenAlex/ALICIA y aportes verificados de la comunidad.
+            Espacio separado de las tesis y materiales de curso. Reúne artículos científicos, libros
+            abiertos, datasets, código y aportes verificados de la comunidad universitaria.
           </p>
         </div>
 
@@ -280,11 +280,6 @@ export function OtrosRecursosView({
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                     <Calendar className="w-3 h-3" /> {r.anio}
                   </span>
-                  {r.fuente === "openalex" && (
-                    <span className="px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300">
-                      OpenAlex / Enrutado IA
-                    </span>
-                  )}
                 </div>
 
                 <h2 className="text-sm sm:text-base font-extrabold text-[#002855] dark:text-white leading-snug">

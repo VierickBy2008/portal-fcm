@@ -261,7 +261,7 @@ export function AdminAparienciaSelector({
                     Mostrar Proyecto Completo (Todos los Módulos)
                   </h5>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Habilita el 100% de la plataforma: Repositorio Colaborativo (PPTs, guías, exámenes), Plana Docente y Reseñas, Hemeroteca de Noticias, Orgullo San Marquino, Transparencia, Mesa de Ayuda, Asistente Virtual con IA y Accesibilidad WCAG 2.1.
+                    Habilita el 100% de la plataforma: Repositorio Colaborativo (PPTs, guías, exámenes), Plana Docente y Reseñas, Hemeroteca de Noticias, Orgullo Universitario, Transparencia, Mesa de Ayuda, Asistente Virtual con IA y Accesibilidad WCAG 2.1.
                   </p>
                 </div>
                 <span className="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">

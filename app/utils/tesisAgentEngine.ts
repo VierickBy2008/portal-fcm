@@ -572,7 +572,7 @@ Devuelve EXCLUSIVAMENTE JSON con:
 - "grado": "Bachiller" | "Título Profesional" | "Maestría" | "Doctorado" | "Otro" | null.
 - "anioMin": entero o null.
 - "anioMax": entero o null.
-- "explicacion": frase corta en español explicando qué filtros entendió la IA.
+- "explicacion": frase corta en español explicando qué filtros de búsqueda se detectaron (sin mencionar IA ni modelos).
 
 Consulta del usuario: "${clean}"`;
 

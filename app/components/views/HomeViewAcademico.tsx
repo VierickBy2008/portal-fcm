@@ -658,22 +658,22 @@ export function HomeViewAcademico({
           })()}
         </section>
 
-        {/* 4. SECCIÓN INSTITUCIONAL: ORGULLO SAN MARQUINO (DISEÑO IDÉNTICO A LA VERSIÓN PRINCIPAL) */}
-        <section id="orgullo-sanmarquino" className="space-y-6 pt-4 reveal-on-scroll">
+        {/* 4. SECCIÓN: ORGULLO UNIVERSITARIO */}
+        <section id="orgullo-universitario" className="space-y-6 pt-4 reveal-on-scroll">
           <div className="border-b-2 border-blue-900 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900/60 text-red-700 dark:text-red-400 text-xs font-bold uppercase tracking-wider">
                 <Award className="w-3.5 h-3.5" />
-                <span>EXCELENCIA ESTUDIANTIL E IMPACTO INTERNACIONAL • UNMSM</span>
+                <span>EXCELENCIA ESTUDIANTIL E IMPACTO INTERNACIONAL</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#002855] dark:text-white flex items-center gap-2.5 tracking-tight">
                 <Trophy className="w-7 h-7 text-amber-500" />
-                <span>Orgullo San Marquino</span>
+                <span>Orgullo Universitario</span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
-                Celebramos el talento, la dedicación y los logros de nuestros estudiantes e
-                investigadores que llevan el nombre de la Universidad Nacional Mayor de San Marcos,
-                Decana de América, a los escenarios científicos y académicos más prestigiosos del mundo.
+                Celebramos el talento, la dedicación y los logros de estudiantes e investigadores
+                universitarios del Perú que destacan en becas, hackathones, olimpiadas y congresos
+                científicos nacionales e internacionales.
               </p>
             </div>
 
@@ -705,7 +705,11 @@ export function HomeViewAcademico({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {orgulloItems.slice(0, 3).map((item, idx) => {
               const temaOrgullo =
-                item.carrera_id !== "fcm" ? TEMA_CARRERA[item.carrera_id] : undefined;
+                item.carrera_id !== "fcm" &&
+                item.carrera_id !== "unmsm" &&
+                item.carrera_id !== "general"
+                  ? TEMA_CARRERA[item.carrera_id]
+                  : undefined;
               const hoverBorderClass = temaOrgullo
                 ? temaOrgullo.cardHoverBorder
                 : "hover:!border-amber-500 dark:hover:!border-amber-400 hover:!shadow-[0_18px_36px_-10px_rgba(245,158,11,0.35)]";
@@ -735,7 +739,7 @@ export function HomeViewAcademico({
 
                     <div className="absolute bottom-3 left-3 right-3 space-y-1 text-white pointer-events-none z-20">
                       <span className="text-[11px] font-semibold text-red-300 block uppercase tracking-wider">
-                        {item.carrera_nombre || "Universidad Nacional Mayor de San Marcos"}
+                        {item.universidad || item.carrera_nombre || "Comunidad Universitaria"}
                       </span>
                       <h3 className="text-base font-bold leading-tight line-clamp-2 drop-shadow-md">
                         {item.titulo}
@@ -757,7 +761,7 @@ export function HomeViewAcademico({
                           ? "📜 Afiche Oficial"
                           : item.tipo_tarjeta === "estudiante"
                           ? "⭐ Reconocimiento"
-                          : "🏆 Delegación UNMSM"}
+                          : "🏆 Logro Universitario"}
                       </span>
                       <span
                         className={`text-xs font-bold ${
@@ -794,14 +798,14 @@ export function HomeViewAcademico({
 
                 <div className="space-y-2 pt-2">
                   <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-amber-300 block">
-                    Reconocimientos UNMSM
+                    Logros Destacados
                   </span>
                   <h3 className="text-xl font-bold text-white leading-snug group-hover:text-amber-200 transition-colors">
-                    Galería Completa de Orgullo San Marquino
+                    Galería Completa de Orgullo Universitario
                   </h3>
                   <p className="text-xs text-blue-100/80 leading-relaxed">
-                    Conoce todas las distinciones, pasantías internacionales, premios en hackathones
-                    y congresos mundiales de nuestra comunidad sanmarquina.
+                    Conoce las distinciones, becas internacionales, premios en hackathones y
+                    congresos mundiales de estudiantes destacados de universidades del Perú.
                   </p>
                 </div>
               </div>
