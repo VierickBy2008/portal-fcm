@@ -17,16 +17,46 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/administracion-de-turismo__unsa.json",
     "creditos_publicados": true
   },
+  "administracion-negocios-internacionales::esan": {
+    "total_cursos": 72,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/administracion-negocios-internacionales__esan.json",
+    "creditos_publicados": true
+  },
+  "administracion::esan": {
+    "total_cursos": 51,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/administracion__esan.json",
+    "creditos_publicados": true
+  },
   "administracion::ulima": {
     "total_cursos": 86,
     "plan_anio": "Vigente",
     "archivo": "/data/mallas/administracion__ulima.json",
     "creditos_publicados": false
   },
+  "administracion::unac": {
+    "total_cursos": 41,
+    "plan_anio": "2023",
+    "archivo": "/data/mallas/administracion__unac.json",
+    "creditos_publicados": true
+  },
   "administracion::unsa": {
     "total_cursos": 74,
     "plan_anio": "2025",
     "archivo": "/data/mallas/administracion__unsa.json",
+    "creditos_publicados": true
+  },
+  "administracion::usmp": {
+    "total_cursos": 69,
+    "plan_anio": "2024",
+    "archivo": "/data/mallas/administracion__usmp.json",
+    "creditos_publicados": true
+  },
+  "administracion::utp": {
+    "total_cursos": 54,
+    "plan_anio": "02-2024",
+    "archivo": "/data/mallas/administracion__utp.json",
     "creditos_publicados": true
   },
   "antropologia::unsa": {
@@ -51,6 +81,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "total_cursos": 328,
     "plan_anio": "2025",
     "archivo": "/data/mallas/arte__unsa.json",
+    "creditos_publicados": true
+  },
+  "ciencia-de-la-computacion-fisi::esan": {
+    "total_cursos": 67,
+    "plan_anio": "2025",
+    "archivo": "/data/mallas/ciencia-de-la-computacion-fisi__esan.json",
     "creditos_publicados": true
   },
   "ciencia-de-la-computacion-fisi::pucp": {
@@ -89,6 +125,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/ciencias-biologicas__unsa.json",
     "creditos_publicados": true
   },
+  "computacion-cientifica::esan": {
+    "total_cursos": 67,
+    "plan_anio": "2025",
+    "archivo": "/data/mallas/computacion-cientifica__esan.json",
+    "creditos_publicados": true
+  },
   "computacion-cientifica::pucp": {
     "total_cursos": 76,
     "plan_anio": "2024-1",
@@ -113,6 +155,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/computacion-cientifica__upc.json",
     "creditos_publicados": true
   },
+  "comunicacion-social::esan": {
+    "total_cursos": 73,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/comunicacion-social__esan.json",
+    "creditos_publicados": true
+  },
   "comunicacion-social::ulima": {
     "total_cursos": 118,
     "plan_anio": "Vigente",
@@ -125,11 +173,29 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/comunicacion-social__unsa.json",
     "creditos_publicados": true
   },
+  "contabilidad::esan": {
+    "total_cursos": 65,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/contabilidad__esan.json",
+    "creditos_publicados": false
+  },
   "contabilidad::unsa": {
     "total_cursos": 73,
     "plan_anio": "2025",
     "archivo": "/data/mallas/contabilidad__unsa.json",
     "creditos_publicados": true
+  },
+  "contabilidad::urp": {
+    "total_cursos": 61,
+    "plan_anio": "2015-II",
+    "archivo": "/data/mallas/contabilidad__urp.json",
+    "creditos_publicados": true
+  },
+  "derecho::esan": {
+    "total_cursos": 78,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/derecho__esan.json",
+    "creditos_publicados": false
   },
   "derecho::ulima": {
     "total_cursos": 122,
@@ -143,10 +209,40 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/derecho__unsa.json",
     "creditos_publicados": true
   },
+  "derecho::unsaac": {
+    "total_cursos": 91,
+    "plan_anio": "2025",
+    "archivo": "/data/mallas/derecho__unsaac.json",
+    "creditos_publicados": true
+  },
+  "derecho::utp": {
+    "total_cursos": 50,
+    "plan_anio": "02-2025",
+    "archivo": "/data/mallas/derecho__utp.json",
+    "creditos_publicados": true
+  },
+  "economia::unac": {
+    "total_cursos": 44,
+    "plan_anio": "2023",
+    "archivo": "/data/mallas/economia__unac.json",
+    "creditos_publicados": true
+  },
   "economia::unsa": {
     "total_cursos": 64,
     "plan_anio": "2025",
     "archivo": "/data/mallas/economia__unsa.json",
+    "creditos_publicados": true
+  },
+  "economia::urp": {
+    "total_cursos": 37,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/economia__urp.json",
+    "creditos_publicados": true
+  },
+  "enfermeria::unac": {
+    "total_cursos": 34,
+    "plan_anio": "2022",
+    "archivo": "/data/mallas/enfermeria__unac.json",
     "creditos_publicados": true
   },
   "enfermeria::unsa": {
@@ -209,11 +305,23 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/ingenieria-civil__upc.json",
     "creditos_publicados": true
   },
+  "ingenieria-civil::utp": {
+    "total_cursos": 71,
+    "plan_anio": "02-2024",
+    "archivo": "/data/mallas/ingenieria-civil__utp.json",
+    "creditos_publicados": true
+  },
   "ingenieria-de-minas::unsa": {
     "total_cursos": 98,
     "plan_anio": "2025",
     "archivo": "/data/mallas/ingenieria-de-minas__unsa.json",
     "creditos_publicados": true
+  },
+  "ingenieria-de-sistemas::esan": {
+    "total_cursos": 56,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-de-sistemas__esan.json",
+    "creditos_publicados": false
   },
   "ingenieria-de-sistemas::pucp": {
     "total_cursos": 76,
@@ -239,6 +347,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/ingenieria-de-sistemas__unsa.json",
     "creditos_publicados": true
   },
+  "ingenieria-de-sistemas::utp": {
+    "total_cursos": 68,
+    "plan_anio": "01-2023",
+    "archivo": "/data/mallas/ingenieria-de-sistemas__utp.json",
+    "creditos_publicados": true
+  },
   "ingenieria-de-software::pucp": {
     "total_cursos": 76,
     "plan_anio": "2024-1",
@@ -261,6 +375,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "total_cursos": 44,
     "plan_anio": "Vigente",
     "archivo": "/data/mallas/ingenieria-de-software__upc.json",
+    "creditos_publicados": true
+  },
+  "ingenieria-de-software::utp": {
+    "total_cursos": 69,
+    "plan_anio": "02-2025",
+    "archivo": "/data/mallas/ingenieria-de-software__utp.json",
     "creditos_publicados": true
   },
   "ingenieria-de-telecomunicaciones::pucp": {
@@ -299,6 +419,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/ingenieria-geologica__unsa.json",
     "creditos_publicados": true
   },
+  "ingenieria-industrial::esan": {
+    "total_cursos": 61,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-industrial__esan.json",
+    "creditos_publicados": false
+  },
   "ingenieria-industrial::pucp": {
     "total_cursos": 81,
     "plan_anio": "2025",
@@ -335,6 +461,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/ingenieria-quimica__unsa.json",
     "creditos_publicados": true
   },
+  "investigacion-operativa::esan": {
+    "total_cursos": 61,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/investigacion-operativa__esan.json",
+    "creditos_publicados": false
+  },
   "investigacion-operativa::pucp": {
     "total_cursos": 81,
     "plan_anio": "2025",
@@ -357,6 +489,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "total_cursos": 100,
     "plan_anio": "2025",
     "archivo": "/data/mallas/literatura__unsa.json",
+    "creditos_publicados": true
+  },
+  "marketing::esan": {
+    "total_cursos": 73,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/marketing__esan.json",
     "creditos_publicados": true
   },
   "marketing::unsa": {

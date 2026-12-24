@@ -191,6 +191,9 @@ export interface UniversidadPeru {
   url_carreras: string;
   color_hex: string;
   enfoque_resumen: string;
+  modalidades?: string;
+  campus?: string;
+  licenciada_sunedu?: boolean;
 }
 
 export interface MallaExternaVerificada {

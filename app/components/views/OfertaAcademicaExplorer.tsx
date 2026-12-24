@@ -259,8 +259,7 @@ export function OfertaAcademicaExplorer({
             <strong className="text-[#002855] dark:text-blue-300">
               Área ({areasAcademicas.length}) → Carrera ({carreras.length})
             </strong>{" "}
-            y compara cómo es cada carrera en{" "}
-            <strong>UNMSM, PUCP, U. de Lima, UNI, UPCH, UP, UPC, UTEC, UNALM, USIL, UNSA y UNT</strong>.
+            y compara planes de estudio, enfoques y pósters en universidades licenciadas del Perú.
           </p>
         </div>
 
@@ -271,7 +270,7 @@ export function OfertaAcademicaExplorer({
               type="text"
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
-              placeholder="Buscar carrera o universidad (PUCP, ULima, UNI...)"
+              placeholder="Buscar carrera o universidad..."
               className="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#002855]"
             />
             {busqueda && (

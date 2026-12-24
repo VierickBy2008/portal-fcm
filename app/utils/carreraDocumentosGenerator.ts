@@ -1803,7 +1803,7 @@ export function generarHtmlPosterOficial(params: {
         <span>${escapeHtml(univNombre)} (${escapeHtml(univSigla)}) — ${nombreEsc}, Plan ${escapeHtml(planAnio)}.</span>
         <span>${
           esExterna
-            ? `Universidad ${escapeHtml(universidad!.tipo)} • Sede: ${escapeHtml(universidad!.ciudad)}${urlSegura ? ` • Fuente: ${escapeHtml(urlSegura)}` : ""}`
+            ? `Universidad ${escapeHtml(universidad!.tipo)}${universidad!.licenciada_sunedu ? " (Licenciada SUNEDU)" : ""} • ${escapeHtml(universidad!.modalidades || "Presencial")} • Sede: ${escapeHtml(universidad!.ciudad)}${urlSegura ? ` • Fuente: ${escapeHtml(urlSegura)}` : ""}`
             : `Grado: ${escapeHtml(carrera.grado_academico)} • Título: ${escapeHtml(carrera.titulo_profesional)}`
         }</span>
       </div>

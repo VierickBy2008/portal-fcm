@@ -16,6 +16,9 @@ export const UNIVERSIDADES_PERU: UniversidadPeru[] = [
     color_hex: "#8B1515",
     enfoque_resumen:
       "Decana de América con amplia cobertura en ciencias básicas, salud, ingenierías, economía, humanidades y ciencias sociales.",
+    modalidades: "Presencial",
+    campus: "Ciudad Universitaria (Lima) y sedes",
+    licenciada_sunedu: true,
   },
   {
     id: "pucp",
@@ -28,6 +31,9 @@ export const UNIVERSIDADES_PERU: UniversidadPeru[] = [
     color_hex: "#003366",
     enfoque_resumen:
       "Sólida base en estudios generales (Ciencias o Letras) con énfasis en investigación interdisciplinaria, ingeniería, derecho y ciencias sociales.",
+    modalidades: "Presencial",
+    campus: "Campus San Miguel (Lima)",
+    licenciada_sunedu: true,
   },
   {
     id: "ulima",
@@ -40,6 +46,9 @@ export const UNIVERSIDADES_PERU: UniversidadPeru[] = [
     color_hex: "#EA580C",
     enfoque_resumen:
       "Orientación empresarial, tecnológica y de comunicación con laboratorios especializados, alta empleabilidad e intercambio internacional.",
+    modalidades: "Presencial",
+    campus: "Campus Monterrico (Surco, Lima)",
+    licenciada_sunedu: true,
   },
   {
     id: "uni",
@@ -52,6 +61,9 @@ export const UNIVERSIDADES_PERU: UniversidadPeru[] = [
     color_hex: "#991B1B",
     enfoque_resumen:
       "Referente nacional en ingeniería, arquitectura y ciencias puras con rigurosa formación matemática, física y técnica.",
+    modalidades: "Presencial",
+    campus: "Campus Rímac (Lima)",
+    licenciada_sunedu: true,
   },
   {
     id: "upch",
@@ -64,6 +76,9 @@ export const UNIVERSIDADES_PERU: UniversidadPeru[] = [
     color_hex: "#7F1D1D",
     enfoque_resumen:
       "Líder en ciencias de la salud, investigación biomédica, biología, química e ingeniería biomédica en el Perú.",
+    modalidades: "Presencial",
+    campus: "SMP y Miraflores (Lima)",
+    licenciada_sunedu: true,
   },
   {
     id: "up",
@@ -76,6 +91,9 @@ export const UNIVERSIDADES_PERU: UniversidadPeru[] = [
     color_hex: "#0F766E",
     enfoque_resumen:
       "Especializada en economía, finanzas, negocios, administración, derecho e ingeniería orientada a la gestión y analítica de datos.",
+    modalidades: "Presencial",
+    campus: "Campus Jesús María (Lima)",
+    licenciada_sunedu: true,
   },
   {
     id: "upc",
@@ -88,6 +106,9 @@ export const UNIVERSIDADES_PERU: UniversidadPeru[] = [
     color_hex: "#DC2626",
     enfoque_resumen:
       "Modelo académico por competencias con más de 55 carreras de pregrado en negocios, ingeniería, salud, comunicaciones y diseño.",
+    modalidades: "Presencial, Semipresencial y A distancia",
+    campus: "Monterrico, San Isidro, San Miguel y Villa (Lima)",
+    licenciada_sunedu: true,
   },
   {
     id: "utec",
@@ -100,6 +121,9 @@ export const UNIVERSIDADES_PERU: UniversidadPeru[] = [
     color_hex: "#0284C7",
     enfoque_resumen:
       "Enfoque intensivo en STEM, innovación tecnológica, proyectos prácticos de ingeniería, computación, ciencia de datos y física.",
+    modalidades: "Presencial",
+    campus: "Campus Barranco (Lima)",
+    licenciada_sunedu: true,
   },
   {
     id: "unalm",
@@ -112,6 +136,9 @@ export const UNIVERSIDADES_PERU: UniversidadPeru[] = [
     color_hex: "#15803D",
     enfoque_resumen:
       "Referente público en ciencias agrarias, biología, medio ambiente, industrias alimentarias, economía y estadística informática.",
+    modalidades: "Presencial",
+    campus: "Campus La Molina (Lima)",
+    licenciada_sunedu: true,
   },
   {
     id: "usil",
@@ -124,6 +151,9 @@ export const UNIVERSIDADES_PERU: UniversidadPeru[] = [
     color_hex: "#1D4ED8",
     enfoque_resumen:
       "Formación con orientación global, emprendimiento, negocios, ingeniería, inteligencia artificial y ciencias de la salud.",
+    modalidades: "Presencial, Semipresencial y A distancia",
+    campus: "La Molina y Lima Norte",
+    licenciada_sunedu: true,
   },
   {
     id: "unsa",
@@ -136,6 +166,9 @@ export const UNIVERSIDADES_PERU: UniversidadPeru[] = [
     color_hex: "#6B21A8",
     enfoque_resumen:
       "Principal universidad pública del sur del Perú, con escuelas consolidadas en ingenierías, biomédicas, ciencias formales y sociales.",
+    modalidades: "Presencial",
+    campus: "Arequipa (Ingenierías, Biomédicas y Sociales)",
+    licenciada_sunedu: true,
   },
   {
     id: "unt",
@@ -148,6 +181,159 @@ export const UNIVERSIDADES_PERU: UniversidadPeru[] = [
     color_hex: "#0369A1",
     enfoque_resumen:
       "Histórica universidad pública del norte del Perú con 45 carreras en salud, ciencias básicas, ingeniería, economía y humanidades.",
+    modalidades: "Presencial",
+    campus: "Trujillo y filiales en La Libertad",
+    licenciada_sunedu: true,
+  },
+  {
+    id: "ucv",
+    sigla: "UCV",
+    nombre: "Universidad César Vallejo",
+    tipo: "Privada",
+    ciudad: "Trujillo / Nacional",
+    sitio_web: "https://www.ucv.edu.pe",
+    url_carreras: "https://www.ucv.edu.pe/",
+    color_hex: "#C8102E",
+    enfoque_resumen:
+      "Red universitaria con presencia nacional y modalidades presencial, semipresencial (UCV Flex) y a distancia (SUBE), enfocada en empleabilidad, emprendimiento e investigación aplicada.",
+    modalidades: "Presencial, Semipresencial y A distancia",
+    campus: "Trujillo, Lima Norte/Este/Sur, Callao, Piura, Chiclayo, Chimbote, Huaraz, Tarapoto y Moyobamba",
+    licenciada_sunedu: true,
+  },
+  {
+    id: "utp",
+    sigla: "UTP",
+    nombre: "Universidad Tecnológica del Perú",
+    tipo: "Privada",
+    ciudad: "Lima / Nacional",
+    sitio_web: "https://www.utp.edu.pe",
+    url_carreras: "https://www.utp.edu.pe/",
+    color_hex: "#B91C1C",
+    enfoque_resumen:
+      "Parte del Grupo Intercorp; ofrece certificaciones progresivas desde los primeros ciclos, inglés integrado, laboratorios especializados y programas de empleabilidad en 14+ ciudades.",
+    modalidades: "Presencial, Semipresencial y 100% Virtual",
+    campus: "Lima Centro/Norte/Este/Sur, Arequipa, Chiclayo, Trujillo, Piura, Huancayo, Ica, Chimbote y más",
+    licenciada_sunedu: true,
+  },
+  {
+    id: "upn",
+    sigla: "UPN",
+    nombre: "Universidad Privada del Norte",
+    tipo: "Privada",
+    ciudad: "Trujillo / Lima",
+    sitio_web: "https://www.upn.edu.pe",
+    url_carreras: "https://www.upn.edu.pe/carreras",
+    color_hex: "#D97706",
+    enfoque_resumen:
+      "Formación práctica con convenios internacionales, dobles títulos y modalidades regular, Working Adult (gente que trabaja) y a distancia en campus de Lima, Trujillo y Cajamarca.",
+    modalidades: "Presencial, Semipresencial (WA) y A distancia",
+    campus: "Lima (Breña, Comas, Los Olivos, Chorrillos, SJL), Trujillo y Cajamarca",
+    licenciada_sunedu: true,
+  },
+  {
+    id: "usmp",
+    sigla: "USMP",
+    nombre: "Universidad de San Martín de Porres",
+    tipo: "Privada",
+    ciudad: "Lima",
+    sitio_web: "https://usmp.edu.pe",
+    url_carreras: "https://admision.usmp.edu.pe/",
+    color_hex: "#7F1D1D",
+    enfoque_resumen:
+      "Universidad privada tradicional con fuerte prestigio en medicina, derecho, comunicaciones, turismo, ingeniería y negocios, incluyendo opciones semipresenciales y a distancia.",
+    modalidades: "Presencial, Semipresencial y A distancia",
+    campus: "Santa Anita, La Molina, San Isidro, Surquillo (Lima) y filiales Norte/Sur",
+    licenciada_sunedu: true,
+  },
+  {
+    id: "urp",
+    sigla: "URP",
+    nombre: "Universidad Ricardo Palma",
+    tipo: "Privada",
+    ciudad: "Lima",
+    sitio_web: "https://www.urp.edu.pe",
+    url_carreras: "https://www.urp.edu.pe/",
+    color_hex: "#166534",
+    enfoque_resumen:
+      "Reconocida por su facultad de arquitectura, medicina humana, biología, psicología, traducción e interpretación e ingenierías con sólida tradición académica en Santiago de Surco.",
+    modalidades: "Presencial",
+    campus: "Campus Santiago de Surco (Lima)",
+    licenciada_sunedu: true,
+  },
+  {
+    id: "uc",
+    sigla: "U. Continental",
+    nombre: "Universidad Continental",
+    tipo: "Privada",
+    ciudad: "Huancayo / Lima",
+    sitio_web: "https://ucontinental.edu.pe",
+    url_carreras: "https://ucontinental.edu.pe/",
+    color_hex: "#6D28D9",
+    enfoque_resumen:
+      "Modelo educativo flexible orientado a innovación, impacto social y emprendimiento con presencia multisede en la sierra, costa y modalidad a distancia.",
+    modalidades: "Presencial, Semipresencial y A distancia",
+    campus: "Huancayo, Lima, Arequipa, Cusco, Ica y Ayacucho",
+    licenciada_sunedu: true,
+  },
+  {
+    id: "esan",
+    sigla: "ESAN",
+    nombre: "Universidad ESAN",
+    tipo: "Privada",
+    ciudad: "Lima",
+    sitio_web: "https://www.ue.edu.pe",
+    url_carreras: "https://www.ue.edu.pe/",
+    color_hex: "#991B1B",
+    enfoque_resumen:
+      "Especializada en ciencias empresariales, economía, derecho corporativo, psicología e ingeniería (incluyendo IA y Ciencia de Datos) con fuerte enfoque internacional.",
+    modalidades: "Presencial y Semipresencial",
+    campus: "Campus Monterrico (Santiago de Surco, Lima)",
+    licenciada_sunedu: true,
+  },
+  {
+    id: "unfv",
+    sigla: "UNFV",
+    nombre: "Universidad Nacional Federico Villarreal",
+    tipo: "Pública",
+    ciudad: "Lima",
+    sitio_web: "https://www.unfv.edu.pe",
+    url_carreras: "https://www.unfv.edu.pe/",
+    color_hex: "#EA580C",
+    enfoque_resumen:
+      "Histórica universidad pública de Lima con 60 carreras profesionales en ciencias de la salud, ingenierías, economía, administración, derecho, educación y ciencias formales.",
+    modalidades: "Presencial",
+    campus: "Sedes en Centro de Lima, Jesús María, Pueblo Libre y El Agustino",
+    licenciada_sunedu: true,
+  },
+  {
+    id: "unac",
+    sigla: "UNAC",
+    nombre: "Universidad Nacional del Callao",
+    tipo: "Pública",
+    ciudad: "Callao",
+    sitio_web: "https://unac.edu.pe",
+    url_carreras: "https://admision.unac.edu.pe/",
+    color_hex: "#0369A1",
+    enfoque_resumen:
+      "Universidad pública licenciada referente en ingenierías industrial, sistemas, eléctrica, electrónica, química, pesquera, ambiental y ciencias naturales en el primer puerto.",
+    modalidades: "Presencial",
+    campus: "Ciudad Universitaria (Bellavista, Callao) y sede Cañete",
+    licenciada_sunedu: true,
+  },
+  {
+    id: "unsaac",
+    sigla: "UNSAAC",
+    nombre: "Universidad Nacional de San Antonio Abad del Cusco",
+    tipo: "Pública",
+    ciudad: "Cusco",
+    sitio_web: "https://www.unsaac.edu.pe",
+    url_carreras: "https://admision.unsaac.edu.pe/",
+    color_hex: "#92400E",
+    enfoque_resumen:
+      "Histórica universidad pública del sur andino con sólida oferta en ingenierías, ciencias básicas, salud, ciencias empresariales, turismo, derecho, arqueología y educación.",
+    modalidades: "Presencial",
+    campus: "Ciudad Universitaria de Perayoc (Cusco) y filiales regionales",
+    licenciada_sunedu: true,
   },
 ];
 
@@ -219,6 +405,34 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Base matemática y estadística sólida orientada al desarrollo de software, redes y sistemas inteligentes.",
     },
+    {
+      univ: "uc",
+      prog: "Ciencia de la Computación",
+      unidad: "Facultad de Ingeniería",
+      nota: "Programa afín / equivalente",
+      enfoque: "Formación en algoritmos, desarrollo de software, inteligencia artificial e ingeniería de sistemas.",
+    },
+    {
+      univ: "usmp",
+      prog: "Ingeniería en Ciencias de Datos",
+      unidad: "Facultad de Ingeniería y Arquitectura",
+      nota: "Programa afín (Semipresencial)",
+      enfoque: "Analítica avanzada, aprendizaje automático, modelado estadístico y manejo masivo de datos.",
+    },
+    {
+      univ: "esan",
+      prog: "Ingeniería en Inteligencia Artificial",
+      unidad: "Facultad de Ingeniería",
+      nota: "Programa afín",
+      enfoque: "Diseño de soluciones con inteligencia artificial, analítica avanzada y computación aplicada.",
+    },
+    {
+      univ: "unfv",
+      prog: "Ingeniería Informática",
+      unidad: "Facultad de Ingeniería Electrónica e Informática",
+      nota: "Programa afín",
+      enfoque: "Formación pública en computación, desarrollo de software, redes y sistemas inteligentes.",
+    },
   ],
   matematica: [
     {
@@ -248,6 +462,24 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Ciencias Físicas y Matemáticas",
       enfoque:
         "Preparación teórica y aplicada en análisis, ecuaciones diferenciales y modelado numérico en el norte del país.",
+    },
+    {
+      univ: "unfv",
+      prog: "Matemática",
+      unidad: "Facultad de Ciencias Naturales y Matemática",
+      enfoque: "Formación pública en matemática pura y aplicada para investigación científica, docencia e industria.",
+    },
+    {
+      univ: "unac",
+      prog: "Matemática",
+      unidad: "Facultad de Ciencias Naturales y Matemática",
+      enfoque: "Álgebra, análisis matemático, ecuaciones diferenciales y modelamiento numérico.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Matemática",
+      unidad: "Área A: Ingeniería y Ciencias Básicas",
+      enfoque: "Base sólida en análisis, álgebra, geometría y matemática aplicada en el sur del Perú.",
     },
   ],
   estadistica: [
@@ -295,6 +527,19 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Formación en probabilidad, inferencia, bioestadística y métodos cuantitativos para el sector público y privado.",
     },
+    {
+      univ: "unfv",
+      prog: "Estadística",
+      unidad: "Facultad de Ciencias Naturales y Matemática",
+      enfoque: "Probabilidad, inferencia estadística, muestreo y analítica cuantitativa aplicada.",
+    },
+    {
+      univ: "esan",
+      prog: "Ingeniería en Ciencia de Datos",
+      unidad: "Facultad de Ingeniería",
+      nota: "Programa afín",
+      enfoque: "Estadística computacional, analítica predictiva e inteligencia de negocios basada en datos.",
+    },
   ],
   "investigacion-operativa": [
     {
@@ -327,6 +572,34 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Centrado en analítica prescriptiva, modelos cuantitativos y apoyo a decisiones estratégicas.",
     },
+    {
+      univ: "utp",
+      prog: "Ingeniería Industrial",
+      unidad: "Facultad de Ingeniería",
+      nota: "Programa afín",
+      enfoque: "Incluye optimización, simulación, planificación de operaciones y certificaciones progresivas.",
+    },
+    {
+      univ: "ucv",
+      prog: "Ingeniería Industrial",
+      unidad: "Facultad de Ingeniería y Arquitectura",
+      nota: "Programa afín",
+      enfoque: "Gestión de procesos, investigación de operaciones y cadena de suministro.",
+    },
+    {
+      univ: "upn",
+      prog: "Ingeniería Industrial",
+      unidad: "Facultad de Ingeniería",
+      nota: "Programa afín",
+      enfoque: "Optimización productiva, logística y mejora continua en entornos industriales.",
+    },
+    {
+      univ: "esan",
+      prog: "Ingeniería Industrial",
+      unidad: "Facultad de Ingeniería",
+      nota: "Programa afín",
+      enfoque: "Enfoque cuantitativo en operaciones, cadena de suministro y gestión empresarial.",
+    },
   ],
   "ciencias-biologicas": [
     {
@@ -354,6 +627,24 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Ciencias Biológicas",
       enfoque:
         "Formación en biología general, ecología, genética y conservación del ecosistema costero y andino.",
+    },
+    {
+      univ: "urp",
+      prog: "Biología",
+      unidad: "Facultad de Ciencias Biológicas",
+      enfoque: "Formación en biología celular, molecular, ecología, biodiversidad y biotecnología.",
+    },
+    {
+      univ: "unfv",
+      prog: "Biología",
+      unidad: "Facultad de Ciencias Naturales y Matemática",
+      enfoque: "Estudio de ecosistemas, genética, microbiología y recursos hidrobiológicos.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Biología",
+      unidad: "Área B: Ciencias de la Salud y de la Vida",
+      enfoque: "Investigación de biodiversidad andino-amazónica, genética y conservación ambiental.",
     },
   ],
   "genetica-y-biotecnologia": [
@@ -423,6 +714,24 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Formación científica en física experimental, estado sólido y física computacional.",
     },
+    {
+      univ: "unfv",
+      prog: "Física",
+      unidad: "Facultad de Ciencias Naturales y Matemática",
+      enfoque: "Física clásica, cuántica, nuclear, estado sólido y física experimental.",
+    },
+    {
+      univ: "unac",
+      prog: "Física",
+      unidad: "Facultad de Ciencias Naturales y Matemática",
+      enfoque: "Formación teórica y experimental en física moderna, instrumentación y energías.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Física",
+      unidad: "Área A: Ingeniería y Ciencias Básicas",
+      enfoque: "Física teórica y aplicada con investigación en óptica, materiales y ciencias de la tierra.",
+    },
   ],
   quimica: [
     {
@@ -451,6 +760,18 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Ciencias Naturales y Formales",
       enfoque:
         "Análisis químico instrumental, control de calidad y aplicaciones ambientales e industriales.",
+    },
+    {
+      univ: "unfv",
+      prog: "Química",
+      unidad: "Facultad de Ciencias Naturales y Matemática",
+      enfoque: "Química analítica, orgánica, inorgánica y fisicoquímica para laboratorios e industria.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Química",
+      unidad: "Área A: Ingeniería y Ciencias Básicas",
+      enfoque: "Análisis químico, química de productos naturales y control de procesos industriales.",
     },
   ],
   "ingenieria-quimica": [
@@ -488,6 +809,24 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Operaciones unitarias, agroindustria, medio ambiente y procesos químicos del norte peruano.",
     },
+    {
+      univ: "utp",
+      prog: "Ingeniería Química",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Diseño de procesos químicos, transferencia de masa y energía y control de planta.",
+    },
+    {
+      univ: "unac",
+      prog: "Ingeniería Química",
+      unidad: "Facultad de Ingeniería Química",
+      enfoque: "Tradición destacada en procesos industriales, petroquímica, polímeros y medio ambiente.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Ingeniería Química",
+      unidad: "Área A: Ingeniería y Ciencias Básicas",
+      enfoque: "Procesamiento químico industrial, recursos naturales e ingeniería de procesos.",
+    },
   ],
   "ingenieria-agroindustrial": [
     {
@@ -511,6 +850,37 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       nota: "Programa afín",
       enfoque:
         "Fuerte formación en tecnología, inocuidad y procesamiento industrial de alimentos.",
+    },
+    {
+      univ: "ucv",
+      prog: "Ingeniería Agroindustrial",
+      unidad: "Facultad de Ingeniería y Arquitectura",
+      nota: "Según campus",
+      enfoque: "Transformación de recursos agropecuarios, inocuidad alimentaria y gestión de calidad.",
+    },
+    {
+      univ: "utp",
+      prog: "Ingeniería Agroindustrial",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Procesos agroindustriales, cadenas productivas y desarrollo de alimentos.",
+    },
+    {
+      univ: "upn",
+      prog: "Ingeniería Agroindustrial",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Innovación en industria alimentaria, control de calidad y agronegocios.",
+    },
+    {
+      univ: "unfv",
+      prog: "Ingeniería Agroindustrial",
+      unidad: "Facultad de Ingeniería Industrial y de Sistemas",
+      enfoque: "Transformación de materias primas, bioprocesos y gestión de planta agroindustrial.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Ingeniería Agroindustrial",
+      unidad: "Sede Sicuani",
+      enfoque: "Valor agregado a cultivos andinos y desarrollo agroindustrial regional.",
     },
   ],
   "ingenieria-mecanica-de-fluidos": [
@@ -536,6 +906,34 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       nota: "Programa afín",
       enfoque:
         "Enfoque en simulación CFD, energía y diseño mecánico moderno.",
+    },
+    {
+      univ: "utp",
+      prog: "Ingeniería Mecánica",
+      unidad: "Facultad de Ingeniería",
+      nota: "Programa afín",
+      enfoque: "Termodinámica, mecánica de fluidos, diseño mecánico y mantenimiento industrial.",
+    },
+    {
+      univ: "unac",
+      prog: "Ingeniería Mecánica",
+      unidad: "Facultad de Ingeniería Mecánica y de Energía",
+      nota: "Programa afín",
+      enfoque: "Diseño mecánico, sistemas térmicos, turbomáquinas y fluidos industriales.",
+    },
+    {
+      univ: "uc",
+      prog: "Ingeniería Mecánica",
+      unidad: "Facultad de Ingeniería",
+      nota: "Programa afín",
+      enfoque: "Ingeniería térmica, fluidos, diseño CAD/CAE y manufactura.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Ingeniería Mecánica",
+      unidad: "Área A: Ingeniería y Ciencias Básicas",
+      nota: "Programa afín",
+      enfoque: "Energía, sistemas mecánicos, hidráulica y mantenimiento de maquinaria pesada.",
     },
   ],
 
@@ -575,6 +973,54 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Sólida trayectoria clínica y salud comunitaria en la macro región norte.",
     },
+    {
+      univ: "ucv",
+      prog: "Medicina Humana",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Formación médica con simulación clínica, rotaciones hospitalarias e investigación en salud.",
+    },
+    {
+      univ: "utp",
+      prog: "Medicina",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Ciencias médicas integradas con tecnología clínica y prácticas progresivas.",
+    },
+    {
+      univ: "upn",
+      prog: "Medicina Humana",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Formación centrada en atención integral, simulación médica y salud pública.",
+    },
+    {
+      univ: "usmp",
+      prog: "Medicina Humana",
+      unidad: "Facultad de Medicina Humana",
+      enfoque: "Reconocida trayectoria en formación médica, especialidades clínicas y convenios hospitalarios.",
+    },
+    {
+      univ: "urp",
+      prog: "Medicina Humana",
+      unidad: "Facultad de Medicina Humana",
+      enfoque: "Sólida formación biomédica, clínica y quirúrgica con rotaciones en hospitales de Lima.",
+    },
+    {
+      univ: "uc",
+      prog: "Medicina Humana",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Formación médica humanista con laboratorios de simulación y proyección comunitaria.",
+    },
+    {
+      univ: "unfv",
+      prog: "Medicina Humana",
+      unidad: "Facultad de Medicina Hipólito Unanue",
+      enfoque: "Prestigiosa escuela pública médica con amplia red de sedes hospitalarias en Lima.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Medicina Humana",
+      unidad: "Área B: Ciencias de la Salud y de la Vida",
+      enfoque: "Referente público en formación médica y salud pública en la región sur andina.",
+    },
   ],
   enfermeria: [
     {
@@ -604,6 +1050,54 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Atención integral del paciente, gestión hospitalaria y salud pública.",
     },
+    {
+      univ: "ucv",
+      prog: "Enfermería",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Cuidado integral del paciente, gestión de servicios de salud y salud comunitaria.",
+    },
+    {
+      univ: "utp",
+      prog: "Enfermería",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Formación clínica y comunitaria apoyada en laboratorios de simulación.",
+    },
+    {
+      univ: "upn",
+      prog: "Enfermería",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Cuidado humanizado, bioseguridad y prácticas clínicas desde ciclos intermedios.",
+    },
+    {
+      univ: "usmp",
+      prog: "Enfermería",
+      unidad: "Facultad de Obstetricia y Enfermería",
+      enfoque: "Tradición clínica, gestión hospitalaria y atención preventiva promocional.",
+    },
+    {
+      univ: "uc",
+      prog: "Enfermería",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Atención integral en salud con prácticas en entornos clínicos y comunitarios.",
+    },
+    {
+      univ: "unfv",
+      prog: "Enfermería",
+      unidad: "Facultad de Medicina Hipólito Unanue",
+      enfoque: "Formación pública en cuidado clínico, hospitalario y salud pública.",
+    },
+    {
+      univ: "unac",
+      prog: "Enfermería",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Enfermería clínico-quirúrgica, materno infantil y comunitaria en Callao.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Enfermería",
+      unidad: "Área B: Ciencias de la Salud y de la Vida",
+      enfoque: "Atención clínica y salud pública intercultural en la región Cusco.",
+    },
   ],
   obstetricia: [
     {
@@ -611,6 +1105,42 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       prog: "Obstetricia",
       enfoque:
         "Enfoque científico en salud sexual y reproductiva, atención materno-perinatal e investigación.",
+    },
+    {
+      univ: "ucv",
+      prog: "Obstetricia",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Salud sexual y reproductiva, control prenatal y atención materno perinatal.",
+    },
+    {
+      univ: "utp",
+      prog: "Obstetricia",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Atención integral en salud materna, neonatal y planificación familiar.",
+    },
+    {
+      univ: "upn",
+      prog: "Obstetricia",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Cuidado materno perinatal y promoción de la salud sexual y reproductiva.",
+    },
+    {
+      univ: "usmp",
+      prog: "Obstetricia",
+      unidad: "Facultad de Obstetricia y Enfermería",
+      enfoque: "Amplia experiencia clínica en gineco-obstetricia y salud materna.",
+    },
+    {
+      univ: "unfv",
+      prog: "Obstetricia",
+      unidad: "Facultad de Medicina Hipólito Unanue",
+      enfoque: "Escuela pública enfocada en atención obstétrica integral y salud pública.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Obstetricia",
+      unidad: "Filial Andahuaylas",
+      enfoque: "Atención materno infantil y salud reproductiva intercultural.",
     },
   ],
   "tecnologia-medica": [
@@ -628,6 +1158,37 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       nota: "Área específica",
       enfoque:
         "Orientada a rehabilitación física, biomecánica y atención clínica moderna.",
+    },
+    {
+      univ: "ucv",
+      prog: "Tecnología Médica",
+      unidad: "Facultad de Ciencias de la Salud",
+      nota: "Según campus",
+      enfoque: "Especialidades de diagnóstico clínico y rehabilitación según sede disponible.",
+    },
+    {
+      univ: "utp",
+      prog: "Tecnología Médica",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Terapia Física y Rehabilitación, y Laboratorio Clínico y Anatomía Patológica.",
+    },
+    {
+      univ: "upn",
+      prog: "Laboratorio Clínico / Terapia Física",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Programas especializados en diagnóstico de laboratorio y rehabilitación física.",
+    },
+    {
+      univ: "uc",
+      prog: "Tecnología Médica",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Terapia Física y Rehabilitación, Laboratorio Clínico y Radiología.",
+    },
+    {
+      univ: "unfv",
+      prog: "Tecnología Médica",
+      unidad: "Facultad de Tecnología Médica",
+      enfoque: "Cinco especialidades: Laboratorio, Terapia Física, Lenguaje, Radiología y Optometría.",
     },
   ],
   nutricion: [
@@ -658,6 +1219,36 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Formación pública en nutrición humana, dietoterapia y seguridad alimentaria.",
     },
+    {
+      univ: "ucv",
+      prog: "Nutrición",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Nutrición clínica, deportiva, comunitaria y gestión de servicios de alimentación.",
+    },
+    {
+      univ: "utp",
+      prog: "Nutrición y Dietética",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Evaluación nutricional, dietoterapia y promoción de estilos de vida saludables.",
+    },
+    {
+      univ: "upn",
+      prog: "Nutrición y Dietética",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Nutrición humana, salud pública e industria alimentaria.",
+    },
+    {
+      univ: "uc",
+      prog: "Nutrición y Dietética",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Intervención nutricional clínica, deportiva y poblacional.",
+    },
+    {
+      univ: "unfv",
+      prog: "Nutrición",
+      unidad: "Facultad de Medicina Hipólito Unanue",
+      enfoque: "Formación pública en nutrición clínica, comunitaria y seguridad alimentaria.",
+    },
   ],
   "farmacia-y-bioquimica": [
     {
@@ -672,6 +1263,30 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Farmacia y Bioquímica",
       enfoque:
         "Industria farmacéutica, análisis clínicos y control de calidad de medicamentos.",
+    },
+    {
+      univ: "utp",
+      prog: "Farmacia y Bioquímica",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Ciencias farmacéuticas, control de calidad, farmacología y análisis bioquímico.",
+    },
+    {
+      univ: "upn",
+      prog: "Farmacia y Bioquímica",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Desarrollo farmacéutico, farmacia clínica y regulación sanitaria.",
+    },
+    {
+      univ: "uc",
+      prog: "Farmacia y Bioquímica",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Farmacología, química farmacéutica y gestión de establecimientos farmacéuticos.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Farmacia y Bioquímica",
+      unidad: "Área B: Ciencias de la Salud y de la Vida",
+      enfoque: "Control de medicamentos, toxicología y análisis clínico bioquímico.",
     },
   ],
   "ciencia-de-los-alimentos": [
@@ -697,6 +1312,20 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       nota: "Programa afín",
       enfoque:
         "Procesamiento, control sanitario y valor agregado para cadenas alimentarias regionales.",
+    },
+    {
+      univ: "unac",
+      prog: "Ingeniería de Alimentos",
+      unidad: "Facultad de Ingeniería Pesquera y de Alimentos",
+      nota: "Programa afín",
+      enfoque: "Procesamiento, conservación e inocuidad alimentaria en la industria.",
+    },
+    {
+      univ: "unfv",
+      prog: "Ingeniería Alimentaria",
+      unidad: "Facultad de Oceanografía, Pesquería y Ciencias Alimentarias",
+      nota: "Programa afín",
+      enfoque: "Tecnología de alimentos, control de calidad y desarrollo de nuevos productos.",
     },
   ],
   toxicologia: [
@@ -731,6 +1360,42 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Formación clínica y de salud pública bucal con amplia práctica supervisada.",
     },
+    {
+      univ: "ucv",
+      prog: "Estomatología / Odontología",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Atención odontológica integral, rehabilitación oral y prevención estomatológica.",
+    },
+    {
+      univ: "utp",
+      prog: "Odontología",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Clínica odontológica moderna, biomateriales e imagenología dental.",
+    },
+    {
+      univ: "usmp",
+      prog: "Odontología",
+      unidad: "Facultad de Odontología",
+      enfoque: "Prestigiosa clínica odontológica docente y formación en especialidades.",
+    },
+    {
+      univ: "uc",
+      prog: "Odontología",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Salud bucal integral con prácticas clínicas desde etapas tempranas.",
+    },
+    {
+      univ: "unfv",
+      prog: "Odontología",
+      unidad: "Facultad de Odontología",
+      enfoque: "Formación pública integral en diagnóstico, cirugía y rehabilitación bucal.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Odontología",
+      unidad: "Área B: Ciencias de la Salud y de la Vida",
+      enfoque: "Odontología preventiva, restauradora y comunitaria en Cusco.",
+    },
   ],
   "medicina-veterinaria": [
     {
@@ -745,6 +1410,24 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Ciencias de la Salud",
       enfoque:
         "Medicina clínica veterinaria moderna y bienestar animal.",
+    },
+    {
+      univ: "utp",
+      prog: "Medicina Veterinaria",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Salud animal, clínica de pequeños y grandes animales y salud pública veterinaria.",
+    },
+    {
+      univ: "urp",
+      prog: "Medicina Veterinaria",
+      unidad: "Facultad de Ciencias Biológicas",
+      enfoque: "Medicina veterinaria clínica, producción pecuaria, sanidad y bienestar animal.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Medicina Veterinaria",
+      unidad: "Sedes Sicuani y Espinar",
+      enfoque: "Sanidad animal, producción ganadera altoandina y salud pública.",
     },
   ],
   psicologia: [
@@ -781,6 +1464,66 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Formación pública integral en evaluación psicológica, clínica y comunitaria.",
     },
+    {
+      univ: "ucv",
+      prog: "Psicología",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Psicología clínica, educativa, organizacional y social con prácticas e internado.",
+    },
+    {
+      univ: "utp",
+      prog: "Psicología",
+      unidad: "Facultad de Derecho y Ciencias Humanas",
+      enfoque: "Evaluación psicológica, intervención clínica, organizacional y bienestar.",
+    },
+    {
+      univ: "upn",
+      prog: "Psicología",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Cámara Gesell, psicología clínica, organizacional y comunitaria.",
+    },
+    {
+      univ: "usmp",
+      prog: "Psicología",
+      unidad: "Facultad de Ciencias de la Comunicación, Turismo y Psicología",
+      enfoque: "Larga trayectoria en psicología clínica, educativa y organizacional.",
+    },
+    {
+      univ: "urp",
+      prog: "Psicología",
+      unidad: "Facultad de Psicología",
+      enfoque: "Sólida formación teórica y clínica con énfasis en investigación y psicoterapia.",
+    },
+    {
+      univ: "uc",
+      prog: "Psicología",
+      unidad: "Facultad de Psicología",
+      enfoque: "Disponible en modalidades presencial, semipresencial y a distancia.",
+    },
+    {
+      univ: "esan",
+      prog: "Psicología",
+      unidad: "Facultad de Derecho y Ciencias Sociales",
+      enfoque: "Psicología aplicada al desarrollo humano, clínica y organizaciones.",
+    },
+    {
+      univ: "unfv",
+      prog: "Psicología",
+      unidad: "Facultad de Psicología",
+      enfoque: "Formación pública en evaluación, diagnóstico e intervención psicológica.",
+    },
+    {
+      univ: "unac",
+      prog: "Psicología",
+      unidad: "Facultad de Ciencias de la Salud",
+      enfoque: "Carrera incorporada para formación en psicología clínica, educativa y social.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Psicología",
+      unidad: "Área D: Ciencias Sociales y Educación",
+      enfoque: "Psicología clínica, social e intercultural en la región sur andina.",
+    },
   ],
   "psicologia-organizacional": [
     {
@@ -804,6 +1547,34 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       nota: "Programa afín",
       enfoque:
         "Gestión del talento humano, relaciones laborales y bienestar organizacional.",
+    },
+    {
+      univ: "usmp",
+      prog: "Gestión de Recursos Humanos",
+      unidad: "Facultad de Ciencias Administrativas y RR.HH.",
+      nota: "Programa afín",
+      enfoque: "Desarrollo del talento, cultura organizacional y gestión de personas.",
+    },
+    {
+      univ: "uc",
+      prog: "Administración y Gestión del Talento Humano",
+      unidad: "Facultad de Ciencias de la Empresa",
+      nota: "Programa afín",
+      enfoque: "Psicología del trabajo, liderazgo, clima laboral y selección.",
+    },
+    {
+      univ: "upn",
+      prog: "Psicología",
+      unidad: "Facultad de Ciencias de la Salud",
+      nota: "Línea organizacional",
+      enfoque: "Mención y prácticas en gestión del talento humano y psicología laboral.",
+    },
+    {
+      univ: "urp",
+      prog: "Psicología",
+      unidad: "Facultad de Psicología",
+      nota: "Línea organizacional",
+      enfoque: "Formación en psicología organizacional, conducta laboral y evaluación.",
     },
   ],
 
@@ -872,6 +1643,67 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Gestión de tecnologías de información, desarrollo de software y sistemas organizacionales.",
     },
+    {
+      univ: "ucv",
+      prog: "Ingeniería de Sistemas",
+      unidad: "Facultad de Ingeniería y Arquitectura",
+      enfoque: "Desarrollo de software, arquitectura de TI, redes y gestión de proyectos digitales.",
+    },
+    {
+      univ: "utp",
+      prog: "Ingeniería de Sistemas e Informática",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "POO, inteligencia de negocios, servicios cloud, seguridad informática y certificaciones.",
+    },
+    {
+      univ: "upn",
+      prog: "Ingeniería de Sistemas Computacionales",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Desarrollo de sistemas, ciberseguridad, cloud y gestión de TI.",
+    },
+    {
+      univ: "usmp",
+      prog: "Ingeniería de Computación y Sistemas",
+      unidad: "Facultad de Ingeniería y Arquitectura",
+      enfoque: "Ciencias de la computación, ingeniería de software y tecnologías de información.",
+    },
+    {
+      univ: "urp",
+      prog: "Ingeniería Informática",
+      unidad: "Facultad de Ingeniería",
+      nota: "Programa afín",
+      enfoque: "Desarrollo de software, bases de datos, redes e inteligencia artificial.",
+    },
+    {
+      univ: "uc",
+      prog: "Ingeniería de Sistemas e Informática",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Ingeniería de software, analítica de datos y transformación digital.",
+    },
+    {
+      univ: "esan",
+      prog: "Ingeniería de Sistemas",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Sistemas de información, transformación digital, base de datos y gestión empresarial.",
+    },
+    {
+      univ: "unfv",
+      prog: "Ingeniería de Sistemas",
+      unidad: "Facultad de Ingeniería Industrial y de Sistemas",
+      enfoque: "Sistemas empresariales, ingeniería de software y gestión estratégica de TI.",
+    },
+    {
+      univ: "unac",
+      prog: "Ingeniería de Sistemas",
+      unidad: "Facultad de Ingeniería Industrial y de Sistemas",
+      enfoque: "Desarrollo de sistemas, redes, investigación de operaciones y TI.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Ingeniería Informática y de Sistemas",
+      unidad: "Área A: Ingeniería y Ciencias Básicas",
+      enfoque: "Computación, ingeniería de software y sistemas distribuidos en Cusco.",
+    },
   ],
   "ingenieria-de-software": [
     {
@@ -917,6 +1749,31 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Enfoque profundo en programación, ingeniería de sistemas distribuidos e inteligencia artificial.",
     },
+    {
+      univ: "utp",
+      prog: "Ingeniería de Software",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Algoritmos, calidad de software, bases de datos y desarrollo web integrado.",
+    },
+    {
+      univ: "upn",
+      prog: "Ingeniería de Software",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Arquitectura, testing, metodologías ágiles y desarrollo full-stack.",
+    },
+    {
+      univ: "esan",
+      prog: "Ingeniería de Software",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Ingeniería de software moderna orientada a productos digitales y nube.",
+    },
+    {
+      univ: "urp",
+      prog: "Ingeniería Informática",
+      unidad: "Facultad de Ingeniería",
+      nota: "Programa afín",
+      enfoque: "Énfasis en arquitectura y construcción de software empresarial.",
+    },
   ],
   "ciencia-de-la-computacion-fisi": [
     {
@@ -954,6 +1811,19 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Líneas fuertes en algoritmos, IA, interacción humano-computador y software.",
     },
+    {
+      univ: "uc",
+      prog: "Ciencia de la Computación",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Algoritmos, inteligencia artificial, computación en la nube y sistemas complejos.",
+    },
+    {
+      univ: "esan",
+      prog: "Ingeniería en Inteligencia Artificial",
+      unidad: "Facultad de Ingeniería",
+      nota: "Programa afín",
+      enfoque: "Machine learning, visión computacional y sistemas inteligentes.",
+    },
   ],
   "ingenieria-electronica": [
     {
@@ -983,6 +1853,42 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Automatización industrial, control electrónico y telecomunicaciones.",
     },
+    {
+      univ: "utp",
+      prog: "Ingeniería Electrónica",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Automatización, control, telecomunicaciones, sistemas embebidos y robótica.",
+    },
+    {
+      univ: "upn",
+      prog: "Ingeniería Electrónica",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Instrumentación electrónica, control automático e IoT.",
+    },
+    {
+      univ: "urp",
+      prog: "Ingeniería Electrónica",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Diseño de circuitos, control automático, telecomunicaciones y mecatrónica.",
+    },
+    {
+      univ: "unfv",
+      prog: "Ingeniería Electrónica",
+      unidad: "Facultad de Ingeniería Electrónica e Informática",
+      enfoque: "Electrónica industrial, microcontroladores, señales y automatización.",
+    },
+    {
+      univ: "unac",
+      prog: "Ingeniería Electrónica",
+      unidad: "Facultad de Ingeniería Eléctrica y Electrónica",
+      enfoque: "Sistemas electrónicos, telecomunicaciones y control industrial.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Ingeniería Electrónica",
+      unidad: "Área A: Ingeniería y Ciencias Básicas",
+      enfoque: "Instrumentación, energía solar, control y telecomunicaciones.",
+    },
   ],
   "ingenieria-electrica": [
     {
@@ -998,6 +1904,30 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Ingeniería de Producción y Servicios",
       enfoque:
         "Energía eléctrica, redes de distribución e instalaciones industriales en el sur peruano.",
+    },
+    {
+      univ: "utp",
+      prog: "Ingeniería Eléctrica y de Potencia",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Sistemas eléctricos de potencia, energías renovables y alta tensión.",
+    },
+    {
+      univ: "uc",
+      prog: "Ingeniería Eléctrica",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Redes eléctricas, subestaciones, eficiencia energética y automatización.",
+    },
+    {
+      univ: "unac",
+      prog: "Ingeniería Eléctrica",
+      unidad: "Facultad de Ingeniería Eléctrica y Electrónica",
+      enfoque: "Sistemas de potencia, máquinas eléctricas y distribución energética.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Ingeniería Eléctrica",
+      unidad: "Área A: Ingeniería y Ciencias Básicas",
+      enfoque: "Generación hidroeléctrica, sistemas de potencia y energías limpias.",
     },
   ],
   "ingenieria-de-telecomunicaciones": [
@@ -1021,6 +1951,18 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Ingeniería de Producción y Servicios",
       enfoque:
         "Infraestructura de redes, telefonía, transmisión de datos y conectividad regional.",
+    },
+    {
+      univ: "utp",
+      prog: "Ingeniería de Telecomunicaciones",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Redes 5G, fibra óptica, ciberseguridad de redes y radiocomunicaciones.",
+    },
+    {
+      univ: "unfv",
+      prog: "Ingeniería de Telecomunicaciones",
+      unidad: "Facultad de Ingeniería Electrónica e Informática",
+      enfoque: "Redes convergentes, radiopropagación, telefonía IP y transmisión de datos.",
     },
   ],
   "ingenieria-biomedica": [
@@ -1065,6 +2007,18 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Ingeniería e Inteligencia Artificial",
       enfoque:
         "Integración de tecnología biomédica, inteligencia artificial y salud.",
+    },
+    {
+      univ: "utp",
+      prog: "Ingeniería Biomédica",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Equipamiento médico, bioinstrumentación, biomecánica e ingeniería clínica.",
+    },
+    {
+      univ: "upn",
+      prog: "Ingeniería Biomédica",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Tecnología médica, sensores biomédicos y mantenimiento de equipos hospitalarios.",
     },
   ],
   "ingenieria-industrial": [
@@ -1128,6 +2082,60 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Optimización de procesos productivos, manufactura y cadena logística.",
     },
+    {
+      univ: "ucv",
+      prog: "Ingeniería Industrial",
+      unidad: "Facultad de Ingeniería y Arquitectura",
+      enfoque: "Optimización de operaciones, logística, seguridad industrial y gestión de calidad.",
+    },
+    {
+      univ: "utp",
+      prog: "Ingeniería Industrial",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Certificaciones progresivas en sistemas integrados de gestión, procesos y operaciones.",
+    },
+    {
+      univ: "upn",
+      prog: "Ingeniería Industrial",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Lean manufacturing, cadena de suministro y dirección de plantas.",
+    },
+    {
+      univ: "usmp",
+      prog: "Ingeniería Industrial",
+      unidad: "Facultad de Ingeniería y Arquitectura",
+      enfoque: "Gestión de operaciones, productividad, calidad y proyectos de ingeniería.",
+    },
+    {
+      univ: "urp",
+      prog: "Ingeniería Industrial",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Sólida formación en procesos industriales, ergonomía, logística y calidad.",
+    },
+    {
+      univ: "uc",
+      prog: "Ingeniería Industrial",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Procesos productivos, innovación industrial y modalidades flexibles.",
+    },
+    {
+      univ: "esan",
+      prog: "Ingeniería Industrial",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Enfoque estratégico en cadena de suministro, analítica y gestión empresarial.",
+    },
+    {
+      univ: "unfv",
+      prog: "Ingeniería Industrial",
+      unidad: "Facultad de Ingeniería Industrial y de Sistemas",
+      enfoque: "Ingeniería de métodos, producción, calidad y gerencia industrial.",
+    },
+    {
+      univ: "unac",
+      prog: "Ingeniería Industrial",
+      unidad: "Facultad de Ingeniería Industrial y de Sistemas",
+      enfoque: "Producción, optimización matemática, logística y gestión de calidad.",
+    },
   ],
   "ingenieria-textil-y-confecciones": [
     {
@@ -1147,6 +2155,13 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Prevención de riesgos laborales, higiene industrial, ergonomía y seguridad ocupacional.",
     },
+    {
+      univ: "utp",
+      prog: "Ingeniería de Seguridad Industrial y Minera",
+      unidad: "Facultad de Ingeniería",
+      nota: "Programa afín",
+      enfoque: "Prevención de riesgos laborales, seguridad minera, higiene ocupacional y normativa.",
+    },
   ],
   "ingenieria-de-transportes-y-sistemas-ferroviarios": [
     {
@@ -1165,6 +2180,13 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Desarrollo de infraestructura vial, movilidad urbana y gestión de proyectos de transporte.",
     },
+    {
+      univ: "unfv",
+      prog: "Ingeniería de Transportes",
+      unidad: "Facultad de Ingeniería Industrial y de Sistemas",
+      nota: "Programa afín",
+      enfoque: "Planificación vial, movilidad urbana, tránsito y logística del transporte.",
+    },
   ],
   "ingenieria-en-logistica-y-cadena-de-suministros-digital": [
     {
@@ -1181,6 +2203,13 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       nota: "Línea afín en operaciones",
       enfoque:
         "Gestión de cadenas logísticas, operaciones y analítica empresarial.",
+    },
+    {
+      univ: "esan",
+      prog: "Ingeniería Industrial y Comercial",
+      unidad: "Facultad de Ingeniería",
+      nota: "Programa afín",
+      enfoque: "Cadena de suministro global, logística y gestión comercial.",
     },
   ],
   "ingenieria-civil": [
@@ -1238,6 +2267,54 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Planificación, cálculo y ejecución de infraestructura civil y edificaciones.",
     },
+    {
+      univ: "ucv",
+      prog: "Ingeniería Civil",
+      unidad: "Facultad de Ingeniería y Arquitectura",
+      enfoque: "Diseño estructural, geotecnia, transportes, hidráulica y gestión de obras.",
+    },
+    {
+      univ: "utp",
+      prog: "Ingeniería Civil",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Estructuras, BIM, construcción, geotecnia y gestión de proyectos civiles.",
+    },
+    {
+      univ: "upn",
+      prog: "Ingeniería Civil",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Ingeniería estructural, vial, hidráulica y dirección de proyectos.",
+    },
+    {
+      univ: "usmp",
+      prog: "Ingeniería Civil",
+      unidad: "Facultad de Ingeniería y Arquitectura",
+      enfoque: "Ingeniería antisísmica, construcción, estructuras y gerencia de proyectos.",
+    },
+    {
+      univ: "urp",
+      prog: "Ingeniería Civil",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Diseño estructural, geotecnia, infraestructura vial y obras hidráulicas.",
+    },
+    {
+      univ: "uc",
+      prog: "Ingeniería Civil",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Innovación constructiva, BIM y gestión de infraestructura.",
+    },
+    {
+      univ: "unfv",
+      prog: "Ingeniería Civil",
+      unidad: "Facultad de Ingeniería Civil",
+      enfoque: "Estructuras, hidráulica, geotecnia y obras viales.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Ingeniería Civil",
+      unidad: "Área A: Ingeniería y Ciencias Básicas",
+      enfoque: "Reconocida trayectoria en estructuras sismorresistentes e infraestructura andina.",
+    },
   ],
   "ingenieria-geologica": [
     {
@@ -1261,6 +2338,18 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Fuerte formación de campo en geología estructural, exploración minera e hidrogeología.",
     },
+    {
+      univ: "upn",
+      prog: "Ingeniería Geológica",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Exploración geológica, geotecnia, hidrogeología y minería.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Ingeniería Geológica",
+      unidad: "Área A: Ingeniería y Ciencias Básicas",
+      enfoque: "Geología regional, exploración de yacimientos y riesgos geológicos.",
+    },
   ],
   "ingenieria-geografica": [
     {
@@ -1270,6 +2359,12 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       nota: "Programa afín",
       enfoque:
         "Ordenamiento territorial, geomática, SIG y gestión ambiental del territorio.",
+    },
+    {
+      univ: "unfv",
+      prog: "Ingeniería Geográfica",
+      unidad: "Facultad de Ingeniería Geográfica, Ambiental y Ecoturismo",
+      enfoque: "Cartografía, sistemas de información geográfica (SIG), teledetección y catastro.",
     },
   ],
   "ingenieria-de-minas": [
@@ -1294,6 +2389,36 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Ubicación estratégica en el corredor minero del sur para prácticas y especialización.",
     },
+    {
+      univ: "ucv",
+      prog: "Ingeniería de Minas",
+      unidad: "Facultad de Ingeniería y Arquitectura",
+      enfoque: "Explotación minera, geomecánica, seguridad y gestión ambiental en minería.",
+    },
+    {
+      univ: "utp",
+      prog: "Ingeniería de Minas",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Operaciones mineras, planeamiento de minado y sostenibilidad.",
+    },
+    {
+      univ: "upn",
+      prog: "Ingeniería de Minas",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Minería subterránea y a tajo abierto, seguridad y metalurgia.",
+    },
+    {
+      univ: "uc",
+      prog: "Ingeniería de Minas",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Gestión minera sostenible en regiones de alta actividad extractiva.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Ingeniería de Minas",
+      unidad: "Área A: Ingeniería y Ciencias Básicas",
+      enfoque: "Explotación de yacimientos, planeamiento y seguridad minera en el sur.",
+    },
   ],
   "ingenieria-metalurgica": [
     {
@@ -1316,6 +2441,18 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Ingeniería",
       enfoque:
         "Transformación de minerales, siderurgia y control metalúrgico industrial.",
+    },
+    {
+      univ: "utp",
+      prog: "Ingeniería Metalúrgica",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Procesamiento de minerales, metalurgia extractiva y control de procesos.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Ingeniería Metalúrgica",
+      unidad: "Área A: Ingeniería y Ciencias Básicas",
+      enfoque: "Hidrometalurgia, pirometalurgia y beneficio de minerales.",
     },
   ],
   "ingenieria-ambiental": [
@@ -1378,6 +2515,48 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Gestión de impactos ambientales industriales, mineros y urbanos en el sur.",
     },
+    {
+      univ: "ucv",
+      prog: "Ingeniería Ambiental",
+      unidad: "Facultad de Ingeniería y Arquitectura",
+      enfoque: "Gestión ambiental, remediación, evaluación de impacto y sostenibilidad.",
+    },
+    {
+      univ: "utp",
+      prog: "Ingeniería Ambiental",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Control de contaminación, economía circular y sistemas de gestión ISO 14001.",
+    },
+    {
+      univ: "upn",
+      prog: "Ingeniería Ambiental",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Gestión de residuos, monitoreo ambiental y desarrollo sostenible.",
+    },
+    {
+      univ: "uc",
+      prog: "Ingeniería Ambiental",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Gestión ambiental corporativa, recursos hídricos y cambio climático.",
+    },
+    {
+      univ: "unfv",
+      prog: "Ingeniería Ambiental",
+      unidad: "Facultad de Ingeniería Geográfica, Ambiental y Ecoturismo",
+      enfoque: "Calidad ambiental, ordenamiento territorial y gestión de cuencas.",
+    },
+    {
+      univ: "unac",
+      prog: "Ingeniería Ambiental y de Recursos Naturales",
+      unidad: "Facultad de Ingeniería Ambiental y de Recursos Naturales",
+      enfoque: "Tratamiento de aguas, aire, residuos y gestión de ecosistemas.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Ingeniería del Medio Ambiente y Recursos Naturales",
+      unidad: "Área B: Ciencias de la Salud y de la Vida",
+      enfoque: "Conservación de ecosistemas andinos, recursos naturales y gestión ambiental.",
+    },
   ],
   "arquitectura-y-urbanismo": [
     {
@@ -1412,6 +2591,54 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Arquitectura y Urbanismo",
       enfoque:
         "Arquitectura, conservación patrimonial y planificación urbana sostenible.",
+    },
+    {
+      univ: "ucv",
+      prog: "Arquitectura",
+      unidad: "Facultad de Ingeniería y Arquitectura",
+      enfoque: "Diseño arquitectónico, urbanismo, construcción sostenible y modelado BIM.",
+    },
+    {
+      univ: "utp",
+      prog: "Arquitectura",
+      unidad: "Facultad de Arquitectura, Urbanismo y Artes",
+      enfoque: "Talleres de diseño, tecnología constructiva y representación digital.",
+    },
+    {
+      univ: "upn",
+      prog: "Arquitectura y Urbanismo",
+      unidad: "Facultad de Arquitectura y Diseño",
+      enfoque: "Diseño urbano, sostenibilidad, talleres proyectuales y gestión de proyectos.",
+    },
+    {
+      univ: "usmp",
+      prog: "Arquitectura",
+      unidad: "Facultad de Ingeniería y Arquitectura",
+      enfoque: "Diseño arquitectónico, restauración, urbanismo y tecnología edificatoria.",
+    },
+    {
+      univ: "urp",
+      prog: "Arquitectura",
+      unidad: "Facultad de Arquitectura y Urbanismo",
+      enfoque: "Una de las facultades de arquitectura más reconocidas del país en diseño y urbanismo.",
+    },
+    {
+      univ: "uc",
+      prog: "Arquitectura",
+      unidad: "Facultad de Ingeniería",
+      enfoque: "Diseño contemporáneo, sostenibilidad y planificación territorial.",
+    },
+    {
+      univ: "unfv",
+      prog: "Arquitectura",
+      unidad: "Facultad de Arquitectura y Urbanismo",
+      enfoque: "Talleres de diseño arquitectónico, urbanismo y patrimonio edificado.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Arquitectura",
+      unidad: "Área A: Ingeniería y Ciencias Básicas",
+      enfoque: "Diseño arquitectónico, urbanismo y conservación de patrimonio histórico.",
     },
   ],
 
@@ -1477,6 +2704,66 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Gestión empresarial, finanzas, marketing y desarrollo organizacional.",
     },
+    {
+      univ: "ucv",
+      prog: "Administración de Empresas",
+      unidad: "Facultad de Ciencias Empresariales",
+      enfoque: "Gestión empresarial, liderazgo, finanzas corporativas y emprendimiento.",
+    },
+    {
+      univ: "utp",
+      prog: "Administración de Empresas",
+      unidad: "Facultad de Negocios y Administración",
+      enfoque: "Dirección estratégica, financiera, talento humano e investigación de mercados.",
+    },
+    {
+      univ: "upn",
+      prog: "Administración",
+      unidad: "Facultad de Negocios",
+      enfoque: "Estrategia, marketing, finanzas y modalidades presenciales/virtuales.",
+    },
+    {
+      univ: "usmp",
+      prog: "Administración",
+      unidad: "Facultad de Ciencias Administrativas y RR.HH.",
+      enfoque: "Dirección empresarial, operaciones y gestión de negocios en Lima y a distancia.",
+    },
+    {
+      univ: "urp",
+      prog: "Administración y Gerencia",
+      unidad: "Facultad de Ciencias Económicas y Empresariales",
+      enfoque: "Gerencia estratégica, proyectos empresariales, finanzas y liderazgo.",
+    },
+    {
+      univ: "uc",
+      prog: "Administración",
+      unidad: "Facultad de Ciencias de la Empresa",
+      enfoque: "Innovación, gestión estratégica y opciones presencial, semipresencial y virtual.",
+    },
+    {
+      univ: "esan",
+      prog: "Administración",
+      unidad: "Facultad de Ciencias Económicas y Administrativas",
+      enfoque: "Enfoque directivo global, estrategia, finanzas y analítica de negocios.",
+    },
+    {
+      univ: "unfv",
+      prog: "Administración de Empresas",
+      unidad: "Facultad de Administración",
+      enfoque: "Gestión pública y privada, finanzas, planeamiento y dirección empresarial.",
+    },
+    {
+      univ: "unac",
+      prog: "Administración",
+      unidad: "Facultad de Ciencias Administrativas",
+      enfoque: "Dirección de organizaciones, operaciones, finanzas y recursos humanos.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Ciencias Administrativas",
+      unidad: "Área C: Ciencias Empresariales",
+      enfoque: "Gestión de organizaciones públicas, privadas y emprendimientos regionales.",
+    },
   ],
   "administracion-de-turismo": [
     {
@@ -1506,6 +2793,48 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Promoción del patrimonio arqueológico-cultural y servicios turísticos.",
     },
+    {
+      univ: "ucv",
+      prog: "Administración en Turismo y Hotelería",
+      unidad: "Facultad de Ciencias Empresariales",
+      enfoque: "Gestión hotelera, circuitos turísticos, marketing y servicios de hospitalidad.",
+    },
+    {
+      univ: "utp",
+      prog: "Administración Hotelera y de Turismo",
+      unidad: "Facultad de Negocios y Administración",
+      enfoque: "Hospitalidad, gestión hotelera, gastronomía y turismo sostenible.",
+    },
+    {
+      univ: "upn",
+      prog: "Administración y Servicios Turísticos",
+      unidad: "Facultad de Negocios",
+      enfoque: "Dirección de empresas turísticas, hotelería y eventos.",
+    },
+    {
+      univ: "usmp",
+      prog: "Gestión del Turismo y la Hospitalidad",
+      unidad: "Facultad de CC. de la Comunicación, Turismo y Psicología",
+      enfoque: "Referente nacional en hotelería, turismo sostenible y gestión gastronómica.",
+    },
+    {
+      univ: "urp",
+      prog: "Turismo, Hotelería y Gastronomía",
+      unidad: "Facultad de Ciencias Económicas y Empresariales",
+      enfoque: "Gestión integral de servicios turísticos, hoteleros y gastronómicos.",
+    },
+    {
+      univ: "unfv",
+      prog: "Administración de Turismo",
+      unidad: "Facultad de Administración",
+      enfoque: "Gestión de destinos, ecoturismo y empresas de servicios turísticos.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Turismo",
+      unidad: "Área C: Ciencias Empresariales",
+      enfoque: "Trayectoria destacada en gestión de destinos patrimoniales en Cusco.",
+    },
   ],
   "administracion-negocios-internacionales": [
     {
@@ -1532,6 +2861,54 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       prog: "Negocios Internacionales",
       enfoque:
         "Bilingüismo, convenios internacionales y comercio global.",
+    },
+    {
+      univ: "ucv",
+      prog: "Administración y Negocios Internacionales",
+      unidad: "Facultad de Ciencias Empresariales",
+      enfoque: "Comercio exterior, aduanas, logística internacional y finanzas globales.",
+    },
+    {
+      univ: "utp",
+      prog: "Administración de Negocios Internacionales",
+      unidad: "Facultad de Negocios y Administración",
+      enfoque: "Importaciones, exportaciones, gestión aduanera y comercio global.",
+    },
+    {
+      univ: "upn",
+      prog: "Administración y Negocios Internacionales",
+      unidad: "Facultad de Negocios",
+      enfoque: "Operaciones globales, tratados comerciales y logística internacional.",
+    },
+    {
+      univ: "usmp",
+      prog: "Administración de Negocios Internacionales",
+      unidad: "Facultad de Ciencias Administrativas y RR.HH.",
+      enfoque: "Comercio exterior, negocios globales y modalidad presencial o virtual.",
+    },
+    {
+      univ: "urp",
+      prog: "Administración de Negocios Globales",
+      unidad: "Facultad de Ciencias Económicas y Empresariales",
+      enfoque: "Comercio exterior, finanzas internacionales y estrategia global.",
+    },
+    {
+      univ: "uc",
+      prog: "Administración y Negocios Internacionales",
+      unidad: "Facultad de Ciencias de la Empresa",
+      enfoque: "Internacionalización empresarial, aduanas y comercio electrónico global.",
+    },
+    {
+      univ: "esan",
+      prog: "Administración y Negocios Internacionales",
+      unidad: "Facultad de Ciencias Económicas y Administrativas",
+      enfoque: "Formación global en comercio exterior, finanzas y convenios internacionales.",
+    },
+    {
+      univ: "unfv",
+      prog: "Negocios Internacionales",
+      unidad: "Facultad de Administración",
+      enfoque: "Comercio internacional, gestión aduanera y logística global.",
     },
   ],
   marketing: [
@@ -1566,6 +2943,54 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Administración",
       enfoque:
         "Investigación comercial, gestión de ventas y posicionamiento empresarial.",
+    },
+    {
+      univ: "ucv",
+      prog: "Administración y Marketing",
+      unidad: "Facultad de Ciencias Empresariales",
+      enfoque: "Estrategia comercial, marketing digital, branding y análisis del consumidor.",
+    },
+    {
+      univ: "utp",
+      prog: "Administración y Marketing",
+      unidad: "Facultad de Negocios y Administración",
+      enfoque: "Marketing digital, investigación de mercados y gestión de marcas.",
+    },
+    {
+      univ: "upn",
+      prog: "Administración y Marketing",
+      unidad: "Facultad de Negocios",
+      enfoque: "Estrategias omnicanal, comunicación de marca y analítica comercial.",
+    },
+    {
+      univ: "usmp",
+      prog: "Marketing",
+      unidad: "Facultad de Ciencias Administrativas y RR.HH.",
+      enfoque: "Marketing estratégico, digital, gestión comercial y modalidad a distancia.",
+    },
+    {
+      univ: "urp",
+      prog: "Marketing Global y Administración Comercial",
+      unidad: "Facultad de Ciencias Económicas y Empresariales",
+      enfoque: "Marketing estratégico, ventas globales y gestión de marcas.",
+    },
+    {
+      univ: "uc",
+      prog: "Administración y Marketing",
+      unidad: "Facultad de Ciencias de la Empresa",
+      enfoque: "Innovación comercial, branding digital y analítica de mercados.",
+    },
+    {
+      univ: "esan",
+      prog: "Administración y Marketing",
+      unidad: "Facultad de Ciencias Económicas y Administrativas",
+      enfoque: "Marketing estratégico, digital y gestión comercial basada en datos.",
+    },
+    {
+      univ: "unfv",
+      prog: "Marketing",
+      unidad: "Facultad de Administración",
+      enfoque: "Investigación de mercados, publicidad, branding y comercio digital.",
     },
   ],
   contabilidad: [
@@ -1614,6 +3039,66 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Ciencias Económicas",
       enfoque:
         "Estados financieros, costos, tributación y finanzas corporativas.",
+    },
+    {
+      univ: "ucv",
+      prog: "Contabilidad",
+      unidad: "Facultad de Ciencias Empresariales",
+      enfoque: "Contabilidad financiera, tributación, auditoría y normas NIIF.",
+    },
+    {
+      univ: "utp",
+      prog: "Contabilidad",
+      unidad: "Facultad de Negocios y Administración",
+      enfoque: "NIIF, costos industriales, tributación empresarial y gestión financiera.",
+    },
+    {
+      univ: "upn",
+      prog: "Contabilidad y Finanzas",
+      unidad: "Facultad de Negocios",
+      enfoque: "Auditoría, tributación, finanzas corporativas y contabilidad digital.",
+    },
+    {
+      univ: "usmp",
+      prog: "Contabilidad y Finanzas",
+      unidad: "Facultad de Ciencias Contables, Económicas y Financieras",
+      enfoque: "Contabilidad, tributación, auditoría y opción a distancia.",
+    },
+    {
+      univ: "urp",
+      prog: "Contabilidad y Finanzas",
+      unidad: "Facultad de Ciencias Económicas y Empresariales",
+      enfoque: "Contabilidad de gestión, tributación, NIIF y auditoría financiera.",
+    },
+    {
+      univ: "uc",
+      prog: "Contabilidad y Finanzas",
+      unidad: "Facultad de Ciencias de la Empresa",
+      enfoque: "Información financiera, tributación y modalidades flexibles.",
+    },
+    {
+      univ: "esan",
+      prog: "Contabilidad",
+      unidad: "Facultad de Ciencias Económicas y Administrativas",
+      enfoque: "Contabilidad estratégica, auditoría, finanzas corporativas y NIIF.",
+    },
+    {
+      univ: "unfv",
+      prog: "Contabilidad",
+      unidad: "Facultad de Ciencias Financieras y Contables",
+      enfoque: "Sólida formación pública en auditoría, costos, tributación y finanzas.",
+    },
+    {
+      univ: "unac",
+      prog: "Contabilidad",
+      unidad: "Facultad de Ciencias Contables",
+      enfoque: "Contabilidad financiera, tributaria, gubernamental y auditoría.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Contabilidad",
+      unidad: "Área C: Ciencias Empresariales",
+      enfoque: "Contabilidad pública y privada, auditoría y tributación en Cusco.",
     },
   ],
   "gestion-tributaria": [
@@ -1728,6 +3213,66 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Teoría económica, desarrollo regional y formulación de proyectos.",
     },
+    {
+      univ: "ucv",
+      prog: "Economía",
+      unidad: "Facultad de Ciencias Empresariales",
+      enfoque: "Análisis económico, políticas públicas, proyectos de inversión y finanzas.",
+    },
+    {
+      univ: "utp",
+      prog: "Economía",
+      unidad: "Facultad de Negocios y Administración",
+      enfoque: "Econometría, análisis de mercados, políticas públicas y banca.",
+    },
+    {
+      univ: "upn",
+      prog: "Economía",
+      unidad: "Facultad de Negocios",
+      enfoque: "Macroeconomía, microeconomía, finanzas y evaluación de proyectos.",
+    },
+    {
+      univ: "usmp",
+      prog: "Economía",
+      unidad: "Facultad de Ciencias Contables, Económicas y Financieras",
+      enfoque: "Economía aplicada, finanzas, proyectos y modalidad a distancia.",
+    },
+    {
+      univ: "urp",
+      prog: "Economía",
+      unidad: "Facultad de Ciencias Económicas y Empresariales",
+      enfoque: "Análisis macroeconómico, finanzas, econometría y políticas de desarrollo.",
+    },
+    {
+      univ: "uc",
+      prog: "Economía",
+      unidad: "Facultad de Ciencias de la Empresa",
+      enfoque: "Gestión económica, finanzas públicas, análisis cuantitativo e inversión.",
+    },
+    {
+      univ: "esan",
+      prog: "Economía",
+      unidad: "Facultad de Ciencias Económicas y Administrativas",
+      enfoque: "Economía aplicada, regulación, finanzas y negocios internacionales.",
+    },
+    {
+      univ: "unfv",
+      prog: "Economía",
+      unidad: "Facultad de Ciencias Económicas",
+      enfoque: "Teoría económica, econometría, proyectos de inversión y gestión pública.",
+    },
+    {
+      univ: "unac",
+      prog: "Economía",
+      unidad: "Facultad de Ciencias Económicas",
+      enfoque: "Microeconomía, macroeconomía, finanzas y economía pública.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Economía",
+      unidad: "Área C: Ciencias Empresariales",
+      enfoque: "Economía regional, proyectos de inversión pública y desarrollo.",
+    },
   ],
   "economia-publica": [
     {
@@ -1812,6 +3357,60 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Formación integral en dogmática jurídica, derecho constitucional y litigio.",
     },
+    {
+      univ: "ucv",
+      prog: "Derecho",
+      unidad: "Facultad de Derecho y Humanidades",
+      enfoque: "Litigación, derecho civil, penal, constitucional, empresarial y consultorio jurídico.",
+    },
+    {
+      univ: "utp",
+      prog: "Derecho",
+      unidad: "Facultad de Derecho y Ciencias Humanas",
+      enfoque: "Certificaciones progresivas en derecho sustantivo y procesal.",
+    },
+    {
+      univ: "upn",
+      prog: "Derecho",
+      unidad: "Facultad de Derecho y Ciencias Políticas",
+      enfoque: "Derecho corporativo, penal, civil, laboral y litigación oral.",
+    },
+    {
+      univ: "usmp",
+      prog: "Derecho",
+      unidad: "Facultad de Derecho",
+      enfoque: "Reconocida facultad tradicional en derecho civil, penal, corporativo y constitucional.",
+    },
+    {
+      univ: "urp",
+      prog: "Derecho y Ciencia Política",
+      unidad: "Facultad de Derecho y Ciencia Política",
+      enfoque: "Formación jurídica integral con consultorio jurídico y ciencia política.",
+    },
+    {
+      univ: "uc",
+      prog: "Derecho",
+      unidad: "Facultad de Derecho",
+      enfoque: "Derecho corporativo, público, litigación oral y modalidades flexibles.",
+    },
+    {
+      univ: "esan",
+      prog: "Derecho",
+      unidad: "Facultad de Derecho y Ciencias Sociales",
+      enfoque: "Derecho empresarial, corporativo, regulación y litigación moderna.",
+    },
+    {
+      univ: "unfv",
+      prog: "Derecho",
+      unidad: "Facultad de Derecho y Ciencia Política",
+      enfoque: "Derecho constitucional, civil, penal, administrativo y procesal.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Derecho",
+      unidad: "Área D: Ciencias Sociales y Educación",
+      enfoque: "Tradicional facultad cusqueña en derecho público, privado y litigación.",
+    },
   ],
   "ciencia-politica": [
     {
@@ -1827,6 +3426,12 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Derecho y Ciencia Política",
       enfoque:
         "Gobernabilidad, análisis político, gestión estatal y políticas públicas.",
+    },
+    {
+      univ: "unfv",
+      prog: "Ciencia Política",
+      unidad: "Facultad de Derecho y Ciencia Política",
+      enfoque: "Políticas públicas, relaciones internacionales, gobernabilidad y gestión estatal.",
     },
   ],
   literatura: [
@@ -1851,6 +3456,12 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Estudios literarios, lingüística y formación humanística regional.",
     },
+    {
+      univ: "unfv",
+      prog: "Literatura",
+      unidad: "Facultad de Humanidades",
+      enfoque: "Literatura peruana, latinoamericana y universal, teoría y crítica literaria.",
+    },
   ],
   filosofia: [
     {
@@ -1874,6 +3485,18 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Reflexión filosófica, ética aplicada y docencia universitaria.",
     },
+    {
+      univ: "unfv",
+      prog: "Filosofía",
+      unidad: "Facultad de Humanidades",
+      enfoque: "Historia de la filosofía, lógica, epistemología, ética y filosofía política.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Filosofía",
+      unidad: "Área D: Ciencias Sociales y Educación",
+      enfoque: "Pensamiento filosófico clásico, moderno, ética y filosofía latinoamericana.",
+    },
   ],
   linguistica: [
     {
@@ -1889,6 +3512,12 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Filosofía y Humanidades",
       enfoque:
         "Estudio del lenguaje, gramática, análisis del discurso y literatura.",
+    },
+    {
+      univ: "unfv",
+      prog: "Lingüística",
+      unidad: "Facultad de Humanidades",
+      enfoque: "Lingüística teórica, aplicada, análisis del discurso y lenguas del Perú.",
     },
   ],
   "comunicacion-social": [
@@ -1934,6 +3563,55 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Periodismo, comunicación para el desarrollo y medios digitales.",
     },
+    {
+      univ: "ucv",
+      prog: "Ciencias de la Comunicación",
+      unidad: "Facultad de Derecho y Humanidades",
+      enfoque: "Periodismo, comunicación corporativa, audiovisual y medios digitales.",
+    },
+    {
+      univ: "utp",
+      prog: "Ciencias de la Comunicación",
+      unidad: "Facultad de Derecho y Ciencias Humanas",
+      enfoque: "Producción audiovisual, periodismo digital y comunicación corporativa.",
+    },
+    {
+      univ: "upn",
+      prog: "Comunicación",
+      unidad: "Facultad de Comunicaciones",
+      enfoque: "Periodismo, publicidad, comunicación audiovisual y marketing digital.",
+    },
+    {
+      univ: "usmp",
+      prog: "Ciencias de la Comunicación",
+      unidad: "Facultad de CC. de la Comunicación, Turismo y Psicología",
+      enfoque: "Prestigiosa escuela con estudios de TV, radio, cine y relaciones públicas.",
+    },
+    {
+      univ: "uc",
+      prog: "Ciencias de la Comunicación",
+      unidad: "Facultad de Ciencias Sociales",
+      enfoque: "Comunicación corporativa, medios digitales y producción audiovisual.",
+    },
+    {
+      univ: "esan",
+      prog: "Comunicación Empresarial y Marketing Digital",
+      unidad: "Facultad de Ciencias Económicas y Administrativas",
+      nota: "Programa afín",
+      enfoque: "Estrategia de comunicación corporativa, reputación y marketing digital.",
+    },
+    {
+      univ: "unfv",
+      prog: "Ciencias de la Comunicación",
+      unidad: "Facultad de Ciencias Sociales",
+      enfoque: "Periodismo, publicidad, relaciones públicas y comunicación audiovisual.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Ciencias de la Comunicación",
+      unidad: "Área D: Ciencias Sociales y Educación",
+      enfoque: "Periodismo, comunicación para el desarrollo y medios audiovisuales.",
+    },
   ],
   arte: [
     {
@@ -1974,6 +3652,18 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Formación en idiomas, traducción especializada e interpretación simultánea.",
     },
+    {
+      univ: "ucv",
+      prog: "Traducción e Interpretación",
+      unidad: "Facultad de Derecho y Humanidades",
+      enfoque: "Traducción especializada e interpretación simultánea y consecutiva.",
+    },
+    {
+      univ: "urp",
+      prog: "Traducción e Interpretación",
+      unidad: "Facultad de Humanidades y Lenguas Modernas",
+      enfoque: "Referente nacional en traducción, interpretación y lenguas modernas.",
+    },
   ],
   historia: [
     {
@@ -1997,6 +3687,18 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Estudio histórico del norte peruano, gestión patrimonial e investigación.",
     },
+    {
+      univ: "unfv",
+      prog: "Historia",
+      unidad: "Facultad de Humanidades",
+      enfoque: "Historia del Perú, América y universal, archivos e investigación histórica.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Historia",
+      unidad: "Área D: Ciencias Sociales y Educación",
+      enfoque: "Historia andina, colonial, republicana y gestión de archivos históricos.",
+    },
   ],
   sociologia: [
     {
@@ -2012,6 +3714,12 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Ciencias Histórico Sociales",
       enfoque:
         "Investigación social aplicada a desarrollo territorial, conflictos y políticas locales.",
+    },
+    {
+      univ: "unfv",
+      prog: "Sociología",
+      unidad: "Facultad de Ciencias Sociales",
+      enfoque: "Análisis social, desarrollo urbano, investigación cualitativa y políticas públicas.",
     },
   ],
   antropologia: [
@@ -2036,6 +3744,18 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Investigación social y cultural aplicada a comunidades del norte del Perú.",
     },
+    {
+      univ: "unfv",
+      prog: "Antropología",
+      unidad: "Facultad de Humanidades",
+      enfoque: "Antropología social, cultural, interculturalidad y estudios del desarrollo.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Antropología",
+      unidad: "Área D: Ciencias Sociales y Educación",
+      enfoque: "Tradición destacada en antropología andina, cultura y desarrollo social.",
+    },
   ],
   arqueologia: [
     {
@@ -2052,6 +3772,18 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Sólida práctica en sitios costeros y andinos clave del norte del Perú.",
     },
+    {
+      univ: "unfv",
+      prog: "Arqueología",
+      unidad: "Facultad de Humanidades",
+      enfoque: "Excavación arqueológica, patrimonio prehispánico y conservación.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Arqueología",
+      unidad: "Área D: Ciencias Sociales y Educación",
+      enfoque: "Investigación y conservación del patrimonio arqueológico inca y prehispánico.",
+    },
   ],
   "trabajo-social": [
     {
@@ -2060,6 +3792,12 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Ciencias Sociales",
       enfoque:
         "Intervención social, bienestar familiar, políticas públicas y desarrollo comunitario.",
+    },
+    {
+      univ: "unfv",
+      prog: "Trabajo Social",
+      unidad: "Facultad de Ciencias Sociales",
+      enfoque: "Bienestar social, gestión de programas sociales y atención comunitaria.",
     },
   ],
   geografia: [
@@ -2092,6 +3830,30 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Formación docente pública orientada al desarrollo infantil integral.",
     },
+    {
+      univ: "ucv",
+      prog: "Educación Inicial",
+      unidad: "Facultad de Derecho y Humanidades",
+      enfoque: "Pedagogía infantil, desarrollo temprano y gestión educativa.",
+    },
+    {
+      univ: "utp",
+      prog: "Educación Inicial",
+      unidad: "Facultad de Derecho y Ciencias Humanas",
+      enfoque: "Diseño didáctico para la primera infancia e innovación pedagógica.",
+    },
+    {
+      univ: "upn",
+      prog: "Educación Inicial",
+      unidad: "Facultad de Educación",
+      enfoque: "Aprendizaje lúdico, estimulación temprana y neuroeducación.",
+    },
+    {
+      univ: "unfv",
+      prog: "Educación Inicial",
+      unidad: "Facultad de Educación",
+      enfoque: "Formación pública en pedagogía de la primera infancia.",
+    },
   ],
   "educacion-primaria": [
     {
@@ -2114,6 +3876,30 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       enfoque:
         "Formación pedagógica y gestión de aprendizajes en educación básica.",
     },
+    {
+      univ: "ucv",
+      prog: "Educación Primaria",
+      unidad: "Facultad de Derecho y Humanidades",
+      enfoque: "Didáctica integral, evaluación formativa y gestión escolar.",
+    },
+    {
+      univ: "utp",
+      prog: "Educación Primaria",
+      unidad: "Facultad de Derecho y Ciencias Humanas",
+      enfoque: "Innovación educativa y gestión del aprendizaje en primaria.",
+    },
+    {
+      univ: "upn",
+      prog: "Educación Primaria",
+      unidad: "Facultad de Educación",
+      enfoque: "Metodologías activas, tecnología educativa y diseño curricular.",
+    },
+    {
+      univ: "unfv",
+      prog: "Educación Primaria",
+      unidad: "Facultad de Educación",
+      enfoque: "Formación pública en docencia y pedagogía de educación primaria.",
+    },
   ],
   "educacion-secundaria": [
     {
@@ -2129,6 +3915,18 @@ const OFERTAS_EXTERNAS_POR_CARRERA: Record<string, EntryOverride[]> = {
       unidad: "Facultad de Educación y Ciencias de la Comunicación",
       enfoque:
         "Múltiples especialidades científicas y humanísticas para docencia secundaria.",
+    },
+    {
+      univ: "unfv",
+      prog: "Educación Secundaria",
+      unidad: "Facultad de Educación",
+      enfoque: "Especialidades en Matemática y Física, Lengua y Literatura, Computación, Inglés y más.",
+    },
+    {
+      univ: "unsaac",
+      prog: "Educación",
+      unidad: "Área D: Ciencias Sociales y Educación",
+      enfoque: "Especialidades en Matemática y Física, Ciencias Sociales, Lengua y Literatura y más.",
     },
   ],
 };

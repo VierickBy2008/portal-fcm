@@ -665,6 +665,12 @@ export function CarreraMallaView({
                     <MapPin className="w-3 h-3" />
                     {ofertaActiva.universidad.ciudad}
                   </span>
+                  {ofertaActiva.universidad.licenciada_sunedu && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-500/25 text-emerald-100 text-[11px] font-bold border border-emerald-300/40">
+                      <CheckCircle2 className="w-3 h-3" />
+                      Licenciada SUNEDU
+                    </span>
+                  )}
                   {ofertaActiva.nota_equivalencia && (
                     <span className="px-2.5 py-1 rounded bg-amber-400 text-slate-950 text-[11px] font-extrabold">
                       {ofertaActiva.nota_equivalencia}
@@ -789,6 +795,30 @@ export function CarreraMallaView({
                     {ofertaActiva.universidad.ciudad}
                   </strong>
                 </p>
+                {ofertaActiva.universidad.modalidades && (
+                  <p className="text-slate-600 dark:text-slate-400">
+                    Modalidades:{" "}
+                    <strong className="text-slate-900 dark:text-white">
+                      {ofertaActiva.universidad.modalidades}
+                    </strong>
+                  </p>
+                )}
+                {ofertaActiva.universidad.campus && (
+                  <p className="text-slate-600 dark:text-slate-400">
+                    Campus:{" "}
+                    <strong className="text-slate-900 dark:text-white">
+                      {ofertaActiva.universidad.campus}
+                    </strong>
+                  </p>
+                )}
+                {ofertaActiva.universidad.licenciada_sunedu && (
+                  <p className="text-slate-600 dark:text-slate-400">
+                    Licenciamiento:{" "}
+                    <strong className="text-emerald-700 dark:text-emerald-300">
+                      Licenciada por SUNEDU
+                    </strong>
+                  </p>
+                )}
                 {ofertaActiva.unidad_academica && (
                   <p className="text-slate-600 dark:text-slate-400">
                     Unidad:{" "}
