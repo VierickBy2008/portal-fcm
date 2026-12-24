@@ -181,6 +181,28 @@ export interface Carrera {
   plan_estudios_anio?: string;
 }
 
+export interface UniversidadPeru {
+  id: string;
+  sigla: string;
+  nombre: string;
+  tipo: "Pública" | "Privada";
+  ciudad: string;
+  sitio_web: string;
+  url_carreras: string;
+  color_hex: string;
+  enfoque_resumen: string;
+}
+
+export interface OfertaUniversidadCarrera {
+  universidad: UniversidadPeru;
+  nombre_programa: string;
+  unidad_academica?: string;
+  enfoque: string;
+  nota_equivalencia?: string;
+  url_oficial: string;
+  tiene_malla_local?: boolean;
+}
+
 export interface ActividadCalendario {
   id: string;
   semestre: "2026-I" | "2026-II";

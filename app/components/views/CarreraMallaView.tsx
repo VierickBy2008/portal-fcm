@@ -1,12 +1,17 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   Briefcase,
+  Building2,
+  CheckCircle2,
   ChevronDown,
   Download,
+  ExternalLink,
   FolderGit2,
+  Globe,
   Lightbulb,
+  MapPin,
   Printer,
   Sparkles,
   Target,
@@ -26,8 +31,8 @@ import {
   AREAS_UNMSM_INICIALES,
   FACULTADES_UNMSM_INICIALES,
   resolverAreaIdDeCarrera,
-  resolverFacultadIdDeCarrera,
 } from "@/app/data/unmsmEstructuraData";
+import { obtenerOfertasPorCarrera } from "@/app/data/universidadesPeruData";
 
 interface CarreraMallaViewProps {
   disenoActivo?: DisenoPortadaId;
@@ -86,17 +91,44 @@ export function CarreraMallaView({
   const esAcademico = disenoActivo === "academico_moderno";
   const temaActivo = obtenerTemaCarrera(carreraActiva.id, carreraActiva);
   const areaActivaId = resolverAreaIdDeCarrera(carreraActiva, facultades);
-  const facultadActivaId = resolverFacultadIdDeCarrera(carreraActiva);
   const areaActivaObj = areasAcademicas.find((a) => a.id === areaActivaId);
-  const facultadActivaObj = facultades.find((f) => f.id === facultadActivaId);
-  const facultadesDelAreaActiva = facultades.filter((f) => f.area_id === areaActivaId);
-  const escuelasDeLaFacultadActiva = carreras.filter(
-    (c) => resolverFacultadIdDeCarrera(c) === facultadActivaId
+  const carrerasDelAreaActiva = useMemo(
+    () =>
+      carreras.filter(
+        (c) => resolverAreaIdDeCarrera(c, facultades) === areaActivaId
+      ),
+    [carreras, facultades, areaActivaId]
   );
+
+  const cursosPorCarrera = useMemo(() => {
+    const mapa: Record<string, number> = {};
+    for (const item of malla) {
+      mapa[item.carrera_id] = (mapa[item.carrera_id] || 0) + 1;
+    }
+    return mapa;
+  }, [malla]);
+
+  // Oferta multiuniversitaria verificada (Perú)
+  const ofertasUniversidades = useMemo(
+    () => obtenerOfertasPorCarrera(carreraActiva),
+    [carreraActiva]
+  );
+  const [universidadActivaId, setUniversidadActivaId] = useState<string>("unmsm");
 
   // Estado para el Resaltado Inteligente de Prerrequisitos (Hover en Desktop / Tap en Móvil)
   const [cursoHoverCodigo, setCursoHoverCodigo] = useState<string | null>(null);
   const [cursoFijadoCodigo, setCursoFijadoCodigo] = useState<string | null>(null);
+
+  useEffect(() => {
+    setUniversidadActivaId("unmsm");
+    setCursoFijadoCodigo(null);
+    setCursoHoverCodigo(null);
+  }, [carreraSeleccionadaId]);
+
+  const ofertaActiva =
+    ofertasUniversidades.find((o) => o.universidad.id === universidadActivaId) ||
+    ofertasUniversidades[0];
+  const esUnmsm = ofertaActiva.universidad.id === "unmsm";
 
   const codigoActivo = cursoHoverCodigo || cursoFijadoCodigo;
 
@@ -140,7 +172,7 @@ export function CarreraMallaView({
 
   return (
     <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8 view-transition-gpu">
-      {/* Navegador Jerárquico Área -> Facultad -> Escuela Profesional */}
+      {/* Navegador Directo Área -> Carrera Profesional */}
       <div
         className={`bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3 print:hidden ${
           esHarvard
@@ -157,14 +189,19 @@ export function CarreraMallaView({
               onClick={() => navegar("/")}
               className="text-slate-500 dark:text-slate-400 hover:text-[#002855] dark:hover:text-blue-300 hover:underline cursor-pointer"
             >
-              Inicio UNMSM
+              Inicio MATHUB
             </button>
             <span className="text-slate-400">/</span>
             {areaActivaObj && (
               <>
                 <button
                   type="button"
-                  onClick={() => navegar("/areas/[id]", { areaId: areaActivaObj.id, facultadId: null })}
+                  onClick={() =>
+                    navegar("/areas/[id]", {
+                      areaId: areaActivaObj.id,
+                      facultadId: null,
+                    })
+                  }
                   className="text-[#002855] dark:text-blue-300 hover:underline cursor-pointer"
                 >
                   Área {areaActivaObj.letra}: {areaActivaObj.nombre_corto}
@@ -172,54 +209,45 @@ export function CarreraMallaView({
                 <span className="text-slate-400">/</span>
               </>
             )}
-            {facultadActivaObj && (
-              <button
-                type="button"
-                onClick={() =>
-                  navegar("/areas/[id]", {
-                    areaId: areaActivaId,
-                    facultadId: facultadActivaObj.id,
-                  })
-                }
-                className="text-[#8B1515] dark:text-amber-300 hover:underline cursor-pointer"
-              >
-                {facultadActivaObj.nombre} ({facultadActivaObj.codigo})
-              </button>
-            )}
+            <span className="text-[#8B1515] dark:text-amber-300">
+              {carreraActiva.nombre}
+            </span>
           </div>
-          {facultadActivaObj && (
+          {areaActivaObj && (
             <button
               type="button"
               onClick={() =>
                 navegar("/areas/[id]", {
-                  areaId: areaActivaId,
-                  facultadId: facultadActivaObj.id,
+                  areaId: areaActivaObj.id,
+                  facultadId: null,
                 })
               }
               className="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#002855] hover:text-white text-slate-700 dark:text-slate-200 text-[11px] font-bold cursor-pointer transition-colors"
             >
-              ← Ver Facultad {facultadActivaObj.codigo}
+              ← Ver Carreras del Área {areaActivaObj.letra}
             </button>
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
           <div>
             <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block mb-1">
-              1. Área Académica UNMSM
+              1. Área Académica
             </label>
             <select
               value={areaActivaId}
               onChange={(e) => {
                 const newAreaId = e.target.value;
-                const firstFac = facultades.find((f) => f.area_id === newAreaId);
-                const firstCar = firstFac
-                  ? carreras.find((c) => resolverFacultadIdDeCarrera(c) === firstFac.id)
-                  : carreras.find((c) => resolverAreaIdDeCarrera(c, facultades) === newAreaId);
+                const firstCar = carreras.find(
+                  (c) => resolverAreaIdDeCarrera(c, facultades) === newAreaId
+                );
                 if (firstCar) {
                   setCursoFijadoCodigo(null);
                   setCursoHoverCodigo(null);
-                  navegar("/carreras/[id]", { carreraId: firstCar.id, skipScroll: true });
+                  navegar("/carreras/[id]", {
+                    carreraId: firstCar.id,
+                    skipScroll: true,
+                  });
                 }
               }}
               className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
@@ -234,66 +262,52 @@ export function CarreraMallaView({
 
           <div>
             <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block mb-1">
-              2. Facultad ({facultadesDelAreaActiva.length})
-            </label>
-            <select
-              value={facultadActivaId}
-              onChange={(e) => {
-                const newFacId = e.target.value;
-                const firstCar = carreras.find((c) => resolverFacultadIdDeCarrera(c) === newFacId);
-                if (firstCar) {
-                  setCursoFijadoCodigo(null);
-                  setCursoHoverCodigo(null);
-                  navegar("/carreras/[id]", { carreraId: firstCar.id, skipScroll: true });
-                }
-              }}
-              className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
-            >
-              {facultadesDelAreaActiva.map((f) => (
-                <option key={f.id} value={f.id}>
-                  {f.nombre} ({f.codigo})
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block mb-1">
-              3. Escuela Profesional ({escuelasDeLaFacultadActiva.length})
+              2. Carrera Profesional ({carrerasDelAreaActiva.length})
             </label>
             <select
               value={carreraSeleccionadaId}
               onChange={(e) => {
                 setCursoFijadoCodigo(null);
                 setCursoHoverCodigo(null);
-                navegar("/carreras/[id]", { carreraId: e.target.value, skipScroll: true });
+                navegar("/carreras/[id]", {
+                  carreraId: e.target.value,
+                  skipScroll: true,
+                });
               }}
               className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold text-slate-900 dark:text-white"
             >
-              {escuelasDeLaFacultadActiva.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.nombre} ({c.codigo_escuela})
-                </option>
-              ))}
+              {carrerasDelAreaActiva.map((c) => {
+                const nUniv = obtenerOfertasPorCarrera(c).length;
+                return (
+                  <option key={c.id} value={c.id}>
+                    {c.nombre} ({nUniv}{" "}
+                    {nUniv === 1 ? "universidad" : "universidades"})
+                  </option>
+                );
+              })}
             </select>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <div className="flex flex-wrap gap-2">
-            {escuelasDeLaFacultadActiva.map((c) => {
-              const count = malla.filter((m) => m.carrera_id === c.id).length;
+        <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+            {carrerasDelAreaActiva.map((c) => {
+              const count = cursosPorCarrera[c.id] || 0;
               const temaTab = obtenerTemaCarrera(c.id, c);
               const esActiva = carreraSeleccionadaId === c.id;
               return (
                 <button
                   key={c.id}
+                  type="button"
                   onClick={() => {
                     setCursoFijadoCodigo(null);
                     setCursoHoverCodigo(null);
-                    navegar("/carreras/[id]", { carreraId: c.id, skipScroll: true });
+                    navegar("/carreras/[id]", {
+                      carreraId: c.id,
+                      skipScroll: true,
+                    });
                   }}
-                  className={`px-3.5 py-2 text-xs font-bold transition-all flex items-center gap-2 cursor-pointer gpu-btn ${
+                  className={`shrink-0 px-3.5 py-2 text-xs font-bold transition-all flex items-center gap-2 cursor-pointer gpu-btn ${
                     esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
                   } ${
                     esActiva
@@ -304,115 +318,338 @@ export function CarreraMallaView({
                   }`}
                 >
                   <span>{c.nombre}</span>
-                  <span
-                    className={`px-2 py-0.5 text-[10px] ${esHarvard ? "rounded-none" : "rounded-full"} ${
-                      esActiva
-                        ? esHarvard
-                          ? "bg-amber-400 text-slate-950 font-bold"
-                          : temaTab.tabPillActive
-                        : "bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-200"
-                    }`}
-                  >
-                    {count} cursos
-                  </span>
+                  {count > 0 && (
+                    <span
+                      className={`px-2 py-0.5 text-[10px] ${esHarvard ? "rounded-none" : "rounded-full"} ${
+                        esActiva
+                          ? esHarvard
+                            ? "bg-amber-400 text-slate-950 font-bold"
+                            : temaTab.tabPillActive
+                          : "bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-200"
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  )}
                 </button>
               );
             })}
           </div>
-          <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-            {areaActivaObj ? `Área ${areaActivaObj.letra}` : "UNMSM"} • {facultadActivaObj?.codigo || "Facultad"} •{" "}
-            <strong className={temaActivo.textAccent}>/carreras/{carreraActiva.id}</strong>
-          </span>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            <span>
+              {areaActivaObj ? `Área ${areaActivaObj.letra}` : "Área"} •{" "}
+              {ofertasUniversidades.length}{" "}
+              {ofertasUniversidades.length === 1
+                ? "universidad registrada"
+                : "universidades registradas"}
+            </span>
+            <strong className={temaActivo.textAccent}>
+              /carreras/{carreraActiva.id}
+            </strong>
+          </div>
         </div>
       </div>
 
-      {/* ENCABEZADO DE LA CARRERA CON COLOR PROPIO POR ESCUELA */}
+      {/* SELECTOR MULTIUNIVERSITARIO DEL PERÚ */}
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3 print:hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-xl bg-[#002855]/10 dark:bg-blue-500/20 text-[#002855] dark:text-blue-300 flex items-center justify-center shrink-0">
+              <Building2 className="w-4 h-4" />
+            </div>
+            <div>
+              <h2 className="text-xs sm:text-sm font-extrabold text-[#002855] dark:text-white leading-tight">
+                Comparar esta carrera en universidades del Perú
+              </h2>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Selecciona una universidad para ver cómo presenta{" "}
+                <strong>{carreraActiva.nombre}</strong>, su enfoque y enlace oficial.
+              </p>
+            </div>
+          </div>
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            {ofertasUniversidades.length}{" "}
+            {ofertasUniversidades.length === 1 ? "opción" : "opciones"}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {ofertasUniversidades.map((oferta) => {
+            const seleccionada =
+              oferta.universidad.id === ofertaActiva.universidad.id;
+            return (
+              <button
+                key={oferta.universidad.id}
+                type="button"
+                onClick={() => setUniversidadActivaId(oferta.universidad.id)}
+                style={
+                  seleccionada
+                    ? {
+                        backgroundColor: oferta.universidad.color_hex,
+                        borderColor: oferta.universidad.color_hex,
+                      }
+                    : undefined
+                }
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all flex items-center gap-2 cursor-pointer gpu-btn ${
+                  seleccionada
+                    ? "text-white shadow-md scale-[1.01]"
+                    : "bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-500"
+                }`}
+              >
+                <span
+                  className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/50"
+                  style={{
+                    backgroundColor: seleccionada
+                      ? "#FFFFFF"
+                      : oferta.universidad.color_hex,
+                  }}
+                />
+                <span>{oferta.universidad.sigla}</span>
+                {oferta.tiene_malla_local && (
+                  <span
+                    className={`px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wide ${
+                      seleccionada
+                        ? "bg-white/20 text-white"
+                        : "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300"
+                    }`}
+                  >
+                    Malla
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ENCABEZADO DE LA CARRERA CON COLOR PROPIO POR UNIVERSIDAD / CARRERA */}
       <section
         className={`bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden ${
           esHarvard
             ? "rounded-none border-t-4 border-t-[#8B1515]"
             : esAcademico
-            ? `rounded-2xl border-t-4 ${temaActivo.borderAccent}`
+            ? `rounded-2xl border-t-4 ${esUnmsm ? temaActivo.borderAccent : "border-slate-300 dark:border-slate-700"}`
             : "rounded-3xl"
         }`}
       >
-        <div
-          className={`${
-            esHarvard
-              ? "bg-gradient-to-r from-[#8B1515] via-[#2b070c] to-[#002855] border-b-4 border-amber-400"
-              : `${temaActivo.headerBg} border-b-4 ${temaActivo.borderAccent}`
-          } text-white px-6 sm:px-8 py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6`}
-        >
-          <div className="space-y-2 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="px-3 py-1 rounded bg-black/25 text-white text-xs font-mono font-bold border border-white/20">
-                {carreraActiva.codigo_escuela}
-              </span>
-              <span className="px-2.5 py-1 rounded bg-white/15 text-amber-200 text-[11px] font-bold border border-white/20">
-                Plan de Estudios {carreraActiva.plan_estudios_anio || "2026"}
-              </span>
-              <span className="text-xs text-white/90 font-medium">
-                10 Ciclos Académicos • {cursosDeCarreraActiva.length} Asignaturas Registradas
-              </span>
+        {esUnmsm ? (
+          <>
+            <div
+              className={`${
+                esHarvard
+                  ? "bg-gradient-to-r from-[#8B1515] via-[#2b070c] to-[#002855] border-b-4 border-amber-400"
+                  : `${temaActivo.headerBg} border-b-4 ${temaActivo.borderAccent}`
+              } text-white px-6 sm:px-8 py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6`}
+            >
+              <div className="space-y-2 max-w-3xl">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="px-3 py-1 rounded bg-black/25 text-white text-xs font-mono font-bold border border-white/20">
+                    UNMSM · {carreraActiva.codigo_escuela}
+                  </span>
+                  <span className="px-2.5 py-1 rounded bg-white/15 text-amber-200 text-[11px] font-bold border border-white/20">
+                    Plan de Estudios {carreraActiva.plan_estudios_anio || "2026"}
+                  </span>
+                  <span className="text-xs text-white/90 font-medium">
+                    {ciclosLista.length} Ciclos Académicos • {cursosDeCarreraActiva.length} Asignaturas Registradas
+                  </span>
+                </div>
+                <h1
+                  className={`text-2xl sm:text-4xl font-bold text-white ${
+                    esHarvard ? "font-harvard-serif tracking-tight" : ""
+                  }`}
+                >
+                  {carreraActiva.nombre}
+                </h1>
+                <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
+                  {carreraActiva.descripcion}
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 print:hidden">
+                <button
+                  onClick={handleDescargarMallaPDF}
+                  className={`px-5 py-3.5 bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer gpu-btn ${
+                    esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
+                  }`}
+                >
+                  <Download className={`w-4 h-4 ${temaActivo.textAccent}`} />
+                  <span>📥 Descargar Malla Curricular (PDF)</span>
+                </button>
+                <button
+                  onClick={() => onIrRepositorioCurso(carreraActiva.id, "TODOS", "TODOS")}
+                  className={`px-4 py-2.5 bg-black/20 hover:bg-black/30 text-white text-xs font-semibold flex items-center justify-center gap-2 border border-white/25 cursor-pointer gpu-btn ${
+                    esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
+                  }`}
+                >
+                  <FolderGit2 className="w-4 h-4 text-white" />
+                  <span>Ir al Repositorio de {carreraActiva.nombre}</span>
+                </button>
+              </div>
             </div>
-            <h1
-              className={`text-2xl sm:text-4xl font-bold text-white ${
-                esHarvard ? "font-harvard-serif tracking-tight" : ""
-              }`}
-            >
-              Escuela Profesional de {carreraActiva.nombre}
-            </h1>
-            <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
-              {carreraActiva.descripcion}
-            </p>
-          </div>
 
-          <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 print:hidden">
-            <button
-              onClick={handleDescargarMallaPDF}
-              className={`px-5 py-3.5 bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer gpu-btn ${
-                esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
-              }`}
+            <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
+              <div className="md:col-span-2 space-y-1.5">
+                <h3 className={`text-xs font-bold uppercase tracking-wider ${temaActivo.textAccent}`}>
+                  Perfil del Egresado (UNMSM)
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                  {carreraActiva.perfil_egreso}
+                </p>
+              </div>
+              <div
+                className={`bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-4 space-y-1.5 text-xs ${
+                  esHarvard ? "rounded-none border-l-4 border-l-[#8B1515]" : "rounded-2xl"
+                }`}
+              >
+                <p className={`font-bold uppercase ${temaActivo.textAccent}`}>Grados y Títulos Oficiales</p>
+                <p className="text-slate-600 dark:text-slate-400">
+                  Grado: <strong className="text-slate-900 dark:text-white">{carreraActiva.grado_academico}</strong>
+                </p>
+                <p className="text-slate-600 dark:text-slate-400">
+                  Título: <strong className="text-slate-900 dark:text-white">{carreraActiva.titulo_profesional}</strong>
+                </p>
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <div
+              className="text-white px-6 sm:px-8 py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b-4 border-white/25"
+              style={{
+                background: `linear-gradient(120deg, ${ofertaActiva.universidad.color_hex} 0%, #0f172a 100%)`,
+              }}
             >
-              <Download className={`w-4 h-4 ${temaActivo.textAccent}`} />
-              <span>📥 Descargar Malla Curricular (PDF)</span>
-            </button>
-            <button
-              onClick={() => onIrRepositorioCurso(carreraActiva.id, "TODOS", "TODOS")}
-              className={`px-4 py-2.5 bg-black/20 hover:bg-black/30 text-white text-xs font-semibold flex items-center justify-center gap-2 border border-white/25 cursor-pointer gpu-btn ${
-                esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
-              }`}
-            >
-              <FolderGit2 className="w-4 h-4 text-white" />
-              <span>Ir al Repositorio de {carreraActiva.nombre}</span>
-            </button>
-          </div>
-        </div>
+              <div className="space-y-2.5 max-w-3xl">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-3 py-1 rounded bg-white/20 text-white text-xs font-mono font-bold border border-white/25">
+                    {ofertaActiva.universidad.sigla}
+                  </span>
+                  <span className="px-2.5 py-1 rounded bg-black/25 text-white text-[11px] font-bold border border-white/20">
+                    {ofertaActiva.universidad.tipo}
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-black/25 text-white/95 text-[11px] font-semibold border border-white/15">
+                    <MapPin className="w-3 h-3" />
+                    {ofertaActiva.universidad.ciudad}
+                  </span>
+                  {ofertaActiva.nota_equivalencia && (
+                    <span className="px-2.5 py-1 rounded bg-amber-400 text-slate-950 text-[11px] font-extrabold">
+                      {ofertaActiva.nota_equivalencia}
+                    </span>
+                  )}
+                </div>
+                <h1 className="text-2xl sm:text-4xl font-bold text-white">
+                  {ofertaActiva.nombre_programa}
+                </h1>
+                <p className="text-xs sm:text-sm text-white/90 font-medium">
+                  {ofertaActiva.universidad.nombre}
+                  {ofertaActiva.unidad_academica
+                    ? ` • ${ofertaActiva.unidad_academica}`
+                    : ""}
+                </p>
+                {ofertaActiva.nombre_programa.toLowerCase() !==
+                  carreraActiva.nombre.toLowerCase() && (
+                  <p className="text-[11px] text-amber-200 font-semibold">
+                    Comparada dentro de MATHUB junto con: {carreraActiva.nombre}
+                  </p>
+                )}
+              </div>
 
-        <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
-          <div className="md:col-span-2 space-y-1.5">
-            <h3 className={`text-xs font-bold uppercase tracking-wider ${temaActivo.textAccent}`}>
-              Perfil del Egresado
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              {carreraActiva.perfil_egreso}
-            </p>
-          </div>
-          <div
-            className={`bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-4 space-y-1.5 text-xs ${
-              esHarvard ? "rounded-none border-l-4 border-l-[#8B1515]" : "rounded-2xl"
-            }`}
-          >
-            <p className={`font-bold uppercase ${temaActivo.textAccent}`}>Grados y Títulos Oficiales</p>
-            <p className="text-slate-600 dark:text-slate-400">
-              Grado: <strong className="text-slate-900 dark:text-white">{carreraActiva.grado_academico}</strong>
-            </p>
-            <p className="text-slate-600 dark:text-slate-400">
-              Título: <strong className="text-slate-900 dark:text-white">{carreraActiva.titulo_profesional}</strong>
-            </p>
-          </div>
-        </div>
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 print:hidden">
+                <a
+                  href={ofertaActiva.url_oficial}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-3.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer gpu-btn"
+                >
+                  <ExternalLink className="w-4 h-4 text-[#002855]" />
+                  <span>Ir al portal oficial de {ofertaActiva.universidad.sigla}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setUniversidadActivaId("unmsm")}
+                  className="px-4 py-2.5 rounded-xl bg-black/25 hover:bg-black/35 text-white text-xs font-semibold flex items-center justify-center gap-2 border border-white/25 cursor-pointer gpu-btn"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-emerald-300" />
+                  <span>Ver malla interactiva cargada (UNMSM)</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 bg-white dark:bg-slate-900">
+              <div className="md:col-span-2 space-y-3">
+                <div className="space-y-1.5">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#002855] dark:text-blue-300">
+                    Enfoque de la carrera en {ofertaActiva.universidad.sigla}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    {ofertaActiva.enfoque}
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/80 dark:bg-amber-950/30 p-4 text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
+                  <strong>Estado del plan de estudios:</strong> La malla detallada ciclo por ciclo de{" "}
+                  <strong>{ofertaActiva.universidad.sigla}</strong> está en proceso de indexación.
+                  Para evitar datos inexactos o desactualizados, revisa la estructura curricular,
+                  pensiones y modalidades de admisión directamente en su{" "}
+                  <a
+                    href={ofertaActiva.url_oficial}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline font-bold"
+                  >
+                    sitio web oficial
+                  </a>
+                  .
+                </div>
+              </div>
+              <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-2 text-xs">
+                <p className="font-bold uppercase text-[#002855] dark:text-blue-300">
+                  Ficha Verificada
+                </p>
+                <p className="text-slate-600 dark:text-slate-400">
+                  Institución:{" "}
+                  <strong className="text-slate-900 dark:text-white">
+                    {ofertaActiva.universidad.nombre}
+                  </strong>
+                </p>
+                <p className="text-slate-600 dark:text-slate-400">
+                  Gestión:{" "}
+                  <strong className="text-slate-900 dark:text-white">
+                    Universidad {ofertaActiva.universidad.tipo}
+                  </strong>
+                </p>
+                <p className="text-slate-600 dark:text-slate-400">
+                  Sede principal:{" "}
+                  <strong className="text-slate-900 dark:text-white">
+                    {ofertaActiva.universidad.ciudad}
+                  </strong>
+                </p>
+                {ofertaActiva.unidad_academica && (
+                  <p className="text-slate-600 dark:text-slate-400">
+                    Unidad:{" "}
+                    <strong className="text-slate-900 dark:text-white">
+                      {ofertaActiva.unidad_academica}
+                    </strong>
+                  </p>
+                )}
+                <p className="text-slate-600 dark:text-slate-400 pt-1 border-t border-slate-200 dark:border-slate-700">
+                  <a
+                    href={ofertaActiva.universidad.sitio_web}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[#002855] dark:text-blue-300 font-bold hover:underline"
+                  >
+                    <Globe className="w-3.5 h-3.5" />
+                    {ofertaActiva.universidad.sitio_web.replace(/^https?:\/\//, "")}
+                  </a>
+                </p>
+              </div>
+            </div>
+          </>
+        )}
       </section>
+
+      {esUnmsm && (
+        <>
 
       {/* SECCIÓN A 2 COLUMNAS: PERFIL / CAMPO LABORAL + BOTÓN TRÍPTICO PDF Y FOTO REFERENCIAL */}
       <section
@@ -424,7 +661,7 @@ export function CarreraMallaView({
           <div className="lg:col-span-7 space-y-5">
             <div>
               <span className={`text-xs font-bold uppercase tracking-wider ${temaActivo.textAccent}`}>
-                Proyección Profesional e Investigación • {facultadActivaObj?.nombre || "UNMSM"}
+                Proyección Profesional e Investigación • UNMSM
               </span>
               <h2 className="text-xl sm:text-2xl font-bold text-[#002855] dark:text-white mt-1">
                 ¿En qué consiste la carrera de {carreraActiva.nombre}?
@@ -498,13 +735,12 @@ export function CarreraMallaView({
           <div className="lg:col-span-5">
             <img
               src={carreraActiva.imagen_referencial_url}
-              alt={`Estudiantes de ${carreraActiva.nombre} - ${facultadActivaObj?.nombre || "UNMSM"}`}
+              alt={`Estudiantes de ${carreraActiva.nombre} - UNMSM`}
               className="w-full h-72 sm:h-80 lg:h-96 object-cover rounded-xl shadow-md border border-slate-200 dark:border-slate-800"
             />
             <div className="mt-2.5 flex items-center justify-between text-[11px] text-slate-500 px-1">
               <span>
-                Escuela Profesional de{" "}
-                <strong className={temaActivo.textAccent}>{carreraActiva.nombre}</strong>
+                <strong className={temaActivo.textAccent}>{carreraActiva.nombre}</strong> • UNMSM
               </span>
               {adminAutenticado && (
                 <button
@@ -860,6 +1096,125 @@ export function CarreraMallaView({
             })}
           </div>
         )}
+      </section>
+        </>
+      )}
+
+      {/* TABLA COMPARATIVA DE UNIVERSIDADES DEL PERÚ */}
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold text-[#002855] dark:text-white">
+              Comparativa de {carreraActiva.nombre} en el Perú
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              Haz clic en cualquier fila para cambiar la ficha superior y revisar el enfoque o portal oficial de cada universidad.
+            </p>
+          </div>
+          <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">
+            {ofertasUniversidades.length}{" "}
+            {ofertasUniversidades.length === 1 ? "universidad" : "universidades"}
+          </span>
+        </div>
+
+        <div className="overflow-x-auto -mx-2 px-2">
+          <table className="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-700 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th className="py-2.5 pr-4 font-extrabold">Universidad</th>
+                <th className="py-2.5 px-3 font-extrabold">Tipo</th>
+                <th className="py-2.5 px-3 font-extrabold">Ciudad</th>
+                <th className="py-2.5 px-3 font-extrabold">Nombre del programa</th>
+                <th className="py-2.5 px-3 font-extrabold">Malla en MATHUB</th>
+                <th className="py-2.5 pl-3 font-extrabold text-right">Portal</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              {ofertasUniversidades.map((oferta) => {
+                const activa =
+                  oferta.universidad.id === ofertaActiva.universidad.id;
+                return (
+                  <tr
+                    key={oferta.universidad.id}
+                    onClick={() => setUniversidadActivaId(oferta.universidad.id)}
+                    className={`cursor-pointer transition-colors ${
+                      activa
+                        ? "bg-blue-50/80 dark:bg-blue-950/30"
+                        : "hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                    }`}
+                  >
+                    <td className="py-3 pr-4">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className="w-2.5 h-2.5 rounded-full shrink-0"
+                          style={{
+                            backgroundColor: oferta.universidad.color_hex,
+                          }}
+                        />
+                        <div>
+                          <p className="font-bold text-slate-900 dark:text-white leading-tight">
+                            {oferta.universidad.sigla}
+                          </p>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
+                            {oferta.universidad.nombre}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="py-3 px-3">
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          oferta.universidad.tipo === "Pública"
+                            ? "bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200"
+                            : "bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300"
+                        }`}
+                      >
+                        {oferta.universidad.tipo}
+                      </span>
+                    </td>
+                    <td className="py-3 px-3 text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      {oferta.universidad.ciudad}
+                    </td>
+                    <td className="py-3 px-3">
+                      <p className="font-semibold text-slate-900 dark:text-white leading-snug">
+                        {oferta.nombre_programa}
+                      </p>
+                      {oferta.nota_equivalencia && (
+                        <span className="inline-block mt-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                          {oferta.nota_equivalencia}
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-3 px-3 whitespace-nowrap">
+                      {oferta.tiene_malla_local ? (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+                          <CheckCircle2 className="w-3 h-3" />
+                          Cargada ({cursosDeCarreraActiva.length} cursos)
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                          En indexación
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-3 pl-3 text-right whitespace-nowrap">
+                      <a
+                        href={oferta.url_oficial}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#002855] hover:text-white text-[#002855] dark:text-blue-300 font-bold text-[11px] transition-colors"
+                      >
+                        <span>Visitar</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </section>
     </main>
   );
