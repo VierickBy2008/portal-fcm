@@ -1232,6 +1232,27 @@ export default function PortalFacultadCienciasMatematicas() {
               }
             })
             .catch(() => {});
+
+          void fetch("/api/public/noticias-sync", { method: "POST" })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((syncData) => {
+              if (
+                activo &&
+                syncData?.ok &&
+                syncData?.updated &&
+                Array.isArray(syncData.noticias_data) &&
+                syncData.noticias_data.length > 0
+              ) {
+                setNoticias(syncData.noticias_data);
+                if (typeof window !== "undefined") {
+                  window.localStorage.setItem(
+                    "fcm_noticias_data",
+                    JSON.stringify(syncData.noticias_data)
+                  );
+                }
+              }
+            })
+            .catch(() => {});
         }
       } catch {
         // Mantiene estado por defecto si la tabla aún no fue creada

@@ -544,11 +544,13 @@ export async function extractArticleImageCandidates(articleUrl: string): Promise
 export async function mirrorRealImageToSupabase(
   candidates: string[],
   itemKey: string,
-  refererUrl: string
+  refererUrl: string,
+  folder = "orgullo-auto"
 ): Promise<string | null> {
   const supabaseAdmin = getSupabaseAdminClient();
   if (!supabaseAdmin || candidates.length === 0) return null;
 
+  const safeFolder = folder.replace(/[^a-z0-9_-]/gi, "") || "orgullo-auto";
   const hash = crypto.createHash("sha256").update(itemKey).digest("hex").slice(0, 16);
 
   for (const imgUrl of candidates) {
@@ -577,7 +579,7 @@ export async function mirrorRealImageToSupabase(
       const detected = detectSafeImageMagicBytes(bytes);
       if (!detected) continue;
 
-      const storagePath = `orgullo-auto/${hash}.${detected.ext}`;
+      const storagePath = `${safeFolder}/${hash}.${detected.ext}`;
       const { error: upErr } = await supabaseAdmin.storage
         .from("fcm-assets")
         .upload(storagePath, bytes, {
@@ -605,15 +607,16 @@ export async function mirrorRealImageToSupabase(
 
 export async function resolverEnlaceYFotoReal(
   originalUrl: string,
-  itemKey: string
+  itemKey: string,
+  folder = "orgullo-auto"
 ): Promise<{ realUrl: string; mirroredPhotoUrl: string | null }> {
   const realUrl = await resolveGoogleNewsArticleUrl(originalUrl);
   const candidates = await extractArticleImageCandidates(realUrl);
-  const mirroredPhotoUrl = await mirrorRealImageToSupabase(candidates, itemKey, realUrl);
+  const mirroredPhotoUrl = await mirrorRealImageToSupabase(candidates, itemKey, realUrl, folder);
   return { realUrl, mirroredPhotoUrl };
 }
 
-function decodeXmlEntities(raw: string): string {
+export function decodeXmlEntities(raw: string): string {
   const withoutCdata = raw.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1");
   return withoutCdata
     .replace(/&amp;/g, "&")
@@ -629,7 +632,7 @@ function decodeXmlEntities(raw: string): string {
     .trim();
 }
 
-function stripPublisherSuffix(title: string, publisher: string): string {
+export function stripPublisherSuffix(title: string, publisher: string): string {
   const trimmed = title.trim();
   if (publisher) {
     const suffix = ` - ${publisher.trim()}`;
@@ -667,7 +670,7 @@ function pickCategoryPhoto(text: string): string {
   return CATEGORY_PHOTOS.general;
 }
 
-function detectUniversity(text: string): string {
+export function detectUniversity(text: string): string {
   for (const m of UNIVERSIDAD_MATCHERS) {
     if (m.pattern.test(text)) return m.nombre;
   }
@@ -729,13 +732,13 @@ function detectBadgeAndArea(text: string): {
   };
 }
 
-function extractXmlTag(block: string, tag: string): string {
+export function extractXmlTag(block: string, tag: string): string {
   const regex = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`, "i");
   const match = block.match(regex);
   return match ? decodeXmlEntities(match[1]) : "";
 }
 
-function parseRssXml(xml: string): RawRssNewsItem[] {
+export function parseRssXml(xml: string): RawRssNewsItem[] {
   const items: RawRssNewsItem[] = [];
   const itemMatches = xml.match(/<item>[\s\S]*?<\/item>/gi) || [];
 

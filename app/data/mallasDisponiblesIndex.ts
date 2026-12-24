@@ -17,11 +17,23 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/administracion-de-turismo__unsa.json",
     "creditos_publicados": true
   },
+  "administracion-de-turismo::upn": {
+    "total_cursos": 67,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/administracion-de-turismo__upn.json",
+    "creditos_publicados": false
+  },
   "administracion-negocios-internacionales::esan": {
     "total_cursos": 72,
     "plan_anio": "Vigente",
     "archivo": "/data/mallas/administracion-negocios-internacionales__esan.json",
     "creditos_publicados": true
+  },
+  "administracion-negocios-internacionales::upn": {
+    "total_cursos": 69,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/administracion-negocios-internacionales__upn.json",
+    "creditos_publicados": false
   },
   "administracion::esan": {
     "total_cursos": 51,
@@ -47,10 +59,22 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/administracion__unsa.json",
     "creditos_publicados": true
   },
+  "administracion::upn": {
+    "total_cursos": 67,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/administracion__upn.json",
+    "creditos_publicados": false
+  },
   "administracion::usmp": {
     "total_cursos": 69,
     "plan_anio": "2024",
     "archivo": "/data/mallas/administracion__usmp.json",
+    "creditos_publicados": true
+  },
+  "administracion::utec": {
+    "total_cursos": 63,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/administracion__utec.json",
     "creditos_publicados": true
   },
   "administracion::utp": {
@@ -75,6 +99,18 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "total_cursos": 81,
     "plan_anio": "2025",
     "archivo": "/data/mallas/arquitectura-y-urbanismo__unsa.json",
+    "creditos_publicados": true
+  },
+  "arquitectura-y-urbanismo::upn": {
+    "total_cursos": 57,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/arquitectura-y-urbanismo__upn.json",
+    "creditos_publicados": false
+  },
+  "arquitectura-y-urbanismo::urp": {
+    "total_cursos": 69,
+    "plan_anio": "2024-I",
+    "archivo": "/data/mallas/arquitectura-y-urbanismo__urp.json",
     "creditos_publicados": true
   },
   "arte::unsa": {
@@ -111,6 +147,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "total_cursos": 45,
     "plan_anio": "Vigente",
     "archivo": "/data/mallas/ciencia-de-la-computacion-fisi__upc.json",
+    "creditos_publicados": true
+  },
+  "ciencia-de-la-computacion-fisi::utec": {
+    "total_cursos": 58,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ciencia-de-la-computacion-fisi__utec.json",
     "creditos_publicados": true
   },
   "ciencia-de-los-alimentos::unsa": {
@@ -155,6 +197,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/computacion-cientifica__upc.json",
     "creditos_publicados": true
   },
+  "computacion-cientifica::utec": {
+    "total_cursos": 58,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/computacion-cientifica__utec.json",
+    "creditos_publicados": true
+  },
   "comunicacion-social::esan": {
     "total_cursos": 73,
     "plan_anio": "Vigente",
@@ -173,17 +221,35 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/comunicacion-social__unsa.json",
     "creditos_publicados": true
   },
+  "comunicacion-social::upn": {
+    "total_cursos": 65,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/comunicacion-social__upn.json",
+    "creditos_publicados": false
+  },
   "contabilidad::esan": {
     "total_cursos": 65,
     "plan_anio": "Vigente",
     "archivo": "/data/mallas/contabilidad__esan.json",
     "creditos_publicados": false
   },
+  "contabilidad::unac": {
+    "total_cursos": 58,
+    "plan_anio": "2026",
+    "archivo": "/data/mallas/contabilidad__unac.json",
+    "creditos_publicados": true
+  },
   "contabilidad::unsa": {
     "total_cursos": 73,
     "plan_anio": "2025",
     "archivo": "/data/mallas/contabilidad__unsa.json",
     "creditos_publicados": true
+  },
+  "contabilidad::upn": {
+    "total_cursos": 67,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/contabilidad__upn.json",
+    "creditos_publicados": false
   },
   "contabilidad::urp": {
     "total_cursos": 61,
@@ -215,6 +281,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/derecho__unsaac.json",
     "creditos_publicados": true
   },
+  "derecho::upn": {
+    "total_cursos": 69,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/derecho__upn.json",
+    "creditos_publicados": false
+  },
   "derecho::utp": {
     "total_cursos": 50,
     "plan_anio": "02-2025",
@@ -232,6 +304,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "plan_anio": "2025",
     "archivo": "/data/mallas/economia__unsa.json",
     "creditos_publicados": true
+  },
+  "economia::upn": {
+    "total_cursos": 66,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/economia__upn.json",
+    "creditos_publicados": false
   },
   "economia::urp": {
     "total_cursos": 37,
@@ -251,6 +329,18 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/enfermeria__unsa.json",
     "creditos_publicados": true
   },
+  "enfermeria::upn": {
+    "total_cursos": 64,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/enfermeria__upn.json",
+    "creditos_publicados": false
+  },
+  "farmacia-y-bioquimica::upn": {
+    "total_cursos": 64,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/farmacia-y-bioquimica__upn.json",
+    "creditos_publicados": false
+  },
   "filosofia::unsa": {
     "total_cursos": 80,
     "plan_anio": "2025",
@@ -269,11 +359,23 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/fisica__unsa.json",
     "creditos_publicados": true
   },
+  "fisica::utec": {
+    "total_cursos": 54,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/fisica__utec.json",
+    "creditos_publicados": true
+  },
   "historia::unsa": {
     "total_cursos": 71,
     "plan_anio": "2025",
     "archivo": "/data/mallas/historia__unsa.json",
     "creditos_publicados": true
+  },
+  "ingenieria-agroindustrial::upn": {
+    "total_cursos": 69,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-agroindustrial__upn.json",
+    "creditos_publicados": false
   },
   "ingenieria-ambiental::pucp": {
     "total_cursos": 81,
@@ -285,6 +387,30 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "total_cursos": 67,
     "plan_anio": "2025",
     "archivo": "/data/mallas/ingenieria-ambiental__unsa.json",
+    "creditos_publicados": true
+  },
+  "ingenieria-ambiental::upn": {
+    "total_cursos": 70,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-ambiental__upn.json",
+    "creditos_publicados": false
+  },
+  "ingenieria-ambiental::utec": {
+    "total_cursos": 58,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-ambiental__utec.json",
+    "creditos_publicados": true
+  },
+  "ingenieria-biomedica::upn": {
+    "total_cursos": 74,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-biomedica__upn.json",
+    "creditos_publicados": false
+  },
+  "ingenieria-biomedica::utec": {
+    "total_cursos": 60,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-biomedica__utec.json",
     "creditos_publicados": true
   },
   "ingenieria-civil::pucp": {
@@ -305,6 +431,18 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/ingenieria-civil__upc.json",
     "creditos_publicados": true
   },
+  "ingenieria-civil::upn": {
+    "total_cursos": 70,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-civil__upn.json",
+    "creditos_publicados": false
+  },
+  "ingenieria-civil::utec": {
+    "total_cursos": 57,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-civil__utec.json",
+    "creditos_publicados": true
+  },
   "ingenieria-civil::utp": {
     "total_cursos": 71,
     "plan_anio": "02-2024",
@@ -316,6 +454,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "plan_anio": "2025",
     "archivo": "/data/mallas/ingenieria-de-minas__unsa.json",
     "creditos_publicados": true
+  },
+  "ingenieria-de-minas::upn": {
+    "total_cursos": 71,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-de-minas__upn.json",
+    "creditos_publicados": false
   },
   "ingenieria-de-sistemas::esan": {
     "total_cursos": 56,
@@ -345,6 +489,18 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "total_cursos": 87,
     "plan_anio": "2025",
     "archivo": "/data/mallas/ingenieria-de-sistemas__unsa.json",
+    "creditos_publicados": true
+  },
+  "ingenieria-de-sistemas::upn": {
+    "total_cursos": 73,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-de-sistemas__upn.json",
+    "creditos_publicados": false
+  },
+  "ingenieria-de-sistemas::utec": {
+    "total_cursos": 59,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-de-sistemas__utec.json",
     "creditos_publicados": true
   },
   "ingenieria-de-sistemas::utp": {
@@ -377,6 +533,18 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/ingenieria-de-software__upc.json",
     "creditos_publicados": true
   },
+  "ingenieria-de-software::upn": {
+    "total_cursos": 72,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-de-software__upn.json",
+    "creditos_publicados": false
+  },
+  "ingenieria-de-software::utec": {
+    "total_cursos": 58,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-de-software__utec.json",
+    "creditos_publicados": true
+  },
   "ingenieria-de-software::utp": {
     "total_cursos": 69,
     "plan_anio": "02-2025",
@@ -401,10 +569,28 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/ingenieria-electrica__unsa.json",
     "creditos_publicados": true
   },
+  "ingenieria-electrica::utec": {
+    "total_cursos": 57,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-electrica__utec.json",
+    "creditos_publicados": true
+  },
   "ingenieria-electronica::unsa": {
     "total_cursos": 115,
     "plan_anio": "2025",
     "archivo": "/data/mallas/ingenieria-electronica__unsa.json",
+    "creditos_publicados": true
+  },
+  "ingenieria-electronica::upn": {
+    "total_cursos": 75,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-electronica__upn.json",
+    "creditos_publicados": false
+  },
+  "ingenieria-electronica::utec": {
+    "total_cursos": 57,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-electronica__utec.json",
     "creditos_publicados": true
   },
   "ingenieria-geologica::pucp": {
@@ -418,6 +604,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "plan_anio": "2025",
     "archivo": "/data/mallas/ingenieria-geologica__unsa.json",
     "creditos_publicados": true
+  },
+  "ingenieria-geologica::upn": {
+    "total_cursos": 72,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-geologica__upn.json",
+    "creditos_publicados": false
   },
   "ingenieria-industrial::esan": {
     "total_cursos": 61,
@@ -443,6 +635,24 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/ingenieria-industrial__unsa.json",
     "creditos_publicados": true
   },
+  "ingenieria-industrial::upn": {
+    "total_cursos": 68,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-industrial__upn.json",
+    "creditos_publicados": false
+  },
+  "ingenieria-industrial::utec": {
+    "total_cursos": 59,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-industrial__utec.json",
+    "creditos_publicados": true
+  },
+  "ingenieria-mecanica-de-fluidos::utec": {
+    "total_cursos": 57,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-mecanica-de-fluidos__utec.json",
+    "creditos_publicados": true
+  },
   "ingenieria-metalurgica::unsa": {
     "total_cursos": 72,
     "plan_anio": "2025",
@@ -459,6 +669,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "total_cursos": 62,
     "plan_anio": "2025",
     "archivo": "/data/mallas/ingenieria-quimica__unsa.json",
+    "creditos_publicados": true
+  },
+  "ingenieria-quimica::utec": {
+    "total_cursos": 60,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/ingenieria-quimica__utec.json",
     "creditos_publicados": true
   },
   "investigacion-operativa::esan": {
@@ -478,6 +694,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "plan_anio": "Vigente",
     "archivo": "/data/mallas/investigacion-operativa__ulima.json",
     "creditos_publicados": false
+  },
+  "investigacion-operativa::utec": {
+    "total_cursos": 64,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/investigacion-operativa__utec.json",
+    "creditos_publicados": true
   },
   "linguistica::unsa": {
     "total_cursos": 100,
@@ -503,6 +725,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/marketing__unsa.json",
     "creditos_publicados": true
   },
+  "marketing::upn": {
+    "total_cursos": 67,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/marketing__upn.json",
+    "creditos_publicados": false
+  },
   "matematica::pucp": {
     "total_cursos": 36,
     "plan_anio": "2022-2",
@@ -521,11 +749,29 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/medicina-humana__unsa.json",
     "creditos_publicados": true
   },
+  "medicina-humana::upn": {
+    "total_cursos": 80,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/medicina-humana__upn.json",
+    "creditos_publicados": false
+  },
   "nutricion::unsa": {
     "total_cursos": 64,
     "plan_anio": "2025",
     "archivo": "/data/mallas/nutricion__unsa.json",
     "creditos_publicados": true
+  },
+  "nutricion::upn": {
+    "total_cursos": 65,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/nutricion__upn.json",
+    "creditos_publicados": false
+  },
+  "obstetricia::upn": {
+    "total_cursos": 63,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/obstetricia__upn.json",
+    "creditos_publicados": false
   },
   "psicologia-organizacional::ulima": {
     "total_cursos": 84,
@@ -551,6 +797,12 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "archivo": "/data/mallas/psicologia__unsa.json",
     "creditos_publicados": true
   },
+  "psicologia::upn": {
+    "total_cursos": 66,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/psicologia__upn.json",
+    "creditos_publicados": false
+  },
   "quimica::unsa": {
     "total_cursos": 65,
     "plan_anio": "2025",
@@ -562,12 +814,22 @@ export const MALLAS_EXTERNAS_INDEX: Record<string, MallaExternaMeta> = {
     "plan_anio": "2025",
     "archivo": "/data/mallas/sociologia__unsa.json",
     "creditos_publicados": true
+  },
+  "tecnologia-medica::upn": {
+    "total_cursos": 66,
+    "plan_anio": "Vigente",
+    "archivo": "/data/mallas/tecnologia-medica__upn.json",
+    "creditos_publicados": false
   }
 };
 
+export function tieneMallaExternaVerificada(carreraId: string, univId: string): boolean {
+  return Boolean(MALLAS_EXTERNAS_INDEX[`${carreraId}::${univId}`]);
+}
+
 export function obtenerMetaMallaExterna(
   carreraId: string,
-  universidadId: string
+  univId: string
 ): MallaExternaMeta | null {
-  return MALLAS_EXTERNAS_INDEX[`${carreraId}::${universidadId}`] || null;
+  return MALLAS_EXTERNAS_INDEX[`${carreraId}::${univId}`] ?? null;
 }

@@ -13,6 +13,9 @@ import {
   Minus,
   Edit3,
   Trash2,
+  RefreshCw,
+  Loader2,
+  Sparkles,
 } from "lucide-react";
 import { HeroAcademicoConfig, Noticia } from "../../types/portal";
 import { renderizarContenidoNoticia } from "../../utils/portalFormatters";
@@ -82,6 +85,51 @@ export function AdminNoticiasTab({
   onGuardarHeroAcademico,
 }: AdminNoticiasTabProps) {
   const cfgBase = heroConfigAcademico || HERO_CONFIG_ACADEMICO_INICIAL;
+  const [autoActualizando, setAutoActualizando] = React.useState(false);
+  const [autoResumen, setAutoResumen] = React.useState<{
+    nuevasPublicadas: number;
+    imagenesActualizadas?: number;
+    totalCandidatosRss: number;
+    totalFiltradas: number;
+    duplicadasOmitidas: number;
+    modoCuracion: string;
+  } | null>(null);
+
+  const handleActualizarNoticiasAuto = async () => {
+    setAutoActualizando(true);
+    try {
+      const res = await fetch("/api/cron/noticias-auto", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ maxPublish: 6 }),
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        if (Array.isArray(data.noticias_data)) {
+          setNoticias(data.noticias_data);
+          if (typeof window !== "undefined") {
+            window.localStorage.setItem(
+              "fcm_noticias_data",
+              JSON.stringify(data.noticias_data)
+            );
+          }
+        }
+        setAutoResumen(data.resumen || null);
+        const n = Number(data.resumen?.nuevasPublicadas || 0);
+        lanzarToast(
+          n > 0
+            ? `✅ ${n} nueva(s) noticia(s)/evento(s) universitario(s) publicado(s) con foto real.`
+            : "ℹ️ No se encontraron nuevas noticias universitarias sin publicar hoy."
+        );
+      } else {
+        lanzarToast(`⚠️ ${data?.error || "No se pudo actualizar noticias."}`);
+      }
+    } catch {
+      lanzarToast("⚠️ Error conectando con el actualizador de noticias.");
+    } finally {
+      setAutoActualizando(false);
+    }
+  };
 
   const handleActualizarSlotPortada = async (
     campo: "noticia_principal_id" | "noticia_secundaria_1_id" | "noticia_secundaria_2_id",
@@ -97,6 +145,57 @@ export function AdminNoticiasTab({
 
   return (
     <div className="space-y-8 view-transition-gpu">
+      {/* Panel de Auto-Actualización de Noticias y Eventos Universitarios */}
+      <div className="rounded-2xl border border-amber-300/70 dark:border-amber-800/70 bg-gradient-to-r from-[#001f42] via-[#002855] to-[#3f0a14] text-white p-5 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-bold uppercase tracking-wider">
+            <Sparkles className="w-3 h-3" />
+            <span>Auto-Actualización • Noticias y Eventos Actuales</span>
+          </div>
+          <h3 className="text-sm sm:text-base font-extrabold">
+            Rastreo Automático de Eventos y Actualidad Universitaria del Perú
+          </h3>
+          <p className="text-xs text-blue-100/90 max-w-2xl leading-relaxed">
+            Publica automáticamente noticias vigentes (últimos 45 días) de congresos, hackathones,
+            becas, admisión, convenios e investigación con su <strong>fotografía real</strong>{" "}
+            alojada en Supabase Storage. Se actualiza solo cada 6 horas y por Vercel Cron diario
+            (09:00 a.m. Lima).
+          </p>
+          {autoResumen && (
+            <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold">
+              <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-300/40 text-emerald-200">
+                +{autoResumen.nuevasPublicadas} publicadas
+              </span>
+              {typeof autoResumen.imagenesActualizadas === "number" && (
+                <span className="px-2 py-0.5 rounded bg-sky-500/20 border border-sky-300/40 text-sky-200">
+                  {autoResumen.imagenesActualizadas} fotos reales actualizadas
+                </span>
+              )}
+              <span className="px-2 py-0.5 rounded bg-white/10 text-blue-100">
+                {autoResumen.totalFiltradas}/{autoResumen.totalCandidatosRss} detectadas
+              </span>
+              <span className="px-2 py-0.5 rounded bg-white/10 text-amber-200">
+                Motor: {autoResumen.modoCuracion}
+              </span>
+            </div>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={handleActualizarNoticiasAuto}
+          disabled={autoActualizando}
+          className="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shrink-0 cursor-pointer disabled:opacity-60 transition-all"
+        >
+          {autoActualizando ? (
+            <Loader2 className="w-4 h-4 animate-spin" />
+          ) : (
+            <RefreshCw className="w-4 h-4" />
+          )}
+          <span>{autoActualizando ? "Actualizando noticias..." : "Actualizar Noticias Ahora"}</span>
+        </button>
+      </div>
+
       {/* Selector Directo de las 3 Noticias en Portada (1 Principal + 2 Laterales) */}
       <div className="rounded-2xl border-2 border-[#002855]/30 dark:border-blue-800/70 bg-gradient-to-r from-blue-50/70 via-white to-rose-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 p-5 sm:p-6 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">

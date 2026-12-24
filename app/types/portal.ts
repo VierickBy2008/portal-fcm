@@ -87,6 +87,8 @@ export interface Noticia {
   fondo_blur?: number;
   fondo_overlay_opacity?: number;
   fondo_overlay_color?: string;
+  auto_publicado?: boolean;
+  origen_rss_guid?: string;
 }
 
 export interface Docente {

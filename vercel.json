@@ -3,6 +3,10 @@
     {
       "path": "/api/cron/orgullo-auto",
       "schedule": "0 13 * * *"
+    },
+    {
+      "path": "/api/cron/noticias-auto",
+      "schedule": "0 14 * * *"
     }
   ]
 }
