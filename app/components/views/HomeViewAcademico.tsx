@@ -28,12 +28,10 @@ import { TEMA_CARRERA } from "@/app/data/portalInitialData";
 import { HERO_CONFIG_ACADEMICO_INICIAL } from "@/app/data/portalExtrasData";
 import { formatearFechaEspanol } from "@/app/utils/portalFormatters";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
-import { CalendarioAcademicoSection } from "@/app/components/views/CalendarioAcademicoSection";
 import { OfertaAcademicaExplorer } from "@/app/components/views/OfertaAcademicaExplorer";
 import { PlanaDocenteExplorer } from "@/app/components/views/PlanaDocenteExplorer";
 import {
   BentoSkeleton,
-  CalendarioSkeleton,
   DocentesSkeleton,
   HeroSkeleton,
 } from "@/app/components/ui/SkeletonLoaders";
@@ -64,7 +62,6 @@ export function HomeViewAcademico({
   docentes,
   busquedaDocentes,
   setBusquedaDocentes,
-  calendarioConfig,
   navegar,
   navegarACarrera,
   handleDescargarTripticoPorCarrera,
@@ -109,7 +106,6 @@ export function HomeViewAcademico({
         <HeroSkeleton />
         <BentoSkeleton />
         <DocentesSkeleton />
-        <CalendarioSkeleton />
       </main>
     );
   }
@@ -834,9 +830,6 @@ export function HomeViewAcademico({
         />
         </>
         )}
-
-        {/* 6. CALENDARIO ACADÉMICO SEMESTRAL */}
-        <CalendarioAcademicoSection config={calendarioConfig} />
       </div>
     </main>
   );
