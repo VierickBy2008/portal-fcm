@@ -4,6 +4,7 @@ import {
   Geist_Mono,
   Merriweather,
   Playfair_Display,
+  Cormorant_Garamond,
   Outfit,
   Atkinson_Hyperlegible,
 } from "next/font/google";
@@ -29,6 +30,13 @@ const playfairDisplay = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 const outfitSans = Outfit({
@@ -99,7 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} ${merriweatherSerif.variable} ${playfairDisplay.variable} ${outfitSans.variable} ${atkinsonSans.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${merriweatherSerif.variable} ${playfairDisplay.variable} ${cormorantGaramond.variable} ${outfitSans.variable} ${atkinsonSans.variable} h-full antialiased`}
     >
       <head>
         <link rel="icon" type="image/png" sizes="512x512" href="/icon.png?v=4" />

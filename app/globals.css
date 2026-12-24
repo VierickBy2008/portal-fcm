@@ -67,6 +67,14 @@ html.dark {
   font-family: var(--font-merriweather), Georgia, Cambria, "Times New Roman", serif;
 }
 
+[data-portal-font] .font-editorial-dna,
+[data-portal-font] h1.font-editorial-dna,
+[data-portal-font] h2.font-editorial-dna,
+.font-editorial-dna {
+  font-family: var(--font-cormorant), var(--font-playfair), Georgia, "Times New Roman", serif;
+  font-feature-settings: "liga" 1, "kern" 1, "onum" 0;
+}
+
 /* ==========================================================================
    PROPAGACIÓN GLOBAL DEL DESIGN SYSTEM EN TODAS LAS VISTAS (MÓDULO 1)
    ========================================================================== */

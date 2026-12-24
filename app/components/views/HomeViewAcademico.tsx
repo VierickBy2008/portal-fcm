@@ -100,6 +100,30 @@ export function HomeViewAcademico({
     heroConfigAcademico?.descripcion_campus ||
     HERO_CONFIG_ACADEMICO_INICIAL.descripcion_campus;
 
+  // Separación editorial elegante (upright + cursiva estilo revista de lujo)
+  const [tituloPrincipalRecto, tituloPrincipalCursiva] = (() => {
+    const limpio = tituloAcad.trim();
+    if (limpio.includes("—")) {
+      const [antes, despues] = limpio.split("—", 2);
+      const resto = (despues || "").trim();
+      const palabrasResto = resto.split(/\s+/).filter(Boolean);
+      if (palabrasResto.length >= 4) {
+        const corte = Math.max(2, palabrasResto.length - 3);
+        return [
+          `${antes.trim()} — ${palabrasResto.slice(0, corte).join(" ")}`,
+          palabrasResto.slice(corte).join(" "),
+        ];
+      }
+      return [antes.trim(), resto];
+    }
+    const palabras = limpio.split(/\s+/).filter(Boolean);
+    if (palabras.length >= 3) {
+      const corte = Math.max(1, palabras.length - 2);
+      return [palabras.slice(0, corte).join(" "), palabras.slice(corte).join(" ")];
+    }
+    return [limpio, ""];
+  })();
+
   if (cargandoConfig && carreras.length === 0) {
     return (
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-10 sm:space-y-14 overflow-x-hidden">
@@ -141,24 +165,30 @@ export function HomeViewAcademico({
         }}
         className="group relative w-full text-white border-b-4 shadow-2xl overflow-hidden transition-colors duration-700 ease-in-out"
       >
-        {/* Flechas laterales sutiles estilo ghost glassmorphism */}
+        {/* Flechas laterales minimalistas sin contorno circular */}
         {totalSlidesHero > 1 && (
           <>
             <button
               type="button"
               onClick={anteriorSlideHero}
-              className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/10 hover:bg-white/25 text-white/75 hover:text-white flex items-center justify-center transition-all duration-300 opacity-0 md:opacity-20 group-hover:opacity-80 hover:!opacity-100 active:scale-95 backdrop-blur-md cursor-pointer border border-white/15"
+              className="absolute left-3 sm:left-5 lg:left-7 top-1/2 -translate-y-1/2 z-30 p-2 text-white/50 hover:text-white transition-all duration-300 opacity-30 md:opacity-45 group-hover:opacity-80 hover:!opacity-100 hover:-translate-x-1 active:scale-95 cursor-pointer bg-transparent border-0 shadow-none focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 rounded-sm"
               aria-label="Diapositiva anterior"
             >
-              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+              <ChevronLeft
+                className="w-7 h-7 sm:w-9 sm:h-9 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
+                strokeWidth={1.15}
+              />
             </button>
             <button
               type="button"
               onClick={siguienteSlideHero}
-              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/10 hover:bg-white/25 text-white/75 hover:text-white flex items-center justify-center transition-all duration-300 opacity-0 md:opacity-20 group-hover:opacity-80 hover:!opacity-100 active:scale-95 backdrop-blur-md cursor-pointer border border-white/15"
+              className="absolute right-3 sm:right-5 lg:right-7 top-1/2 -translate-y-1/2 z-30 p-2 text-white/50 hover:text-white transition-all duration-300 opacity-30 md:opacity-45 group-hover:opacity-80 hover:!opacity-100 hover:translate-x-1 active:scale-95 cursor-pointer bg-transparent border-0 shadow-none focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 rounded-sm"
               aria-label="Siguiente diapositiva"
             >
-              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+              <ChevronRight
+                className="w-7 h-7 sm:w-9 sm:h-9 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
+                strokeWidth={1.15}
+              />
             </button>
           </>
         )}
@@ -168,8 +198,8 @@ export function HomeViewAcademico({
           className="flex w-full transition-transform duration-700 ease-in-out will-change-transform"
           style={{ transform: `translateX(-${slideActivoHero * 100}%)` }}
         >
-          {/* SLIDE 0: CAMPUS ACADÉMICO MODERNO */}
-          <div className="w-full shrink-0 relative min-h-[520px] sm:min-h-[580px] flex flex-col justify-center px-6 sm:px-16 py-12 sm:py-16 overflow-hidden">
+          {/* SLIDE 0: CAMPUS ACADÉMICO MODERNO — COMPOSICIÓN EDITORIAL IZQUIERDA */}
+          <div className="w-full shrink-0 relative min-h-[520px] sm:min-h-[580px] flex flex-col justify-center px-10 sm:px-16 lg:px-20 py-14 sm:py-16 overflow-hidden">
             <img
               src={bgUrlAcad}
               alt="Campus Académico UNMSM"
@@ -189,7 +219,7 @@ export function HomeViewAcademico({
                 opacity: Math.min(0.95, Math.max(0.2, overlayOpacityAcad / 100)),
               }}
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#00132b]/90 via-[#002855]/65 to-[#2b070c]/75 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#000e22]/92 via-[#001d42]/74 to-[#1e0a12]/28 pointer-events-none" />
 
             {adminAutenticado && (
               <button
@@ -205,118 +235,131 @@ export function HomeViewAcademico({
               </button>
             )}
 
-            <div className="relative z-10 max-w-4xl mx-auto w-full flex flex-col items-center text-center space-y-5 sm:space-y-6">
-              <div
-                style={{ backgroundColor: colorAcentoAcad }}
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-white text-[11px] font-bold uppercase tracking-wider border border-white/25 shadow-lg backdrop-blur-md"
-              >
-                <GraduationCap className="w-4 h-4 text-amber-300" />
-                <span>{etiquetaAcad}</span>
-              </div>
-
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight drop-shadow-md max-w-3xl">
-                {tituloAcad}
-              </h1>
-
-              <p className="text-blue-100 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-                {descripcionAcad}
-              </p>
-
-              {/* Buscador Académico con Paleta Institucional */}
-              <div className="relative max-w-2xl mx-auto w-full pt-1 text-left">
-                <div className="relative flex items-center shadow-2xl rounded-2xl overflow-hidden border-2 border-white/30 bg-white focus-within:ring-4 focus-within:ring-red-500/40">
-                  <Search className="w-5 h-5 text-[#002855] absolute left-4 pointer-events-none" />
-                  <input
-                    type="text"
-                    value={busquedaGlobal}
-                    onChange={(e) => setBusquedaGlobal(e.target.value)}
-                    placeholder="Buscar asignatura (ej. CS113, MAT312), sílabo, docente o material académico..."
-                    className="w-full pl-12 pr-28 py-3.5 sm:py-4 bg-white text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm font-medium focus:outline-none"
+            <div className="relative z-10 max-w-7xl mx-auto w-full">
+              <div className="max-w-2xl flex flex-col items-start text-left space-y-5 sm:space-y-6">
+                <div className="inline-flex items-center gap-3">
+                  <span
+                    className="w-8 h-px shrink-0"
+                    style={{ backgroundColor: colorAcentoAcad === "#8B1515" ? "#f5c77e" : colorAcentoAcad }}
+                    aria-hidden="true"
                   />
-                  {busquedaGlobal ? (
-                    <button
-                      type="button"
-                      onClick={() => setBusquedaGlobal("")}
-                      className="absolute right-2.5 text-xs font-bold text-white bg-[#8B1515] hover:bg-red-800 px-3 py-1.5 rounded-lg cursor-pointer transition-colors"
-                    >
-                      Limpiar
-                    </button>
-                  ) : (
-                    <span className="hidden sm:inline-flex absolute right-3 px-2.5 py-1 rounded-md bg-blue-50 text-[#002855] font-mono text-[10px] font-bold border border-blue-200">
-                      2026-I / II
-                    </span>
+                  <span className="font-editorial-dna italic text-sm sm:text-base tracking-[0.06em] text-amber-200/95">
+                    {etiquetaAcad}
+                  </span>
+                </div>
+
+                <h1 className="font-editorial-dna text-[2.75rem] sm:text-[3.75rem] lg:text-[4.45rem] font-normal tracking-[-0.018em] text-white leading-[1.02] drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)] max-w-2xl">
+                  <span>{tituloPrincipalRecto}</span>
+                  {tituloPrincipalCursiva && (
+                    <>
+                      <br />
+                      <em className="italic font-normal text-amber-50/95">
+                        {tituloPrincipalCursiva}
+                      </em>
+                    </>
+                  )}
+                </h1>
+
+                <p className="font-editorial-dna text-lg sm:text-[1.35rem] font-normal text-blue-50/88 max-w-xl leading-snug tracking-[0.005em]">
+                  {descripcionAcad}
+                </p>
+
+                {/* Buscador Académico Alineado a la Izquierda */}
+                <div className="relative max-w-xl w-full pt-1 text-left">
+                  <div className="relative flex items-center shadow-2xl rounded-xl overflow-hidden border border-white/30 bg-white/95 backdrop-blur-sm focus-within:ring-2 focus-within:ring-amber-300/60 focus-within:bg-white transition-all">
+                    <Search className="w-4 h-4 sm:w-5 sm:h-5 text-[#002855] absolute left-4 pointer-events-none" strokeWidth={1.75} />
+                    <input
+                      type="text"
+                      value={busquedaGlobal}
+                      onChange={(e) => setBusquedaGlobal(e.target.value)}
+                      placeholder="Buscar asignatura (ej. CS113, MAT312), sílabo, docente o material..."
+                      className="w-full pl-11 sm:pl-12 pr-24 sm:pr-28 py-3 sm:py-3.5 bg-transparent text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm font-medium focus:outline-none"
+                    />
+                    {busquedaGlobal ? (
+                      <button
+                        type="button"
+                        onClick={() => setBusquedaGlobal("")}
+                        className="absolute right-2.5 text-xs font-bold text-white bg-[#8B1515] hover:bg-red-800 px-3 py-1.5 rounded-lg cursor-pointer transition-colors"
+                      >
+                        Limpiar
+                      </button>
+                    ) : (
+                      <span className="hidden sm:inline-flex absolute right-3 px-2.5 py-1 rounded-md bg-slate-100/90 text-[#002855] font-mono text-[10px] font-semibold border border-slate-200">
+                        2026-I / II
+                      </span>
+                    )}
+                  </div>
+
+                  {busquedaGlobal.trim() !== "" && (
+                    <div className="absolute left-0 right-0 mt-2 rounded-2xl bg-white text-slate-900 border-2 border-[#002855] shadow-2xl p-4 z-40 space-y-3 max-h-96 overflow-y-auto">
+                      {resultadosBusquedaHero.cursos.length === 0 &&
+                      resultadosBusquedaHero.materiales.length === 0 ? (
+                        <p className="text-xs text-slate-500 text-center py-4">
+                          No se encontraron registros académicos para &ldquo;{busquedaGlobal}&rdquo;.
+                        </p>
+                      ) : (
+                        <div className="space-y-1.5">
+                          {resultadosBusquedaHero.cursos.map((c) => (
+                            <button
+                              key={c.id}
+                              type="button"
+                              onClick={() => {
+                                setBusquedaGlobal("");
+                                navegarACarrera(c.carrera_id);
+                              }}
+                              className="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-left transition-colors cursor-pointer"
+                            >
+                              <div>
+                                <span className="font-mono text-xs font-bold text-red-700">
+                                  [{c.codigo}]
+                                </span>{" "}
+                                <span className="text-xs font-bold text-slate-900">
+                                  {c.nombre_curso}
+                                </span>
+                                <p className="text-[11px] text-slate-600">
+                                  Ciclo {c.ciclo} • {c.creditos} créditos •{" "}
+                                  {carreras.find((ca) => ca.id === c.carrera_id)?.nombre}
+                                </p>
+                              </div>
+                              <ChevronRight className="w-4 h-4 text-[#002855]" />
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   )}
                 </div>
 
-                {busquedaGlobal.trim() !== "" && (
-                  <div className="absolute left-0 right-0 mt-2 rounded-2xl bg-white text-slate-900 border-2 border-[#002855] shadow-2xl p-4 z-40 space-y-3 max-h-96 overflow-y-auto">
-                    {resultadosBusquedaHero.cursos.length === 0 &&
-                    resultadosBusquedaHero.materiales.length === 0 ? (
-                      <p className="text-xs text-slate-500 text-center py-4">
-                        No se encontraron registros académicos para &ldquo;{busquedaGlobal}&rdquo;.
-                      </p>
-                    ) : (
-                      <div className="space-y-1.5">
-                        {resultadosBusquedaHero.cursos.map((c) => (
-                          <button
-                            key={c.id}
-                            type="button"
-                            onClick={() => {
-                              setBusquedaGlobal("");
-                              navegarACarrera(c.carrera_id);
-                            }}
-                            className="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-left transition-colors cursor-pointer"
-                          >
-                            <div>
-                              <span className="font-mono text-xs font-bold text-red-700">
-                                [{c.codigo}]
-                              </span>{" "}
-                              <span className="text-xs font-bold text-slate-900">
-                                {c.nombre_curso}
-                              </span>
-                              <p className="text-[11px] text-slate-600">
-                                Ciclo {c.ciclo} • {c.creditos} créditos •{" "}
-                                {carreras.find((ca) => ca.id === c.carrera_id)?.nombre}
-                              </p>
-                            </div>
-                            <ChevronRight className="w-4 h-4 text-[#002855]" />
-                          </button>
-                        ))}
-                      </div>
-                    )}
+                {/* Accesos Rápidos Universitarios — Minimalistas a la Izquierda */}
+                {!modoAvance1 && (
+                  <div className="flex flex-wrap items-center justify-start gap-2.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => navegar("/repositorio")}
+                      className="px-4 py-2 rounded-lg bg-[#002855]/80 hover:bg-[#002855] border border-white/20 text-xs font-medium tracking-wide text-white flex items-center gap-2 backdrop-blur-md transition-all cursor-pointer"
+                    >
+                      <FolderOpen className="w-3.5 h-3.5 text-amber-200" strokeWidth={1.6} />
+                      <span>Repositorio Digital</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navegar("/docentes")}
+                      className="px-4 py-2 rounded-lg bg-[#8B1515]/80 hover:bg-[#8B1515] border border-white/20 text-xs font-medium tracking-wide text-white flex items-center gap-2 backdrop-blur-md transition-all cursor-pointer"
+                    >
+                      <Users className="w-3.5 h-3.5 text-amber-200" strokeWidth={1.6} />
+                      <span>Plana Catedrática ({docentes.length})</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navegar("/transparencia")}
+                      className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-medium tracking-wide text-white flex items-center gap-2 backdrop-blur-md transition-all cursor-pointer"
+                    >
+                      <FileText className="w-3.5 h-3.5 text-amber-100" strokeWidth={1.6} />
+                      <span>Transparencia Universitaria</span>
+                    </button>
                   </div>
                 )}
               </div>
-
-              {/* Accesos Rápidos Universitarios con Acentos Sanmarquinos */}
-              {!modoAvance1 && (
-                <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => navegar("/repositorio")}
-                    className="px-4 py-2.5 rounded-xl bg-[#002855]/85 hover:bg-[#002855] border border-blue-400/30 text-xs font-bold text-white flex items-center gap-1.5 backdrop-blur-md transition-all cursor-pointer shadow-sm"
-                  >
-                    <FolderOpen className="w-3.5 h-3.5 text-amber-300" />
-                    <span>Repositorio Digital</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navegar("/docentes")}
-                    className="px-4 py-2.5 rounded-xl bg-[#8B1515]/85 hover:bg-[#8B1515] border border-red-400/30 text-xs font-bold text-white flex items-center gap-1.5 backdrop-blur-md transition-all cursor-pointer shadow-sm"
-                  >
-                    <Users className="w-3.5 h-3.5 text-amber-300" />
-                    <span>Plana Catedrática ({docentes.length})</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navegar("/transparencia")}
-                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-xs font-bold text-white flex items-center gap-1.5 backdrop-blur-md transition-all cursor-pointer"
-                  >
-                    <FileText className="w-3.5 h-3.5 text-red-300" />
-                    <span>Transparencia Universitaria</span>
-                  </button>
-                </div>
-              )}
             </div>
           </div>
 
@@ -358,7 +401,7 @@ export function HomeViewAcademico({
                     {noticia.categoria || "Comunicado Oficial"}
                   </span>
 
-                  <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight drop-shadow-md">
+                  <h2 className="font-editorial-dna text-3xl sm:text-4xl lg:text-5xl font-normal text-white leading-[1.06] drop-shadow-md">
                     {noticia.titulo}
                   </h2>
 
@@ -393,15 +436,15 @@ export function HomeViewAcademico({
           ))}
         </div>
 
-        {/* Indicadores inferiores */}
-        <div className="pb-5 flex items-center justify-center gap-2 sm:gap-2.5 z-20 relative">
+        {/* Indicadores inferiores minimalistas alineados a la izquierda */}
+        <div className="max-w-7xl mx-auto px-10 sm:px-16 lg:px-20 pb-6 flex items-center justify-start gap-2.5 z-20 relative">
           <button
             type="button"
             onClick={() => cambiarSlideHero(0)}
             className={`cursor-pointer transition-all duration-300 ${
               slideActivoHero === 0
-                ? "w-10 sm:w-14 h-2 rounded-full bg-white shadow-md"
-                : "w-6 sm:w-8 h-2 rounded-full bg-white/40 hover:bg-white/70"
+                ? "w-12 sm:w-16 h-[3px] rounded-full bg-amber-200 shadow-sm"
+                : "w-6 sm:w-8 h-[2px] rounded-full bg-white/35 hover:bg-white/70"
             }`}
             aria-label="Ir al Slide Principal"
           />
@@ -414,8 +457,8 @@ export function HomeViewAcademico({
                 onClick={() => cambiarSlideHero(indiceSlide)}
                 className={`cursor-pointer transition-all duration-300 ${
                   slideActivoHero === indiceSlide
-                    ? "w-10 sm:w-14 h-2 rounded-full bg-white shadow-md"
-                    : "w-6 sm:w-8 h-2 rounded-full bg-white/40 hover:bg-white/70"
+                    ? "w-12 sm:w-16 h-[3px] rounded-full bg-amber-200 shadow-sm"
+                    : "w-6 sm:w-8 h-[2px] rounded-full bg-white/35 hover:bg-white/70"
                 }`}
                 aria-label={`Ir al comunicado ${idx + 1}`}
               />
