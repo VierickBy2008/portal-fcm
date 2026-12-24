@@ -30,7 +30,9 @@ export async function cargarDocentesVerificados(): Promise<Docente[]> {
   if (cacheCatalogo) return cacheCatalogo;
   if (promesaEnCurso) return promesaEnCurso;
 
-  promesaEnCurso = fetch("/data/docentes-verificados.json", { cache: "force-cache" })
+  promesaEnCurso = fetch("/data/docentes-verificados.json?v=20261224-fotos", {
+    cache: "no-cache",
+  })
     .then(async (res) => {
       if (!res.ok) return [];
       const data = await res.json();
