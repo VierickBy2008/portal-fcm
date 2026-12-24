@@ -16,9 +16,9 @@ import { obtenerInicialesDocente } from "../../utils/portalFormatters";
 export interface FormDocenteState {
   id: string;
   nombre_completo: string;
-  grado_academico: Docente["grado_academico"];
-  categoria_docente: Docente["categoria_docente"];
-  condicion: Docente["condicion"];
+  grado_academico: "Dr." | "Dra." | "Mg." | "Lic.";
+  categoria_docente: "Principal" | "Asociado" | "Auxiliar";
+  condicion: "Nombrado" | "Contratado";
   universidad_id: string;
   carrera_id: CarreraId;
   especialidad: string;
@@ -145,7 +145,7 @@ export function AdminDocentesTab({
             onChange={(e) =>
               setFormDocente({
                 ...formDocente,
-                grado_academico: e.target.value as Docente["grado_academico"],
+                grado_academico: e.target.value as FormDocenteState["grado_academico"],
               })
             }
             className="rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-3 py-2 text-xs font-bold focus:outline-none focus:border-red-600 dark:focus:border-red-500"
@@ -234,7 +234,7 @@ export function AdminDocentesTab({
             onChange={(e) =>
               setFormDocente({
                 ...formDocente,
-                categoria_docente: e.target.value as Docente["categoria_docente"],
+                categoria_docente: e.target.value as FormDocenteState["categoria_docente"],
               })
             }
             className="rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-2.5 py-2 text-xs font-semibold focus:outline-none focus:border-red-600 dark:focus:border-red-500"
@@ -248,7 +248,7 @@ export function AdminDocentesTab({
             onChange={(e) =>
               setFormDocente({
                 ...formDocente,
-                condicion: e.target.value as Docente["condicion"],
+                condicion: e.target.value as FormDocenteState["condicion"],
               })
             }
             className="rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-2.5 py-2 text-xs font-semibold focus:outline-none focus:border-red-600 dark:focus:border-red-500"

@@ -94,9 +94,9 @@ export interface Noticia {
 export interface Docente {
   id: string;
   nombre_completo: string;
-  grado_academico: "Dr." | "Dra." | "Mg." | "Lic.";
-  categoria_docente: "Principal" | "Asociado" | "Auxiliar";
-  condicion: "Nombrado" | "Contratado";
+  grado_academico: "Dr." | "Dra." | "Mg." | "Lic." | "Ing." | "";
+  categoria_docente: "Principal" | "Asociado" | "Auxiliar" | "Investigador" | "Docente";
+  condicion: "Nombrado" | "Contratado" | "Tiempo Completo" | "Por verificar";
   universidad_id?: string;
   universidad?: string;
   carrera_id: CarreraId;
@@ -110,6 +110,16 @@ export interface Docente {
   orcid_url?: string;
   google_scholar_url?: string;
   linkedin_url?: string;
+  scopus_url?: string;
+  researchgate_url?: string;
+  perfil_institucional_url?: string;
+  departamento?: string;
+  rol_institucional?: string;
+  h_index?: number;
+  obras_count?: number;
+  citaciones_count?: number;
+  es_externo_verificado?: boolean;
+  fuente_verificacion?: string;
 }
 
 export interface OrgulloItem {

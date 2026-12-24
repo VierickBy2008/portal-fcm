@@ -115,6 +115,10 @@ import { AdminDocentesTab } from "@/app/components/admin/AdminDocentesTab";
 import { AdminMallaTab } from "@/app/components/admin/AdminMallaTab";
 import { UNIVERSIDADES_PERU } from "@/app/data/universidadesPeruData";
 import { resolverUniversidadDeDocente } from "@/app/utils/docenteHelpers";
+import {
+  cargarDocentesVerificados,
+  combinarDocentesConCatalogo,
+} from "@/app/utils/docentesCatalogoLoader";
 import { AdminRepositorioTab } from "@/app/components/admin/AdminRepositorioTab";
 import { AdminOrgulloTab } from "@/app/components/admin/AdminOrgulloTab";
 import { AdminTransparenciaTab } from "@/app/components/admin/AdminTransparenciaTab";
@@ -224,7 +228,23 @@ export default function PortalFacultadCienciasMatematicas() {
     })
   );
   const [docentes, setDocentes] = useState<Docente[]>(DOCENTES_INICIALES);
+  const [docentesVerificados, setDocentesVerificados] = useState<Docente[]>([]);
   const [resenasDocentes, setResenasDocentes] = useState<ResenaDocente[]>(RESENAS_DOCENTES_INICIALES);
+
+  useEffect(() => {
+    let activo = true;
+    cargarDocentesVerificados().then((lista) => {
+      if (activo && lista.length > 0) setDocentesVerificados(lista);
+    });
+    return () => {
+      activo = false;
+    };
+  }, []);
+
+  const docentesCombinados = useMemo(
+    () => combinarDocentesConCatalogo(docentes, docentesVerificados),
+    [docentes, docentesVerificados]
+  );
   const [malla, setMalla] = useState<CursoMalla[]>(MALLA_INICIAL);
   const [materiales, setMateriales] = useState<MaterialRepositorio[]>(MATERIALES_INICIALES);
   const [tickets, setTickets] = useState<TicketSoporte[]>(TICKETS_INICIALES);
@@ -2434,7 +2454,7 @@ export default function PortalFacultadCienciasMatematicas() {
 
   const docentesFiltradosHome = useMemo(() => {
     const q = busquedaDocentes.trim().toLowerCase();
-    return docentes.filter((doc) => {
+    return docentesCombinados.filter((doc) => {
       const univDoc = resolverUniversidadDeDocente(doc);
       const okCarrera = filtroDocenteCarrera === "TODAS" || doc.carrera_id === filtroDocenteCarrera;
       if (!okCarrera) return false;
@@ -2447,12 +2467,15 @@ export default function PortalFacultadCienciasMatematicas() {
         doc.nombre_completo.toLowerCase().includes(q) ||
         doc.especialidad.toLowerCase().includes(q) ||
         doc.lineas_investigacion.toLowerCase().includes(q) ||
+        (doc.departamento || "").toLowerCase().includes(q) ||
+        (doc.rol_institucional || "").toLowerCase().includes(q) ||
+        (doc.orcid_url || "").toLowerCase().includes(q) ||
         univDoc.sigla.toLowerCase().includes(q) ||
         univDoc.nombre.toLowerCase().includes(q) ||
         doc.cursos_dictados.some((c) => c.toLowerCase().includes(q))
       );
     });
-  }, [docentes, filtroDocenteCarrera, filtroDocenteUniversidad, filtroCategoriaDocente, busquedaDocentes]);
+  }, [docentesCombinados, filtroDocenteCarrera, filtroDocenteUniversidad, filtroCategoriaDocente, busquedaDocentes]);
 
   const noticiasFiltradasHemeroteca = useMemo(() => {
     return noticias.filter((not) => {
@@ -2817,9 +2840,15 @@ Universidad Nacional Mayor de San Marcos`;
     setFormDocente({
       id: doc.id,
       nombre_completo: doc.nombre_completo,
-      grado_academico: doc.grado_academico,
-      categoria_docente: doc.categoria_docente,
-      condicion: doc.condicion,
+      grado_academico: (["Dr.", "Dra.", "Mg.", "Lic."].includes(doc.grado_academico)
+        ? doc.grado_academico
+        : "Dr.") as "Dr." | "Dra." | "Mg." | "Lic.",
+      categoria_docente: (["Principal", "Asociado", "Auxiliar"].includes(doc.categoria_docente)
+        ? doc.categoria_docente
+        : "Auxiliar") as "Principal" | "Asociado" | "Auxiliar",
+      condicion: (["Nombrado", "Contratado"].includes(doc.condicion)
+        ? doc.condicion
+        : "Contratado") as "Nombrado" | "Contratado",
       universidad_id: univDoc.id,
       carrera_id: doc.carrera_id,
       especialidad: doc.especialidad,
@@ -3431,7 +3460,7 @@ Universidad Nacional Mayor de San Marcos`;
           noticias={noticias}
           noticiasDestacadas={modoAvance1 ? [] : noticiasDestacadas}
           orgulloItems={orgulloItems}
-          docentes={docentes}
+          docentes={docentesCombinados}
           busquedaDocentes={busquedaDocentes}
           setBusquedaDocentes={setBusquedaDocentes}
           calendarioConfig={calendarioConfig}
@@ -3500,7 +3529,7 @@ Universidad Nacional Mayor de San Marcos`;
           areasAcademicas={areasAcademicas}
           facultades={facultades}
           carreras={carreras}
-          docentes={docentes}
+          docentes={docentesCombinados}
           docentesFiltradosHome={docentesFiltradosHome}
           filtroDocenteCarrera={filtroDocenteCarrera}
           filtroDocenteUniversidad={filtroDocenteUniversidad}

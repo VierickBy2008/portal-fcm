@@ -28,6 +28,7 @@ import {
 } from "@/app/data/unmsmEstructuraData";
 import { UNIVERSIDADES_PERU } from "@/app/data/universidadesPeruData";
 import { resolverUniversidadDeDocente } from "@/app/utils/docenteHelpers";
+import { formatearNombreDocente } from "@/app/utils/docentesCatalogoLoader";
 import { obtenerInicialesDocente } from "@/app/utils/portalFormatters";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
 
@@ -477,6 +478,8 @@ export function DocentesView({
               <option value="Principal">Principal</option>
               <option value="Asociado">Asociado</option>
               <option value="Auxiliar">Auxiliar</option>
+              <option value="Investigador">Investigador</option>
+              <option value="Docente">Docente</option>
             </select>
           </div>
 
@@ -491,6 +494,8 @@ export function DocentesView({
               <option value="TODAS">Todas las Condiciones</option>
               <option value="Nombrado">Nombrado</option>
               <option value="Contratado">Contratado</option>
+              <option value="Tiempo Completo">Tiempo Completo</option>
+              <option value="Por verificar">Por verificar</option>
             </select>
           </div>
         </div>
@@ -755,7 +760,7 @@ export function DocentesView({
                                         {doc.foto_url ? (
                                           <OptimizedImage
                                             src={doc.foto_url}
-                                            alt={`${doc.grado_academico} ${doc.nombre_completo}`}
+                                            alt={formatearNombreDocente(doc)}
                                             className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                                           />
                                         ) : (
@@ -788,13 +793,24 @@ export function DocentesView({
 
                                       <div className="p-5 space-y-2">
                                         <div className="flex flex-wrap items-center justify-center gap-1.5">
-                                          <span
-                                            className={`inline-block px-2.5 py-0.5 text-[10px] font-bold uppercase border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 ${
-                                              esHarvard ? "rounded-none" : "rounded-full"
-                                            }`}
-                                          >
-                                            {doc.condicion}
-                                          </span>
+                                          {doc.condicion && doc.condicion !== "Por verificar" ? (
+                                            <span
+                                              className={`inline-block px-2.5 py-0.5 text-[10px] font-bold uppercase border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 ${
+                                                esHarvard ? "rounded-none" : "rounded-full"
+                                              }`}
+                                            >
+                                              {doc.condicion}
+                                            </span>
+                                          ) : null}
+                                          {doc.es_externo_verificado ? (
+                                            <span
+                                              className={`inline-block px-2 py-0.5 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 ${
+                                                esHarvard ? "rounded-none" : "rounded-full"
+                                              }`}
+                                            >
+                                              ✓ {doc.fuente_verificacion || "ORCID"}
+                                            </span>
+                                          ) : null}
                                         </div>
                                         <h4
                                           className={`text-sm sm:text-base font-bold text-[#002855] dark:text-white ${
@@ -803,10 +819,10 @@ export function DocentesView({
                                               : temaGrupo.groupHoverText
                                           } transition-colors leading-snug`}
                                         >
-                                          {doc.grado_academico} {doc.nombre_completo}
+                                          {formatearNombreDocente(doc)}
                                         </h4>
 
-                                        <div className="flex items-center justify-center">
+                                        <div className="flex flex-wrap items-center justify-center gap-1.5">
                                           {statsDoc.total > 0 ? (
                                             <span
                                               className={`inline-flex items-center gap-1 px-2.5 py-0.5 bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800 ${
@@ -829,11 +845,60 @@ export function DocentesView({
                                               <span>Nuevo • Calificar</span>
                                             </span>
                                           )}
+                                          {doc.h_index && doc.h_index > 0 ? (
+                                            <span
+                                              className={`inline-flex items-center px-2 py-0.5 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[10px] font-mono font-bold text-blue-700 dark:text-blue-300 ${
+                                                esHarvard ? "rounded-none" : "rounded-full"
+                                              }`}
+                                            >
+                                              h:{doc.h_index}
+                                            </span>
+                                          ) : null}
                                         </div>
 
                                         <p className="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
                                           {doc.especialidad}
                                         </p>
+
+                                        {(doc.linkedin_url ||
+                                          doc.orcid_url ||
+                                          doc.google_scholar_url ||
+                                          doc.cti_vitae_url ||
+                                          doc.scopus_url ||
+                                          doc.researchgate_url) && (
+                                          <div className="flex flex-wrap items-center justify-center gap-1 pt-1">
+                                            {doc.orcid_url && /0000-/.test(doc.orcid_url) && (
+                                              <span className="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 text-[9px] font-bold">
+                                                ORCID
+                                              </span>
+                                            )}
+                                            {doc.linkedin_url && (
+                                              <span className="px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 text-[9px] font-bold">
+                                                LinkedIn
+                                              </span>
+                                            )}
+                                            {doc.cti_vitae_url && doc.cti_vitae_url.length > 35 && (
+                                              <span className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[9px] font-bold">
+                                                CTI Vitae
+                                              </span>
+                                            )}
+                                            {doc.google_scholar_url && doc.google_scholar_url.length > 30 && (
+                                              <span className="px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 text-[9px] font-bold">
+                                                Scholar
+                                              </span>
+                                            )}
+                                            {doc.scopus_url && (
+                                              <span className="px-1.5 py-0.5 rounded bg-orange-100 dark:bg-orange-950/70 text-orange-800 dark:text-orange-300 text-[9px] font-bold">
+                                                Scopus
+                                              </span>
+                                            )}
+                                            {doc.researchgate_url && (
+                                              <span className="px-1.5 py-0.5 rounded bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 text-[9px] font-bold">
+                                                RG
+                                              </span>
+                                            )}
+                                          </div>
+                                        )}
                                       </div>
                                     </div>
 

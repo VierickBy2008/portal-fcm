@@ -12,6 +12,7 @@ import {
 import type { Carrera, Docente, ResenaDocente } from "@/app/types/portal";
 import { obtenerTemaCarrera } from "@/app/data/portalInitialData";
 import { resolverUniversidadDeDocente } from "@/app/utils/docenteHelpers";
+import { formatearNombreDocente } from "@/app/utils/docentesCatalogoLoader";
 import {
   formatearFechaEspanol,
   obtenerInicialesDocente,
@@ -113,8 +114,16 @@ export function DocenteModal({
                   {carreraDoc?.nombre || docenteModalActivo.carrera_id}
                 </span>
                 <span className="px-2.5 py-0.5 rounded bg-white/20 text-[10px] font-bold text-white">
-                  Docente {docenteModalActivo.categoria_docente} • {docenteModalActivo.condicion}
+                  {docenteModalActivo.categoria_docente}
+                  {docenteModalActivo.condicion && docenteModalActivo.condicion !== "Por verificar"
+                    ? ` • ${docenteModalActivo.condicion}`
+                    : ""}
                 </span>
+                {docenteModalActivo.es_externo_verificado && (
+                  <span className="px-2.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-300/60 text-[10px] font-bold text-emerald-100">
+                    ✓ {docenteModalActivo.fuente_verificacion || "ORCID"}
+                  </span>
+                )}
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/60 text-[11px] font-bold text-amber-200">
                   <Star className="w-3.5 h-3.5 text-amber-300 fill-amber-300" />
                   <span>
@@ -125,10 +134,18 @@ export function DocenteModal({
                 </span>
               </div>
               <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">
-                {docenteModalActivo.grado_academico} {docenteModalActivo.nombre_completo}
+                {formatearNombreDocente(docenteModalActivo)}
               </h3>
               <p className="text-xs text-white/90 font-medium">
-                {univDoc.nombre} • <span className="font-mono">{docenteModalActivo.correo}</span>
+                {univDoc.nombre}
+                {docenteModalActivo.correo ? (
+                  <>
+                    {" "}
+                    • <span className="font-mono">{docenteModalActivo.correo}</span>
+                  </>
+                ) : docenteModalActivo.departamento ? (
+                  <> • {docenteModalActivo.departamento}</>
+                ) : null}
               </p>
             </div>
           </div>
@@ -142,6 +159,37 @@ export function DocenteModal({
         </div>
 
         <div className="p-6 space-y-6 text-xs sm:text-sm">
+          {(docenteModalActivo.obras_count ||
+            docenteModalActivo.citaciones_count ||
+            docenteModalActivo.h_index) ? (
+            <div className="grid grid-cols-3 gap-3">
+              <div className="rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3 text-center">
+                <span className="block text-lg sm:text-xl font-bold text-[#002855] dark:text-white">
+                  {docenteModalActivo.obras_count ?? "—"}
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Publicaciones
+                </span>
+              </div>
+              <div className="rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3 text-center">
+                <span className="block text-lg sm:text-xl font-bold text-[#002855] dark:text-white">
+                  {docenteModalActivo.citaciones_count ?? "—"}
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Citaciones
+                </span>
+              </div>
+              <div className="rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3 text-center">
+                <span className="block text-lg sm:text-xl font-bold text-emerald-700 dark:text-emerald-400">
+                  {docenteModalActivo.h_index ?? "—"}
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Índice h
+                </span>
+              </div>
+            </div>
+          ) : null}
+
           <div className="space-y-1.5">
             <h4 className={`text-xs font-bold uppercase tracking-wider ${temaDoc.textAccent} dark:text-blue-400`}>
               Área de Especialidad Académica
@@ -149,6 +197,13 @@ export function DocenteModal({
             <p className="text-slate-800 dark:text-slate-100 font-semibold leading-relaxed">
               {docenteModalActivo.especialidad}
             </p>
+            {(docenteModalActivo.rol_institucional || docenteModalActivo.departamento) && (
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {[docenteModalActivo.rol_institucional, docenteModalActivo.departamento]
+                  .filter(Boolean)
+                  .join(" • ")}
+              </p>
+            )}
           </div>
 
           <div className="space-y-1.5">
@@ -160,21 +215,23 @@ export function DocenteModal({
             </p>
           </div>
 
-          <div className="space-y-2">
-            <h4 className={`text-xs font-bold uppercase tracking-wider ${temaDoc.textAccent} dark:text-blue-400`}>
-              Asignaturas a su Cargo
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {docenteModalActivo.cursos_dictados.map((cursoStr, i) => (
-                <span
-                  key={i}
-                  className={`px-3 py-1 rounded-xl text-xs font-bold border ${temaDoc.badgeSoft}`}
-                >
-                  {cursoStr}
-                </span>
-              ))}
+          {docenteModalActivo.cursos_dictados.length > 0 && (
+            <div className="space-y-2">
+              <h4 className={`text-xs font-bold uppercase tracking-wider ${temaDoc.textAccent} dark:text-blue-400`}>
+                Asignaturas a su Cargo
+              </h4>
+              <div className="flex flex-wrap gap-2">
+                {docenteModalActivo.cursos_dictados.map((cursoStr, i) => (
+                  <span
+                    key={i}
+                    className={`px-3 py-1 rounded-xl text-xs font-bold border ${temaDoc.badgeSoft}`}
+                  >
+                    {cursoStr}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-4 text-xs">
             <div className="flex items-start gap-2.5">
@@ -183,19 +240,31 @@ export function DocenteModal({
                 <p className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px]">
                   Correo Institucional
                 </p>
-                <p className="font-mono font-bold text-slate-900 dark:text-white break-all">
-                  {docenteModalActivo.correo}
-                </p>
+                {docenteModalActivo.correo ? (
+                  <a
+                    href={`mailto:${docenteModalActivo.correo}`}
+                    className="font-mono font-bold text-slate-900 dark:text-white hover:underline break-all"
+                  >
+                    {docenteModalActivo.correo}
+                  </a>
+                ) : (
+                  <p className="font-semibold text-slate-500 dark:text-slate-400">
+                    No publicado en perfil abierto
+                  </p>
+                )}
               </div>
             </div>
             <div className="flex items-start gap-2.5">
               <Clock className={`w-4 h-4 shrink-0 mt-0.5 ${temaDoc.textAccent} dark:text-blue-400`} />
               <div>
                 <p className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px]">
-                  Horario de Asesoría
+                  {docenteModalActivo.horario_asesoria ? "Horario de Asesoría" : "Fuente de Datos"}
                 </p>
                 <p className="font-semibold text-slate-800 dark:text-slate-200">
-                  {docenteModalActivo.horario_asesoria}
+                  {docenteModalActivo.horario_asesoria ||
+                    (docenteModalActivo.es_externo_verificado
+                      ? `${docenteModalActivo.fuente_verificacion || "ORCID"} (registro público)`
+                      : "Previa coordinación institucional")}
                 </p>
               </div>
             </div>
@@ -204,7 +273,10 @@ export function DocenteModal({
           {(docenteModalActivo.cti_vitae_url ||
             docenteModalActivo.orcid_url ||
             docenteModalActivo.google_scholar_url ||
-            docenteModalActivo.linkedin_url) && (
+            docenteModalActivo.linkedin_url ||
+            docenteModalActivo.scopus_url ||
+            docenteModalActivo.researchgate_url ||
+            docenteModalActivo.perfil_institucional_url) && (
             <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                 Perfiles Científicos e Investigación:
@@ -243,14 +315,47 @@ export function DocenteModal({
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
+                {docenteModalActivo.scopus_url && (
+                  <a
+                    href={docenteModalActivo.scopus_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
+                  >
+                    <span>Scopus</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
+                {docenteModalActivo.researchgate_url && (
+                  <a
+                    href={docenteModalActivo.researchgate_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
+                  >
+                    <span>ResearchGate</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
                 {docenteModalActivo.linkedin_url && (
                   <a
                     href={docenteModalActivo.linkedin_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-950 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
+                    className="px-3 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
                   >
                     <span>LinkedIn</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
+                {docenteModalActivo.perfil_institucional_url && (
+                  <a
+                    href={docenteModalActivo.perfil_institucional_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-950 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
+                  >
+                    <span>Perfil Univ.</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
