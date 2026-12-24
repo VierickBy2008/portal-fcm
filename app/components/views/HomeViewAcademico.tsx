@@ -180,9 +180,8 @@ export function HomeViewAcademico({
             slideActivoHero === 0
               ? overlayColorAcad
               : noticiasDestacadas[slideActivoHero - 1]?.color_fondo || "#4d0713",
-          borderBottomColor: colorAcentoAcad,
         }}
-        className="group relative w-full text-white border-b-4 shadow-2xl overflow-hidden transition-colors duration-700 ease-in-out"
+        className="group relative w-full text-white overflow-hidden transition-colors duration-700 ease-in-out"
       >
         {/* Flechas laterales minimalistas sin contorno circular */}
         {totalSlidesHero > 1 && (
@@ -218,7 +217,7 @@ export function HomeViewAcademico({
           style={{ transform: `translateX(-${slideActivoHero * 100}%)` }}
         >
           {/* SLIDE 0: CAMPUS ACADÉMICO MODERNO — COMPOSICIÓN EDITORIAL IZQUIERDA */}
-          <div className="w-full shrink-0 relative min-h-[520px] sm:min-h-[580px] flex flex-col justify-center px-10 sm:px-16 lg:px-20 py-14 sm:py-16 overflow-hidden">
+          <div className="w-full shrink-0 relative min-h-[540px] sm:min-h-[600px] flex flex-col justify-center px-10 sm:px-16 lg:px-20 pt-14 pb-24 sm:pt-16 sm:pb-28 overflow-hidden">
             <img
               src={bgUrlAcad}
               alt="Campus Académico UNMSM"
@@ -388,7 +387,7 @@ export function HomeViewAcademico({
             return (
             <div
               key={noticia.id}
-              className="w-full shrink-0 relative min-h-[520px] sm:min-h-[580px] flex items-center justify-center px-10 sm:px-16 lg:px-20 py-14 sm:py-16 overflow-hidden"
+              className="w-full shrink-0 relative min-h-[540px] sm:min-h-[600px] flex items-center justify-center px-10 sm:px-16 lg:px-20 pt-14 pb-24 sm:pt-16 sm:pb-28 overflow-hidden"
             >
               {noticia.fondo_imagen_url && (
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -471,39 +470,57 @@ export function HomeViewAcademico({
           })}
         </div>
 
-        {/* Indicadores inferiores minimalistas alineados a la izquierda */}
-        <div className="max-w-7xl mx-auto px-10 sm:px-16 lg:px-20 pb-6 flex items-center justify-start gap-2.5 z-20 relative">
-          <button
-            type="button"
-            onClick={() => cambiarSlideHero(0)}
-            className={`cursor-pointer transition-all duration-300 ${
-              slideActivoHero === 0
-                ? "w-12 sm:w-16 h-[3px] rounded-full bg-amber-200 shadow-sm"
-                : "w-6 sm:w-8 h-[2px] rounded-full bg-white/35 hover:bg-white/70"
-            }`}
-            aria-label="Ir al Slide Principal"
-          />
-          {noticiasDestacadas.map((item, idx) => {
-            const indiceSlide = idx + 1;
-            return (
-              <button
-                key={item.id || idx}
-                type="button"
-                onClick={() => cambiarSlideHero(indiceSlide)}
-                className={`cursor-pointer transition-all duration-300 ${
-                  slideActivoHero === indiceSlide
-                    ? "w-12 sm:w-16 h-[3px] rounded-full bg-amber-200 shadow-sm"
-                    : "w-6 sm:w-8 h-[2px] rounded-full bg-white/35 hover:bg-white/70"
-                }`}
-                aria-label={`Ir al comunicado ${idx + 1}`}
-              />
-            );
-          })}
+        {/* Difuminado inferior elegante integrado con el fondo del portal (sin línea divisoria) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-28 sm:h-36 pointer-events-none z-20 bg-gradient-to-t from-slate-50 via-slate-50/45 via-30% to-transparent dark:from-[#070b14] dark:via-[#070b14]/70 dark:via-38% dark:to-transparent"
+        />
+
+        {/* Sutil brillo ambiental institucional bajo el contenido */}
+        <div
+          aria-hidden="true"
+          className="hidden dark:block absolute inset-x-0 -bottom-10 h-24 pointer-events-none z-10 opacity-35 blur-2xl"
+          style={{
+            background:
+              "radial-gradient(60% 100% at 50% 100%, rgba(139, 21, 21, 0.55) 0%, rgba(0, 40, 85, 0.35) 45%, transparent 100%)",
+          }}
+        />
+
+        {/* Indicadores inferiores flotantes sobre el difuminado */}
+        <div className="absolute bottom-14 sm:bottom-16 inset-x-0 z-30 pointer-events-none">
+          <div className="max-w-7xl mx-auto px-10 sm:px-16 lg:px-20 flex items-center justify-start gap-2.5">
+            <button
+              type="button"
+              onClick={() => cambiarSlideHero(0)}
+              className={`pointer-events-auto cursor-pointer transition-all duration-300 ${
+                slideActivoHero === 0
+                  ? "w-12 sm:w-16 h-[3px] rounded-full bg-amber-200 shadow-sm"
+                  : "w-6 sm:w-8 h-[2px] rounded-full bg-white/40 hover:bg-white/75"
+              }`}
+              aria-label="Ir al Slide Principal"
+            />
+            {noticiasDestacadas.map((item, idx) => {
+              const indiceSlide = idx + 1;
+              return (
+                <button
+                  key={item.id || idx}
+                  type="button"
+                  onClick={() => cambiarSlideHero(indiceSlide)}
+                  className={`pointer-events-auto cursor-pointer transition-all duration-300 ${
+                    slideActivoHero === indiceSlide
+                      ? "w-12 sm:w-16 h-[3px] rounded-full bg-amber-200 shadow-sm"
+                      : "w-6 sm:w-8 h-[2px] rounded-full bg-white/40 hover:bg-white/75"
+                  }`}
+                  aria-label={`Ir al comunicado ${idx + 1}`}
+                />
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* CONTENEDOR CENTRAL DEL CAMPUS ACADÉMICO MODERNO CON PALETA ORIGINAL SAN MARCOS */}
-      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12 sm:space-y-16">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4 sm:pt-8 pb-10 sm:pb-14 space-y-12 sm:space-y-16">
         {/* 2. OFERTA ACADÉMICA JERÁRQUICA: ÁREA (A–E) -> FACULTAD (20) -> ESCUELA PROFESIONAL */}
         <OfertaAcademicaExplorer
           areasAcademicas={areasAcademicas}
