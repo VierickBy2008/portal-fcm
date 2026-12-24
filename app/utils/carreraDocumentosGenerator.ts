@@ -1,4 +1,17 @@
-import type { AreaAcademica, Carrera, ColorTemaUnmsm, CursoMalla, FacultadUnmsm } from "@/app/types/portal";
+import type {
+  AreaAcademica,
+  Carrera,
+  ColorTemaUnmsm,
+  CursoMalla,
+  FacultadUnmsm,
+  UniversidadPeru,
+} from "@/app/types/portal";
+
+function sanitizarUrlHttp(url?: string): string {
+  if (!url) return "";
+  const trimmed = url.trim();
+  return /^https?:\/\//i.test(trimmed) ? trimmed : "";
+}
 
 interface PaletaDocumento {
   dark: string;
@@ -822,14 +835,51 @@ export function generarHtmlPosterOficial(params: {
   facultad?: FacultadUnmsm;
   area?: AreaAcademica;
   originUrl?: string;
+  universidad?: UniversidadPeru;
+  nombrePrograma?: string;
+  unidadAcademica?: string;
+  enfoqueUniversidad?: string;
+  planAnioOverride?: string;
+  fuenteUrl?: string;
+  fuenteNota?: string;
+  creditosPublicados?: boolean;
 }): string {
-  const { carrera, cursos, facultad, area, originUrl = "" } = params;
-  const planAnio = obtenerPlanAnio(carrera);
+  const {
+    carrera,
+    cursos,
+    facultad,
+    area,
+    originUrl = "",
+    universidad,
+    nombrePrograma,
+    unidadAcademica,
+    enfoqueUniversidad,
+    planAnioOverride,
+    fuenteUrl,
+    fuenteNota,
+    creditosPublicados = true,
+  } = params;
+  const esExterna = Boolean(universidad && universidad.id !== "unmsm");
+  const univColor = esExterna ? universidad!.color_hex : "#8B1515";
+  const univToolbarBg = esExterna ? universidad!.color_hex : "#002855";
+  const univSigla = esExterna ? universidad!.sigla : "UNMSM";
+  const univNombre = esExterna
+    ? universidad!.nombre
+    : "Universidad Nacional Mayor de San Marcos";
+  const tituloPrograma = esExterna ? nombrePrograma || carrera.nombre : carrera.nombre;
+  const planAnio = (planAnioOverride && planAnioOverride.trim()) || obtenerPlanAnio(carrera);
   const sigla = obtenerSiglaCarrera(carrera);
-  const nombreFacultad = facultad?.nombre || "Universidad Nacional Mayor de San Marcos";
-  const nombreArea = area ? `Área ${area.letra}: ${area.nombre_corto}` : "UNMSM";
+  const nombreFacultad = esExterna
+    ? unidadAcademica || `Universidad ${universidad!.tipo} • ${universidad!.ciudad}`
+    : facultad?.nombre || "Universidad Nacional Mayor de San Marcos";
+  const nombreArea = area ? `Área ${area.letra}: ${area.nombre_corto}` : univSigla;
   const escudoSrc = `${originUrl}/unmsm-escudo.svg`;
-  const urlCarrera = `https://portal-fcm.vercel.app/#/carreras/${encodeURIComponent(carrera.id)}`;
+  const urlSegura = sanitizarUrlHttp(fuenteUrl);
+  const urlCarrera = esExterna
+    ? urlSegura || sanitizarUrlHttp(universidad!.sitio_web)
+    : `https://portal-fcm.vercel.app/#/carreras/${encodeURIComponent(carrera.id)}`;
+  const usarCreditos = creditosPublicados !== false && cursos.some((c) => c.creditos > 0);
+  const pesoCurso = (c: CursoMalla) => (usarCreditos ? c.creditos : 1);
   const pilares = (carrera.pilares_bento && carrera.pilares_bento.length > 0
     ? carrera.pilares_bento
     : ["Fundamentos Científicos", "Especialidad Profesional", "Innovación e Investigación"]
@@ -846,7 +896,13 @@ export function generarHtmlPosterOficial(params: {
     }
   }
 
-  const ciclosPoster = obtenerCiclosDinamicos(cursos);
+  const ciclosPoster = esExterna
+    ? Array.from(new Set(cursos.map((c) => c.ciclo))).sort((a, b) => a - b)
+    : obtenerCiclosDinamicos(cursos);
+  const rangoCiclosLabel =
+    ciclosPoster.length > 0
+      ? `${ciclosPoster[0]}° al ${ciclosPoster[ciclosPoster.length - 1]}°`
+      : "1° al 10°";
 
   // Estadísticas por área temática y por nivel
   const credArea = {
@@ -880,15 +936,16 @@ export function generarHtmlPosterOficial(params: {
     let espz = 0;
     for (const c of obligSem) {
       const cat = clasificarAreaCurso(c);
-      credArea[cat.clave] += c.creditos;
-      if (s <= 2) credNivel.introductorio += c.creditos;
-      else if (s <= 6) credNivel.intermedio += c.creditos;
-      else if (s <= 8) credNivel.avanzado += c.creditos;
-      else credNivel.proyecto += c.creditos;
+      const peso = pesoCurso(c);
+      credArea[cat.clave] += peso;
+      if (s <= 2) credNivel.introductorio += peso;
+      else if (s <= 6) credNivel.intermedio += peso;
+      else if (s <= 8) credNivel.avanzado += peso;
+      else credNivel.proyecto += peso;
 
-      if (s <= 2) gen += c.creditos;
-      else if (s <= 6) esp += c.creditos;
-      else espz += c.creditos;
+      if (s <= 2) gen += peso;
+      else if (s <= 6) esp += peso;
+      else espz += peso;
     }
     filasDist.push({
       cicloNum: s,
@@ -903,7 +960,10 @@ export function generarHtmlPosterOficial(params: {
   const totalGen = filasDist.reduce((a, r) => a + r.generales, 0);
   const totalEsp = filasDist.reduce((a, r) => a + r.especificos, 0);
   const totalEspz = filasDist.reduce((a, r) => a + r.especializacion, 0);
-  const totalCredCalculados = totalGen + totalEsp + totalEspz || carrera.creditos_bento || 210;
+  const totalCredCalculados =
+    totalGen + totalEsp + totalEspz ||
+    (usarCreditos && !esExterna ? carrera.creditos_bento || 210 : obligatorios.length || 1);
+  const unidadMetrica = usarCreditos ? "cr" : "cursos";
   const pct = (v: number) => ((v / (totalCredCalculados || 1)) * 100).toFixed(1);
 
   // Gráficos de torta SVG
@@ -921,8 +981,8 @@ export function generarHtmlPosterOficial(params: {
     { label: "Proyecto Final", value: Math.round(credNivel.proyecto), color: "#8b5cf6" },
   ];
 
-  // Gráfico de barras SVG (1° al 10°)
-  const maxCredSem = Math.max(...filasDist.map((r) => r.total), 24);
+  // Gráfico de barras SVG dinámico
+  const maxCredSem = Math.max(...filasDist.map((r) => r.total), usarCreditos ? 24 : 8);
   const barChartSvg = (() => {
     const W = 285;
     const H = 105;
@@ -946,7 +1006,7 @@ export function generarHtmlPosterOficial(params: {
       })
       .join("");
 
-    const stepTick = Math.ceil(maxCredSem / 4 / 5) * 5;
+    const stepTick = Math.max(1, Math.ceil(maxCredSem / 4 / (usarCreditos ? 5 : 1)) * (usarCreditos ? 5 : 1));
     const yTicks = [0, stepTick, stepTick * 2, stepTick * 3, stepTick * 4]
       .filter((v) => v <= maxCredSem)
       .map((val) => {
@@ -976,14 +1036,16 @@ export function generarHtmlPosterOficial(params: {
     elecCols[idx % 3].push(el);
   });
 
-  // Filas de los semestres dinámicos (soporta 9, 10, 12 o 13 ciclos como Medicina y Derecho)
+  // Filas de los semestres dinámicos (soporta 5..10, 12, 13 ciclos y evita saturar con >14 nodos por fila)
   const semestresHtml = ciclosPoster.map((s) => {
     const obligSem = obligatorios.filter((c) => c.ciclo === s);
-    const credSem = obligSem.reduce((acc, c) => acc + c.creditos, 0);
+    const credSem = obligSem.reduce((acc, c) => acc + pesoCurso(c), 0);
+    const visibles = obligSem.slice(0, 14);
+    const ocultosCount = obligSem.length - visibles.length;
 
     const cursosHtml =
-      obligSem.length > 0
-        ? obligSem
+      visibles.length > 0
+        ? visibles
             .map((cur) => {
               const cat = clasificarAreaCurso(cur);
               const esCritico =
@@ -999,19 +1061,22 @@ export function generarHtmlPosterOficial(params: {
                   </div>
                   <div class="cn-meta">
                     <span>${cur.tipo_curso === "O" ? "Obligatorio" : "Electivo"}</span>
-                    <strong>${cur.creditos.toFixed(1)} CR</strong>
+                    <strong>${usarCreditos && cur.creditos > 0 ? `${cur.creditos.toFixed(1)} CR` : "Plan oficial"}</strong>
                   </div>
                   <div class="cn-req">${cur.prerequisitos.length > 0 ? `Req: ${escapeHtml(cur.prerequisitos.join(", "))}` : "Sin prerreq."}</div>
                 </div>`;
             })
-            .join("")
-        : `<div class="course-empty-row">Ciclo ${s} configurable desde el Panel CMS (/admin)</div>`;
+            .join("") +
+          (ocultosCount > 0
+            ? `<div class="course-empty-row">+${ocultosCount} asignaturas adicionales en malla completa</div>`
+            : "")
+        : `<div class="course-empty-row">Ciclo ${s} sin cursos obligatorios registrados</div>`;
 
     return `
       <div class="sem-row">
-        <div class="sem-pill">
+        <div class="sem-pill" style="${esExterna ? `background:${univColor};` : ""}">
           <strong>${etiquetaSemestre(s)}</strong>
-          <span>(${obligSem.length > 0 ? `${Math.round(credSem)} cr` : "—"})</span>
+          <span>(${obligSem.length > 0 ? `${Math.round(credSem)} ${unidadMetrica}` : "—"})</span>
         </div>
         <div class="sem-courses">
           ${cursosHtml}
@@ -1019,12 +1084,12 @@ export function generarHtmlPosterOficial(params: {
       </div>`;
   }).join("");
 
-  // Matriz ABET inferior (máximo 42 cursos obligatorios ordenados por ciclo para legibilidad idéntica a MAT-UNMSM-poster-ES.pdf)
+  // Matriz ABET inferior (máximo 42 cursos obligatorios ordenados por ciclo para legibilidad)
   const cursosMatriz = obligatorios.slice(0, 42);
   const abetColsSemColors = ["#94a3b8", "#64748b", "#0ea5e9", "#2563eb", "#4f46e5", "#7c3aed", "#dc2626", "#ea580c", "#059669", "#0f766e"];
   const competenciasAbet = [
-    `ABET-1) Identificar, formular y resolver problemas complejos de ${carrera.nombre} aplicando principios de ciencias e ingeniería.`,
-    `ABET-2) Aplicar el diseño técnico-científico para producir soluciones en ${carrera.nombre} que satisfagan necesidades con rigor y calidad.`,
+    `ABET-1) Identificar, formular y resolver problemas complejos de ${tituloPrograma} aplicando principios de ciencias e ingeniería.`,
+    `ABET-2) Aplicar el diseño técnico-científico para producir soluciones en ${tituloPrograma} que satisfagan necesidades con rigor y calidad.`,
     `ABET-3) Comunicarse eficazmente en forma oral, escrita y técnica con audiencias especializadas y multidisciplinarias.`,
     `ABET-4) Reconocer responsabilidades éticas, legales, sociales y ambientales en el ejercicio profesional y la investigación.`,
     `ABET-5) Funcionar eficazmente como miembro o líder de equipos multidisciplinarios orientados a objetivos y proyectos.`,
@@ -1050,15 +1115,24 @@ export function generarHtmlPosterOficial(params: {
     })
     .join("");
 
-  const nombreEsc = escapeHtml(carrera.nombre);
-  const codigoEsc = escapeHtml(carrera.codigo_escuela || "UNMSM");
+  const nombreEsc = escapeHtml(tituloPrograma);
+  const codigoEsc = esExterna
+    ? escapeHtml(univSigla)
+    : escapeHtml(carrera.codigo_escuela || "UNMSM");
+  const logoBloqueHtml = esExterna
+    ? `<svg width="52" height="52" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+        <circle cx="30" cy="30" r="28" fill="${univColor}" stroke="#0f172a" stroke-width="2" />
+        <circle cx="30" cy="30" r="23" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+        <text x="30" y="34" text-anchor="middle" font-size="${univSigla.length >= 5 ? "11.5" : "13.5"}" font-weight="700" fill="#ffffff">${escapeHtml(univSigla)}</text>
+      </svg>`
+    : `<img src="${escudoSrc}" alt="Escudo UNMSM" onerror="this.style.display='none'" />`;
 
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Póster Curricular Oficial — ${nombreEsc} (${sigla}-UNMSM • Plan ${planAnio})</title>
+  <title>Póster Curricular Oficial — ${nombreEsc} (${sigla}-${escapeHtml(univSigla)} • Plan ${escapeHtml(planAnio)})</title>
   <style>
     @font-face {
       font-family: 'Computer Modern Serif';
@@ -1129,13 +1203,13 @@ export function generarHtmlPosterOficial(params: {
     }
     .toolbar-no-print {
       position: fixed; top: 0; left: 0; right: 0; height: 48px;
-      background: #002855; border-bottom: 3px solid #8B1515;
+      background: ${univToolbarBg}; border-bottom: 3px solid ${esExterna ? "#0f172a" : "#8B1515"};
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 22px; z-index: 9999; color: #ffffff;
       font-family: 'Computer Modern Sans', 'Computer Modern Serif', sans-serif;
     }
     .toolbar-btn {
-      background: #8B1515; color: #fff; border: 1px solid rgba(255,255,255,0.3);
+      background: ${esExterna ? "#0f172a" : "#8B1515"}; color: #fff; border: 1px solid rgba(255,255,255,0.3);
       padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
       font-family: 'Computer Modern Sans', 'Computer Modern Serif', sans-serif;
     }
@@ -1161,7 +1235,7 @@ export function generarHtmlPosterOficial(params: {
     .brand-title-bar img { width: 52px; height: 52px; object-fit: contain; }
     .brand-title-bar h1 { font-size: 22px; font-weight: 700; color: #0f172a; line-height: 1.1; }
     .brand-title-bar .url { font-family: 'Computer Modern Typewriter', monospace; font-size: 11px; color: #1d4ed8; font-weight: 700; margin-left: 8px; }
-    .brand-title-bar .fac-sub { font-size: 11.5px; color: #8B1515; font-weight: 700; font-family: 'Computer Modern Serif', serif; margin-top: 2px; }
+    .brand-title-bar .fac-sub { font-size: 11.5px; color: ${univColor}; font-weight: 700; font-family: 'Computer Modern Serif', serif; margin-top: 2px; }
     .mission-def-grid { display: grid; grid-template-columns: 44% 56%; gap: 8px; }
     .acad-box {
       border: 1.2px solid #1e293b; padding: 6px 9px; font-size: 9.8px; line-height: 1.35;
@@ -1483,58 +1557,62 @@ export function generarHtmlPosterOficial(params: {
 <body>
   <div class="toolbar-no-print">
     <div>
-      <strong>📊 Póster Curricular Oficial UNMSM — E.P. de ${nombreEsc} (${sigla}-UNMSM • Plan ${escapeHtml(planAnio)})</strong>
+      <strong>📊 Póster Curricular Oficial ${escapeHtml(univSigla)} — ${nombreEsc} (${sigla}-${escapeHtml(univSigla)} • Plan ${escapeHtml(planAnio)})</strong>
     </div>
     <button class="toolbar-btn" onclick="window.print()">🖨️ Imprimir / Guardar Póster en PDF (A3 Horizontal)</button>
   </div>
 
   <div class="poster-page">
-    <!-- CABECERA OFICIAL ESTILO FCM -->
+    <!-- CABECERA OFICIAL ESTILO COMPUTER MODERN -->
     <div class="top-header">
       <div class="top-left-block">
         <div class="brand-title-bar">
-          <img src="${escudoSrc}" alt="Escudo UNMSM" onerror="this.style.display='none'" />
+          ${logoBloqueHtml}
           <div>
             <h1>
-              Escuela Profesional de ${nombreEsc}
+              ${esExterna ? nombreEsc : `Escuela Profesional de ${nombreEsc}`}
               <span class="url">${escapeHtml(urlCarrera)}</span>
             </h1>
             <div class="fac-sub">
-              ${escapeHtml(nombreFacultad)} (${codigoEsc}) • ${escapeHtml(nombreArea)} • Plan de Estudios ${escapeHtml(planAnio)} • ${totalCredCalculados} Créditos
+              ${escapeHtml(univNombre)} (${codigoEsc}) • ${escapeHtml(nombreFacultad)} • ${escapeHtml(nombreArea)} • Plan ${escapeHtml(planAnio)} • ${totalCredCalculados} ${usarCreditos ? "Créditos" : "Asignaturas"}
             </div>
           </div>
         </div>
 
         <div class="mission-def-grid">
           <div class="acad-box">
-            <strong class="bhead">Misión y Visión:</strong>
-            ${escapeHtml(carrera.vision_carrera)} ${escapeHtml(carrera.descripcion)}
+            <strong class="bhead">${esExterna ? `Enfoque en ${escapeHtml(univSigla)}:` : "Misión y Visión:"}</strong>
+            ${
+              esExterna
+                ? `${escapeHtml(enfoqueUniversidad || universidad!.enfoque_resumen)}${fuenteNota ? ` <em>(${escapeHtml(fuenteNota)})</em>` : ""}`
+                : `${escapeHtml(carrera.vision_carrera)} ${escapeHtml(carrera.descripcion)}`
+            }
           </div>
           <div class="acad-box">
             <strong class="bhead">Definición y Perfil Profesional:</strong>
-            ${escapeHtml(carrera.perfil_egreso)} Nuestra formación profesional se articula sobre tres ejes fundamentales: <strong>${pilares.map((p) => escapeHtml(p)).join(", ")}</strong>, formando profesionales con rigor científico, innovación tecnológica y responsabilidad social en el marco de la Universidad Nacional Mayor de San Marcos.
+            ${escapeHtml(carrera.perfil_egreso)} Nuestra formación profesional se articula sobre tres ejes fundamentales: <strong>${pilares.map((p) => escapeHtml(p)).join(", ")}</strong>, formando profesionales con rigor científico, innovación tecnológica y responsabilidad social en el marco de la ${escapeHtml(univNombre)}.
           </div>
         </div>
       </div>
 
       <!-- CAJA SUPERIOR DERECHA: CODIFICACIÓN DE CURSOS -->
       <div class="acad-box" style="display:flex;flex-direction:column;justify-content:space-between;">
-        <div class="an-section-title" style="margin-bottom:3px;">Codificación de cursos — ${escapeHtml(sigla)}-UNMSM</div>
+        <div class="an-section-title" style="margin-bottom:3px;">Codificación de cursos — ${escapeHtml(sigla)}-${escapeHtml(univSigla)}</div>
         <div class="code-explain">
           <div><strong>Estructura Oficial (${escapeHtml(codigoEsc)}):</strong></div>
-          <div>• Prefijo institucional + año de plan (<strong>${escapeHtml(planAnio)}</strong>)</div>
-          <div>• Ciclo académico: <strong>1°–2°</strong> Generales, <strong>3°–6°</strong> Específicos, <strong>7°–10°</strong> Especialidad</div>
+          <div>• Prefijo institucional + plan (<strong>${escapeHtml(planAnio)}</strong>)</div>
+          <div>• Ciclos mostrados: <strong>${escapeHtml(rangoCiclosLabel)}</strong> (${ciclosPoster.length} semestres)</div>
           <div>• Tipo: <strong>O</strong> = Obligatorio &nbsp;|&nbsp; <strong>E</strong> = Electivo</div>
           <div class="code-boxes">${digitosEjemploHtml}</div>
         </div>
       </div>
     </div>
 
-    <!-- CUERPO CENTRAL: GRAFO 10 SEMESTRES + PANEL ANALÍTICO DERECHO -->
+    <!-- CUERPO CENTRAL: GRAFO DE SEMESTRES + PANEL ANALÍTICO DERECHO -->
     <div class="main-grid">
       <div class="graph-zone">
         <div class="graph-top-badge">
-          <span class="oval-badge">${escapeHtml(sigla)}-UNMSM</span>
+          <span class="oval-badge" style="${esExterna ? `background:${univColor};` : ""}">${escapeHtml(sigla)}-${escapeHtml(univSigla)}</span>
           <div class="graph-legend">
             <span class="gl-item"><span class="gl-sw" style="background:#cbd5e1"></span>Estudios Generales</span>
             <span class="gl-item"><span class="gl-sw" style="background:#fecaca;border-color:#b91c1c"></span>Ciencias / Fundamentos</span>
@@ -1613,10 +1691,10 @@ export function generarHtmlPosterOficial(params: {
         </div>
 
         <div>
-          <div class="an-section-title">Distribución Curricular — Plan de Estudios ${escapeHtml(planAnio)}</div>
+          <div class="an-section-title">Distribución Curricular — Plan ${escapeHtml(planAnio)} (${escapeHtml(univSigla)})</div>
           <div class="pies-grid">
             <div class="pie-card">
-              <h5>Créditos por área</h5>
+              <h5>${usarCreditos ? "Créditos por área" : "Cursos por área"}</h5>
               ${generarPieSvg(pieAreaSlices, 84)}
               <div class="pie-legend">
                 ${pieAreaSlices
@@ -1629,7 +1707,7 @@ export function generarHtmlPosterOficial(params: {
               </div>
             </div>
             <div class="pie-card">
-              <h5>Créditos por nivel</h5>
+              <h5>${usarCreditos ? "Créditos por nivel" : "Cursos por nivel"}</h5>
               ${generarPieSvg(pieNivelSlices, 84)}
               <div class="pie-legend">
                 ${pieNivelSlices
@@ -1645,7 +1723,7 @@ export function generarHtmlPosterOficial(params: {
         </div>
 
         <div>
-          <div class="an-section-title">Créditos por tipo de curso por semestre</div>
+          <div class="an-section-title">${usarCreditos ? "Créditos" : "Cursos"} por tipo de asignatura por semestre</div>
           ${barChartSvg}
           <div style="display:flex;justify-content:center;gap:8px;font-size:6.5px;font-weight:700;margin-top:2px;">
             <span><span class="pie-dot" style="display:inline-block;background:#dc2626;margin-right:3px;"></span>Estudios Generales</span>
@@ -1678,7 +1756,7 @@ export function generarHtmlPosterOficial(params: {
                 <td>${totalGen} (${pct(totalGen)}%)</td>
                 <td>${totalEsp} (${pct(totalEsp)}%)</td>
                 <td>${totalEspz} (${pct(totalEspz)}%)</td>
-                <td>${totalCredCalculados} cr</td>
+                <td>${totalCredCalculados} ${unidadMetrica}</td>
               </tr>
             </tbody>
           </table>
@@ -1722,8 +1800,12 @@ export function generarHtmlPosterOficial(params: {
       <div><strong>Nivel 2: Usar:</strong> El estudiante aplica conceptos en situaciones prácticas y resolución formal de problemas. Responde: <em>¿Cómo lo haría?</em></div>
       <div><strong>Nivel 3: Evaluar:</strong> El estudiante evalúa, justifica soluciones, diseña modelos y formula propuestas innovadoras. Responde: <em>¿Por qué este método?</em></div>
       <div class="poster-credit-line">
-        <span>${escapeHtml(nombreFacultad)} — Escuela Profesional de ${nombreEsc}, Universidad Nacional Mayor de San Marcos (UNMSM), Plan de Estudios ${escapeHtml(planAnio)}.</span>
-        <span>Grado: ${escapeHtml(carrera.grado_academico)} • Título: ${escapeHtml(carrera.titulo_profesional)}</span>
+        <span>${escapeHtml(univNombre)} (${escapeHtml(univSigla)}) — ${nombreEsc}, Plan ${escapeHtml(planAnio)}.</span>
+        <span>${
+          esExterna
+            ? `Universidad ${escapeHtml(universidad!.tipo)} • Sede: ${escapeHtml(universidad!.ciudad)}${urlSegura ? ` • Fuente: ${escapeHtml(urlSegura)}` : ""}`
+            : `Grado: ${escapeHtml(carrera.grado_academico)} • Título: ${escapeHtml(carrera.titulo_profesional)}`
+        }</span>
       </div>
     </div>
   </div>
@@ -1795,14 +1877,43 @@ export function generarHtmlMallaImprimible(params: {
   cursos: CursoMalla[];
   facultad?: FacultadUnmsm;
   area?: AreaAcademica;
+  universidad?: UniversidadPeru;
+  nombrePrograma?: string;
+  planAnioOverride?: string;
+  creditosPublicados?: boolean;
+  fuenteUrl?: string;
+  fuenteNota?: string;
 }): string {
-  const { carrera, cursos, facultad, area } = params;
-  const planAnio = obtenerPlanAnio(carrera);
-  const nombreFacultad = facultad?.nombre || "Universidad Nacional Mayor de San Marcos";
-  const nombreArea = area ? `Área ${area.letra}: ${area.nombre_corto}` : "UNMSM";
+  const {
+    carrera,
+    cursos,
+    facultad,
+    area,
+    universidad,
+    nombrePrograma,
+    planAnioOverride,
+    creditosPublicados = true,
+    fuenteUrl,
+    fuenteNota,
+  } = params;
+  const esExterna = Boolean(universidad && universidad.id !== "unmsm");
+  const univColor = esExterna ? universidad!.color_hex : "#002855";
+  const univSigla = esExterna ? universidad!.sigla : "UNMSM";
+  const univNombre = esExterna
+    ? universidad!.nombre
+    : "Universidad Nacional Mayor de San Marcos";
+  const tituloProg = esExterna ? nombrePrograma || carrera.nombre : carrera.nombre;
+  const planAnio = (planAnioOverride && planAnioOverride.trim()) || obtenerPlanAnio(carrera);
+  const nombreFacultad = esExterna
+    ? `${universidad!.sigla} — ${universidad!.ciudad}`
+    : facultad?.nombre || "Universidad Nacional Mayor de San Marcos";
+  const nombreArea = area ? `Área ${area.letra}: ${area.nombre_corto}` : univSigla;
+  const usarCreditos = creditosPublicados !== false && cursos.some((c) => c.creditos > 0);
   const totalCreditos = cursos.filter((c) => c.tipo_curso !== "E").reduce((acc, c) => acc + c.creditos, 0);
 
-  const ciclosImpresion = obtenerCiclosDinamicos(cursos);
+  const ciclosImpresion = esExterna
+    ? Array.from(new Set(cursos.map((c) => c.ciclo))).sort((a, b) => a - b)
+    : obtenerCiclosDinamicos(cursos);
   const bloquesCiclosHtml = ciclosImpresion
     .map((numCiclo) => {
       const cursosCiclo = cursos.filter((c) => c.ciclo === numCiclo);
@@ -1811,9 +1922,9 @@ export function generarHtmlMallaImprimible(params: {
         .map(
           (cur) =>
             `<tr>
-              <td style="font-family:monospace;font-weight:700;color:#002855">${escapeHtml(cur.codigo)}</td>
+              <td style="font-family:monospace;font-weight:700;color:${univColor}">${escapeHtml(cur.codigo)}</td>
               <td style="font-weight:600">${escapeHtml(cur.nombre_curso)}</td>
-              <td style="text-align:center">${cur.creditos.toFixed(1)}</td>
+              ${usarCreditos ? `<td style="text-align:center">${cur.creditos.toFixed(1)}</td>` : ""}
               <td style="text-align:center">${cur.tipo_curso === "O" ? "OBLIGATORIO" : "ELECTIVO"}</td>
               <td style="font-family:monospace;font-size:11px">${
                 cur.prerequisitos.length > 0 ? escapeHtml(cur.prerequisitos.join(", ")) : "Ninguno"
@@ -1823,9 +1934,9 @@ export function generarHtmlMallaImprimible(params: {
         .join("");
 
       return `<div style="margin-bottom:16px;page-break-inside:avoid;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden">
-        <div style="background:#002855;color:#FFF;padding:8px 14px;display:flex;justify-content:space-between">
+        <div style="background:${univColor};color:#FFF;padding:8px 14px;display:flex;justify-content:space-between">
           <strong>CICLO ${numCiclo}</strong>
-          <span>${cursosCiclo.length} Asignaturas • ${credCiclo.toFixed(1)} Créditos Obligatorios</span>
+          <span>${cursosCiclo.length} Asignaturas${usarCreditos ? ` • ${credCiclo.toFixed(1)} Créditos Obligatorios` : ""}</span>
         </div>
         <table style="width:100%;border-collapse:collapse;font-size:12px">
           <tbody>${filasHtml || '<tr><td colspan="5" style="color:#64748b;font-style:italic">Sin cursos registrados aún.</td></tr>'}</tbody>
@@ -1834,11 +1945,13 @@ export function generarHtmlMallaImprimible(params: {
     })
     .join("");
 
+  const urlSegura = sanitizarUrlHttp(fuenteUrl);
+
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Plan de Estudios ${escapeHtml(planAnio)} — ${escapeHtml(carrera.nombre)} | UNMSM</title>
+  <title>Plan de Estudios ${escapeHtml(planAnio)} — ${escapeHtml(tituloProg)} | ${escapeHtml(univSigla)}</title>
   <style>
     body{font-family:'Segoe UI',Arial,sans-serif;color:#0F172A;margin:24px}
     td{padding:6px 10px;border-bottom:1px solid #E2E8F0}
@@ -1847,18 +1960,19 @@ export function generarHtmlMallaImprimible(params: {
 </head>
 <body>
   <div class="no-print" style="margin-bottom:16px;text-align:right">
-    <button onclick="window.print()" style="background:#002855;color:#fff;border:none;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer">🖨️ Imprimir / Guardar PDF</button>
+    <button onclick="window.print()" style="background:${univColor};color:#fff;border:none;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer">🖨️ Imprimir / Guardar PDF</button>
   </div>
-  <div style="border-bottom:3px solid #8B1515;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end">
+  <div style="border-bottom:3px solid ${univColor};padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
     <div>
-      <div style="font-size:11px;font-weight:700;color:#8B1515;text-transform:uppercase">Universidad Nacional Mayor de San Marcos • ${escapeHtml(nombreArea)}</div>
-      <h1 style="margin:4px 0;font-size:19px;color:#002855">${escapeHtml(nombreFacultad.toUpperCase())} (${escapeHtml(carrera.codigo_escuela)})</h1>
-      <h2 style="margin:2px 0;font-size:15px">PLAN DE ESTUDIOS ${escapeHtml(planAnio)} — E.P. DE ${escapeHtml(carrera.nombre.toUpperCase())}</h2>
+      <div style="font-size:11px;font-weight:700;color:${univColor};text-transform:uppercase">${escapeHtml(univNombre)} • ${escapeHtml(nombreArea)}</div>
+      <h1 style="margin:4px 0;font-size:19px;color:#0F172A">${escapeHtml(nombreFacultad.toUpperCase())}</h1>
+      <h2 style="margin:2px 0;font-size:15px">PLAN DE ESTUDIOS ${escapeHtml(planAnio)} — ${escapeHtml(tituloProg.toUpperCase())}</h2>
+      ${fuenteNota ? `<div style="font-size:11px;color:#475569;margin-top:4px">${escapeHtml(fuenteNota)}</div>` : ""}
     </div>
-    <div style="text-align:right;font-size:11px">
+    <div style="text-align:right;font-size:11px;white-space:nowrap">
       <div><strong>Asignaturas:</strong> ${cursos.length}</div>
-      <div><strong>Créditos Obligatorios:</strong> ${totalCreditos.toFixed(1)}</div>
-      <div><strong>Grado:</strong> ${escapeHtml(carrera.grado_academico)}</div>
+      ${usarCreditos ? `<div><strong>Créditos Obligatorios:</strong> ${totalCreditos.toFixed(1)}</div>` : ""}
+      ${esExterna && urlSegura ? `<div><a href="${escapeHtml(urlSegura)}" target="_blank" rel="noopener noreferrer" style="color:${univColor};font-weight:700">Fuente oficial ↗</a></div>` : `<div><strong>Grado:</strong> ${escapeHtml(carrera.grado_academico)}</div>`}
     </div>
   </div>
   ${bloquesCiclosHtml}

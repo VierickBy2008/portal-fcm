@@ -22,6 +22,7 @@ import type {
   DisenoPortadaId,
   FacultadUnmsm,
   MallaExternaVerificada,
+  OfertaUniversidadCarrera,
   VistaPortal,
 } from "@/app/types/portal";
 import { obtenerTemaCarrera } from "@/app/data/portalInitialData";
@@ -32,6 +33,10 @@ import {
 } from "@/app/data/unmsmEstructuraData";
 import { obtenerOfertasPorCarrera } from "@/app/data/universidadesPeruData";
 import { obtenerMetaMallaExterna } from "@/app/data/mallasDisponiblesIndex";
+import {
+  generarHtmlMallaImprimible,
+  generarHtmlPosterOficial,
+} from "@/app/utils/carreraDocumentosGenerator";
 import { MallaCurricularInteractiva } from "./MallaCurricularInteractiva";
 
 interface CarreraMallaViewProps {
@@ -196,6 +201,92 @@ export function CarreraMallaView({
         ? prev.filter((c) => c !== numCiclo)
         : [...prev, numCiclo]
     );
+  };
+
+  const abrirHtmlEnPestana = (
+    html: string,
+    ventanaExistente?: Window | null
+  ) => {
+    if (ventanaExistente && !ventanaExistente.closed) {
+      ventanaExistente.document.open();
+      ventanaExistente.document.write(html);
+      ventanaExistente.document.close();
+      return;
+    }
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    window.open(url, "_blank", "noopener,noreferrer");
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  };
+
+  const abrirPosterDeOferta = async (oferta: OfertaUniversidadCarrera) => {
+    if (oferta.universidad.id === "unmsm") {
+      handleDescargarPosterEstudios();
+      return;
+    }
+    const meta = obtenerMetaMallaExterna(carreraActiva.id, oferta.universidad.id);
+    if (!meta) return;
+
+    const cacheKey = `${carreraActiva.id}::${oferta.universidad.id}`;
+    const originUrl = typeof window !== "undefined" ? window.location.origin : "";
+    const ventana =
+      typeof window !== "undefined"
+        ? window.open("", "_blank", "width=1360,height=900")
+        : null;
+
+    let data = mallasCacheRef.current[cacheKey];
+    if (!data) {
+      if (ventana && !ventana.closed) {
+        ventana.document.write(
+          `<!DOCTYPE html><html lang="es"><body style="font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;height:100vh;background:#0f172a;color:#fff;margin:0"><p>Generando póster oficial de ${oferta.universidad.sigla}...</p></body></html>`
+        );
+      }
+      try {
+        const res = await fetch(meta.archivo);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        data = (await res.json()) as MallaExternaVerificada;
+        mallasCacheRef.current[cacheKey] = data;
+      } catch {
+        if (ventana && !ventana.closed) ventana.close();
+        return;
+      }
+    }
+
+    const html = generarHtmlPosterOficial({
+      carrera: carreraActiva,
+      cursos: data.cursos,
+      area: areaActivaObj,
+      originUrl,
+      universidad: oferta.universidad,
+      nombrePrograma: oferta.nombre_programa,
+      unidadAcademica: oferta.unidad_academica,
+      enfoqueUniversidad: oferta.enfoque,
+      planAnioOverride: data.plan_anio,
+      fuenteUrl: data.fuente_oficial_url,
+      fuenteNota: data.fuente_nota,
+      creditosPublicados: data.creditos_publicados !== false,
+    });
+    abrirHtmlEnPestana(html, ventana);
+  };
+
+  const handleDescargarMallaPdfExterna = () => {
+    if (esUnmsm || !mallaExternaActiva) return;
+    const ventana =
+      typeof window !== "undefined"
+        ? window.open("", "_blank", "width=1050,height=850")
+        : null;
+    const html = generarHtmlMallaImprimible({
+      carrera: carreraActiva,
+      cursos: mallaExternaActiva.cursos,
+      area: areaActivaObj,
+      universidad: ofertaActiva.universidad,
+      nombrePrograma: ofertaActiva.nombre_programa,
+      planAnioOverride: mallaExternaActiva.plan_anio,
+      creditosPublicados: mallaExternaActiva.creditos_publicados !== false,
+      fuenteUrl: mallaExternaActiva.fuente_oficial_url,
+      fuenteNota: mallaExternaActiva.fuente_nota,
+    });
+    abrirHtmlEnPestana(html, ventana);
   };
 
   const ciclosLista = useMemo(() => {
@@ -598,13 +689,34 @@ export function CarreraMallaView({
               </div>
 
               <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 print:hidden">
+                {metaMallaExternaActiva && (
+                  <button
+                    type="button"
+                    onClick={() => abrirPosterDeOferta(ofertaActiva)}
+                    className="px-5 py-3.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer gpu-btn"
+                  >
+                    <Download
+                      className="w-4 h-4"
+                      style={{ color: ofertaActiva.universidad.color_hex }}
+                    />
+                    <span>Póster de la Malla ({ofertaActiva.universidad.sigla} • PDF)</span>
+                  </button>
+                )}
                 <a
                   href={ofertaActiva.url_oficial}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-3.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer gpu-btn"
+                  className={`px-5 py-3 rounded-xl font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer gpu-btn ${
+                    metaMallaExternaActiva
+                      ? "bg-black/25 hover:bg-black/35 text-white border border-white/25"
+                      : "bg-white text-slate-900 hover:bg-slate-100"
+                  }`}
                 >
-                  <ExternalLink className="w-4 h-4 text-[#002855]" />
+                  <ExternalLink
+                    className={`w-4 h-4 ${
+                      metaMallaExternaActiva ? "text-white" : "text-[#002855]"
+                    }`}
+                  />
                   <span>Ir al portal oficial de {ofertaActiva.universidad.sigla}</span>
                 </a>
                 <button
@@ -825,6 +937,7 @@ export function CarreraMallaView({
         carreraId={carreraActiva.id}
         mostrarCreditos={true}
         handleDescargarMallaPDF={handleDescargarMallaPDF}
+        handleDescargarPoster={handleDescargarPosterEstudios}
         onIrRepositorioCurso={onIrRepositorioCurso}
       />
         </>
@@ -864,6 +977,8 @@ export function CarreraMallaView({
               mostrarCreditos={mallaExternaActiva.creditos_publicados !== false}
               fuenteUrl={mallaExternaActiva.fuente_oficial_url}
               fuenteNota={mallaExternaActiva.fuente_nota}
+              handleDescargarMallaPDF={handleDescargarMallaPdfExterna}
+              handleDescargarPoster={() => abrirPosterDeOferta(ofertaActiva)}
               onIrRepositorioCurso={onIrRepositorioCurso}
             />
           )}
@@ -982,16 +1097,43 @@ export function CarreraMallaView({
                       })()}
                     </td>
                     <td className="py-3 pl-3 text-right whitespace-nowrap">
-                      <a
-                        href={oferta.url_oficial}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#002855] hover:text-white text-[#002855] dark:text-blue-300 font-bold text-[11px] transition-colors"
-                      >
-                        <span>Visitar</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
+                      <div className="inline-flex items-center gap-1.5 justify-end">
+                        {(oferta.tiene_malla_local ||
+                          Boolean(
+                            obtenerMetaMallaExterna(
+                              carreraActiva.id,
+                              oferta.universidad.id
+                            )
+                          )) && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              abrirPosterDeOferta(oferta);
+                            }}
+                            style={{
+                              backgroundColor: `${oferta.universidad.color_hex}14`,
+                              color: oferta.universidad.color_hex,
+                              borderColor: `${oferta.universidad.color_hex}40`,
+                            }}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border hover:opacity-85 font-bold text-[11px] transition-opacity cursor-pointer"
+                            title={`Abrir póster oficial A3 de ${oferta.universidad.sigla}`}
+                          >
+                            <Download className="w-3 h-3" />
+                            <span>Póster</span>
+                          </button>
+                        )}
+                        <a
+                          href={oferta.url_oficial}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#002855] hover:text-white text-[#002855] dark:text-blue-300 font-bold text-[11px] transition-colors"
+                        >
+                          <span>Visitar</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </div>
                     </td>
                   </tr>
                 );

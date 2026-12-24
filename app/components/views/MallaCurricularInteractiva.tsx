@@ -3,6 +3,7 @@
 import React, { useMemo, useState, useEffect } from "react";
 import {
   ChevronDown,
+  Download,
   ExternalLink,
   Printer,
   Sparkles,
@@ -38,6 +39,7 @@ interface MallaCurricularInteractivaProps {
   fuenteUrl?: string;
   fuenteNota?: string;
   handleDescargarMallaPDF?: () => void;
+  handleDescargarPoster?: () => void;
   onIrRepositorioCurso?: (
     carreraId: CarreraId,
     ciclo: number | "TODOS",
@@ -63,6 +65,7 @@ export function MallaCurricularInteractiva({
   fuenteUrl,
   fuenteNota,
   handleDescargarMallaPDF,
+  handleDescargarPoster,
   onIrRepositorioCurso,
 }: MallaCurricularInteractivaProps) {
   const [cursoHoverCodigo, setCursoHoverCodigo] = useState<string | null>(null);
@@ -199,6 +202,26 @@ export function MallaCurricularInteractiva({
             >
               Vista Columnas / Roadmap
             </button>
+            {handleDescargarPoster && (
+              <button
+                type="button"
+                onClick={handleDescargarPoster}
+                style={
+                  usarColorInline
+                    ? { backgroundColor: univColorHex, borderColor: univColorHex }
+                    : undefined
+                }
+                className={`px-3.5 py-2 ${
+                  usarColorInline
+                    ? "text-white hover:opacity-90"
+                    : "bg-[#002855] hover:bg-[#001c3d] text-white border-[#002855]"
+                } text-xs font-bold border flex items-center gap-1.5 shadow-sm cursor-pointer gpu-btn ${
+                  esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
+                }`}
+              >
+                <Download className="w-3.5 h-3.5" /> Póster de la Malla (PDF)
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {
