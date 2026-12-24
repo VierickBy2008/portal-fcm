@@ -954,6 +954,16 @@ export function DocentesView({
                                               h:{doc.h_index}
                                             </span>
                                           ) : null}
+                                          {doc.cursos_dictados.length > 0 ? (
+                                            <span
+                                              className={`inline-flex items-center px-2 py-0.5 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-[10px] font-bold text-indigo-700 dark:text-indigo-300 ${
+                                                esHarvard ? "rounded-none" : "rounded-full"
+                                              }`}
+                                            >
+                                              {doc.cursos_dictados.length}{" "}
+                                              {doc.cursos_dictados.length === 1 ? "curso" : "cursos"}
+                                            </span>
+                                          ) : null}
                                         </div>
 
                                         <p className="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">

@@ -279,98 +279,102 @@ export function DocenteModal({
             </div>
           </div>
 
-          {(docenteModalActivo.cti_vitae_url ||
-            docenteModalActivo.orcid_url ||
-            docenteModalActivo.google_scholar_url ||
-            docenteModalActivo.linkedin_url ||
-            docenteModalActivo.scopus_url ||
-            docenteModalActivo.researchgate_url ||
-            docenteModalActivo.perfil_institucional_url) && (
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                Perfiles Científicos e Investigación:
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {docenteModalActivo.cti_vitae_url && (
-                  <a
-                    href={docenteModalActivo.cti_vitae_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-xl bg-[#002855] hover:bg-blue-900 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
-                  >
-                    <span>CTI Vitae</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-                {docenteModalActivo.orcid_url && (
-                  <a
-                    href={docenteModalActivo.orcid_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
-                  >
-                    <span>ORCID</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-                {docenteModalActivo.google_scholar_url && (
-                  <a
-                    href={docenteModalActivo.google_scholar_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
-                  >
-                    <span>Google Scholar</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-                {docenteModalActivo.scopus_url && (
-                  <a
-                    href={docenteModalActivo.scopus_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
-                  >
-                    <span>Scopus</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-                {docenteModalActivo.researchgate_url && (
-                  <a
-                    href={docenteModalActivo.researchgate_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
-                  >
-                    <span>ResearchGate</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-                {docenteModalActivo.linkedin_url && (
-                  <a
-                    href={docenteModalActivo.linkedin_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
-                  >
-                    <span>LinkedIn</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-                {docenteModalActivo.perfil_institucional_url && (
-                  <a
-                    href={docenteModalActivo.perfil_institucional_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-950 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
-                  >
-                    <span>Perfil Univ.</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-              </div>
+          <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              Perfiles Científicos e Investigación:
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {docenteModalActivo.cti_vitae_url && (
+                <a
+                  href={docenteModalActivo.cti_vitae_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-xl bg-[#002855] hover:bg-blue-900 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
+                >
+                  <span>CTI Vitae</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+              {docenteModalActivo.orcid_url && (
+                <a
+                  href={docenteModalActivo.orcid_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
+                >
+                  <span>ORCID</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+              {docenteModalActivo.google_scholar_url && (
+                <a
+                  href={docenteModalActivo.google_scholar_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
+                >
+                  <span>Google Scholar</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+              {docenteModalActivo.scopus_url && (
+                <a
+                  href={docenteModalActivo.scopus_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
+                >
+                  <span>Scopus</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+              {docenteModalActivo.researchgate_url && (
+                <a
+                  href={docenteModalActivo.researchgate_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
+                >
+                  <span>ResearchGate</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+              {docenteModalActivo.linkedin_url && (
+                <a
+                  href={docenteModalActivo.linkedin_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
+                >
+                  <span>LinkedIn</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+              {docenteModalActivo.perfil_institucional_url && (
+                <a
+                  href={docenteModalActivo.perfil_institucional_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-950 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
+                >
+                  <span>Perfil Univ.</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+              <a
+                href={`https://peru.misprofesores.com/Buscar?q=${encodeURIComponent(
+                  docenteModalActivo.nombre_completo
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Buscar reseñas externas directamente en MisProfesores.com Perú"
+                className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
+              >
+                <span>MisProfesores.com</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
-          )}
+          </div>
 
           {/* CALIFICACIONES Y OPINIONES ESTUDIANTILES */}
           <div className="pt-6 border-t-2 border-slate-200 dark:border-slate-800 space-y-6">
