@@ -100,15 +100,28 @@ export function HomeViewAcademico({
     heroConfigAcademico?.descripcion_campus ||
     HERO_CONFIG_ACADEMICO_INICIAL.descripcion_campus;
 
-  // Separación editorial elegante (upright + cursiva estilo revista de lujo)
-  const [tituloPrincipalRecto, tituloPrincipalCursiva] = (() => {
-    const limpio = tituloAcad.trim();
+  // Separación editorial elegante (upright + cursiva, sin dejar conectores sueltos como "y")
+  const dividirTituloEditorial = (texto: string): [string, string] => {
+    const limpio = texto.trim();
+    const conectores = new Set(["y", "e", "o", "de", "del", "en", "a", "con", "por", "para", "la", "el", "los", "las"]);
     if (limpio.includes("—")) {
       const [antes, despues] = limpio.split("—", 2);
       const resto = (despues || "").trim();
       const palabrasResto = resto.split(/\s+/).filter(Boolean);
+      const idxY = palabrasResto.findIndex(
+        (w, i) => i >= 1 && i <= palabrasResto.length - 2 && (w.toLowerCase() === "y" || w.toLowerCase() === "e")
+      );
+      if (idxY !== -1) {
+        return [
+          `${antes.trim()} — ${palabrasResto.slice(0, idxY).join(" ")}`,
+          palabrasResto.slice(idxY).join(" "),
+        ];
+      }
       if (palabrasResto.length >= 4) {
-        const corte = Math.max(2, palabrasResto.length - 3);
+        let corte = Math.max(2, palabrasResto.length - 3);
+        while (corte > 1 && conectores.has(palabrasResto[corte - 1].toLowerCase())) {
+          corte -= 1;
+        }
         return [
           `${antes.trim()} — ${palabrasResto.slice(0, corte).join(" ")}`,
           palabrasResto.slice(corte).join(" "),
@@ -117,12 +130,17 @@ export function HomeViewAcademico({
       return [antes.trim(), resto];
     }
     const palabras = limpio.split(/\s+/).filter(Boolean);
-    if (palabras.length >= 3) {
-      const corte = Math.max(1, palabras.length - 2);
+    if (palabras.length >= 4) {
+      let corte = Math.max(2, palabras.length - 3);
+      while (corte > 1 && conectores.has(palabras[corte - 1].toLowerCase())) {
+        corte -= 1;
+      }
       return [palabras.slice(0, corte).join(" "), palabras.slice(corte).join(" ")];
     }
     return [limpio, ""];
-  })();
+  };
+
+  const [tituloPrincipalRecto, tituloPrincipalCursiva] = dividirTituloEditorial(tituloAcad);
 
   if (cargandoConfig && carreras.length === 0) {
     return (
@@ -364,10 +382,12 @@ export function HomeViewAcademico({
           </div>
 
           {/* SLIDES SIGUIENTES (1..N): COMUNICADOS DESTACADOS */}
-          {noticiasDestacadas.map((noticia) => (
+          {noticiasDestacadas.map((noticia) => {
+            const [notRecto, notCursiva] = dividirTituloEditorial(noticia.titulo);
+            return (
             <div
               key={noticia.id}
-              className="w-full shrink-0 relative min-h-[520px] sm:min-h-[580px] flex items-center justify-center px-6 sm:px-16 py-12 sm:py-16 overflow-hidden"
+              className="w-full shrink-0 relative min-h-[520px] sm:min-h-[580px] flex items-center justify-center px-10 sm:px-16 lg:px-20 py-14 sm:py-16 overflow-hidden"
             >
               {noticia.fondo_imagen_url && (
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -395,17 +415,30 @@ export function HomeViewAcademico({
               )}
 
               <div className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-10 items-center relative z-10">
-                <div className="md:col-span-7 space-y-4 sm:space-y-5 text-left">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-black/45 text-red-200 border border-white/20 shadow-sm backdrop-blur-xs">
-                    <Sparkles className="w-3.5 h-3.5 text-red-400" />
-                    {noticia.categoria || "Comunicado Oficial"}
-                  </span>
+                <div className="md:col-span-7 space-y-5 text-left">
+                  <div className="inline-flex items-center gap-3">
+                    <span
+                      className="w-8 h-px shrink-0 bg-amber-300/85"
+                      aria-hidden="true"
+                    />
+                    <span className="font-editorial-dna italic text-sm sm:text-base tracking-[0.06em] uppercase text-amber-200/95">
+                      {noticia.categoria || "Comunicado Oficial"}
+                    </span>
+                  </div>
 
-                  <h2 className="font-editorial-dna text-3xl sm:text-4xl lg:text-5xl font-normal text-white leading-[1.06] drop-shadow-md">
-                    {noticia.titulo}
+                  <h2 className="font-editorial-dna text-[2.4rem] sm:text-[3.3rem] lg:text-[3.95rem] font-normal tracking-[-0.018em] text-white leading-[1.03] drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
+                    <span>{notRecto}</span>
+                    {notCursiva && (
+                      <>
+                        <br />
+                        <em className="italic font-normal text-amber-50/95">
+                          {notCursiva}
+                        </em>
+                      </>
+                    )}
                   </h2>
 
-                  <p className="text-xs sm:text-sm md:text-base text-white/90 line-clamp-3 leading-relaxed max-w-xl">
+                  <p className="font-editorial-dna text-lg sm:text-[1.3rem] font-normal text-blue-50/88 line-clamp-3 leading-snug max-w-xl">
                     {noticia.resumen}
                   </p>
 
@@ -433,7 +466,8 @@ export function HomeViewAcademico({
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Indicadores inferiores minimalistas alineados a la izquierda */}
