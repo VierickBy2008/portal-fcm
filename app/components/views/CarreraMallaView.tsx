@@ -269,22 +269,42 @@ export function CarreraMallaView({
     abrirHtmlEnPestana(html, ventana);
   };
 
-  const handleDescargarMallaPdfExterna = () => {
-    if (esUnmsm || !mallaExternaActiva) return;
+  const handleDescargarMallaPdfExterna = async () => {
+    if (esUnmsm || !metaMallaExternaActiva) return;
+    const cacheKey = `${carreraActiva.id}::${ofertaActiva.universidad.id}`;
     const ventana =
       typeof window !== "undefined"
         ? window.open("", "_blank", "width=1050,height=850")
         : null;
+
+    let data = mallaExternaActiva || mallasCacheRef.current[cacheKey];
+    if (!data) {
+      if (ventana && !ventana.closed) {
+        ventana.document.write(
+          `<!DOCTYPE html><html lang="es"><body style="font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;height:100vh;background:#0f172a;color:#fff;margin:0"><p>Generando malla curricular oficial de ${ofertaActiva.universidad.sigla}...</p></body></html>`
+        );
+      }
+      try {
+        const res = await fetch(metaMallaExternaActiva.archivo);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        data = (await res.json()) as MallaExternaVerificada;
+        mallasCacheRef.current[cacheKey] = data;
+      } catch {
+        if (ventana && !ventana.closed) ventana.close();
+        return;
+      }
+    }
+
     const html = generarHtmlMallaImprimible({
       carrera: carreraActiva,
-      cursos: mallaExternaActiva.cursos,
+      cursos: data.cursos,
       area: areaActivaObj,
       universidad: ofertaActiva.universidad,
       nombrePrograma: ofertaActiva.nombre_programa,
-      planAnioOverride: mallaExternaActiva.plan_anio,
-      creditosPublicados: mallaExternaActiva.creditos_publicados !== false,
-      fuenteUrl: mallaExternaActiva.fuente_oficial_url,
-      fuenteNota: mallaExternaActiva.fuente_nota,
+      planAnioOverride: data.plan_anio,
+      creditosPublicados: data.creditos_publicados !== false,
+      fuenteUrl: data.fuente_oficial_url,
+      fuenteNota: data.fuente_nota,
     });
     abrirHtmlEnPestana(html, ventana);
   };
@@ -725,14 +745,25 @@ export function CarreraMallaView({
                   />
                   <span>Ir al portal oficial de {ofertaActiva.universidad.sigla}</span>
                 </a>
-                <button
-                  type="button"
-                  onClick={() => setUniversidadActivaId("unmsm")}
-                  className="px-4 py-2.5 rounded-xl bg-black/25 hover:bg-black/35 text-white text-xs font-semibold flex items-center justify-center gap-2 border border-white/25 cursor-pointer gpu-btn"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-emerald-300" />
-                  <span>Ver malla interactiva cargada (UNMSM)</span>
-                </button>
+                {metaMallaExternaActiva ? (
+                  <button
+                    type="button"
+                    onClick={handleDescargarMallaPdfExterna}
+                    className="px-4 py-2.5 rounded-xl bg-black/25 hover:bg-black/35 text-white text-xs font-semibold flex items-center justify-center gap-2 border border-white/25 cursor-pointer gpu-btn"
+                  >
+                    <Download className="w-4 h-4 text-emerald-300" />
+                    <span>Malla Curricular ({ofertaActiva.universidad.sigla} • PDF)</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleDescargarMallaPDF}
+                    className="px-4 py-2.5 rounded-xl bg-black/25 hover:bg-black/35 text-white text-xs font-semibold flex items-center justify-center gap-2 border border-white/25 cursor-pointer gpu-btn"
+                  >
+                    <Download className="w-4 h-4 text-emerald-300" />
+                    <span>Descargar Malla en PDF (UNMSM)</span>
+                  </button>
+                )}
               </div>
             </div>
 
