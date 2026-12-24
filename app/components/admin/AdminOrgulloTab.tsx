@@ -65,6 +65,7 @@ export function AdminOrgulloTab({
   const [autoPublicando, setAutoPublicando] = useState(false);
   const [autoResumen, setAutoResumen] = useState<{
     nuevosPublicados: number;
+    imagenesActualizadas?: number;
     totalCandidatosRss: number;
     totalFiltradosLogro: number;
     duplicadosOmitidos: number;
@@ -186,16 +187,22 @@ export function AdminOrgulloTab({
             Rastreo y Publicación Automática de Logros Estudiantiles
           </h4>
           <p className="text-xs text-blue-100/90 max-w-2xl leading-relaxed">
-            Busca noticias reales verificadas de estudiantes peruanos premiados en olimpiadas,
-            becas, hackathones y congresos internacionales, filtra con IA los de mayor impacto y
-            los publica automáticamente en <strong>Orgullo Universitario</strong> sin duplicados.
-            Programado diariamente a las 08:00 a.m. (hora Lima) vía Vercel Cron.
+            Rastrea noticias reales verificadas de estudiantes peruanos premiados en olimpiadas,
+            becas, hackathones y congresos internacionales, extrae su{" "}
+            <strong>fotografía real del artículo</strong> (alojada en Supabase Storage) y la
+            publica automáticamente en <strong>Orgullo Universitario</strong> sin duplicados.
+            Se actualiza solo cada 6 horas y mediante Vercel Cron diario (08:00 a.m. Lima).
           </p>
           {autoResumen && (
             <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold">
               <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-300/40 text-emerald-200">
                 +{autoResumen.nuevosPublicados} publicados
               </span>
+              {typeof autoResumen.imagenesActualizadas === "number" && (
+                <span className="px-2 py-0.5 rounded bg-sky-500/20 border border-sky-300/40 text-sky-200">
+                  {autoResumen.imagenesActualizadas} fotos reales actualizadas
+                </span>
+              )}
               <span className="px-2 py-0.5 rounded bg-white/10 text-blue-100">
                 {autoResumen.totalFiltradosLogro}/{autoResumen.totalCandidatosRss} logros detectados
               </span>

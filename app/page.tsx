@@ -1210,6 +1210,29 @@ export default function PortalFacultadCienciasMatematicas() {
               window.localStorage.setItem("fcm_hero_config_academico", JSON.stringify(heroNormalizado));
           }
         }
+        // Chequeo silencioso automático cada 6 h (con bloqueo en servidor) para publicar nuevos logros y fotos reales
+        if (activo) {
+          void fetch("/api/public/orgullo-sync", { method: "POST" })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((syncData) => {
+              if (
+                activo &&
+                syncData?.ok &&
+                syncData?.updated &&
+                Array.isArray(syncData.orgullo_data) &&
+                syncData.orgullo_data.length > 0
+              ) {
+                setOrgulloItems(syncData.orgullo_data);
+                if (typeof window !== "undefined") {
+                  window.localStorage.setItem(
+                    "fcm_orgullo_data",
+                    JSON.stringify(syncData.orgullo_data)
+                  );
+                }
+              }
+            })
+            .catch(() => {});
+        }
       } catch {
         // Mantiene estado por defecto si la tabla aún no fue creada
       } finally {
