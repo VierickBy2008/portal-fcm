@@ -38,8 +38,13 @@ const OVERLAY_MIN_MS = 350;
 const OVERLAY_QUIET_MS = 450;
 const OVERLAY_MAX_MS = 5500;
 const OVERLAY_SKIP_DELAY_MS = 2200;
+const OVERLAY_ROUTE_MIN_MS = 260;
+const OVERLAY_ROUTE_QUIET_MS = 420;
+const OVERLAY_ROUTE_MAX_MS = 4200;
+const OVERLAY_ROUTE_SKIP_DELAY_MS = 1800;
 
 type OverlayPhase = "preparing" | "translating" | "finishing" | "restoring";
+type OverlayTimingMode = "full" | "route";
 
 interface OverlayState {
   visible: boolean;
@@ -49,6 +54,7 @@ interface OverlayState {
   phase: OverlayPhase;
   showSkip: boolean;
   errorMsg: string | null;
+  mode: OverlayTimingMode;
 }
 
 const INITIAL_OVERLAY_STATE: OverlayState = {
@@ -59,6 +65,7 @@ const INITIAL_OVERLAY_STATE: OverlayState = {
   phase: "preparing",
   showSkip: false,
   errorMsg: null,
+  mode: "full",
 };
 
 let overlayState: OverlayState = { ...INITIAL_OVERLAY_STATE };
@@ -68,6 +75,7 @@ let activeObserver: MutationObserver | null = null;
 let activeTimers: number[] = [];
 let preconnectAdded = false;
 let gtScriptState: "idle" | "loading" | "ready" | "error" = "idle";
+let lastRouteTriggerAt = 0;
 const gtReadyQueue: Array<() => void> = [];
 const gtErrorQueue: Array<() => void> = [];
 
@@ -389,19 +397,33 @@ function isInsideIgnoredElement(node: Node | null): boolean {
  * etiquetas `<font>` y reemplazos de texto) y cierra la pantalla de carga
  * cuando el DOM se estabiliza.
  */
-function watchUntilTranslated(runId: number, baselineTexts: string[]) {
+function watchUntilTranslated(
+  runId: number,
+  baselineTexts: string[],
+  mode: OverlayTimingMode = "full",
+  langCode?: string
+) {
   if (typeof document === "undefined" || runId !== activeRunId) return;
   const startedAt = Date.now();
+  const minMs = mode === "route" ? OVERLAY_ROUTE_MIN_MS : OVERLAY_MIN_MS;
+  const quietMs = mode === "route" ? OVERLAY_ROUTE_QUIET_MS : OVERLAY_QUIET_MS;
+  const maxMs = mode === "route" ? OVERLAY_ROUTE_MAX_MS : OVERLAY_MAX_MS;
+  const skipDelayMs =
+    mode === "route" ? OVERLAY_ROUTE_SKIP_DELAY_MS : OVERLAY_SKIP_DELAY_MS;
+  // Ignorar el primer instante de render de React al cambiar de sección
+  const ignoreReactMountUntil = mode === "route" ? startedAt + 140 : startedAt;
+
   let sawTranslationSignal = false;
   let finishingScheduled = false;
   let quietTimer: number | null = null;
+  let activeBaseline = baselineTexts;
 
   const finishWhenMinElapsed = () => {
     if (runId !== activeRunId || finishingScheduled) return;
     finishingScheduled = true;
     emitOverlay({ phase: "finishing" });
     const elapsed = Date.now() - startedAt;
-    const remaining = Math.max(0, OVERLAY_MIN_MS - elapsed);
+    const remaining = Math.max(0, minMs - elapsed);
     const t = window.setTimeout(() => {
       dismissOverlay(runId);
     }, Math.max(120, remaining));
@@ -414,7 +436,7 @@ function watchUntilTranslated(runId: number, baselineTexts: string[]) {
     quietTimer = window.setTimeout(() => {
       if (runId !== activeRunId || finishingScheduled) return;
       finishWhenMinElapsed();
-    }, OVERLAY_QUIET_MS);
+    }, quietMs);
     activeTimers.push(quietTimer);
   };
 
@@ -433,6 +455,7 @@ function watchUntilTranslated(runId: number, baselineTexts: string[]) {
 
   const observer = new MutationObserver((mutations) => {
     if (runId !== activeRunId) return;
+    const now = Date.now();
     for (const m of mutations) {
       if (m.target === html && m.type === "attributes" && m.attributeName === "class") {
         if (
@@ -448,6 +471,7 @@ function watchUntilTranslated(runId: number, baselineTexts: string[]) {
       if (isInsideIgnoredElement(m.target)) continue;
 
       if (m.type === "characterData") {
+        if (now < ignoreReactMountUntil) continue;
         markSignal();
         return;
       }
@@ -475,6 +499,28 @@ function watchUntilTranslated(runId: number, baselineTexts: string[]) {
   });
   activeObserver = observer;
 
+  // En navegación SPA, tomar el baseline de texto cuando React ya montó la nueva sección
+  if (mode === "route") {
+    const captureTimer = window.setTimeout(() => {
+      if (runId !== activeRunId || finishingScheduled) return;
+      activeBaseline = snapshotVisibleText();
+    }, 90);
+    activeTimers.push(captureTimer);
+
+    // Si Google Translate aún no empieza a traducir la nueva sección tras 650ms,
+    // hacer un recordatorio suave en `.goog-te-combo` (solo si ya coincide con el idioma).
+    if (langCode) {
+      const nudgeTimer = window.setTimeout(() => {
+        if (runId !== activeRunId || finishingScheduled || sawTranslationSignal) return;
+        const combo = document.querySelector<HTMLSelectElement>(".goog-te-combo");
+        if (combo && combo.value === langCode) {
+          combo.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      }, 650);
+      activeTimers.push(nudgeTimer);
+    }
+  }
+
   // Chequeo rápido de texto por si Google Translate mutó en lote antes del primer tick
   const pollText = window.setInterval(() => {
     if (runId !== activeRunId || finishingScheduled) {
@@ -482,28 +528,30 @@ function watchUntilTranslated(runId: number, baselineTexts: string[]) {
       return;
     }
     if (
-      html.classList.contains("translated-ltr") ||
-      html.classList.contains("translated-rtl")
+      mode === "full" &&
+      (html.classList.contains("translated-ltr") ||
+        html.classList.contains("translated-rtl"))
     ) {
       if (!sawTranslationSignal) markSignal();
     }
+    if (Date.now() < ignoreReactMountUntil) return;
     const current = snapshotVisibleText();
     if (
-      baselineTexts.length > 0 &&
+      activeBaseline.length > 0 &&
       current.length > 0 &&
-      baselineTexts.some((txt, idx) => current[idx] && current[idx] !== txt)
+      activeBaseline.some((txt, idx) => current[idx] && current[idx] !== txt)
     ) {
       markSignal();
     }
   }, 180);
-  // Registrar limpieza como timeout wrapper? Guardamos también el cleanup en disconnect
+
   const origDisconnect = observer.disconnect.bind(observer);
   observer.disconnect = () => {
     window.clearInterval(pollText);
     origDisconnect();
   };
 
-  if (alreadyMarkedTranslated) {
+  if (alreadyMarkedTranslated && mode === "full") {
     // Si ya estaba traducida, dar una ventana corta para captar el nuevo idioma
     const t = window.setTimeout(() => {
       if (!sawTranslationSignal && runId === activeRunId) {
@@ -511,6 +559,14 @@ function watchUntilTranslated(runId: number, baselineTexts: string[]) {
       }
     }, 1100);
     activeTimers.push(t);
+  } else if (mode === "route") {
+    // Si la sección nueva tenía muy poco texto o ya estaba en caché, no retener de más
+    const routeFallback = window.setTimeout(() => {
+      if (!sawTranslationSignal && runId === activeRunId) {
+        scheduleQuietCheck();
+      }
+    }, 1600);
+    activeTimers.push(routeFallback);
   }
 
   // Botón discreto "Continuar ahora" si la red demora
@@ -518,7 +574,7 @@ function watchUntilTranslated(runId: number, baselineTexts: string[]) {
     if (runId === activeRunId && !finishingScheduled) {
       emitOverlay({ showSkip: true });
     }
-  }, OVERLAY_SKIP_DELAY_MS);
+  }, skipDelayMs);
   activeTimers.push(skipTimer);
 
   // Tope de seguridad para nunca bloquear al usuario
@@ -526,7 +582,7 @@ function watchUntilTranslated(runId: number, baselineTexts: string[]) {
     if (runId === activeRunId) {
       dismissOverlay(runId);
     }
-  }, OVERLAY_MAX_MS);
+  }, maxMs);
   activeTimers.push(maxTimer);
 }
 
@@ -545,6 +601,7 @@ function startTranslationFlow(langCode: string, fromLang: string) {
     phase: gtScriptState === "ready" ? "translating" : "preparing",
     showSkip: false,
     errorMsg: null,
+    mode: "full",
   });
 
   // Una vez que React pintó la pantalla oficial, retirar el splash CSS inicial
@@ -558,7 +615,7 @@ function startTranslationFlow(langCode: string, fromLang: string) {
     () => {
       if (runId !== activeRunId) return;
       emitOverlay({ phase: "translating" });
-      watchUntilTranslated(runId, baselineTexts);
+      watchUntilTranslated(runId, baselineTexts, "full", langCode);
       applyComboLanguage(langCode, runId);
     },
     () => {
@@ -581,11 +638,87 @@ function startTranslationFlow(langCode: string, fromLang: string) {
 }
 
 /**
+ * Cubre instantáneamente el cambio de sección en SPA cuando el portal está
+ * traducido a otro idioma, evitando que el usuario vea español por segundos
+ * mientras Google Translate traduce el nuevo contenido montado por React.
+ */
+export function triggerRouteTranslationCover(targetPath?: string) {
+  if (typeof window === "undefined") return;
+
+  const lower = (targetPath || "").toLowerCase();
+  if (
+    lower.startsWith("/admin") ||
+    lower.startsWith("/tutorias") ||
+    lower.startsWith("#/admin") ||
+    lower.startsWith("#/tutorias") ||
+    (!targetPath && isSensitiveLocationNow())
+  ) {
+    activeRunId += 1;
+    clearActiveTranslationWatches();
+    clearPreHydrationFlag();
+    if (overlayState.visible) {
+      emitOverlay({ ...INITIAL_OVERLAY_STATE });
+    }
+    return;
+  }
+
+  const cookieLang = readGoogTransLang();
+  if (cookieLang === "es") return;
+
+  // Evitar reiniciar dos veces seguidas (p. ej. llamada en `navegar` + cambio de `routeKey`)
+  const now = Date.now();
+  if (now - lastRouteTriggerAt < 180 && overlayState.visible && !overlayState.closing) {
+    return;
+  }
+  lastRouteTriggerAt = now;
+
+  // Si el motor todavía no cargó, usar el flujo completo (sin reiniciar uno ya activo)
+  if (gtScriptState !== "ready") {
+    if (
+      overlayState.visible &&
+      !overlayState.closing &&
+      overlayState.mode === "full" &&
+      overlayState.targetLang === cookieLang
+    ) {
+      return;
+    }
+    startTranslationFlow(cookieLang, "es");
+    return;
+  }
+
+  activeRunId += 1;
+  const runId = activeRunId;
+  clearActiveTranslationWatches();
+
+  emitOverlay({
+    visible: true,
+    closing: false,
+    targetLang: cookieLang,
+    fromLang: "es",
+    phase: "translating",
+    showSkip: false,
+    errorMsg: null,
+    mode: "route",
+  });
+
+  // Esperar a que React monte la nueva sección detrás de la pantalla oficial
+  watchUntilTranslated(runId, [], "route", cookieLang);
+
+  const hardTimeout = window.setTimeout(() => {
+    if (runId === activeRunId && overlayState.visible) {
+      dismissOverlay(runId);
+    }
+  }, OVERLAY_ROUTE_MAX_MS + 900);
+  activeTimers.push(hardTimeout);
+}
+
+/**
  * Pantalla oficial de carga de traducción MATHUB.
  * Montar una única vez en la raíz del portal (`app/page.tsx`).
  */
-export function TranslationOverlay() {
+export function TranslationOverlay({ routeKey }: { routeKey?: string }) {
   const [state, setState] = useState<OverlayState>(overlayState);
+  const prevRouteKeyRef = useRef<string | undefined>(routeKey);
 
   useEffect(() => {
     setState(overlayState);
@@ -596,6 +729,20 @@ export function TranslationOverlay() {
     };
   }, []);
 
+  // Red de seguridad: también cubrir navegaciones por botón atrás/adelante, hash o estado directo
+  useEffect(() => {
+    if (routeKey === undefined) return;
+    if (prevRouteKeyRef.current === undefined) {
+      prevRouteKeyRef.current = routeKey;
+      return;
+    }
+    if (prevRouteKeyRef.current === routeKey) return;
+    prevRouteKeyRef.current = routeKey;
+
+    const basePath = routeKey.split("|")[0] || "/";
+    triggerRouteTranslationCover(basePath);
+  }, [routeKey]);
+
   if (!state.visible) return null;
 
   const target =
@@ -604,16 +751,21 @@ export function TranslationOverlay() {
     IDIOMAS_PORTAL.find((i) => i.code === state.fromLang) || IDIOMAS_PORTAL[0];
 
   const isRestoring = state.phase === "restoring";
+  const isRouteMode = state.mode === "route" && !isRestoring;
 
   const statusText = state.errorMsg
     ? state.errorMsg
     : isRestoring
       ? "Restaurando la edición original en español…"
-      : state.phase === "preparing"
-        ? `Preparando traducción a ${target.native}…`
-        : state.phase === "finishing"
-          ? "Ajustando diseño, menús y tipografía…"
-          : `Traduciendo el portal a ${target.native}…`;
+      : isRouteMode
+        ? state.phase === "finishing"
+          ? "Preparando vista traducida…"
+          : `Traduciendo esta sección a ${target.native}…`
+        : state.phase === "preparing"
+          ? `Preparando traducción a ${target.native}…`
+          : state.phase === "finishing"
+            ? "Ajustando diseño, menús y tipografía…"
+            : `Traduciendo el portal a ${target.native}…`;
 
   return (
     <div
@@ -680,6 +832,13 @@ export function TranslationOverlay() {
           <Globe className="w-3.5 h-3.5 text-amber-300 shrink-0" />
           {isRestoring ? (
             <span className="text-amber-200 font-bold">ES · Español</span>
+          ) : isRouteMode ? (
+            <>
+              <span className="font-mono text-[11px] text-amber-300 font-bold">
+                {target.short}
+              </span>
+              <span className="text-white font-bold">{target.native}</span>
+            </>
           ) : (
             <>
               <span className="font-mono text-[11px] opacity-80">{origin.short}</span>
