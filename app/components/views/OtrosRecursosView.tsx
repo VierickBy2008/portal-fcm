@@ -20,6 +20,7 @@ import type {
 } from "@/app/types/portal";
 import { RepositoriosHubBar } from "@/app/components/views/RepositoriosHubBar";
 import { sanitizarUrlSegura } from "@/app/utils/securitySanitizer";
+import { useI18n } from "@/app/i18n/I18nProvider";
 
 interface OtrosRecursosViewProps {
   disenoActivo?: DisenoPortadaId;
@@ -40,6 +41,7 @@ export function OtrosRecursosView({
   navegar,
   lanzarToast,
 }: OtrosRecursosViewProps) {
+  const { t } = useI18n();
   const esHarvard = disenoActivo === "harvard_editorial";
 
   const [query, setQuery] = useState("");
@@ -174,11 +176,10 @@ export function OtrosRecursosView({
             BIBLIOTECA COMPLEMENTARIA • OTROS RECURSOS
           </span>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Papers Científicos, Libros Abiertos, Datasets y Código
+            {t("recursos.title")}
           </h1>
           <p className="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
-            Espacio separado de las tesis y materiales de curso. Reúne artículos científicos, libros
-            abiertos, datasets, código y aportes verificados de la comunidad universitaria.
+            {t("recursos.subtitle")}
           </p>
         </div>
 
@@ -188,7 +189,7 @@ export function OtrosRecursosView({
           className="px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg flex items-center gap-2 shrink-0 cursor-pointer transition-all active:scale-95"
         >
           <Plus className="w-4 h-4" />
-          <span>Sugerir Recurso</span>
+          <span>{t("recursos.submitResource")}</span>
         </button>
       </div>
 

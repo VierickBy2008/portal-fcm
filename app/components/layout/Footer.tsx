@@ -4,6 +4,7 @@ import React from "react";
 import { GraduationCap, Lock, Mail, MapPin, Phone } from "lucide-react";
 import type { DisenoPortadaId } from "@/app/types/portal";
 import { Facebook, Instagram, Linkedin, Youtube } from "@/app/utils/portalFormatters";
+import { useI18n } from "@/app/i18n/I18nProvider";
 
 interface FooterProps {
   logoUrl: string;
@@ -12,6 +13,7 @@ interface FooterProps {
 }
 
 export function Footer({ logoUrl, onOpenAdmin, disenoActivo = "bento_moderno" }: FooterProps) {
+  const { t } = useI18n();
   const esHarvard = disenoActivo === "harvard_editorial";
   const esAcademico = disenoActivo === "academico_moderno";
 
@@ -39,24 +41,24 @@ export function Footer({ logoUrl, onOpenAdmin, disenoActivo = "bento_moderno" }:
                   MATHUB
                 </p>
                 <p className="text-xs text-blue-200">
-                  Comunidad Académica y Ecosistema Digital Universitario
+                  {t("footer.subtitle")}
                 </p>
               </div>
             </div>
             <p className="text-xs text-blue-200/90 leading-relaxed">
-              Plataforma digital abierta que centraliza las 5 áreas académicas (A, B, C, D y E), sus 20 facultades, escuelas profesionales, mallas curriculares, plana docente e investigación científica.
+              {t("footer.description")}
             </p>
           </div>
 
           <div className="space-y-2 text-xs text-blue-200">
-            <p className="font-bold uppercase tracking-wider text-white mb-2">Contacto Institucional</p>
+            <p className="font-bold uppercase tracking-wider text-white mb-2">{t("footer.contactTitle")}</p>
             <p className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-red-400 shrink-0" />
-              <span>Ciudad Universitaria UNMSM — Av. Carlos Germán Amezaga #375, Lima</span>
+              <span>{t("footer.address")}</span>
             </p>
             <p className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-red-400 shrink-0" />
-              <span>Central Telefónica: (01) 619-7000</span>
+              <span>{t("footer.phone")}</span>
             </p>
             <p className="flex items-center gap-2">
               <Mail className="w-4 h-4 text-red-400 shrink-0" />
@@ -65,9 +67,9 @@ export function Footer({ logoUrl, onOpenAdmin, disenoActivo = "bento_moderno" }:
           </div>
 
           <div className="space-y-3">
-            <p className="font-bold uppercase tracking-wider text-xs text-white">Redes Sociales Oficiales</p>
+            <p className="font-bold uppercase tracking-wider text-xs text-white">{t("footer.socialTitle")}</p>
             <p className="text-xs text-blue-200">
-              Conéctate con las transmisiones, eventos académicos y comunicados oficiales de la UNMSM:
+              {t("footer.socialDesc")}
             </p>
             <div className="flex items-center gap-3 pt-1">
               <a
@@ -117,12 +119,12 @@ export function Footer({ logoUrl, onOpenAdmin, disenoActivo = "bento_moderno" }:
         <div className="pt-6 border-t border-blue-900/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-300">
           <div className="flex items-center gap-2">
             <GraduationCap className="w-4 h-4 text-red-400" />
-            <span>© 2026 MATHUB — Comunidad Académica Universitaria. Todos los derechos reservados.</span>
+            <span>{t("footer.copyright")}</span>
             <button
               type="button"
               onClick={onOpenAdmin}
-              title="Acceso Administrativo"
-              aria-label="Acceso Administrativo"
+              title={t("footer.adminAccess")}
+              aria-label={t("footer.adminAccess")}
               className="ml-1 p-1 rounded text-blue-400/25 hover:text-blue-200/80 transition-colors cursor-pointer"
             >
               <Lock className="w-3 h-3" />

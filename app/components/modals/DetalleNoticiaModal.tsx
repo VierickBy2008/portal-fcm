@@ -21,6 +21,8 @@ import {
   sanitizarUrlHttpExterna,
   sanitizarUrlImagenSegura,
 } from "@/app/utils/securitySanitizer";
+import { useI18n } from "@/app/i18n/I18nProvider";
+import { useDynamicTranslations } from "@/app/i18n/useDynamicTranslation";
 
 const EVENTO_RX =
   /\b(evento|convocatoria|congreso|seminario|taller|simposio|hackathon|hackaton|webinar|beca|pasant[ií]a|concurso|charla|curso|diplomado|inscripci[oó]n|feria|coloquio|foro|jornada|webinario)\b/i;
@@ -94,6 +96,16 @@ export function DetalleNoticiaModal({
   onCompartirNoticia,
   abrirNoticiaDetalle,
 }: DetalleNoticiaModalProps) {
+  const { t } = useI18n();
+  const relacionadas = noticias.filter((n) => n.id !== noticiaActiva.id).slice(0, 3);
+  const { getText } = useDynamicTranslations([
+    noticiaActiva.titulo,
+    noticiaActiva.resumen,
+    noticiaActiva.categoria,
+    noticiaActiva.modalidad,
+    noticiaActiva.dirigido_a,
+    ...relacionadas.flatMap((r) => [r.titulo, r.categoria]),
+  ]);
   const { esEvento, esComunicado, esConvocatoria } = clasificarDetalleNoticia(noticiaActiva);
   const enlaceInscripcionSeguro = sanitizarUrlHttpExterna(noticiaActiva.enlace_inscripcion) || "";
   const tieneEnlaceSeguro = Boolean(enlaceInscripcionSeguro);
@@ -124,7 +136,7 @@ export function DetalleNoticiaModal({
           className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#002855] dark:hover:bg-blue-600 hover:text-white text-slate-800 dark:text-slate-100 text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer gpu-btn"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>← Volver al Portal</span>
+          <span>{t("common.backHome")}</span>
         </button>
 
         <div className="flex items-center gap-2">
@@ -170,11 +182,11 @@ export function DetalleNoticiaModal({
             <div className="space-y-3 border-b border-slate-200 dark:border-slate-800 pb-6">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="px-3 py-1 rounded-lg text-xs font-bold bg-[#002855] text-white">
-                  {noticiaActiva.categoria}
+                  {getText(noticiaActiva.categoria)}
                 </span>
                 {noticiaActiva.destacado && (
                   <span className="px-3 py-1 rounded-lg text-xs font-bold bg-red-700 text-white flex items-center gap-1">
-                    <Star className="w-3.5 h-3.5 fill-white" /> Destacado
+                    <Star className="w-3.5 h-3.5 fill-white" /> {t("common.featured")}
                   </span>
                 )}
                 <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1.5 ml-auto">
@@ -184,12 +196,12 @@ export function DetalleNoticiaModal({
               </div>
 
               <h1 className="text-2xl sm:text-4xl font-bold text-[#002855] dark:text-white leading-tight">
-                {noticiaActiva.titulo}
+                {getText(noticiaActiva.titulo)}
               </h1>
 
               {noticiaActiva.resumen && (
                 <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
-                  {noticiaActiva.resumen}
+                  {getText(noticiaActiva.resumen)}
                 </p>
               )}
             </div>
@@ -210,9 +222,9 @@ export function DetalleNoticiaModal({
                 <aside className="lg:col-span-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border-2 border-red-700/15 dark:border-red-900/40 p-5 space-y-4">
                   <div className="border-b border-slate-200 dark:border-slate-800 pb-2.5">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-red-700 dark:text-red-400">
-                      {esConvocatoria ? "Ficha de la Convocatoria" : "Ficha Oficial del Evento"}
+                      {t("noticias.officialCardTitle")}
                     </span>
-                    <h3 className="text-sm font-bold text-[#002855] dark:text-white">Datos Clave</h3>
+                    <h3 className="text-sm font-bold text-[#002855] dark:text-white">{t("noticias.keyData")}</h3>
                   </div>
 
                   <div className="space-y-3 text-xs">
@@ -234,7 +246,7 @@ export function DetalleNoticiaModal({
                         <MapPin className="w-4 h-4 text-red-700 dark:text-red-400 shrink-0 mt-0.5" />
                         <div>
                           <p className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px]">
-                            Lugar / Sede
+                            {t("noticias.venue")}
                           </p>
                           <p className="font-bold text-slate-900 dark:text-white">
                             {noticiaActiva.lugar}
@@ -247,10 +259,10 @@ export function DetalleNoticiaModal({
                         <Globe className="w-4 h-4 text-red-700 dark:text-red-400 shrink-0 mt-0.5" />
                         <div>
                           <p className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px]">
-                            Modalidad
+                            {t("noticias.modality")}
                           </p>
                           <p className="font-bold text-slate-900 dark:text-white">
-                            {noticiaActiva.modalidad}
+                            {getText(noticiaActiva.modalidad)}
                           </p>
                         </div>
                       </div>
@@ -260,10 +272,10 @@ export function DetalleNoticiaModal({
                         <Users className="w-4 h-4 text-red-700 dark:text-red-400 shrink-0 mt-0.5" />
                         <div>
                           <p className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px]">
-                            Dirigido a
+                            {t("noticias.audience")}
                           </p>
                           <p className="font-bold text-slate-900 dark:text-white">
-                            {noticiaActiva.dirigido_a}
+                            {getText(noticiaActiva.dirigido_a)}
                           </p>
                         </div>
                       </div>
@@ -277,7 +289,7 @@ export function DetalleNoticiaModal({
                       rel="noopener noreferrer"
                       className="w-full py-3 px-4 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-colors gpu-btn"
                     >
-                      <span>Inscribirse / Ver Bases Oficiales</span>
+                      <span>{t("noticias.registerOrRules")}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
@@ -288,10 +300,10 @@ export function DetalleNoticiaModal({
                 <aside className="lg:col-span-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border-2 border-[#002855]/15 dark:border-slate-800 p-5 space-y-4">
                   <div className="border-b border-slate-200 dark:border-slate-800 pb-2.5">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#002855] dark:text-blue-400">
-                      {esComunicado ? "Comunicado Oficial" : "Ficha de la Noticia"}
+                      {t("noticias.newsCardTitle")}
                     </span>
                     <h3 className="text-sm font-bold text-[#002855] dark:text-white">
-                      Detalles de Publicación
+                      {t("noticias.keyData")}
                     </h3>
                   </div>
 
@@ -359,7 +371,7 @@ export function DetalleNoticiaModal({
                         className="w-full py-3 px-4 rounded-xl bg-[#002855] hover:bg-blue-900 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-colors gpu-btn"
                       >
                         <Newspaper className="w-3.5 h-3.5" />
-                        <span>Leer Fuente Original</span>
+                        <span>{t("noticias.readOriginalSource")}</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                       {dominioFuente && (
@@ -411,10 +423,10 @@ export function DetalleNoticiaModal({
                     </div>
                     <div className="p-4 space-y-1.5">
                       <span className="text-[10px] font-bold uppercase text-red-700 dark:text-red-400">
-                        {rel.categoria}
+                        {getText(rel.categoria)}
                       </span>
                       <h3 className="text-xs sm:text-sm font-bold text-[#002855] dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 line-clamp-2">
-                        {rel.titulo}
+                        {getText(rel.titulo)}
                       </h3>
                     </div>
                   </div>

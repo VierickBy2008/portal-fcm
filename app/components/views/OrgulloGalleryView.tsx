@@ -17,6 +17,8 @@ import {
   resolverFacultadIdDeCarrera,
 } from "@/app/data/unmsmEstructuraData";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
+import { useI18n } from "@/app/i18n/I18nProvider";
+import { useDynamicTranslations } from "@/app/i18n/useDynamicTranslation";
 
 interface OrgulloGalleryViewProps {
   disenoActivo?: DisenoPortadaId;
@@ -47,6 +49,10 @@ export function OrgulloGalleryView({
   setModalDetalleOrgullo,
   onVolverInicio,
 }: OrgulloGalleryViewProps) {
+  const { t } = useI18n();
+  const { getText } = useDynamicTranslations(
+    orgulloItems.slice(0, 30).flatMap((o) => [o.titulo, o.subtitulo_categoria, o.descripcion])
+  );
   const esHarvard = disenoActivo === "harvard_editorial";
   const esAcademico = disenoActivo === "academico_moderno";
 
@@ -372,7 +378,7 @@ export function OrgulloGalleryView({
                       esHarvard ? "rounded-none" : "rounded-lg"
                     }`}
                   >
-                    {item.subtitulo_categoria}
+                    {getText(item.subtitulo_categoria)}
                   </span>
                   <span
                     className={`px-2 py-0.5 text-[10px] font-bold bg-amber-500 text-slate-950 shadow-sm ${
@@ -392,7 +398,7 @@ export function OrgulloGalleryView({
                       esHarvard ? "font-harvard-serif text-lg" : ""
                     }`}
                   >
-                    {item.titulo}
+                    {getText(item.titulo)}
                   </h3>
                   <p className="text-xs text-slate-200 font-medium line-clamp-1">
                     👤 {item.estudiante}
@@ -402,7 +408,7 @@ export function OrgulloGalleryView({
 
               <div className="p-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-800 space-y-3 flex-1 flex flex-col justify-between">
                 <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
-                  {item.descripcion}
+                  {getText(item.descripcion)}
                 </p>
 
                 <div className="flex items-center justify-between pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
@@ -414,7 +420,7 @@ export function OrgulloGalleryView({
                       : "🏆 Logro Universitario"}
                   </span>
                   <span className="text-xs font-bold text-[#8B1515] dark:text-red-400 group-hover:text-red-800 dark:group-hover:text-red-300 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                    <span className={esHarvard ? "uppercase tracking-wider" : ""}>Ver Detalle</span>
+                    <span className={esHarvard ? "uppercase tracking-wider" : ""}>{t("common.viewDetails")}</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </span>
                 </div>

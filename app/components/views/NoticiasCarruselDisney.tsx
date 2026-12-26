@@ -5,6 +5,8 @@ import { Calendar, ChevronLeft, ChevronRight, Sparkles, Star } from "lucide-reac
 import type { HeroAcademicoConfig, Noticia } from "@/app/types/portal";
 import { formatearFechaEspanol } from "@/app/utils/portalFormatters";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
+import { useI18n } from "@/app/i18n/I18nProvider";
+import { useDynamicTranslations } from "@/app/i18n/useDynamicTranslation";
 
 interface NoticiasCarruselDisneyProps {
   noticias: Noticia[];
@@ -31,6 +33,10 @@ export function NoticiasCarruselDisney({
   heroConfigAcademico,
   abrirNoticiaDetalle,
 }: NoticiasCarruselDisneyProps) {
+  const { t } = useI18n();
+  const { getText: getDynText } = useDynamicTranslations(
+    noticias.flatMap((n) => [n.titulo, limpiarTextoNoticia(n), n.categoria, n.modalidad])
+  );
   // Agrupar todas las noticias en bloques de 3 preservando el trío elegido por el admin en el Slide 0
   const grupos = useMemo<Noticia[][]>(() => {
     if (noticias.length === 0) return [];
@@ -289,7 +295,7 @@ export function NoticiasCarruselDisney({
 
   const renderTrio = (items: Noticia[], realIdx: number, isActive: boolean, slideKey: string) => {
     const esSlidePrincipal = realIdx === 0;
-    const badgeHero = esSlidePrincipal ? "Noticia Principal" : "Noticia Destacada";
+    const badgeHero = esSlidePrincipal ? t("home.mainNewsBadge") : t("home.successNewsBadge");
 
     // Caso especial: último grupo con solo 1 noticia (banner horizontal completo)
     if (items.length === 1) {
@@ -316,7 +322,7 @@ export function NoticiasCarruselDisney({
                   {badgeHero}
                 </span>
                 <span className="px-3 py-1 rounded-lg text-[11px] font-bold bg-[#002855]/90 backdrop-blur-md text-white shadow-md border border-white/20">
-                  {not.categoria}
+                  {getDynText(not.categoria)}
                 </span>
               </div>
             </div>
@@ -327,16 +333,16 @@ export function NoticiasCarruselDisney({
                   <span>{formatearFechaEspanol(not.fecha_publicacion)}</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-[#002855] dark:text-white group-hover:text-red-700 dark:group-hover:text-amber-300 transition-colors leading-snug">
-                  {not.titulo}
+                  {getDynText(not.titulo)}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-5 leading-relaxed">
-                  {resumen}
+                  {getDynText(resumen)}
                 </p>
               </div>
               <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-[#002855] dark:text-blue-300">
-                <span>Leer nota académica completa</span>
+                <span>{t("home.readFullNote")}</span>
                 <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#002855] group-hover:bg-red-700 text-white text-[11px] transition-colors">
-                  <span>Abrir Comunicado</span>
+                  <span>{t("home.openNotice")}</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -370,11 +376,11 @@ export function NoticiasCarruselDisney({
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-black/20 pointer-events-none" />
                     <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-2">
                       <span className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#002855]/90 backdrop-blur-md text-white shadow border border-white/20">
-                        {not.categoria}
+                        {getDynText(not.categoria)}
                       </span>
                       {not.destacado && (
                         <span className="px-2 py-1 rounded-lg text-[10px] font-bold bg-amber-500 text-slate-950 shadow flex items-center gap-1">
-                          <Star className="w-3 h-3 fill-slate-950" /> Destacado
+                          <Star className="w-3 h-3 fill-slate-950" /> {t("common.featured")}
                         </span>
                       )}
                     </div>
@@ -384,18 +390,18 @@ export function NoticiasCarruselDisney({
                         <span>{formatearFechaEspanol(not.fecha_publicacion)}</span>
                       </div>
                       <h3 className="text-base sm:text-lg font-extrabold text-white group-hover:text-amber-200 transition-colors leading-snug line-clamp-2 drop-shadow">
-                        {not.titulo}
+                        {getDynText(not.titulo)}
                       </h3>
                     </div>
                   </div>
                   <div className="p-5">
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
-                      {resumen}
+                      {getDynText(resumen)}
                     </p>
                   </div>
                 </div>
                 <div className="px-5 py-3.5 bg-slate-50 dark:bg-slate-950/70 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-[#002855] dark:text-blue-300 group-hover:text-red-700 dark:group-hover:text-amber-400">
-                  <span>Leer nota académica</span>
+                  <span>{t("home.readNote")}</span>
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </article>
@@ -434,12 +440,12 @@ export function NoticiasCarruselDisney({
                     {badgeHero}
                   </span>
                   <span className="px-3 py-1 rounded-lg text-[11px] font-bold bg-[#002855]/90 backdrop-blur-md text-white shadow-md border border-white/20">
-                    {noticiaPrincipal.categoria}
+                    {getDynText(noticiaPrincipal.categoria)}
                   </span>
                 </div>
                 {noticiaPrincipal.destacado && (
                   <span className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-500 text-slate-950 shadow flex items-center gap-1">
-                    <Star className="w-3 h-3 fill-slate-950" /> Destacado
+                    <Star className="w-3 h-3 fill-slate-950" /> {t("common.featured")}
                   </span>
                 )}
               </div>
@@ -452,27 +458,27 @@ export function NoticiasCarruselDisney({
                   </span>
                   {noticiaPrincipal.modalidad && (
                     <span className="px-2 py-0.5 rounded bg-white/15 backdrop-blur-md text-white text-[10px] border border-white/20">
-                      {noticiaPrincipal.modalidad}
+                      {getDynText(noticiaPrincipal.modalidad)}
                     </span>
                   )}
                 </div>
                 <h3 className="text-lg sm:text-2xl font-extrabold text-white group-hover:text-amber-200 transition-colors leading-snug drop-shadow-md line-clamp-2">
-                  {noticiaPrincipal.titulo}
+                  {getDynText(noticiaPrincipal.titulo)}
                 </h3>
               </div>
             </div>
 
             <div className="p-5 sm:p-6 space-y-2.5">
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
-                {resumenPrincipal}
+                {getDynText(resumenPrincipal)}
               </p>
             </div>
           </div>
 
           <div className="px-5 sm:px-6 py-3.5 sm:py-4 bg-slate-50 dark:bg-slate-950/70 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-[#002855] dark:text-blue-300 group-hover:text-red-700 dark:group-hover:text-amber-400">
-            <span>Leer nota académica completa</span>
+            <span>{t("home.readFullNote")}</span>
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#002855] group-hover:bg-red-700 text-white text-[11px] transition-colors">
-              <span>Abrir Comunicado</span>
+              <span>{t("home.openNotice")}</span>
               <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </span>
           </div>
@@ -498,7 +504,7 @@ export function NoticiasCarruselDisney({
                   />
                   <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1">
                     <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#002855]/95 text-white shadow">
-                      {not.categoria}
+                      {getDynText(not.categoria)}
                     </span>
                     {not.destacado && (
                       <span className="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-red-700 text-white shadow flex items-center gap-0.5">
@@ -517,15 +523,15 @@ export function NoticiasCarruselDisney({
                       </span>
                     </div>
                     <h3 className="text-sm sm:text-base font-extrabold text-[#002855] dark:text-white group-hover:text-red-700 dark:group-hover:text-amber-400 transition-colors line-clamp-2 leading-snug">
-                      {not.titulo}
+                      {getDynText(not.titulo)}
                     </h3>
                     <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                      {resumenSec}
+                      {getDynText(resumenSec)}
                     </p>
                   </div>
 
                   <div className="pt-3 mt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-[#002855] dark:text-blue-300 group-hover:text-red-700 dark:group-hover:text-amber-400">
-                    <span>Leer nota académica</span>
+                    <span>{t("home.readNote")}</span>
                     <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>

@@ -40,6 +40,8 @@ import {
   DocentesSkeleton,
   HeroSkeleton,
 } from "@/app/components/ui/SkeletonLoaders";
+import { useI18n } from "@/app/i18n/I18nProvider";
+import { useDynamicTranslations } from "@/app/i18n/useDynamicTranslation";
 
 export function HomeViewAcademico({
   cargandoConfig,
@@ -75,6 +77,8 @@ export function HomeViewAcademico({
   setTabAdmin,
   modoAvance1,
 }: HomeViewProps) {
+  const { t } = useI18n();
+  const orgulloVisibles = orgulloItems.slice(0, 3);
   const touchStartXRef = useRef<number | null>(null);
 
   const bgUrlAcad = sanitizarUrlImagenSegura(
@@ -108,6 +112,13 @@ export function HomeViewAcademico({
   const descripcionAcad =
     heroConfigAcademico?.descripcion_campus ||
     HERO_CONFIG_ACADEMICO_INICIAL.descripcion_campus;
+
+  const { getText: getDynText } = useDynamicTranslations([
+    etiquetaAcad,
+    tituloAcad,
+    descripcionAcad,
+    ...orgulloVisibles.flatMap((o) => [o.titulo, o.subtitulo_categoria, o.descripcion]),
+  ]);
 
   // Separación editorial elegante (upright + cursiva, sin dejar conectores sueltos como "y")
   const dividirTituloEditorial = (texto: string): [string, string] => {
@@ -273,24 +284,31 @@ export function HomeViewAcademico({
                     aria-hidden="true"
                   />
                   <span className="font-editorial-dna italic text-sm sm:text-base tracking-[0.06em] text-amber-200/95">
-                    {etiquetaAcad}
+                    {getDynText(etiquetaAcad)}
                   </span>
                 </div>
 
                 <h1 className="font-editorial-dna text-[2.75rem] sm:text-[3.75rem] lg:text-[4.45rem] font-normal tracking-[-0.018em] text-white leading-[1.02] drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)] max-w-2xl">
-                  <span>{tituloPrincipalRecto}</span>
-                  {tituloPrincipalCursiva && (
-                    <>
-                      <br />
-                      <em className="italic font-normal text-amber-50/95">
-                        {tituloPrincipalCursiva}
-                      </em>
-                    </>
-                  )}
+                  {(() => {
+                    const [recto, cursiva] = dividirTituloEditorial(getDynText(tituloAcad));
+                    return (
+                      <>
+                        <span>{recto}</span>
+                        {cursiva && (
+                          <>
+                            <br />
+                            <em className="italic font-normal text-amber-50/95">
+                              {cursiva}
+                            </em>
+                          </>
+                        )}
+                      </>
+                    );
+                  })()}
                 </h1>
 
                 <p className="font-editorial-dna text-lg sm:text-[1.35rem] font-normal text-blue-50/88 max-w-xl leading-snug tracking-[0.005em]">
-                  {descripcionAcad}
+                  {getDynText(descripcionAcad)}
                 </p>
 
                 {/* Buscador Académico Alineado a la Izquierda */}
@@ -301,7 +319,7 @@ export function HomeViewAcademico({
                       type="text"
                       value={busquedaGlobal}
                       onChange={(e) => setBusquedaGlobal(e.target.value)}
-                      placeholder="Buscar asignatura (ej. CS113, MAT312), sílabo, docente o material..."
+                      placeholder={t("hero.searchPlaceholder")}
                       className="w-full pl-11 sm:pl-12 pr-24 sm:pr-28 py-3 sm:py-3.5 bg-transparent text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm font-medium focus:outline-none"
                     />
                     {busquedaGlobal ? (
@@ -553,11 +571,11 @@ export function HomeViewAcademico({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-red-700 shadow-xs">
             <div>
               <span className="text-[11px] font-extrabold uppercase tracking-widest text-red-700 dark:text-red-400">
-                Boletín Académico e Institucional
+                {t("home.newsEyebrow")}
               </span>
               <h2 className="text-2xl font-extrabold text-[#002855] dark:text-white flex items-center gap-2">
                 <Newspaper className="w-6 h-6 text-red-700 dark:text-red-400" />
-                Actualidad, Convocatorias y Resoluciones
+                {t("home.newsTitle")}
               </h2>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -566,7 +584,7 @@ export function HomeViewAcademico({
                 onClick={() => navegar("/noticias")}
                 className="px-4 py-2 rounded-xl bg-[#002855] hover:bg-blue-900 text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
               >
-                <span>Ver Hemeroteca Oficial ({noticias.length})</span>
+                <span>{t("home.newsViewAll", { count: noticias.length })}</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
               {adminAutenticado && (
@@ -598,16 +616,14 @@ export function HomeViewAcademico({
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900/60 text-red-700 dark:text-red-400 text-xs font-bold uppercase tracking-wider">
                 <Award className="w-3.5 h-3.5" />
-                <span>EXCELENCIA ESTUDIANTIL E IMPACTO INTERNACIONAL</span>
+                <span>{t("home.orgulloEyebrow")}</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#002855] dark:text-white flex items-center gap-2.5 tracking-tight">
                 <Trophy className="w-7 h-7 text-amber-500" />
-                <span>Orgullo Universitario</span>
+                <span>{t("home.orgulloTitle")}</span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
-                Celebramos el talento, la dedicación y los logros de estudiantes e investigadores
-                universitarios del Perú que destacan en becas, hackathones, olimpiadas y congresos
-                científicos nacionales e internacionales.
+                {t("home.orgulloSubtitle")}
               </p>
             </div>
 
@@ -617,7 +633,7 @@ export function HomeViewAcademico({
                 onClick={() => navegar("/orgullo")}
                 className="px-3.5 py-1.5 rounded-xl bg-blue-50 dark:bg-slate-800 hover:bg-[#002855] dark:hover:bg-blue-600 text-[#002855] dark:text-blue-300 hover:text-white border border-blue-200 dark:border-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
               >
-                <span>Galería Completa ({orgulloItems.length})</span>
+                <span>{t("home.orgulloViewAll", { count: orgulloItems.length })}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
               {adminAutenticado && (
@@ -664,7 +680,7 @@ export function HomeViewAcademico({
 
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none z-20">
                       <span className="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-[#002855]/90 text-white backdrop-blur-md border border-white/20 shadow-md">
-                        {item.subtitulo_categoria}
+                        {getDynText(item.subtitulo_categoria)}
                       </span>
                       <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500 text-slate-950 shadow-sm">
                         {item.anio}
@@ -673,10 +689,10 @@ export function HomeViewAcademico({
 
                     <div className="absolute bottom-3 left-3 right-3 space-y-1 text-white pointer-events-none z-20">
                       <span className="text-[11px] font-semibold text-red-300 block uppercase tracking-wider">
-                        {item.universidad || item.carrera_nombre || "Comunidad Universitaria"}
+                        {item.universidad || item.carrera_nombre || "MATHUB"}
                       </span>
                       <h3 className="text-base font-bold leading-tight line-clamp-2 drop-shadow-md">
-                        {item.titulo}
+                        {getDynText(item.titulo)}
                       </h3>
                       <p className="text-xs text-slate-200 font-medium line-clamp-1">
                         👤 {item.estudiante}
@@ -686,7 +702,7 @@ export function HomeViewAcademico({
 
                   <div className="p-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-800 space-y-3 flex-1 flex flex-col justify-between">
                     <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
-                      {item.descripcion}
+                      {getDynText(item.descripcion)}
                     </p>
 
                     <div className="flex items-center justify-between pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
@@ -704,7 +720,7 @@ export function HomeViewAcademico({
                             : "text-red-700 dark:text-amber-400"
                         } flex items-center gap-1 group-hover:translate-x-0.5 transition-transform`}
                       >
-                        <span>Ver Detalle</span>
+                        <span>{t("common.viewDetails")}</span>
                         <ChevronRight className="w-3.5 h-3.5" />
                       </span>
                     </div>

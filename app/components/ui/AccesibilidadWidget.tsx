@@ -13,12 +13,14 @@ import {
   Check,
 } from "lucide-react";
 import type { AccesibilidadConfig } from "@/app/types/portal";
+import { useI18n } from "@/app/i18n/I18nProvider";
 
 interface AccesibilidadWidgetProps {
   config: AccesibilidadConfig;
 }
 
 export function AccesibilidadWidget({ config }: AccesibilidadWidgetProps) {
+  const { t, intlLocale } = useI18n();
   const [abierto, setAbierto] = useState(false);
   const [escalaFuente, setEscalaFuente] = useState<number>(100);
   const [altoContraste, setAltoContraste] = useState(false);
@@ -62,7 +64,7 @@ export function AccesibilidadWidget({ config }: AccesibilidadWidgetProps) {
     }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(config.texto_lectura_institucional);
-    utterance.lang = "es-PE";
+    utterance.lang = intlLocale;
     utterance.rate = 1.0;
     utterance.onend = () => setLeyendoVoz(false);
     utterance.onerror = () => setLeyendoVoz(false);

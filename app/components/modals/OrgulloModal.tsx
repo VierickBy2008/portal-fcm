@@ -7,6 +7,8 @@ import {
   sanitizarUrlHttpExterna,
   sanitizarUrlImagenSegura,
 } from "@/app/utils/securitySanitizer";
+import { useI18n } from "@/app/i18n/I18nProvider";
+import { useDynamicTranslations } from "@/app/i18n/useDynamicTranslation";
 
 interface ServicioModalInfo {
   titulo: string;
@@ -30,6 +32,14 @@ export function OrgulloModal({
   servicioModalInfo,
   onCerrarServicio,
 }: OrgulloModalProps) {
+  const { t } = useI18n();
+  const { getText } = useDynamicTranslations([
+    modalDetalleOrgullo?.titulo,
+    modalDetalleOrgullo?.subtitulo_categoria,
+    modalDetalleOrgullo?.descripcion,
+    servicioModalInfo?.titulo,
+    servicioModalInfo?.descripcion,
+  ]);
   return (
     <>
       {/* MODAL DE UNIDADES DE SERVICIO AL ESTUDIANTE */}
@@ -47,7 +57,7 @@ export function OrgulloModal({
                 <span className="text-[10px] font-mono uppercase text-red-300 font-bold">
                   {servicioModalInfo.sigla}
                 </span>
-                <h3 className="text-base font-bold text-white">{servicioModalInfo.titulo}</h3>
+                <h3 className="text-base font-bold text-white">{getText(servicioModalInfo.titulo)}</h3>
               </div>
               <button
                 type="button"
@@ -59,7 +69,7 @@ export function OrgulloModal({
             </div>
             <div className="p-6 space-y-4 text-xs">
               <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-                {servicioModalInfo.descripcion}
+                {getText(servicioModalInfo.descripcion)}
               </p>
               <div className="rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 space-y-1.5 text-slate-700 dark:text-slate-300">
                 <p>
@@ -83,7 +93,7 @@ export function OrgulloModal({
                   onClick={onCerrarServicio}
                   className="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold cursor-pointer gpu-btn"
                 >
-                  Cerrar
+                  {t("common.close")}
                 </button>
               </div>
             </div>
@@ -148,15 +158,15 @@ export function OrgulloModal({
               <div className="md:col-span-7 space-y-4 text-left">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="px-3 py-1 rounded-lg text-xs font-bold uppercase bg-[#002855] dark:bg-blue-950 text-white dark:text-blue-200 border border-blue-800 shadow-sm">
-                    {modalDetalleOrgullo.subtitulo_categoria}
+                    {getText(modalDetalleOrgullo.subtitulo_categoria)}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-500 text-slate-950 shadow-sm">
-                    Año {modalDetalleOrgullo.anio}
+                    {modalDetalleOrgullo.anio}
                   </span>
                 </div>
 
                 <h3 className="text-2xl sm:text-3xl font-bold text-[#002855] dark:text-white leading-tight">
-                  {modalDetalleOrgullo.titulo}
+                  {getText(modalDetalleOrgullo.titulo)}
                 </h3>
 
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 space-y-1.5">
@@ -180,7 +190,7 @@ export function OrgulloModal({
                     Impacto y Trayectoria
                   </h4>
                   <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line">
-                    {modalDetalleOrgullo.descripcion}
+                    {getText(modalDetalleOrgullo.descripcion)}
                   </p>
                 </div>
 
@@ -195,7 +205,7 @@ export function OrgulloModal({
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold shadow-lg group cursor-pointer gpu-btn"
                       >
                         <Globe className="w-4 h-4 text-red-200" />
-                        <span>Ver Nota de Prensa / Enlace Oficial</span>
+                        <span>{t("orgullo.openSource")}</span>
                         <ExternalLink className="w-3.5 h-3.5 text-red-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                       </a>
                     ) : (
@@ -210,7 +220,7 @@ export function OrgulloModal({
                     onClick={onCerrarOrgullo}
                     className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold transition-colors cursor-pointer gpu-btn"
                   >
-                    Cerrar
+                    {t("common.close")}
                   </button>
                 </div>
               </div>

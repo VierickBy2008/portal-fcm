@@ -4,6 +4,7 @@ import React from "react";
 import { CheckCircle2, Mail, Share2, ExternalLink, Send } from "lucide-react";
 import type { DisenoPortadaId } from "@/app/types/portal";
 import { Facebook, Instagram, Youtube } from "@/app/utils/portalFormatters";
+import { useI18n } from "@/app/i18n/I18nProvider";
 
 interface FormContactoState {
   nombre: string;
@@ -37,6 +38,7 @@ export function ContactoView({
   handleEnviarContacto,
   ultimoTicketEnviado,
 }: ContactoViewProps) {
+  const { t } = useI18n();
   const esHarvard = disenoActivo === "harvard_editorial";
   const esAcademico = disenoActivo === "academico_moderno";
 
@@ -93,7 +95,7 @@ Universidad Nacional Mayor de San Marcos`;
               esHarvard ? "font-harvard-serif text-4xl" : ""
             }`}
           >
-            Directorio y Mesa de Ayuda
+            {t("contacto.title")}
           </h1>
           <p className="text-xs text-slate-600 dark:text-slate-300">
             Central Telefónica UNMSM:{" "}

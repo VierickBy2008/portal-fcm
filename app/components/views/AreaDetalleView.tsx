@@ -39,6 +39,7 @@ import {
   obtenerOfertasPorCarrera,
 } from "@/app/data/universidadesPeruData";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
+import { useI18n } from "@/app/i18n/I18nProvider";
 
 interface AreaDetalleViewProps {
   areasAcademicas: AreaAcademica[];
@@ -76,6 +77,7 @@ export function AreaDetalleView({
   navegarACarrera,
   handleDescargarTripticoPorCarrera,
 }: AreaDetalleViewProps) {
+  const { t } = useI18n();
   const [busqueda, setBusqueda] = useState("");
   const [univFiltroId, setUnivFiltroId] = useState<string>("TODAS");
 

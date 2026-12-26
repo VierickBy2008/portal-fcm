@@ -14,6 +14,7 @@ import type {
 import { TEMA_CARRERA } from "@/app/data/portalInitialData";
 import { RepositoriosHubBar } from "@/app/components/views/RepositoriosHubBar";
 import { sanitizarTextoEnriquecido, sanitizarUrlSegura } from "@/app/utils/securitySanitizer";
+import { useI18n } from "@/app/i18n/I18nProvider";
 
 interface RepositorioViewProps {
   disenoActivo?: DisenoPortadaId;
@@ -70,6 +71,7 @@ export function RepositorioView({
   renderIconoArchivo,
   onAbrirModalSubir,
 }: RepositorioViewProps) {
+  const { t } = useI18n();
   const esHarvard = disenoActivo === "harvard_editorial";
   const esAcademico = disenoActivo === "academico_moderno";
 
@@ -106,18 +108,17 @@ export function RepositorioView({
               CAMPUS ACADÉMICO MODERNO • BIBLIOTECA Y SÍLABOS FCM
             </span>
             <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Repositorio Digital y Material de Cátedra
+              {t("repositorio.title")}
             </h1>
             <p className="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
-              Filtra sílabos oficiales, exámenes resueltos, guías en LaTeX y repositorios de código por{" "}
-              <strong className="text-amber-300">Escuela ➔ Ciclo ➔ Asignatura ➔ Formato</strong>.
+              {t("repositorio.subtitle")}
             </p>
           </div>
           <button
             onClick={onAbrirModalSubir}
             className="px-5 py-3.5 rounded-xl bg-[#8B1515] hover:bg-red-700 text-xs sm:text-sm font-extrabold text-white border border-amber-400/30 shadow-lg flex items-center gap-2 shrink-0 cursor-pointer gpu-btn"
           >
-            <Upload className="w-4 h-4 text-amber-300" /> ➕ Aportar Recurso Académico
+            <Upload className="w-4 h-4 text-amber-300" /> {t("repositorio.uploadButton")}
           </button>
         </div>
       ) : (
@@ -127,11 +128,10 @@ export function RepositorioView({
               Comunidad Académica FCM • /repositorio
             </span>
             <h1 className="text-2xl sm:text-3xl font-bold text-white">
-              Repositorio Académico de la Facultad
+              {t("repositorio.title")}
             </h1>
             <p className="text-xs sm:text-sm text-blue-100 max-w-2xl">
-              Filtra exámenes resueltos, apuntes en LaTeX, libros y código por{" "}
-              <strong>Carrera ➔ Ciclo ➔ Curso ➔ Formato</strong>.
+              {t("repositorio.subtitle")}
             </p>
           </div>
           <button

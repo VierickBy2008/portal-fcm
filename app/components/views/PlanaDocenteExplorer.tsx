@@ -26,6 +26,7 @@ import {
 import { UNIVERSIDADES_PERU } from "@/app/data/universidadesPeruData";
 import { resolverUniversidadDeDocente } from "@/app/utils/docenteHelpers";
 import { obtenerInicialesDocente } from "@/app/utils/portalFormatters";
+import { useI18n } from "@/app/i18n/I18nProvider";
 
 interface PlanaDocenteExplorerProps {
   areasAcademicas: AreaAcademica[];
@@ -58,6 +59,7 @@ export function PlanaDocenteExplorer({
   setTabAdmin,
   navegar,
 }: PlanaDocenteExplorerProps) {
+  const { t } = useI18n();
   const [areaActivaId, setAreaActivaId] = useState<string | null>(null);
   const [universidadFiltro, setUniversidadFiltro] = useState<string>("TODAS");
 
@@ -123,10 +125,10 @@ export function PlanaDocenteExplorer({
             </span>
             <h2 className="text-2xl font-extrabold text-[#002855] dark:text-white">
               {areaActiva
-                ? `Plana Docente — ${areaActiva.nombre}${univActiva ? ` (${univActiva.sigla})` : ""}`
+                ? `${t("docentes.title")} — ${areaActiva.nombre}${univActiva ? ` (${univActiva.sigla})` : ""}`
                 : univActiva
-                ? `Plana Docente — ${univActiva.nombre}`
-                : "Plana Docente por Área, Carrera y Universidad"}
+                ? `${t("docentes.title")} — ${univActiva.nombre}`
+                : t("docentes.title")}
             </h2>
           </div>
 
@@ -140,7 +142,7 @@ export function PlanaDocenteExplorer({
                 onKeyDown={(e) => {
                   if (e.key === "Enter") irADocentes("TODAS");
                 }}
-                placeholder="Buscar docente, especialidad o universidad..."
+                placeholder={t("docentes.searchPlaceholder")}
                 className="w-full pl-10 pr-24 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#002855]"
               />
               <button
@@ -148,7 +150,7 @@ export function PlanaDocenteExplorer({
                 onClick={() => irADocentes("TODAS")}
                 className="absolute right-1.5 top-1.5 px-3 py-1 rounded-lg bg-[#002855] hover:bg-blue-900 text-white text-[11px] font-bold cursor-pointer"
               >
-                Ver Todos
+                {t("common.seeAll")}
               </button>
             </div>
             {adminAutenticado && (

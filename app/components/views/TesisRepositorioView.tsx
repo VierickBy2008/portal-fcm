@@ -24,6 +24,7 @@ import type {
 } from "@/app/types/portal";
 import { RepositoriosHubBar } from "@/app/components/views/RepositoriosHubBar";
 import { sanitizarUrlSegura } from "@/app/utils/securitySanitizer";
+import { useI18n } from "@/app/i18n/I18nProvider";
 
 interface TesisRepositorioViewProps {
   disenoActivo?: DisenoPortadaId;
@@ -47,6 +48,7 @@ export function TesisRepositorioView({
   navegar,
   lanzarToast,
 }: TesisRepositorioViewProps) {
+  const { t } = useI18n();
   const esHarvard = disenoActivo === "harvard_editorial";
 
   // Estado de búsqueda y filtros
@@ -284,11 +286,10 @@ export function TesisRepositorioView({
             REPOSITORIO DE TESIS E INVESTIGACIÓN • MATHUB
           </span>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Buscador de Tesis Universitarias
+            {t("tesis.title")}
           </h1>
           <p className="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
-            Explora tesis reales por tema, autor, asesor, universidad, grado y año, con enlace
-            directo a la universidad de origen.
+            {t("tesis.subtitle")}
           </p>
         </div>
 
@@ -298,7 +299,7 @@ export function TesisRepositorioView({
           className="px-5 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg flex items-center gap-2 shrink-0 cursor-pointer transition-all active:scale-95"
         >
           <Plus className="w-4 h-4" />
-          <span>Sugerir Tesis</span>
+          <span>{t("tesis.submitThesis")}</span>
         </button>
       </div>
 

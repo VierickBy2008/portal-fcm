@@ -3,6 +3,7 @@
 import React from "react";
 import { FolderGit2, GraduationCap, Library } from "lucide-react";
 import type { VistaPortal } from "@/app/types/portal";
+import { useI18n } from "@/app/i18n/I18nProvider";
 
 interface RepositoriosHubBarProps {
   activo: "/repositorio" | "/tesis" | "/recursos";
@@ -10,6 +11,7 @@ interface RepositoriosHubBarProps {
 }
 
 export function RepositoriosHubBar({ activo, navegar }: RepositoriosHubBarProps) {
+  const { t } = useI18n();
   const tabs: Array<{
     vista: "/repositorio" | "/tesis" | "/recursos";
     label: string;
@@ -18,20 +20,20 @@ export function RepositoriosHubBar({ activo, navegar }: RepositoriosHubBarProps)
   }> = [
     {
       vista: "/repositorio",
-      label: "Repositorio de Carreras",
-      sub: "Sílabos, PPTs y exámenes por ciclo",
+      label: t("hub.repoLabel"),
+      sub: t("hub.repoSub"),
       icon: <FolderGit2 className="w-4 h-4" />,
     },
     {
       vista: "/tesis",
-      label: "Repositorio de Tesis",
-      sub: "Tesis por tema, autor y universidad",
+      label: t("hub.tesisLabel"),
+      sub: t("hub.tesisSub"),
       icon: <GraduationCap className="w-4 h-4" />,
     },
     {
       vista: "/recursos",
-      label: "Otros Recursos",
-      sub: "Papers, libros abiertos, datasets y código",
+      label: t("hub.recursosLabel"),
+      sub: t("hub.recursosSub"),
       icon: <Library className="w-4 h-4" />,
     },
   ];

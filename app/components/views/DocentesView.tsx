@@ -31,6 +31,7 @@ import { resolverUniversidadDeDocente } from "@/app/utils/docenteHelpers";
 import { formatearNombreDocente } from "@/app/utils/docentesCatalogoLoader";
 import { obtenerInicialesDocente } from "@/app/utils/portalFormatters";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
+import { useI18n } from "@/app/i18n/I18nProvider";
 
 interface DocentesViewProps {
   disenoActivo?: DisenoPortadaId;
@@ -71,6 +72,7 @@ export function DocentesView({
   onCambiarCarrera,
   onVolverInicio,
 }: DocentesViewProps) {
+  const { t } = useI18n();
   const esHarvard = disenoActivo === "harvard_editorial";
   const esAcademico = disenoActivo === "academico_moderno";
   const esTodasCarreras = filtroDocenteCarrera === "TODAS";
@@ -363,17 +365,15 @@ export function DocentesView({
               }`}
             >
               {carreraObj && univObj
-                ? `Docentes de ${carreraObj.nombre} — ${univObj.sigla}`
+                ? `${t("docentes.title")} — ${carreraObj.nombre} (${univObj.sigla})`
                 : univObj
-                ? `Plana Docente — ${univObj.nombre}`
+                ? `${t("docentes.title")} — ${univObj.nombre}`
                 : carreraObj
-                ? `Docentes de ${carreraObj.nombre}`
-                : "Claustro Docente e Investigadores Universitarios"}
+                ? `${t("docentes.title")} — ${carreraObj.nombre}`
+                : t("docentes.title")}
             </h1>
             <p className="text-xs sm:text-sm text-white/85 max-w-2xl leading-relaxed">
-              {univObj
-                ? `Catedráticos e investigadores registrados de ${univObj.nombre} en MATHUB, agrupados primero por Carrera y luego por Universidad.`
-                : `Directorio organizado por bloques: primero Carrera, luego Universidad (${UNIVERSIDADES_PERU.length} licenciadas por SUNEDU) y dentro sus docentes. Filtra por área, categoría o condición.`}
+              {t("docentes.subtitle")}
             </p>
           </div>
 

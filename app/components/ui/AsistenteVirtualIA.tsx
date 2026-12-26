@@ -27,6 +27,7 @@ import {
   obtenerMetaMallaExterna,
 } from "@/app/data/mallasDisponiblesIndex";
 import { sanitizarUrlSegura } from "@/app/utils/securitySanitizer";
+import { useI18n } from "@/app/i18n/I18nProvider";
 
 interface AsistenteVirtualIAProps {
   config: AsistenteIAConfig;
@@ -62,6 +63,7 @@ export function AsistenteVirtualIA({
   docentes,
   onExplorarCarrera,
 }: AsistenteVirtualIAProps) {
+  const { t, locale } = useI18n();
   const [abierto, setAbierto] = useState(false);
   const [inputPregunta, setInputPregunta] = useState("");
   const [pensando, setPensando] = useState(false);
@@ -69,7 +71,7 @@ export function AsistenteVirtualIA({
     {
       id: "msg-welcome",
       emisor: "bot",
-      texto: config.mensaje_bienvenida,
+      texto: locale === "es" ? config.mensaje_bienvenida : t("chat.welcome"),
     },
   ]);
   const chatEndRef = useRef<HTMLDivElement | null>(null);
@@ -77,11 +79,17 @@ export function AsistenteVirtualIA({
   useEffect(() => {
     setMensajes((prev) => {
       if (prev.length === 1 && prev[0].id === "msg-welcome") {
-        return [{ id: "msg-welcome", emisor: "bot", texto: config.mensaje_bienvenida }];
+        return [
+          {
+            id: "msg-welcome",
+            emisor: "bot",
+            texto: locale === "es" ? config.mensaje_bienvenida : t("chat.welcome"),
+          },
+        ];
       }
       return prev;
     });
-  }, [config.mensaje_bienvenida]);
+  }, [config.mensaje_bienvenida, locale, t]);
 
   useEffect(() => {
     if (abierto) {

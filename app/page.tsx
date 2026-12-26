@@ -110,7 +110,10 @@ import {
   TUTORIAS_IA_INICIAL,
 } from "@/app/data/portalExtrasData";
 import { AccesibilidadWidget } from "@/app/components/ui/AccesibilidadWidget";
-import { LanguageSelector, nudgeRouteTranslation } from "@/app/components/ui/LanguageSelector";
+import { LanguageSelector } from "@/app/components/ui/LanguageSelector";
+import { useI18n } from "@/app/i18n/I18nProvider";
+import { prewarmDynamicTranslations } from "@/app/i18n/useDynamicTranslation";
+import type { LocaleCode } from "@/app/i18n/config";
 import { AsistenteVirtualIA } from "@/app/components/ui/AsistenteVirtualIA";
 import { CalendarioAcademicoSection } from "@/app/components/views/CalendarioAcademicoSection";
 import { AdminExtrasTab } from "@/app/components/admin/AdminExtrasTab";
@@ -155,6 +158,7 @@ import { OtrosRecursosView } from "@/app/components/views/OtrosRecursosView";
 import { AdminTesisIATab } from "@/app/components/admin/AdminTesisIATab";
 
 export default function PortalFacultadCienciasMatematicas() {
+  const { t } = useI18n();
   const [vistaActual, setVistaActual] = useState<VistaPortal>("/");
   const [areaSeleccionadaId, setAreaSeleccionadaId] = useState<string>("area-a");
   const [facultadSeleccionadaId, setFacultadSeleccionadaId] = useState<string | null>(null);
@@ -666,19 +670,6 @@ export default function PortalFacultadCienciasMatematicas() {
         params && "facultadId" in params ? (params.facultadId ?? null) : facultadSeleccionadaId;
       const idCarreraFinal = params?.carreraId || carreraSeleccionadaId;
       const idNoticiaFinal = params?.noticiaId || noticiaSeleccionadaId;
-
-      // Empujar al traductor en segundo plano al cambiar de sección SPA (sin pantalla de carga)
-      const docenteCarreraFinal = params?.docenteCarrera || filtroDocenteCarrera;
-      const cambioDeSeccion =
-        nuevaVista !== vistaActual ||
-        idAreaFinal !== areaSeleccionadaId ||
-        idFacultadFinal !== facultadSeleccionadaId ||
-        idCarreraFinal !== carreraSeleccionadaId ||
-        idNoticiaFinal !== noticiaSeleccionadaId ||
-        docenteCarreraFinal !== filtroDocenteCarrera;
-      if (cambioDeSeccion) {
-        nudgeRouteTranslation(nuevaVista);
-      }
 
       if (params?.areaId) setAreaSeleccionadaId(params.areaId);
       if (params && "facultadId" in params) setFacultadSeleccionadaId(params.facultadId ?? null);
@@ -3384,17 +3375,19 @@ Universidad Nacional Mayor de San Marcos`;
           </div>
 
           <nav
-            aria-label="Navegación principal"
+            aria-label={t("nav.mainAria")}
             className="hidden md:flex items-center justify-center gap-7 lg:gap-11"
           >
             {[
               {
-                label: "Carreras",
+                key: "carreras",
+                label: t("nav.carreras"),
                 activo: vistaActual === "/carreras/[id]" || vistaActual === "/areas/[id]",
                 onClick: () => navegar("/carreras/[id]", { carreraId: carreraSeleccionadaId }),
               },
               {
-                label: "Repositorio",
+                key: "repositorio",
+                label: t("nav.repositorio"),
                 activo:
                   vistaActual === "/repositorio" ||
                   vistaActual === "/tesis" ||
@@ -3402,18 +3395,20 @@ Universidad Nacional Mayor de San Marcos`;
                 onClick: () => navegar("/repositorio"),
               },
               {
-                label: "Tutorías IA",
+                key: "tutorias",
+                label: t("nav.tutorias"),
                 activo: vistaActual === "/tutorias",
                 onClick: () => navegar("/tutorias"),
               },
               {
-                label: "Docentes",
+                key: "docentes",
+                label: t("nav.docentes"),
                 activo: vistaActual === "/docentes",
                 onClick: () => navegar("/docentes"),
               },
             ].map((item) => (
               <button
-                key={item.label}
+                key={item.key}
                 type="button"
                 onClick={item.onClick}
                 aria-current={item.activo ? "page" : undefined}
@@ -3441,7 +3436,7 @@ Universidad Nacional Mayor de San Marcos`;
                 }`}
               >
                 <Unlock className="w-3.5 h-3.5 text-white" />
-                <span>Panel Admin</span>
+                <span>{t("nav.adminPanel")}</span>
                 {materialesPendientes.length > 0 && (
                   <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-red-600 text-white leading-none">
                     {materialesPendientes.length}
@@ -3452,13 +3447,21 @@ Universidad Nacional Mayor de San Marcos`;
             <LanguageSelector
               variant="navbar"
               disabledOnSensitiveRoute={vistaActual === "/admin" || vistaActual === "/tutorias"}
+              onLocaleChanged={(code: LocaleCode) => {
+                if (code === "es") return;
+                const dynamicTexts = [
+                  ...noticias.slice(0, 10).flatMap((n) => [n.titulo, n.resumen, n.categoria]),
+                  ...orgulloItems.slice(0, 10).flatMap((o) => [o.titulo, o.subtitulo_categoria]),
+                ].filter((s): s is string => typeof s === "string" && s.trim().length > 1);
+                prewarmDynamicTranslations(code, dynamicTexts);
+              }}
             />
             <button
               type="button"
               onClick={toggleModoOscuro}
-              title={modoOscuro ? "Cambiar a Modo Claro" : "Cambiar a Modo Oscuro"}
+              title={modoOscuro ? t("nav.lightMode") : t("nav.darkMode")}
               className="p-2 rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-              aria-label="Alternar tema de color"
+              aria-label={t("nav.toggleTheme")}
             >
               {modoOscuro ? (
                 <Sun className="w-4 h-4 text-amber-300" />
@@ -3496,12 +3499,14 @@ Universidad Nacional Mayor de San Marcos`;
             <nav aria-label="Navegación móvil" className="divide-y divide-white/10">
               {[
                 {
-                  label: "Carreras",
+                  key: "carreras",
+                  label: t("nav.carreras"),
                   activo: vistaActual === "/carreras/[id]" || vistaActual === "/areas/[id]",
                   onClick: () => navegar("/carreras/[id]", { carreraId: carreraSeleccionadaId }),
                 },
                 {
-                  label: "Repositorio",
+                  key: "repositorio",
+                  label: t("nav.repositorio"),
                   activo:
                     vistaActual === "/repositorio" ||
                     vistaActual === "/tesis" ||
@@ -3509,18 +3514,20 @@ Universidad Nacional Mayor de San Marcos`;
                   onClick: () => navegar("/repositorio"),
                 },
                 {
-                  label: "Tutorías IA",
+                  key: "tutorias",
+                  label: t("nav.tutorias"),
                   activo: vistaActual === "/tutorias",
                   onClick: () => navegar("/tutorias"),
                 },
                 {
-                  label: "Docentes",
+                  key: "docentes",
+                  label: t("nav.docentes"),
                   activo: vistaActual === "/docentes",
                   onClick: () => navegar("/docentes"),
                 },
               ].map((item) => (
                 <button
-                  key={item.label}
+                  key={item.key}
                   type="button"
                   onClick={() => {
                     item.onClick();
@@ -3543,6 +3550,14 @@ Universidad Nacional Mayor de San Marcos`;
                 variant="mobile"
                 disabledOnSensitiveRoute={vistaActual === "/admin" || vistaActual === "/tutorias"}
                 onSelected={() => setMenuMovilAbierto(false)}
+                onLocaleChanged={(code: LocaleCode) => {
+                  if (code === "es") return;
+                  const dynamicTexts = [
+                    ...noticias.slice(0, 10).flatMap((n) => [n.titulo, n.resumen, n.categoria]),
+                    ...orgulloItems.slice(0, 10).flatMap((o) => [o.titulo, o.subtitulo_categoria]),
+                  ].filter((s): s is string => typeof s === "string" && s.trim().length > 1);
+                  prewarmDynamicTranslations(code, dynamicTexts);
+                }}
               />
             </div>
 

@@ -4,6 +4,7 @@ import React from "react";
 import { ArrowLeft, Calendar, Download, FileText, Search } from "lucide-react";
 import type { DisenoPortadaId, DocumentoTransparencia } from "@/app/types/portal";
 import { sanitizarUrlSegura } from "@/app/utils/securitySanitizer";
+import { useI18n } from "@/app/i18n/I18nProvider";
 
 interface TransparenciaViewProps {
   disenoActivo?: DisenoPortadaId;
@@ -32,6 +33,7 @@ export function TransparenciaView({
   setPaginaTransparencia,
   onVolverInicio,
 }: TransparenciaViewProps) {
+  const { t } = useI18n();
   const esHarvard = disenoActivo === "harvard_editorial";
   const esAcademico = disenoActivo === "academico_moderno";
   const documentosFiltrados = documentosTransparencia.filter((doc) => {
@@ -111,10 +113,10 @@ export function TransparenciaView({
                 esHarvard ? "font-harvard-serif" : ""
               }`}
             >
-              Portal de Transparencia Institucional
+            {t("transparencia.title")}
             </h1>
             <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
-              Acceso libre y oportuno a las Resoluciones Decanales, Resoluciones Rectorales, Planes Operativos Institucionales (POI), Memorias Anuales de Gestión, Actas de Consejo de Facultad y balances presupuestarios de la Facultad de Ciencias Matemáticas de la Universidad Nacional Mayor de San Marcos.
+              {t("transparencia.subtitle")}
             </p>
           </div>
 

@@ -5,6 +5,8 @@ import { ArrowLeft, Calendar, ChevronRight, Filter, Newspaper, Search, Star } fr
 import type { DisenoPortadaId, Noticia } from "@/app/types/portal";
 import { formatearFechaEspanol } from "@/app/utils/portalFormatters";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
+import { useI18n } from "@/app/i18n/I18nProvider";
+import { useDynamicTranslations } from "@/app/i18n/useDynamicTranslation";
 
 interface HemerotecaViewProps {
   disenoActivo?: DisenoPortadaId;
@@ -29,6 +31,10 @@ export function HemerotecaView({
   abrirNoticiaDetalle,
   onVolverInicio,
 }: HemerotecaViewProps) {
+  const { t } = useI18n();
+  const { getText } = useDynamicTranslations(
+    noticiasFiltradasHemeroteca.slice(0, 30).flatMap((n) => [n.titulo, n.resumen, n.categoria])
+  );
   const esHarvard = disenoActivo === "harvard_editorial";
   const esAcademico = disenoActivo === "academico_moderno";
 
@@ -52,12 +58,12 @@ export function HemerotecaView({
           }`}
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>← Volver al Portal Principal</span>
+          <span>{t("common.backHome")}</span>
         </button>
 
         <div className="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
           <Newspaper className="w-4 h-4 text-red-700" />
-          <span>{noticiasFiltradasHemeroteca.length} comunicados encontrados</span>
+          <span>{t("common.resultsCount", { count: noticiasFiltradasHemeroteca.length })}</span>
         </div>
       </div>
 
@@ -88,10 +94,10 @@ export function HemerotecaView({
             esHarvard ? "font-harvard-serif" : ""
           }`}
         >
-          {esHarvard ? "Gaceta Universitaria y Archivo de Prensa" : "Archivo General de Noticias"}
+          {t("noticias.title")}
         </h1>
         <p className="text-xs sm:text-sm text-white/85 max-w-2xl leading-relaxed">
-          Consulta convocatorias de pasantías, becas PRONABEC, congresos internacionales, resoluciones decanales y actividades académicas de la Facultad de Ciencias Matemáticas.
+          {t("noticias.subtitle")}
         </p>
       </div>
 
@@ -108,7 +114,7 @@ export function HemerotecaView({
               type="text"
               value={busquedaHemeroteca}
               onChange={(e) => setBusquedaHemeroteca(e.target.value)}
-              placeholder="Buscar comunicado por título, palabras clave o contenido..."
+              placeholder={t("noticias.searchPlaceholder")}
               className={`w-full pl-10 pr-20 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#002855] dark:focus:border-blue-500 ${
                 esHarvard ? "rounded-none" : "rounded-xl"
               }`}
@@ -166,7 +172,7 @@ export function HemerotecaView({
             }}
             className="px-5 py-2.5 rounded-xl bg-[#002855] text-white text-xs font-bold cursor-pointer"
           >
-            Restablecer Filtros
+            {t("common.clearFilters")}
           </button>
         </div>
       ) : (
@@ -202,7 +208,7 @@ export function HemerotecaView({
                           esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-md"
                         }`}
                       >
-                        {not.categoria}
+                        {getText(not.categoria)}
                       </span>
                       {not.destacado && (
                         <span
@@ -210,7 +216,7 @@ export function HemerotecaView({
                             esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-md"
                           }`}
                         >
-                          <Star className="w-3 h-3 fill-white" /> Importante
+                          <Star className="w-3 h-3 fill-white" /> {t("common.featured")}
                         </span>
                       )}
                     </div>
@@ -225,10 +231,10 @@ export function HemerotecaView({
                         esHarvard ? "font-harvard-serif text-xl" : ""
                       }`}
                     >
-                      {not.titulo}
+                      {getText(not.titulo)}
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
-                      {resumenLimpio}
+                      {getText(resumenLimpio)}
                     </p>
                   </div>
                 </div>
@@ -236,7 +242,7 @@ export function HemerotecaView({
                 <div className="px-6 py-4 bg-slate-50 dark:bg-slate-950/80 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                   <span className="text-xs font-bold text-[#002855] dark:text-blue-300 group-hover:text-[#8B1515] dark:group-hover:text-red-400 flex items-center gap-1.5">
                     <span className={esHarvard ? "uppercase tracking-wider" : ""}>
-                      Leer noticia completa
+                      {t("home.readNote")}
                     </span>
                     <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </span>

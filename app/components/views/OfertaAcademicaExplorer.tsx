@@ -34,6 +34,7 @@ import {
   obtenerOfertasPorCarrera,
 } from "@/app/data/universidadesPeruData";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
+import { useI18n } from "@/app/i18n/I18nProvider";
 
 interface OfertaAcademicaExplorerProps {
   areasAcademicas: AreaAcademica[];
@@ -68,6 +69,7 @@ export function OfertaAcademicaExplorer({
   navegarACarrera,
   handleDescargarTripticoPorCarrera,
 }: OfertaAcademicaExplorerProps) {
+  const { t } = useI18n();
   const [busqueda, setBusqueda] = useState("");
 
   const carrerasBuscadas = useMemo(() => {
@@ -132,7 +134,7 @@ export function OfertaAcademicaExplorer({
               <span
                 className={`px-3 py-1 rounded-md ${temaCar.headerBg} text-white font-mono text-[11px] font-bold shadow-md border border-white/25`}
               >
-                {areaObj ? `ÁREA ${areaObj.letra}` : "CARRERA"}
+                {areaObj ? t("areas.areaPrefix", { code: areaObj.letra }) : t("nav.carreras")}
               </span>
               <div className="flex items-center gap-1.5">
                 <span className="px-2.5 py-1 rounded-md bg-black/55 backdrop-blur-md text-white text-[11px] font-bold border border-white/20 flex items-center gap-1">
