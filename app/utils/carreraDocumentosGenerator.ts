@@ -10,7 +10,41 @@ import type {
 function sanitizarUrlHttp(url?: string): string {
   if (!url) return "";
   const trimmed = url.trim();
-  return /^https?:\/\//i.test(trimmed) ? trimmed : "";
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+    if (parsed.username || parsed.password) return "";
+    return parsed.toString();
+  } catch {
+    return "";
+  }
+}
+
+function sanitizarOriginUrl(raw?: string): string {
+  if (!raw) return "";
+  try {
+    const parsed = new URL(raw.trim());
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+    if (parsed.username || parsed.password) return "";
+    return parsed.origin;
+  } catch {
+    return "";
+  }
+}
+
+function sanitizarColorCss(raw?: string, fallback = "#002855"): string {
+  const limpio = String(raw || "").trim();
+  return /^#[0-9a-fA-F]{3,8}$/.test(limpio) ? limpio : fallback;
+}
+
+function enteroSeguro(raw: unknown, fallback = 0): number {
+  const n = Number(raw);
+  return Number.isFinite(n) ? Math.trunc(n) : fallback;
+}
+
+function numeroSeguro(raw: unknown, fallback = 0): number {
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : fallback;
 }
 
 interface PaletaDocumento {
@@ -105,10 +139,24 @@ function obtenerPaleta(color?: ColorTemaUnmsm): PaletaDocumento {
 
 function urlSeguraParaImg(url?: string): string {
   const limpia = (url || "").trim();
-  if (/^https?:\/\//i.test(limpia) || limpia.startsWith("/") || limpia.startsWith("data:image/")) {
+  const fallback =
+    "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80";
+  if (!limpia || /[\u0000-\u001F\u007F]/.test(limpia)) return fallback;
+  if (
+    limpia.startsWith("/") &&
+    !limpia.startsWith("//") &&
+    !limpia.startsWith("/\\")
+  ) {
     return escapeHtml(limpia);
   }
-  return "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80";
+  if (/^data:image\/(?:png|jpeg|jpg|webp|avif);base64,[A-Za-z0-9+/=\s]+$/i.test(limpia)) {
+    return escapeHtml(limpia);
+  }
+  const httpSafe = sanitizarUrlHttp(limpia);
+  if (httpSafe) {
+    return escapeHtml(httpSafe);
+  }
+  return fallback;
 }
 
 function obtenerPlanAnio(carrera: Carrera): string {
@@ -210,10 +258,19 @@ function obtenerPlanAnio(carrera: Carrera): string {
 
 function obtenerCiclosDinamicos(cursos: CursoMalla[]): number[] {
   if (cursos.length === 0) return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-  const unicos = Array.from(new Set(cursos.map((c) => c.ciclo))).sort((a, b) => a - b);
+  const unicos = Array.from(
+    new Set(
+      cursos
+        .map((c) => enteroSeguro(c.ciclo, 0))
+        .filter((n) => n >= 1 && n <= 20)
+    )
+  ).sort((a, b) => a - b);
+  if (unicos.length === 0) return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   const maxC = unicos[unicos.length - 1] || 10;
   if (maxC > 10) return unicos;
-  const credC9 = cursos.filter((c) => c.ciclo === 9).reduce((acc, c) => acc + c.creditos, 0);
+  const credC9 = cursos
+    .filter((c) => enteroSeguro(c.ciclo) === 9)
+    .reduce((acc, c) => acc + numeroSeguro(c.creditos), 0);
   if (maxC === 9 && credC9 >= 30) return [1, 2, 3, 4, 5, 6, 7, 8, 9];
   return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 }
@@ -403,12 +460,13 @@ export function generarHtmlTripticoOficial(params: {
   originUrl?: string;
 }): string {
   const { carrera, cursos, facultad, area, originUrl = "" } = params;
+  const safeOrigin = sanitizarOriginUrl(originUrl);
   const pal = obtenerPaleta(carrera.color_tema);
   const planAnio = obtenerPlanAnio(carrera);
   const nombreFacultad = facultad?.nombre || "Universidad Nacional Mayor de San Marcos";
   const codigoFacultad = facultad?.codigo || "UNMSM";
   const nombreArea = area ? `Área ${area.letra} • ${area.nombre_corto}` : "Pregrado UNMSM";
-  const escudoSrc = `${originUrl}/unmsm-escudo.svg`;
+  const escudoSrc = escapeHtml(`${safeOrigin}/unmsm-escudo.svg`);
   const pilares = (carrera.pilares_bento && carrera.pilares_bento.length > 0
     ? carrera.pilares_bento
     : ["Formación Científica", "Especialización Profesional", "Investigación Aplicada"]
@@ -421,13 +479,18 @@ export function generarHtmlTripticoOficial(params: {
 
   const obligatoriosTotales = cursos.filter((c) => c.tipo_curso !== "E");
   const electivosTotales = cursos.filter((c) => c.tipo_curso === "E");
-  const creditosCalculados = obligatoriosTotales.reduce((acc, c) => acc + c.creditos, 0);
-  const creditosMostrar = carrera.creditos_bento || Math.round(creditosCalculados) || 210;
+  const creditosCalculados = obligatoriosTotales.reduce(
+    (acc, c) => acc + numeroSeguro(c.creditos),
+    0
+  );
+  const creditosMostrar =
+    enteroSeguro(carrera.creditos_bento, 0) || Math.round(creditosCalculados) || 210;
 
   const renderColumnaCiclos = (ciclos: number[]) =>
     ciclos
       .map((numCiclo) => {
-        const { obligatorios, electivos, creditosOblig } = resumenCursosPorCiclo(cursos, numCiclo);
+        const cicloInt = enteroSeguro(numCiclo, 1);
+        const { obligatorios, electivos, creditosOblig } = resumenCursosPorCiclo(cursos, cicloInt);
         const listaMostrar = obligatorios.slice(0, 8);
         const extraElectivos =
           electivos.length > 0
@@ -444,7 +507,7 @@ export function generarHtmlTripticoOficial(params: {
                 <div class="course-row">
                   <span class="code">${escapeHtml(c.codigo)}</span>
                   <span class="cname">${escapeHtml(c.nombre_curso)}</span>
-                  <span class="cred">${c.creditos.toFixed(0)}c</span>
+                  <span class="cred">${numeroSeguro(c.creditos).toFixed(0)}c</span>
                 </div>`
                 )
                 .join("") + extraElectivos
@@ -453,8 +516,8 @@ export function generarHtmlTripticoOficial(params: {
         return `
           <div class="cycle-box">
             <div class="cycle-head">
-              <strong>CICLO ${numCiclo}</strong>
-              <span>${obligatorios.length > 0 ? `${creditosOblig.toFixed(0)} cr.` : `Plan ${planAnio}`}</span>
+              <strong>CICLO ${cicloInt}</strong>
+              <span>${obligatorios.length > 0 ? `${numeroSeguro(creditosOblig).toFixed(0)} cr.` : `Plan ${escapeHtml(planAnio)}`}</span>
             </div>
             <div class="cycle-body">${itemsHtml}</div>
           </div>`;
@@ -860,8 +923,13 @@ export function generarHtmlPosterOficial(params: {
     creditosPublicados = true,
   } = params;
   const esExterna = Boolean(universidad && universidad.id !== "unmsm");
-  const univColor = esExterna ? universidad!.color_hex : "#8B1515";
-  const univToolbarBg = esExterna ? universidad!.color_hex : "#002855";
+  const safeOrigin = sanitizarOriginUrl(originUrl);
+  const univColor = esExterna
+    ? sanitizarColorCss(universidad!.color_hex, "#8B1515")
+    : "#8B1515";
+  const univToolbarBg = esExterna
+    ? sanitizarColorCss(universidad!.color_hex, "#002855")
+    : "#002855";
   const univSigla = esExterna ? universidad!.sigla : "UNMSM";
   const univNombre = esExterna
     ? universidad!.nombre
@@ -873,13 +941,13 @@ export function generarHtmlPosterOficial(params: {
     ? unidadAcademica || `Universidad ${universidad!.tipo} • ${universidad!.ciudad}`
     : facultad?.nombre || "Universidad Nacional Mayor de San Marcos";
   const nombreArea = area ? `Área ${area.letra}: ${area.nombre_corto}` : univSigla;
-  const escudoSrc = `${originUrl}/unmsm-escudo.svg`;
+  const escudoSrc = escapeHtml(`${safeOrigin}/unmsm-escudo.svg`);
   const urlSegura = sanitizarUrlHttp(fuenteUrl);
   const urlCarrera = esExterna
     ? urlSegura || sanitizarUrlHttp(universidad!.sitio_web)
     : `https://portal-fcm.vercel.app/#/carreras/${encodeURIComponent(carrera.id)}`;
-  const usarCreditos = creditosPublicados !== false && cursos.some((c) => c.creditos > 0);
-  const pesoCurso = (c: CursoMalla) => (usarCreditos ? c.creditos : 1);
+  const usarCreditos = creditosPublicados !== false && cursos.some((c) => numeroSeguro(c.creditos) > 0);
+  const pesoCurso = (c: CursoMalla) => (usarCreditos ? numeroSeguro(c.creditos) : 1);
   const pilares = (carrera.pilares_bento && carrera.pilares_bento.length > 0
     ? carrera.pilares_bento
     : ["Fundamentos Científicos", "Especialidad Profesional", "Innovación e Investigación"]
@@ -897,7 +965,13 @@ export function generarHtmlPosterOficial(params: {
   }
 
   const ciclosPoster = esExterna
-    ? Array.from(new Set(cursos.map((c) => c.ciclo))).sort((a, b) => a - b)
+    ? Array.from(
+        new Set(
+          cursos
+            .map((c) => enteroSeguro(c.ciclo, 0))
+            .filter((n) => n >= 1 && n <= 20)
+        )
+      ).sort((a, b) => a - b)
     : obtenerCiclosDinamicos(cursos);
   const rangoCiclosLabel =
     ciclosPoster.length > 0
@@ -1132,60 +1206,60 @@ export function generarHtmlPosterOficial(params: {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Póster Curricular Oficial — ${nombreEsc} (${sigla}-${escapeHtml(univSigla)} • Plan ${escapeHtml(planAnio)})</title>
+  <title>Póster Curricular Oficial — ${nombreEsc} (${escapeHtml(sigla)}-${escapeHtml(univSigla)} • Plan ${escapeHtml(planAnio)})</title>
   <style>
     @font-face {
       font-family: 'Computer Modern Serif';
-      src: url('${originUrl}/fonts/cmu/cmunrm.woff') format('woff');
+      src: url('${escapeHtml(safeOrigin)}/fonts/cmu/cmunrm.woff') format('woff');
       font-weight: 400;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
       font-family: 'Computer Modern Serif';
-      src: url('${originUrl}/fonts/cmu/cmunbx.woff') format('woff');
+      src: url('${escapeHtml(safeOrigin)}/fonts/cmu/cmunbx.woff') format('woff');
       font-weight: 700;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
       font-family: 'Computer Modern Serif';
-      src: url('${originUrl}/fonts/cmu/cmunti.woff') format('woff');
+      src: url('${escapeHtml(safeOrigin)}/fonts/cmu/cmunti.woff') format('woff');
       font-weight: 400;
       font-style: italic;
       font-display: swap;
     }
     @font-face {
       font-family: 'Computer Modern Serif';
-      src: url('${originUrl}/fonts/cmu/cmunbi.woff') format('woff');
+      src: url('${escapeHtml(safeOrigin)}/fonts/cmu/cmunbi.woff') format('woff');
       font-weight: 700;
       font-style: italic;
       font-display: swap;
     }
     @font-face {
       font-family: 'Computer Modern Typewriter';
-      src: url('${originUrl}/fonts/cmu/cmuntt.woff') format('woff');
+      src: url('${escapeHtml(safeOrigin)}/fonts/cmu/cmuntt.woff') format('woff');
       font-weight: 400;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
       font-family: 'Computer Modern Typewriter';
-      src: url('${originUrl}/fonts/cmu/cmuntb.woff') format('woff');
+      src: url('${escapeHtml(safeOrigin)}/fonts/cmu/cmuntb.woff') format('woff');
       font-weight: 700;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
       font-family: 'Computer Modern Sans';
-      src: url('${originUrl}/fonts/cmu/cmunss.woff') format('woff');
+      src: url('${escapeHtml(safeOrigin)}/fonts/cmu/cmunss.woff') format('woff');
       font-weight: 400;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
       font-family: 'Computer Modern Sans';
-      src: url('${originUrl}/fonts/cmu/cmunsx.woff') format('woff');
+      src: url('${escapeHtml(safeOrigin)}/fonts/cmu/cmunsx.woff') format('woff');
       font-weight: 700;
       font-style: normal;
       font-display: swap;
@@ -1557,7 +1631,7 @@ export function generarHtmlPosterOficial(params: {
 <body>
   <div class="toolbar-no-print">
     <div>
-      <strong>📊 Póster Curricular Oficial ${escapeHtml(univSigla)} — ${nombreEsc} (${sigla}-${escapeHtml(univSigla)} • Plan ${escapeHtml(planAnio)})</strong>
+      <strong>📊 Póster Curricular Oficial ${escapeHtml(univSigla)} — ${nombreEsc} (${escapeHtml(sigla)}-${escapeHtml(univSigla)} • Plan ${escapeHtml(planAnio)})</strong>
     </div>
     <button class="toolbar-btn" onclick="window.print()">🖨️ Imprimir / Guardar Póster en PDF (A3 Horizontal)</button>
   </div>
@@ -1748,7 +1822,7 @@ export function generarHtmlPosterOficial(params: {
               ${filasDist
                 .map(
                   (r) =>
-                    `<tr><td>${r.sem}</td><td>${r.generales}</td><td>${r.especificos}</td><td>${r.especializacion}</td><td><strong>${r.total}</strong></td></tr>`
+                    `<tr><td>${escapeHtml(r.sem)}</td><td>${r.generales}</td><td>${r.especificos}</td><td>${r.especializacion}</td><td><strong>${r.total}</strong></td></tr>`
                 )
                 .join("")}
               <tr class="tot-row">
@@ -1897,7 +1971,9 @@ export function generarHtmlMallaImprimible(params: {
     fuenteNota,
   } = params;
   const esExterna = Boolean(universidad && universidad.id !== "unmsm");
-  const univColor = esExterna ? universidad!.color_hex : "#002855";
+  const univColor = esExterna
+    ? sanitizarColorCss(universidad!.color_hex, "#002855")
+    : "#002855";
   const univSigla = esExterna ? universidad!.sigla : "UNMSM";
   const univNombre = esExterna
     ? universidad!.nombre
@@ -1908,23 +1984,35 @@ export function generarHtmlMallaImprimible(params: {
     ? `${universidad!.sigla} — ${universidad!.ciudad}`
     : facultad?.nombre || "Universidad Nacional Mayor de San Marcos";
   const nombreArea = area ? `Área ${area.letra}: ${area.nombre_corto}` : univSigla;
-  const usarCreditos = creditosPublicados !== false && cursos.some((c) => c.creditos > 0);
-  const totalCreditos = cursos.filter((c) => c.tipo_curso !== "E").reduce((acc, c) => acc + c.creditos, 0);
+  const usarCreditos =
+    creditosPublicados !== false && cursos.some((c) => numeroSeguro(c.creditos) > 0);
+  const totalCreditos = cursos
+    .filter((c) => c.tipo_curso !== "E")
+    .reduce((acc, c) => acc + numeroSeguro(c.creditos), 0);
 
   const ciclosImpresion = esExterna
-    ? Array.from(new Set(cursos.map((c) => c.ciclo))).sort((a, b) => a - b)
+    ? Array.from(
+        new Set(
+          cursos
+            .map((c) => enteroSeguro(c.ciclo, 0))
+            .filter((n) => n >= 1 && n <= 20)
+        )
+      ).sort((a, b) => a - b)
     : obtenerCiclosDinamicos(cursos);
   const bloquesCiclosHtml = ciclosImpresion
     .map((numCiclo) => {
-      const cursosCiclo = cursos.filter((c) => c.ciclo === numCiclo);
-      const credCiclo = cursosCiclo.filter((c) => c.tipo_curso !== "E").reduce((acc, c) => acc + c.creditos, 0);
+      const cicloInt = enteroSeguro(numCiclo, 1);
+      const cursosCiclo = cursos.filter((c) => enteroSeguro(c.ciclo) === cicloInt);
+      const credCiclo = cursosCiclo
+        .filter((c) => c.tipo_curso !== "E")
+        .reduce((acc, c) => acc + numeroSeguro(c.creditos), 0);
       const filasHtml = cursosCiclo
         .map(
           (cur) =>
             `<tr>
               <td style="font-family:monospace;font-weight:700;color:${univColor}">${escapeHtml(cur.codigo)}</td>
               <td style="font-weight:600">${escapeHtml(cur.nombre_curso)}</td>
-              ${usarCreditos ? `<td style="text-align:center">${cur.creditos.toFixed(1)}</td>` : ""}
+              ${usarCreditos ? `<td style="text-align:center">${numeroSeguro(cur.creditos).toFixed(1)}</td>` : ""}
               <td style="text-align:center">${cur.tipo_curso === "O" ? "OBLIGATORIO" : "ELECTIVO"}</td>
               <td style="font-family:monospace;font-size:11px">${
                 cur.prerequisitos.length > 0 ? escapeHtml(cur.prerequisitos.join(", ")) : "Ninguno"
@@ -1935,7 +2023,7 @@ export function generarHtmlMallaImprimible(params: {
 
       return `<div style="margin-bottom:16px;page-break-inside:avoid;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden">
         <div style="background:${univColor};color:#FFF;padding:8px 14px;display:flex;justify-content:space-between">
-          <strong>CICLO ${numCiclo}</strong>
+          <strong>CICLO ${cicloInt}</strong>
           <span>${cursosCiclo.length} Asignaturas${usarCreditos ? ` • ${credCiclo.toFixed(1)} Créditos Obligatorios` : ""}</span>
         </div>
         <table style="width:100%;border-collapse:collapse;font-size:12px">

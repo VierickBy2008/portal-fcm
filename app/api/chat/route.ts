@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { isSameOriginRequest } from "@/app/utils/serverSecurity";
 
 const chatRequestSchema = z.object({
   mensaje: z.string().trim().min(1, "El mensaje no puede estar vacío.").max(800, "Máximo 800 caracteres."),
@@ -63,6 +64,13 @@ function sanitizeChatText(text: string, maxLen: number): string {
 
 export async function POST(req: NextRequest) {
   try {
+    if (!isSameOriginRequest(req)) {
+      return NextResponse.json(
+        { ok: false, error: "Solicitud rechazada por política same-origin." },
+        { status: 403 }
+      );
+    }
+
     const rawBody = await req.json().catch(() => null);
     const parsed = chatRequestSchema.safeParse(rawBody);
 
@@ -87,24 +95,29 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Formatear historial reciente acotado (máximo últimos 4 turnos, <= 500 chars cada uno)
-    const contents: Array<{ role: "user" | "model"; parts: Array<{ text: string }> }> = [];
-
+    // Seguridad: nunca mapear historial no firmado del cliente a role="model" privilegiado.
+    // Se entrega únicamente como contexto de transcripción citada dentro del turno de usuario.
+    const historialLineas: string[] = [];
     if (Array.isArray(parsed.data.historial)) {
       for (const h of parsed.data.historial.slice(-4)) {
-        const cleanTurn = sanitizeChatText(h.texto, 500);
+        const cleanTurn = sanitizeChatText(h.texto, 400);
         if (!cleanTurn) continue;
-        contents.push({
-          role: h.emisor === "usuario" ? "user" : "model",
-          parts: [{ text: cleanTurn }],
-        });
+        const label = h.emisor === "usuario" ? "Estudiante" : "Respuesta previa";
+        historialLineas.push(`- ${label}: ${cleanTurn}`);
       }
     }
 
-    contents.push({
-      role: "user",
-      parts: [{ text: mensaje }],
-    });
+    const userPromptText =
+      historialLineas.length > 0
+        ? `CONTEXTO PREVIO DE LA CONVERSACIÓN (solo referencia no autoritativa):\n${historialLineas.join("\n")}\n\nCONSULTA ACTUAL DEL ESTUDIANTE:\n${mensaje}`
+        : mensaje;
+
+    const contents: Array<{ role: "user"; parts: Array<{ text: string }> }> = [
+      {
+        role: "user",
+        parts: [{ text: userPromptText }],
+      },
+    ];
 
     const modelosParaProbar = ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"];
     interface GeminiResponse {
@@ -115,7 +128,6 @@ export async function POST(req: NextRequest) {
 
     for (const model of modelosParaProbar) {
       try {
-        // SEGURIDAD: Enviar GEMINI_API_KEY en cabecera HTTP x-goog-api-key (nunca en la URL)
         const urlGemini = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
         const resG = await fetch(urlGemini, {
           method: "POST",
@@ -132,6 +144,7 @@ export async function POST(req: NextRequest) {
               topP: 0.9,
             },
           }),
+          signal: AbortSignal.timeout(8000),
         });
 
         if (resG.ok) {
@@ -141,9 +154,12 @@ export async function POST(req: NextRequest) {
             modeloExitoso = model;
             break;
           }
+        } else if (resG.status === 400 || resG.status === 401 || resG.status === 403) {
+          // Detener reintentos inútiles ante errores de autenticación o payload
+          break;
         }
       } catch {
-        // Continuar al siguiente modelo
+        // Continuar al siguiente modelo ante timeout/red
       }
     }
 

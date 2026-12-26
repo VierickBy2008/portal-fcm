@@ -1,4 +1,4 @@
-import { escapeHtml } from "./serverSecurity";
+import { escapeHtml, upstashKvGet, upstashKvSet } from "./serverSecurity";
 
 export type WafMode = "normal" | "strict" | "under_attack";
 
@@ -34,8 +34,12 @@ export interface WafStats {
   lastUpdated: string;
 }
 
-// Estado en memoria para Edge Runtime y Node.js Runtime
+const WAF_MODE_REDIS_KEY = "fcm:waf:mode";
+const WAF_MODE_CACHE_TTL_MS = 10_000;
+
+// Estado local en memoria con sincronización vía Upstash Redis (cuando está disponible)
 let currentWafMode: WafMode = "normal";
+let lastRemoteModeSyncAt = 0;
 
 const wafStats: WafStats = {
   totalBlocked: 0,
@@ -68,15 +72,47 @@ export function setWafMode(newMode: WafMode): void {
   currentWafMode = newMode;
   wafStats.activeMode = newMode;
   wafStats.lastUpdated = new Date().toISOString();
+  lastRemoteModeSyncAt = Date.now();
+}
+
+/**
+ * Obtiene el modo WAF sincronizado con Upstash Redis (caché corta de 10s)
+ * para evitar divergencias entre proxy.ts y /api/admin/firewall en despliegues serverless.
+ */
+export async function getWafModeAsync(): Promise<WafMode> {
+  const now = Date.now();
+  if (now - lastRemoteModeSyncAt < WAF_MODE_CACHE_TTL_MS) {
+    return currentWafMode;
+  }
+  const remote = await upstashKvGet(WAF_MODE_REDIS_KEY);
+  lastRemoteModeSyncAt = now;
+  if (remote === "normal" || remote === "strict" || remote === "under_attack") {
+    currentWafMode = remote;
+    wafStats.activeMode = remote;
+  }
+  return currentWafMode;
+}
+
+export async function setWafModeAsync(newMode: WafMode): Promise<{ persisted: boolean }> {
+  setWafMode(newMode);
+  const persisted = await upstashKvSet(WAF_MODE_REDIS_KEY, newMode);
+  return { persisted };
 }
 
 export function recordBlockedEvent(
   eventData: Omit<WafBlockedEvent, "id" | "timestamp">
 ): WafBlockedEvent {
+  // Truncar todos los campos controlados por el cliente para evitar inflado de memoria
   const newEvent: WafBlockedEvent = {
     id: `fcm-waf-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
     timestamp: new Date().toISOString(),
-    ...eventData,
+    ip: String(eventData.ip || "desconocida").slice(0, 64),
+    threatType: eventData.threatType,
+    reason: String(eventData.reason || "").slice(0, 300),
+    path: String(eventData.path || "/").slice(0, 200),
+    userAgent: String(eventData.userAgent || "desconocido").slice(0, 240),
+    action: eventData.action,
+    tokenId: eventData.tokenId ? String(eventData.tokenId).slice(0, 64) : undefined,
   };
 
   recentEvents.unshift(newEvent);

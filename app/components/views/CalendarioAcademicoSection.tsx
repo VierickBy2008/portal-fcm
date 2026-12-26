@@ -82,6 +82,14 @@ export function CalendarioAcademicoSection({ config }: CalendarioAcademicoSectio
     [actividadesFiltradas]
   );
 
+  const escapeHtmlPrint = (raw?: string | number | null): string =>
+    String(raw ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
   const handleImprimirCronograma = (semestre?: "2026-I" | "2026-II") => {
     if (typeof window === "undefined") return;
     const ventana = window.open("", "_blank", "width=1050,height=800");
@@ -89,14 +97,21 @@ export function CalendarioAcademicoSection({ config }: CalendarioAcademicoSectio
       window.print();
       return;
     }
+    try {
+      ventana.opener = null;
+    } catch {
+      // noop
+    }
 
     const itemsI = config.actividades.filter((a) => a.semestre === "2026-I");
     const itemsII = config.actividades.filter((a) => a.semestre === "2026-II");
 
-    const renderTablaHtml = (titulo: string, items: ActividadCalendario[], color: string) => `
+    const renderTablaHtml = (titulo: string, items: ActividadCalendario[], color: string) => {
+      const safeColor = /^#[0-9a-fA-F]{6}$/.test(color) ? color : "#002855";
+      return `
       <div style="margin-bottom:24px;border:1px solid #CBD5E1;border-radius:12px;overflow:hidden">
-        <div style="background:${color};color:#ffffff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center">
-          <strong style="font-size:14px;letter-spacing:0.5px">${titulo}</strong>
+        <div style="background:${safeColor};color:#ffffff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center">
+          <strong style="font-size:14px;letter-spacing:0.5px">${escapeHtmlPrint(titulo)}</strong>
           <span style="font-size:12px;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:6px">${items.length} Actividades</span>
         </div>
         <table style="width:100%;border-collapse:collapse;font-size:12px">
@@ -111,8 +126,8 @@ export function CalendarioAcademicoSection({ config }: CalendarioAcademicoSectio
               .map(
                 (act) => `
               <tr style="border-bottom:1px solid #E2E8F0;background:${act.destacado ? "#FEF3C7" : "transparent"}">
-                <td style="padding:8px 12px;font-weight:${act.destacado ? "700" : "500"}">${act.actividad}</td>
-                <td style="padding:8px 12px;color:#1E293B;font-family:sans-serif">${act.fecha}</td>
+                <td style="padding:8px 12px;font-weight:${act.destacado ? "700" : "500"}">${escapeHtmlPrint(act.actividad)}</td>
+                <td style="padding:8px 12px;color:#1E293B;font-family:sans-serif">${escapeHtmlPrint(act.fecha)}</td>
               </tr>
             `
               )
@@ -121,6 +136,7 @@ export function CalendarioAcademicoSection({ config }: CalendarioAcademicoSectio
         </table>
       </div>
     `;
+    };
 
     ventana.document.write(`
       <!DOCTYPE html>
@@ -139,7 +155,7 @@ export function CalendarioAcademicoSection({ config }: CalendarioAcademicoSectio
           <div>
             <div style="font-size:11px;font-weight:700;color:#B91C1C;text-transform:uppercase">Universidad Nacional Mayor de San Marcos • Decana de América</div>
             <h1 style="margin:4px 0 2px 0;font-size:20px;color:#002855">FACULTAD DE CIENCIAS MATEMÁTICAS</h1>
-            <h2 style="margin:0;font-size:14px;color:#334155">${config.titulo || "RÉGIMEN SEMESTRAL — CRONOGRAMA ACADÉMICO 2026"}</h2>
+            <h2 style="margin:0;font-size:14px;color:#334155">${escapeHtmlPrint(config.titulo || "RÉGIMEN SEMESTRAL — CRONOGRAMA ACADÉMICO 2026")}</h2>
           </div>
           <div style="text-align:right;font-size:11px;color:#64748B">
             <div>Sistema Único de Matrícula (SUM)</div>
@@ -149,9 +165,9 @@ export function CalendarioAcademicoSection({ config }: CalendarioAcademicoSectio
         ${!semestre || semestre === "2026-I" ? renderTablaHtml("SEMESTRE ACADÉMICO 2026-I", itemsI, "#002855") : ""}
         ${!semestre || semestre === "2026-II" ? renderTablaHtml("SEMESTRE ACADÉMICO 2026-II", itemsII, "#991B1B") : ""}
         <div style="margin-top:16px;padding:12px;background:#FEF3C7;border:1px solid #FDE68A;border-radius:8px;font-size:11px;color:#92400E">
-          <div><strong>(*)</strong> ${config.nota_pie_1 || ""}</div>
-          <div style="margin-top:4px"><strong>(**)</strong> ${config.nota_pie_2 || ""}</div>
-          <div style="margin-top:4px"><strong>(***)</strong> ${config.nota_pie_3 || ""}</div>
+          <div><strong>(*)</strong> ${escapeHtmlPrint(config.nota_pie_1 || "")}</div>
+          <div style="margin-top:4px"><strong>(**)</strong> ${escapeHtmlPrint(config.nota_pie_2 || "")}</div>
+          <div style="margin-top:4px"><strong>(***)</strong> ${escapeHtmlPrint(config.nota_pie_3 || "")}</div>
         </div>
         <script>
           window.onload = function() { setTimeout(function() { window.print(); }, 250); }

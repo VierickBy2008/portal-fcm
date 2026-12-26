@@ -6,31 +6,41 @@ on:
     - cron: '0 12 */3 * *'
   workflow_dispatch: # Permite probarlo manualmente con un clic en GitHub
 
+permissions:
+  contents: read
+
 jobs:
   ping-supabase:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping a la tabla portal_config de Supabase
+      - name: Ping de salud a Supabase (sin exponer portal_config ni credenciales en el repo)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY || secrets.SUPABASE_KEY }}
+          PORTAL_HEALTH_URL: ${{ secrets.PORTAL_HEALTH_URL }}
         run: |
-          URL="${{ secrets.SUPABASE_URL }}"
-          if [ -z "$URL" ]; then
-            URL="https://cbtwoflmrbkxtpxzdsvu.supabase.co"
-          fi
-
-          KEY="${{ secrets.SUPABASE_ANON_KEY }}"
-          if [ -z "$KEY" ]; then
-            KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNidHdvZmxtcmJreHRweHpkc3Z1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyMzE2MzksImV4cCI6MjEwODgwNzYzOX0.VjU4I44gUlXSjayzK12eTOnygM1xOA_635rPca1Tl-o"
-          fi
-
-          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X GET \
-            "$URL/rest/v1/portal_config?select=id&limit=1" \
-            -H "apikey: $KEY" \
-            -H "Authorization: Bearer $KEY")
-          
-          echo "Supabase HTTP Status Code: $HTTP_STATUS"
-          if [ "$HTTP_STATUS" -ge 200 ] && [ "$HTTP_STATUS" -lt 400 ]; then
-            echo "✅ Supabase está activo y respondiendo exitosamente (HTTP $HTTP_STATUS)."
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
+            CLEAN_URL="${SUPABASE_URL%/}"
+            HTTP_STATUS=$(curl -sS --max-time 15 -o /dev/null -w "%{http_code}" -X GET \
+              "$CLEAN_URL/auth/v1/health" \
+              -H "apikey: $SUPABASE_ANON_KEY")
+            echo "Supabase Auth Health HTTP Status: $HTTP_STATUS"
+            if [ "$HTTP_STATUS" -ge 200 ] && [ "$HTTP_STATUS" -lt 400 ]; then
+              echo "✅ Supabase está activo y respondiendo exitosamente (HTTP $HTTP_STATUS)."
+              exit 0
+            fi
+            echo "❌ Error al contactar Supabase Auth Health. Código HTTP: $HTTP_STATUS"
+            exit 1
+          elif [ -n "$PORTAL_HEALTH_URL" ]; then
+            HTTP_STATUS=$(curl -sS --max-time 15 -o /dev/null -w "%{http_code}" -X GET "$PORTAL_HEALTH_URL")
+            echo "Portal Health HTTP Status: $HTTP_STATUS"
+            if [ "$HTTP_STATUS" -ge 200 ] && [ "$HTTP_STATUS" -lt 400 ]; then
+              echo "✅ Portal/Supabase activo (HTTP $HTTP_STATUS)."
+              exit 0
+            fi
+            echo "❌ Error al contactar Portal Health. Código HTTP: $HTTP_STATUS"
+            exit 1
           else
-            echo "❌ Error al contactar Supabase. Código HTTP: $HTTP_STATUS"
+            echo "❌ Configura los secretos SUPABASE_URL y SUPABASE_ANON_KEY (o PORTAL_HEALTH_URL) en GitHub Actions Secrets."
             exit 1
           fi

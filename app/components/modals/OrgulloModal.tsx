@@ -3,6 +3,10 @@
 import React from "react";
 import { ExternalLink, Globe, Trophy, X } from "lucide-react";
 import type { OrgulloItem } from "@/app/types/portal";
+import {
+  sanitizarUrlHttpExterna,
+  sanitizarUrlImagenSegura,
+} from "@/app/utils/securitySanitizer";
 
 interface ServicioModalInfo {
   titulo: string;
@@ -126,7 +130,7 @@ export function OrgulloModal({
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
               <div className="md:col-span-5 relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-950 shadow-xl border-2 border-slate-200 dark:border-slate-800">
                 <img
-                  src={modalDetalleOrgullo.foto_url}
+                  src={sanitizarUrlImagenSegura(modalDetalleOrgullo.foto_url)}
                   alt={modalDetalleOrgullo.titulo}
                   className="w-full h-full object-cover object-top"
                 />
@@ -181,22 +185,25 @@ export function OrgulloModal({
                 </div>
 
                 <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-                  {modalDetalleOrgullo.enlace_nota ? (
-                    <a
-                      href={modalDetalleOrgullo.enlace_nota}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold shadow-lg group cursor-pointer gpu-btn"
-                    >
-                      <Globe className="w-4 h-4 text-red-200" />
-                      <span>Ver Nota de Prensa / Enlace Oficial</span>
-                      <ExternalLink className="w-3.5 h-3.5 text-red-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </a>
-                  ) : (
-                    <span className="text-xs text-slate-400 dark:text-slate-500 italic">
-                      Reconocimiento publicado en Orgullo Universitario
-                    </span>
-                  )}
+                  {(() => {
+                    const safeNota = sanitizarUrlHttpExterna(modalDetalleOrgullo.enlace_nota);
+                    return safeNota ? (
+                      <a
+                        href={safeNota}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold shadow-lg group cursor-pointer gpu-btn"
+                      >
+                        <Globe className="w-4 h-4 text-red-200" />
+                        <span>Ver Nota de Prensa / Enlace Oficial</span>
+                        <ExternalLink className="w-3.5 h-3.5 text-red-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      </a>
+                    ) : (
+                      <span className="text-xs text-slate-400 dark:text-slate-500 italic">
+                        Reconocimiento publicado en Orgullo Universitario
+                      </span>
+                    );
+                  })()}
 
                   <button
                     type="button"

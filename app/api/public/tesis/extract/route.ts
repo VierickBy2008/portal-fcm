@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { verifyAdminToken, ADMIN_COOKIE_NAME } from "@/app/api/admin/auth/route";
+import { verifyAdminTokenAsync, ADMIN_COOKIE_NAME } from "@/app/api/admin/auth/route";
+import { isSameOriginRequest } from "@/app/utils/serverSecurity";
 import { extractThesisMetadataFromUrl } from "@/app/utils/tesisAgentEngine";
 
 const extractSchema = z.object({
@@ -9,12 +10,16 @@ const extractSchema = z.object({
 
 /**
  * POST /api/public/tesis/extract
- * Analiza una URL académica oficial con protección anti-SSRF y extrae
- * automáticamente título, autores, asesores, universidad, año, temas y resumen IA
- * para autocompletar el formulario de aporte comunitario.
  */
 export async function POST(req: NextRequest) {
   try {
+    if (!isSameOriginRequest(req)) {
+      return NextResponse.json(
+        { ok: false, error: "Solicitud rechazada por política same-origin." },
+        { status: 403 }
+      );
+    }
+
     const body = await req.json().catch(() => null);
     const parsed = extractSchema.safeParse(body);
     if (!parsed.success) {
@@ -24,7 +29,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const isAdmin = verifyAdminToken(req.cookies.get(ADMIN_COOKIE_NAME)?.value);
+    const isAdmin = await verifyAdminTokenAsync(req.cookies.get(ADMIN_COOKIE_NAME)?.value);
     const result = await extractThesisMetadataFromUrl(parsed.data.url, {
       bypassAllowlist: isAdmin,
     });

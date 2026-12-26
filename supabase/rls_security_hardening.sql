@@ -8,15 +8,56 @@
 -- ==============================================================================
 
 -- ------------------------------------------------------------------------------
--- 1. ENDURECER portal_config (REVOCAR SELECT ANÓNIMO DIRECTO PARA EVITAR FUGA PII)
---    El frontend ahora consume /api/public/config (que filtra PII y pendientes)
+-- 1. ENDURECER portal_config (COLUMNAS EXTENDIDAS + REVOCAR ACCESO ANÓNIMO)
+--    El frontend consume /api/public/config (que filtra PII y pendientes)
 --    y el panel /admin consume /api/admin/config (autenticado con cookie HMAC).
 -- ------------------------------------------------------------------------------
+ALTER TABLE IF EXISTS public.portal_config
+  ADD COLUMN IF NOT EXISTS hero_bg_url text,
+  ADD COLUMN IF NOT EXISTS hero_blur integer DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS hero_overlay_opacity integer DEFAULT 60,
+  ADD COLUMN IF NOT EXISTS hero_overlay_color text DEFAULT '#0a192f',
+  ADD COLUMN IF NOT EXISTS tipografia_activa text,
+  ADD COLUMN IF NOT EXISTS diseno_portada_activo text,
+  ADD COLUMN IF NOT EXISTS hero_config_bento jsonb DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS hero_config_harvard jsonb DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS hero_config_academico jsonb DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS docentes_data jsonb DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS resenas_docentes jsonb DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS materiales_data jsonb DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS orgullo_data jsonb DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS transparencia_data jsonb DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS calendario_data jsonb DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS asistente_ia_data jsonb DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS accesibilidad_data jsonb DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS tickets_data jsonb DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS malla_data jsonb DEFAULT '[]'::jsonb;
+
 ALTER TABLE IF EXISTS public.portal_config ENABLE ROW LEVEL SECURITY;
 
+-- Eliminar TODAS las políticas heredadas (incluyendo nombres exactos de supabase_portal_config.sql)
+DROP POLICY IF EXISTS "Lectura publica portal_config" ON public.portal_config;
+DROP POLICY IF EXISTS "Upsert publico portal_config" ON public.portal_config;
+DROP POLICY IF EXISTS "Update publico portal_config" ON public.portal_config;
 DROP POLICY IF EXISTS "Lectura publica institucional de portal_config" ON public.portal_config;
 DROP POLICY IF EXISTS "Escritura administrativa exclusiva de portal_config" ON public.portal_config;
 DROP POLICY IF EXISTS "Acceso exclusivo service_role en portal_config" ON public.portal_config;
+
+-- Barrido defensivo de cualquier política permisiva residual para anon/authenticated en portal_config
+DO $$
+DECLARE
+  pol record;
+BEGIN
+  FOR pol IN
+    SELECT policyname
+    FROM pg_policies
+    WHERE schemaname = 'public'
+      AND tablename = 'portal_config'
+      AND policyname <> 'Acceso exclusivo service_role en portal_config'
+  LOOP
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.portal_config', pol.policyname);
+  END LOOP;
+END $$;
 
 CREATE POLICY "Acceso exclusivo service_role en portal_config"
 ON public.portal_config
@@ -139,16 +180,29 @@ GRANT ALL ON public.fcm_admin_audit_backup TO service_role;
 
 -- ------------------------------------------------------------------------------
 -- 4. POLÍTICAS DE SEGURIDAD PARA EL BUCKET DE ALMACENAMIENTO (fcm-assets)
---    Lectura pública de assets aprobados; subida/borrado EXCLUSIVO vía service_role
---    (/api/admin/upload autenticado con validación de magic bytes y tamaño).
+--    Si el bucket es público en Supabase Storage, los objetos se sirven por URL
+--    directa pública sin necesidad de habilitar listado SELECT abierto a anon.
+--    Subida/modificación/borrado EXCLUSIVO vía service_role (/api/admin/upload).
 -- ------------------------------------------------------------------------------
-DROP POLICY IF EXISTS "Lectura publica de fcm-assets" ON storage.objects;
-CREATE POLICY "Lectura publica de fcm-assets"
-ON storage.objects
-FOR SELECT
-TO anon, authenticated
-USING (bucket_id = 'fcm-assets');
+DO $$
+DECLARE
+  pol record;
+BEGIN
+  FOR pol IN
+    SELECT policyname
+    FROM pg_policies
+    WHERE schemaname = 'storage'
+      AND tablename = 'objects'
+      AND (
+        coalesce(qual, '') ILIKE '%fcm-assets%'
+        OR coalesce(with_check, '') ILIKE '%fcm-assets%'
+      )
+  LOOP
+    EXECUTE format('DROP POLICY IF EXISTS %I ON storage.objects', pol.policyname);
+  END LOOP;
+END $$;
 
+DROP POLICY IF EXISTS "Lectura publica de fcm-assets" ON storage.objects;
 DROP POLICY IF EXISTS "Subida protegida en fcm-assets" ON storage.objects;
 CREATE POLICY "Subida protegida en fcm-assets"
 ON storage.objects
@@ -167,6 +221,13 @@ DROP POLICY IF EXISTS "Eliminacion protegida en fcm-assets" ON storage.objects;
 CREATE POLICY "Eliminacion protegida en fcm-assets"
 ON storage.objects
 FOR DELETE
+TO service_role
+USING (bucket_id = 'fcm-assets');
+
+DROP POLICY IF EXISTS "Lectura service_role en fcm-assets" ON storage.objects;
+CREATE POLICY "Lectura service_role en fcm-assets"
+ON storage.objects
+FOR SELECT
 TO service_role
 USING (bucket_id = 'fcm-assets');
 
@@ -191,7 +252,7 @@ CREATE TABLE IF NOT EXISTS public.fcm_tesis (
   temas text[] NOT NULL DEFAULT '{}',
   resumen_original text DEFAULT '',
   resumen_ia text DEFAULT '',
-  url_oficial text NOT NULL UNIQUE,
+  url_oficial text NOT NULL UNIQUE CHECK (url_oficial ~* '^https://'),
   doi_o_handle text DEFAULT '',
   fuente text NOT NULL DEFAULT 'comunidad'
     CHECK (fuente IN ('cybertesis_unmsm', 'alicia_concytec', 'openalex', 'oai_pmh', 'comunidad')),
@@ -228,7 +289,7 @@ CREATE TABLE IF NOT EXISTS public.fcm_otros_recursos (
   anio int NOT NULL DEFAULT 2024,
   temas text[] NOT NULL DEFAULT '{}',
   descripcion text DEFAULT '',
-  url_externa text NOT NULL UNIQUE,
+  url_externa text NOT NULL UNIQUE CHECK (url_externa ~* '^https://'),
   fuente text NOT NULL DEFAULT 'comunidad'
     CHECK (fuente IN ('openalex', 'comunidad', 'admin')),
   estado text NOT NULL DEFAULT 'pendiente'
@@ -244,6 +305,31 @@ CREATE INDEX IF NOT EXISTS idx_fcm_otros_recursos_temas ON public.fcm_otros_recu
 -- RLS estricto: lectura y escritura exclusiva mediante Route Handlers (service_role)
 ALTER TABLE public.fcm_tesis ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.fcm_otros_recursos ENABLE ROW LEVEL SECURITY;
+
+-- Restricciones HTTPS en tablas ya existentes (idempotente)
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint WHERE conname = 'fcm_tesis_url_oficial_https_chk'
+  ) THEN
+    ALTER TABLE public.fcm_tesis
+      ADD CONSTRAINT fcm_tesis_url_oficial_https_chk
+      CHECK (url_oficial ~* '^https://') NOT VALID;
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint WHERE conname = 'fcm_otros_recursos_url_externa_https_chk'
+  ) THEN
+    ALTER TABLE public.fcm_otros_recursos
+      ADD CONSTRAINT fcm_otros_recursos_url_externa_https_chk
+      CHECK (url_externa ~* '^https://') NOT VALID;
+  END IF;
+END $$;
+
+-- Índice trigram opcional para acelerar consultas ILIKE en catálogos grandes
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE INDEX IF NOT EXISTS idx_fcm_tesis_titulo_trgm ON public.fcm_tesis USING GIN (titulo gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS idx_fcm_tesis_univ_trgm ON public.fcm_tesis USING GIN (universidad gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS idx_fcm_otros_recursos_titulo_trgm ON public.fcm_otros_recursos USING GIN (titulo gin_trgm_ops);
 
 REVOKE ALL ON public.fcm_tesis FROM anon, authenticated;
 REVOKE ALL ON public.fcm_otros_recursos FROM anon, authenticated;

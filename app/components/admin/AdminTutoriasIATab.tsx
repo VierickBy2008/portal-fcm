@@ -163,6 +163,29 @@ export function AdminTutoriasIATab({
     solicitudId: string,
     nuevoEstado: EstadoSolicitudTutoria
   ) => {
+    try {
+      const res = await fetch("/api/admin/config", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          entity: "tutoria",
+          action: "update_status",
+          id: solicitudId,
+          estado: nuevoEstado,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) {
+        lanzarToast(
+          `⚠️ ${data?.error || "No se pudo actualizar la solicitud en la base de datos."}`
+        );
+        return;
+      }
+    } catch {
+      lanzarToast("⚠️ Error de red al actualizar el estado de la tutoría.");
+      return;
+    }
+
     const nuevasSolicitudes = tutoriasConfig.solicitudes.map((s) =>
       s.id === solicitudId ? { ...s, estado: nuevoEstado } : s
     );
@@ -174,6 +197,28 @@ export function AdminTutoriasIATab({
   };
 
   const handleEliminarSolicitud = async (solicitudId: string) => {
+    try {
+      const res = await fetch("/api/admin/config", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          entity: "tutoria",
+          action: "delete",
+          id: solicitudId,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) {
+        lanzarToast(
+          `⚠️ ${data?.error || "No se pudo eliminar la solicitud de la base de datos."}`
+        );
+        return;
+      }
+    } catch {
+      lanzarToast("⚠️ Error de red al eliminar la solicitud de tutoría.");
+      return;
+    }
+
     const nuevasSolicitudes = tutoriasConfig.solicitudes.filter(
       (s) => s.id !== solicitudId
     );
@@ -181,7 +226,7 @@ export function AdminTutoriasIATab({
       ...tutoriasConfig,
       solicitudes: nuevasSolicitudes,
     });
-    lanzarToast("🗑️ Solicitud de tutoría eliminada.");
+    lanzarToast("🗑️ Solicitud de tutoría eliminada permanentemente.");
   };
 
   return (

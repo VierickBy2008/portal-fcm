@@ -18,6 +18,10 @@ import {
   resolverAreaIdDeCarrera,
   resolverFacultadIdDeCarrera,
 } from "../../data/unmsmEstructuraData";
+import {
+  sanitizarUrlHttpExterna,
+  sanitizarUrlImagenSegura,
+} from "../../utils/securitySanitizer";
 
 export type FormOrgulloState = Omit<OrgulloItem, "carrera_nombre"> & {
   carrera_nombre?: string;
@@ -109,8 +113,8 @@ export function AdminOrgulloTab({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ maxPublish: 6 }),
       });
-      const data = await res.json();
-      if (res.ok && data.ok) {
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.ok) {
         if (Array.isArray(data.orgullo_data)) {
           setOrgulloItems(data.orgullo_data);
           if (typeof window !== "undefined") {
@@ -240,7 +244,11 @@ export function AdminOrgulloTab({
           >
             <div className="flex gap-3">
               <div className="w-20 h-28 shrink-0 rounded-xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <img src={item.foto_url} alt={item.titulo} className="w-full h-full object-cover" />
+                <img
+                  src={sanitizarUrlImagenSegura(item.foto_url)}
+                  alt={item.titulo}
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="space-y-1 min-w-0">
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 dark:bg-blue-950 text-[#002855] dark:text-blue-200">
@@ -295,22 +303,14 @@ export function AdminOrgulloTab({
                         JSON.stringify(actualizados)
                       );
                     }
-                    const metaPayload = {
-                      id: "__fcm_orgullo_config__",
-                      orgullo_items: actualizados,
-                    };
-                    const storageFiltrado = imagenesStorage.filter(
-                      (x) => x.id !== "__fcm_orgullo_config__"
-                    );
-                    const nuevoStorage = [
-                      ...storageFiltrado,
-                      metaPayload as unknown as ImagenStorage,
-                    ];
-                    await sincronizarPortalConfigSupabase({
+                    const exito = await sincronizarPortalConfigSupabase({
                       orgullo_data: actualizados,
-                      storage_data: nuevoStorage,
                     });
-                    lanzarToast("🗑️ Logro eliminado y cambios persistidos en Supabase.");
+                    lanzarToast(
+                      exito
+                        ? "🗑️ Logro eliminado y cambios persistidos en Supabase."
+                        : "⚠️ Error sincronizando la eliminación en Supabase. Intenta nuevamente."
+                    );
                   }
                 }}
                 className="px-3 py-1.5 rounded-lg bg-red-50 dark:bg-red-950/60 hover:bg-red-100 dark:hover:bg-red-900 text-red-700 dark:text-red-300 font-bold text-xs transition-colors cursor-pointer"
@@ -361,6 +361,18 @@ export function AdminOrgulloTab({
                   return;
                 }
 
+                const fotoValida = sanitizarUrlImagenSegura(formOrgullo.foto_url, "");
+                if (!fotoValida) {
+                  lanzarToast("⚠️ La URL de la fotografía debe ser https://, http:// o ruta interna válida.");
+                  return;
+                }
+                const enlaceRaw = (formOrgullo.enlace_nota || "").trim();
+                const enlaceValido = enlaceRaw ? sanitizarUrlHttpExterna(enlaceRaw) : "";
+                if (enlaceRaw && !enlaceValido) {
+                  lanzarToast("⚠️ El enlace de la nota de prensa debe comenzar con https:// o http://.");
+                  return;
+                }
+
                 const carMatch = carreras.find((c) => c.id === formOrgullo.carrera_id);
                 const resolvedCarreraNombre =
                   formOrgullo.carrera_id === "general"
@@ -375,6 +387,8 @@ export function AdminOrgulloTab({
 
                 const itemCompleto: OrgulloItem = {
                   ...formOrgullo,
+                  foto_url: fotoValida,
+                  enlace_nota: enlaceValido || undefined,
                   id: editandoOrgulloId || `org-${Date.now()}`,
                   carrera_nombre: resolvedCarreraNombre,
                 };
@@ -396,21 +410,8 @@ export function AdminOrgulloTab({
                   );
                 }
 
-                const metaPayload = {
-                  id: "__fcm_orgullo_config__",
-                  orgullo_items: actualizados,
-                };
-                const storageFiltrado = imagenesStorage.filter(
-                  (x) => x.id !== "__fcm_orgullo_config__"
-                );
-                const nuevoStorage = [
-                  ...storageFiltrado,
-                  metaPayload as unknown as ImagenStorage,
-                ];
-
                 const exito = await sincronizarPortalConfigSupabase({
                   orgullo_data: actualizados,
-                  storage_data: nuevoStorage,
                 });
 
                 setModalOrgulloFormAbierto(false);
@@ -418,7 +419,7 @@ export function AdminOrgulloTab({
                 lanzarToast(
                   exito
                     ? "✅ Logro de Orgullo Universitario guardado y sincronizado en Supabase."
-                    : "✅ Guardado localmente y en caché del portal."
+                    : "⚠️ No se pudo sincronizar con Supabase. Verifica tu sesión admin e intenta nuevamente."
                 );
               }}
               className="space-y-3.5 text-xs"

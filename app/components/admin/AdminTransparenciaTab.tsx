@@ -6,6 +6,7 @@ import {
   DocumentoTransparencia,
   ImagenStorage,
 } from "../../types/portal";
+import { sanitizarUrlSegura } from "../../utils/securitySanitizer";
 
 export type CategoriaTransparencia = DocumentoTransparencia["categoria"];
 
@@ -119,14 +120,21 @@ export function AdminTransparenciaTab({
               )}
               <div className="text-[10px] text-slate-400 font-mono">
                 PDF:{" "}
-                <a
-                  href={doc.url_pdf}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-blue-600 dark:text-blue-400 underline"
-                >
-                  {doc.url_pdf}
-                </a>{" "}
+                {(() => {
+                  const safeHref = sanitizarUrlSegura(doc.url_pdf);
+                  return safeHref !== "#" ? (
+                    <a
+                      href={safeHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 dark:text-blue-400 underline"
+                    >
+                      {doc.url_pdf}
+                    </a>
+                  ) : (
+                    <span className="text-red-500">URL inválida</span>
+                  );
+                })()}{" "}
                 ({doc.tamano_archivo})
               </div>
             </div>
@@ -171,22 +179,14 @@ export function AdminTransparenciaTab({
                         JSON.stringify(actualizados)
                       );
                     }
-                    const metaTrans = {
-                      id: "__fcm_transparencia_config__",
-                      transparencia_items: actualizados,
-                    };
-                    const storageFiltrado = imagenesStorage.filter(
-                      (x) => x.id !== "__fcm_transparencia_config__"
-                    );
-                    const nuevoStorage = [
-                      ...storageFiltrado,
-                      metaTrans as unknown as ImagenStorage,
-                    ];
-                    await sincronizarPortalConfigSupabase({
+                    const exito = await sincronizarPortalConfigSupabase({
                       transparencia_data: actualizados,
-                      storage_data: nuevoStorage,
                     });
-                    lanzarToast("🗑️ Documento eliminado del Portal de Transparencia.");
+                    lanzarToast(
+                      exito
+                        ? "🗑️ Documento eliminado del Portal de Transparencia."
+                        : "⚠️ Error sincronizando la eliminación en Supabase. Intenta nuevamente."
+                    );
                   }
                 }}
                 className="px-3 py-1.5 rounded-lg bg-red-50 dark:bg-red-950/60 hover:bg-red-700 hover:text-white text-red-700 dark:text-red-300 font-bold text-xs transition-colors cursor-pointer border border-red-200 dark:border-red-800"
@@ -226,6 +226,16 @@ export function AdminTransparenciaTab({
                   return;
                 }
 
+                const urlPdfLimpia =
+                  formTransparencia.url_pdf.trim() || "https://matematicas.unmsm.edu.pe";
+                const urlPdfValida = sanitizarUrlSegura(urlPdfLimpia);
+                if (!urlPdfValida || urlPdfValida === "#") {
+                  lanzarToast(
+                    "⚠️ La URL del PDF debe ser un enlace válido (https://, http:// o ruta interna)."
+                  );
+                  return;
+                }
+
                 const docCompleto: DocumentoTransparencia = {
                   id: editandoTransparenciaId || `trans-${Date.now()}`,
                   codigo: formTransparencia.codigo.trim(),
@@ -236,8 +246,7 @@ export function AdminTransparenciaTab({
                   fecha:
                     formTransparencia.fecha || new Date().toISOString().slice(0, 10),
                   tamano_archivo: formTransparencia.tamano_archivo.trim() || "1.5 MB",
-                  url_pdf:
-                    formTransparencia.url_pdf.trim() || "https://matematicas.unmsm.edu.pe",
+                  url_pdf: urlPdfValida,
                   sumilla: formTransparencia.sumilla.trim(),
                 };
 
@@ -258,21 +267,8 @@ export function AdminTransparenciaTab({
                   );
                 }
 
-                const metaTrans = {
-                  id: "__fcm_transparencia_config__",
-                  transparencia_items: actualizados,
-                };
-                const storageFiltrado = imagenesStorage.filter(
-                  (x) => x.id !== "__fcm_transparencia_config__"
-                );
-                const nuevoStorage = [
-                  ...storageFiltrado,
-                  metaTrans as unknown as ImagenStorage,
-                ];
-
                 const exito = await sincronizarPortalConfigSupabase({
                   transparencia_data: actualizados,
-                  storage_data: nuevoStorage,
                 });
 
                 setModalTransparenciaFormAbierto(false);
@@ -280,7 +276,7 @@ export function AdminTransparenciaTab({
                 lanzarToast(
                   exito
                     ? "✅ Documento de Transparencia guardado y sincronizado en Supabase."
-                    : "✅ Guardado localmente y en caché del portal."
+                    : "⚠️ No se pudo sincronizar con Supabase. Verifica tu sesión admin e intenta guardar de nuevo."
                 );
               }}
               className="space-y-3.5 text-xs"

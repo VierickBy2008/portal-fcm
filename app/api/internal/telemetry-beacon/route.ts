@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getTrustedClientIp } from "@/app/utils/serverSecurity";
-import { triggerHoneytokenAlert } from "@/app/utils/honeytokenService";
+import { triggerHoneytokenAlertAsync } from "@/app/utils/honeytokenService";
 
 // GIF transparente 1x1 en Base64 (web-bug silencioso)
 const TRANSPARENT_GIF_1X1 = Buffer.from(
@@ -10,9 +10,6 @@ const TRANSPARENT_GIF_1X1 = Buffer.from(
 
 /**
  * HONEYTOKEN HT-WEBBUG-BEACON-01 (MITRE D3FEND: D3-DO / Canary Web-Bug)
- * Referenciado dentro de archivos señuelo (.env backup falso) y del registro canario
- * en Supabase (fcm_admin_audit_backup). Si un atacante abre o consulta esta URL,
- * recibe un GIF 1x1 silencioso mientras se dispara una alerta crítica con su IP.
  */
 export async function GET(req: NextRequest) {
   const ip = getTrustedClientIp(req);
@@ -20,7 +17,7 @@ export async function GET(req: NextRequest) {
   const referer = req.headers.get("referer") || "direct";
   const refTag = (req.nextUrl.searchParams.get("ref") || "UNKNOWN").slice(0, 60);
 
-  triggerHoneytokenAlert({
+  await triggerHoneytokenAlertAsync({
     tokenId: "HT-WEBBUG-BEACON-01",
     ip,
     path: `${req.nextUrl.pathname}?ref=${refTag}`,

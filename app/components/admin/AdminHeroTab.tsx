@@ -4,6 +4,10 @@ import React, { useState, useEffect, useRef } from "react";
 import { AlertTriangle, GraduationCap, Loader2, RotateCcw, Upload, X } from "lucide-react";
 import { HERO_BG_DEFAULT } from "../../data/portalInitialData";
 import { HERO_CONFIG_ACADEMICO_INICIAL } from "../../data/portalExtrasData";
+import {
+  sanitizarColorHex,
+  sanitizarUrlImagenSegura,
+} from "../../utils/securitySanitizer";
 import type {
   DisenoPortadaId,
   HeroAcademicoConfig,
@@ -153,15 +157,22 @@ export function AdminHeroTab({
           {/* Vista Previa en Tiempo Real - CAMPUS ACADÉMICO MODERNO (CENTRADO SIN TABLERO) */}
           <div
             className="relative h-52 rounded-2xl border-2 border-[#002855] dark:border-blue-800 border-t-4 border-t-[#8B1515] overflow-hidden transition-colors"
-            style={{ backgroundColor: formAcademico.hero_overlay_color || "#001833" }}
+            style={{
+              backgroundColor: sanitizarColorHex(
+                formAcademico.hero_overlay_color,
+                "#001833"
+              ),
+            }}
           >
             <img
               src={
                 errorPreviewImg
                   ? HERO_BG_DEFAULT
-                  : formAcademico.hero_bg_url ||
-                    HERO_CONFIG_ACADEMICO_INICIAL.hero_bg_url ||
-                    HERO_BG_DEFAULT
+                  : sanitizarUrlImagenSegura(
+                      formAcademico.hero_bg_url ||
+                        HERO_CONFIG_ACADEMICO_INICIAL.hero_bg_url,
+                      HERO_BG_DEFAULT
+                    )
               }
               alt="Vista previa Campus Académico MATHUB"
               onLoad={() => {
@@ -181,7 +192,10 @@ export function AdminHeroTab({
             <div
               className="absolute inset-0 transition-all duration-200"
               style={{
-                backgroundColor: formAcademico.hero_overlay_color || "#001833",
+                backgroundColor: sanitizarColorHex(
+                  formAcademico.hero_overlay_color,
+                  "#001833"
+                ),
                 opacity: Math.min(0.95, Math.max(0.2, formAcademico.hero_overlay_opacity / 100)),
               }}
             />
@@ -189,7 +203,10 @@ export function AdminHeroTab({
               <span
                 className="inline-block px-3 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider text-white mb-1.5 border border-white/25 max-w-full truncate"
                 style={{
-                  backgroundColor: formAcademico.color_acento_principal || "#8B1515",
+                  backgroundColor: sanitizarColorHex(
+                    formAcademico.color_acento_principal,
+                    "#8B1515"
+                  ),
                 }}
               >
                 {formAcademico.etiqueta_campus}

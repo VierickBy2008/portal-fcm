@@ -19,6 +19,10 @@ import {
 } from "lucide-react";
 import { HeroAcademicoConfig, Noticia } from "../../types/portal";
 import { renderizarContenidoNoticia } from "../../utils/portalFormatters";
+import {
+  sanitizarColorHex,
+  sanitizarUrlImagenSegura,
+} from "../../utils/securitySanitizer";
 import { HERO_CONFIG_ACADEMICO_INICIAL } from "../../data/portalExtrasData";
 
 export interface FormNoticiaState {
@@ -103,8 +107,8 @@ export function AdminNoticiasTab({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ maxPublish: 6 }),
       });
-      const data = await res.json();
-      if (res.ok && data.ok) {
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.ok) {
         if (Array.isArray(data.noticias_data)) {
           setNoticias(data.noticias_data);
           if (typeof window !== "undefined") {
@@ -737,7 +741,7 @@ export function AdminNoticiasTab({
             {formNoticia.imagen_url && (
               <div className="rounded-xl bg-slate-950 overflow-hidden max-h-56 flex items-center justify-center">
                 <img
-                  src={formNoticia.imagen_url}
+                  src={sanitizarUrlImagenSegura(formNoticia.imagen_url)}
                   alt="Preview"
                   className="max-h-56 w-auto object-contain"
                 />
@@ -778,7 +782,7 @@ export function AdminNoticiasTab({
             >
               <div className="flex items-center gap-3.5">
                 <img
-                  src={n.imagen_url}
+                  src={sanitizarUrlImagenSegura(n.imagen_url)}
                   alt={n.titulo}
                   className="w-16 h-16 rounded-xl object-cover border border-slate-200 dark:border-slate-800 shrink-0"
                 />
@@ -789,8 +793,10 @@ export function AdminNoticiasTab({
                     </span>
                     <span
                       className="w-3.5 h-3.5 rounded-full border border-slate-300 inline-block shrink-0 shadow-xs"
-                      style={{ backgroundColor: n.color_fondo || "#4d0713" }}
-                      title={`Color en carrusel: ${n.color_fondo || "#4d0713"}`}
+                      style={{
+                        backgroundColor: sanitizarColorHex(n.color_fondo, "#4d0713"),
+                      }}
+                      title={`Color en carrusel: ${sanitizarColorHex(n.color_fondo, "#4d0713")}`}
                     />
                     {n.en_carrusel_principal !== false && (
                       <span className="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full border border-amber-300">
@@ -864,8 +870,14 @@ export function AdminNoticiasTab({
                   onClick={async () => {
                     const filtradas = noticias.filter((item) => item.id !== n.id);
                     setNoticias(filtradas);
-                    await sincronizarPortalConfigSupabase({ noticias_data: filtradas });
-                    lanzarToast("🗑️ Noticia eliminada de Supabase.");
+                    const ok = await sincronizarPortalConfigSupabase({
+                      noticias_data: filtradas,
+                    });
+                    lanzarToast(
+                      ok
+                        ? "🗑️ Noticia eliminada de Supabase."
+                        : "⚠️ Error sincronizando eliminación en Supabase. Intenta nuevamente."
+                    );
                   }}
                   className="p-2 rounded-lg bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-400 hover:bg-red-700 hover:text-white cursor-pointer"
                 >

@@ -11,10 +11,6 @@ interface SendEmailResult {
 const DEFAULT_DESTINATARIO =
   process.env.ADMIN_NOTIFICATION_EMAIL || "decanato.matematicas@unmsm.edu.pe";
 
-/**
- * Plantilla HTML Institucional UNMSM - FCM para nuevos tickets de Mesa de Ayuda.
- * BLINDAJE HTML INJECTION: Todos los datos de entrada son escapados con escapeHtml().
- */
 function generarHtmlTicket(ticket: TicketSoporte, urlAdmin: string): string {
   const safeAsunto = escapeHtml(ticket.asunto);
   const safeNombre = escapeHtml(ticket.nombre || "Anónimo");
@@ -24,7 +20,7 @@ function generarHtmlTicket(ticket: TicketSoporte, urlAdmin: string): string {
   const safeUrlAdmin = escapeHtml(urlAdmin);
   const safeMailtoHref = `mailto:${encodeURIComponent(stripHeaderCRLF(ticket.email, 120))}`;
   const safeReplyHref = `${safeMailtoHref}?subject=${encodeURIComponent(
-    `Re: [FCM UNMSM] ${stripHeaderCRLF(ticket.asunto, 120)}`
+    `Re: [MATHUB] ${stripHeaderCRLF(ticket.asunto, 120)}`
   )}`;
 
   return `
@@ -32,26 +28,23 @@ function generarHtmlTicket(ticket: TicketSoporte, urlAdmin: string): string {
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Nuevo Ticket - FCM UNMSM</title>
+  <title>Nuevo Ticket - MATHUB</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #f1f5f9; padding: 30px 15px;">
     <tr>
       <td align="center">
         <table role="presentation" width="100%" style="max-width: 600px; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #e2e8f0;">
-          <!-- Header Institucional -->
           <tr>
             <td style="background: linear-gradient(135deg, #002855 0%, #001733 100%); padding: 28px 30px; text-align: center; border-bottom: 4px solid #8B1515;">
               <h1 style="margin: 0; color: #ffffff; font-size: 20px; font-weight: 800; letter-spacing: -0.5px;">
                 Mesa de Ayuda y Atención Estudiantil
               </h1>
               <p style="margin: 6px 0 0 0; color: #94a3b8; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
-                Facultad de Ciencias Matemáticas • UNMSM
+                MATHUB • Portal Universitario
               </p>
             </td>
           </tr>
-
-          <!-- Contenido -->
           <tr>
             <td style="padding: 30px;">
               <div style="background-color: #fef2f2; border-left: 4px solid #8B1515; padding: 12px 16px; border-radius: 6px; margin-bottom: 22px;">
@@ -59,11 +52,9 @@ function generarHtmlTicket(ticket: TicketSoporte, urlAdmin: string): string {
                   Nuevo mensaje recibido desde el Portal Web
                 </span>
               </div>
-
               <h2 style="margin: 0 0 16px 0; color: #002855; font-size: 17px; font-weight: 800; line-height: 1.4;">
                 ${safeAsunto}
               </h2>
-
               <table role="presentation" width="100%" style="margin-bottom: 22px; font-size: 13px; color: #475569;">
                 <tr>
                   <td style="padding: 6px 0; font-weight: bold; width: 140px; color: #64748b;">Estudiante:</td>
@@ -80,8 +71,6 @@ function generarHtmlTicket(ticket: TicketSoporte, urlAdmin: string): string {
                   <td style="padding: 6px 0; color: #0f172a;">${safeFecha}</td>
                 </tr>
               </table>
-
-              <!-- Mensaje -->
               <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 26px;">
                 <p style="margin: 0 0 6px 0; font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">
                   Mensaje del Estudiante:
@@ -90,8 +79,6 @@ function generarHtmlTicket(ticket: TicketSoporte, urlAdmin: string): string {
                   ${safeMensaje}
                 </p>
               </div>
-
-              <!-- Botones de Acción -->
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td align="center" style="padding-bottom: 10px;">
@@ -110,12 +97,10 @@ function generarHtmlTicket(ticket: TicketSoporte, urlAdmin: string): string {
               </table>
             </td>
           </tr>
-
-          <!-- Footer -->
           <tr>
             <td style="background-color: #f8fafc; padding: 20px 30px; text-align: center; border-top: 1px solid #e2e8f0; font-size: 11px; color: #94a3b8;">
-              Sistema de Notificaciones Oficiales • Facultad de Ciencias Matemáticas • UNMSM<br>
-              Ciudad Universitaria, Lima, Perú.
+              Sistema de Notificaciones Oficiales • MATHUB<br>
+              Lima, Perú.
             </td>
           </tr>
         </table>
@@ -127,9 +112,6 @@ function generarHtmlTicket(ticket: TicketSoporte, urlAdmin: string): string {
   `.trim();
 }
 
-/**
- * Plantilla HTML para solicitudes de Tutoría IA (escapada contra HTML Injection)
- */
 function generarHtmlTutoria(tut: SolicitudTutoria, urlAdmin: string): string {
   const safeCorreoHref = `mailto:${encodeURIComponent(stripHeaderCRLF(tut.estudiante_correo, 120))}`;
   return `
@@ -160,22 +142,25 @@ function generarHtmlTutoria(tut: SolicitudTutoria, urlAdmin: string): string {
   `.trim();
 }
 
-export async function enviarNotificacionTicketEmail(
-  ticket: TicketSoporte,
-  destinatarioOverride?: string
-): Promise<SendEmailResult> {
-  const destinatario = stripHeaderCRLF(destinatarioOverride || DEFAULT_DESTINATARIO, 120);
-  const safeReplyTo = stripHeaderCRLF(ticket.email, 120);
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://portal-fcm.vercel.app";
-  const urlAdmin = `${baseUrl}/admin`;
-  const subject = stripHeaderCRLF(`[FCM UNMSM] Nueva consulta de soporte: ${ticket.asunto}`, 180);
-  const html = generarHtmlTicket(ticket, urlAdmin);
-
+async function dispatchConfiguredEmail(params: {
+  destinatario: string;
+  replyTo: string;
+  subject: string;
+  html: string;
+  resendFromFallback: string;
+  smtpFromFallback: string;
+  logPrefix: string;
+}): Promise<SendEmailResult> {
   const resendApiKey = (process.env.RESEND_API_KEY || "").trim();
+  const smtpUser = (process.env.SMTP_USER || "").trim();
+  const smtpPass = (process.env.SMTP_PASS || "").trim();
+  let attemptedProvider: "resend" | "smtp" | undefined;
+  let lastError: string | undefined;
+
   if (resendApiKey) {
+    attemptedProvider = "resend";
     try {
-      const fromEmail =
-        process.env.RESEND_FROM_EMAIL || "FCM UNMSM Soporte <onboarding@resend.dev>";
+      const fromEmail = process.env.RESEND_FROM_EMAIL || params.resendFromFallback;
       const resp = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -184,30 +169,34 @@ export async function enviarNotificacionTicketEmail(
         },
         body: JSON.stringify({
           from: fromEmail,
-          to: [destinatario],
-          reply_to: safeReplyTo,
-          subject,
-          html,
+          to: [params.destinatario],
+          reply_to: params.replyTo,
+          subject: params.subject,
+          html: params.html,
         }),
+        signal: AbortSignal.timeout(8000),
       });
 
       if (resp.ok) {
         return { ok: true, provider: "resend" };
       }
-      console.warn("[EmailService Resend Error]: status", resp.status);
+      lastError = `Resend HTTP ${resp.status}`;
+      console.warn(`[${params.logPrefix} Resend Error]: status`, resp.status);
     } catch (err) {
-      console.warn("[EmailService Resend Fetch Exception]:", err);
+      lastError = "Resend fetch exception";
+      console.warn(`[${params.logPrefix} Resend Exception]:`, err);
     }
   }
 
-  const smtpUser = (process.env.SMTP_USER || "").trim();
-  const smtpPass = (process.env.SMTP_PASS || "").trim();
   if (smtpUser && smtpPass) {
+    attemptedProvider = "smtp";
     try {
+      const smtpPort = Number(process.env.SMTP_PORT) || 465;
+      const smtpSecure = (process.env.SMTP_SECURE || (smtpPort === 465 ? "true" : "false")) === "true";
       const transporter = nodemailer.createTransport({
         host: process.env.SMTP_HOST || "smtp.gmail.com",
-        port: Number(process.env.SMTP_PORT) || 465,
-        secure: (process.env.SMTP_SECURE || "true") === "true",
+        port: smtpPort,
+        secure: smtpSecure,
         auth: {
           user: smtpUser,
           pass: smtpPass,
@@ -215,29 +204,56 @@ export async function enviarNotificacionTicketEmail(
       });
 
       await transporter.sendMail({
-        from: `"${stripHeaderCRLF(process.env.SMTP_FROM_NAME || "Mesa de Ayuda FCM", 80)}" <${smtpUser}>`,
-        to: destinatario,
-        replyTo: safeReplyTo,
-        subject,
-        html,
+        from: `"${stripHeaderCRLF(process.env.SMTP_FROM_NAME || params.smtpFromFallback, 80)}" <${smtpUser}>`,
+        to: params.destinatario,
+        replyTo: params.replyTo,
+        subject: params.subject,
+        html: params.html,
       });
 
       return { ok: true, provider: "smtp" };
     } catch (err) {
-      console.warn("[EmailService SMTP Error]:", err);
-      return {
-        ok: false,
-        provider: "smtp",
-        error: "Error enviando correo SMTP",
-      };
+      lastError = "SMTP delivery error";
+      console.warn(`[${params.logPrefix} SMTP Error]:`, err);
     }
   }
 
-  console.log("[EmailService Simulado]: Ticket procesado.");
+  // Si hubo al menos un proveedor configurado y falló, NO simular éxito falso
+  if (attemptedProvider) {
+    return {
+      ok: false,
+      provider: attemptedProvider,
+      error: lastError || "Error enviando correo",
+    };
+  }
+
+  console.log(`[${params.logPrefix} Simulado]: Sin proveedor de correo configurado.`);
   return {
     ok: true,
     provider: "simulated",
   };
+}
+
+export async function enviarNotificacionTicketEmail(
+  ticket: TicketSoporte,
+  destinatarioOverride?: string
+): Promise<SendEmailResult> {
+  const destinatario = stripHeaderCRLF(destinatarioOverride || DEFAULT_DESTINATARIO, 120);
+  const safeReplyTo = stripHeaderCRLF(ticket.email, 120);
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://portal-fcm.vercel.app";
+  const urlAdmin = `${baseUrl}/admin`;
+  const subject = stripHeaderCRLF(`[MATHUB] Nueva consulta de soporte: ${ticket.asunto}`, 180);
+  const html = generarHtmlTicket(ticket, urlAdmin);
+
+  return dispatchConfiguredEmail({
+    destinatario,
+    replyTo: safeReplyTo,
+    subject,
+    html,
+    resendFromFallback: "MATHUB Soporte <onboarding@resend.dev>",
+    smtpFromFallback: "Mesa de Ayuda MATHUB",
+    logPrefix: "EmailService Ticket",
+  });
 }
 
 export async function enviarNotificacionTutoriaEmail(
@@ -249,58 +265,18 @@ export async function enviarNotificacionTutoriaEmail(
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://portal-fcm.vercel.app";
   const urlAdmin = `${baseUrl}/admin`;
   const subject = stripHeaderCRLF(
-    `[Tutorías IA FCM] Reserva de tutoría: ${tutoria.curso_nombre} - ${tutoria.estudiante_nombre}`,
+    `[Tutorías IA MATHUB] Reserva de tutoría: ${tutoria.curso_nombre} - ${tutoria.estudiante_nombre}`,
     180
   );
   const html = generarHtmlTutoria(tutoria, urlAdmin);
 
-  const resendApiKey = (process.env.RESEND_API_KEY || "").trim();
-  if (resendApiKey) {
-    try {
-      const fromEmail =
-        process.env.RESEND_FROM_EMAIL || "FCM Tutorías <onboarding@resend.dev>";
-      const resp = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendApiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: fromEmail,
-          to: [destinatario],
-          reply_to: safeReplyTo,
-          subject,
-          html,
-        }),
-      });
-      if (resp.ok) return { ok: true, provider: "resend" };
-    } catch (e) {
-      console.warn("[Tutoria Email Resend Err]:", e);
-    }
-  }
-
-  const smtpUser = (process.env.SMTP_USER || "").trim();
-  const smtpPass = (process.env.SMTP_PASS || "").trim();
-  if (smtpUser && smtpPass) {
-    try {
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST || "smtp.gmail.com",
-        port: Number(process.env.SMTP_PORT) || 465,
-        secure: true,
-        auth: { user: smtpUser, pass: smtpPass },
-      });
-      await transporter.sendMail({
-        from: `"${stripHeaderCRLF(process.env.SMTP_FROM_NAME || "Tutorías IA FCM", 80)}" <${smtpUser}>`,
-        to: destinatario,
-        replyTo: safeReplyTo,
-        subject,
-        html,
-      });
-      return { ok: true, provider: "smtp" };
-    } catch (e) {
-      console.warn("[Tutoria Email SMTP Err]:", e);
-    }
-  }
-
-  return { ok: true, provider: "simulated" };
+  return dispatchConfiguredEmail({
+    destinatario,
+    replyTo: safeReplyTo,
+    subject,
+    html,
+    resendFromFallback: "MATHUB Tutorías <onboarding@resend.dev>",
+    smtpFromFallback: "Tutorías IA MATHUB",
+    logPrefix: "EmailService Tutoria",
+  });
 }

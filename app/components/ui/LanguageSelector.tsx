@@ -88,31 +88,32 @@ function readGoogTransLang(): string {
   if (typeof document === "undefined") return "es";
   const m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/;]+\/([^;\s]+)/);
   if (m && m[1]) {
-    const code = decodeURIComponent(m[1]);
-    if (IDIOMAS_PORTAL.some((l) => l.code === code)) return code;
+    try {
+      const code = decodeURIComponent(m[1]);
+      if (IDIOMAS_PORTAL.some((l) => l.code === code)) return code;
+    } catch {
+      return "es";
+    }
   }
   return "es";
 }
 
 function setGoogTransCookie(langCode: string) {
   if (typeof document === "undefined" || typeof window === "undefined") return;
-  const host = window.location.hostname;
-  const baseDomains = ["", host];
-  if (host.includes(".") && !/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
-    const parts = host.split(".");
-    if (parts.length >= 2) {
-      baseDomains.push("." + parts.slice(-2).join("."));
+  const secureAttr = window.location.protocol === "https:" ? "; Secure" : "";
+
+  if (langCode === "es") {
+    // Limpiar cookie host-only y posibles cookies heredadas con domain=
+    document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax${secureAttr}`;
+    const host = window.location.hostname;
+    if (host) {
+      document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${host}; SameSite=Lax${secureAttr}`;
     }
+    return;
   }
 
-  for (const dom of baseDomains) {
-    const domAttr = dom ? `; domain=${dom}` : "";
-    if (langCode === "es") {
-      document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domAttr}`;
-    } else {
-      document.cookie = `googtrans=/es/${langCode}; path=/; SameSite=Lax${domAttr}`;
-    }
-  }
+  // Cookie estrictamente host-only (no comparte estado con otros subdominios de vercel.app)
+  document.cookie = `googtrans=/es/${encodeURIComponent(langCode)}; path=/; SameSite=Lax${secureAttr}`;
 }
 
 function ensureGtContainer() {
@@ -200,11 +201,13 @@ function applyDocumentDirection(langCode: string) {
 interface LanguageSelectorProps {
   variant?: "navbar" | "mobile";
   onSelected?: () => void;
+  disabledOnSensitiveRoute?: boolean;
 }
 
 export function LanguageSelector({
   variant = "navbar",
   onSelected,
+  disabledOnSensitiveRoute = false,
 }: LanguageSelectorProps) {
   const [abierto, setAbierto] = useState(false);
   const [idiomaActual, setIdiomaActual] = useState<string>("es");
@@ -213,6 +216,10 @@ export function LanguageSelector({
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (disabledOnSensitiveRoute) {
+      applyDocumentDirection("es");
+      return;
+    }
     const cookieLang = readGoogTransLang();
     setIdiomaActual(cookieLang);
     try {
@@ -227,7 +234,7 @@ export function LanguageSelector({
         applyComboLanguage(cookieLang);
       });
     }
-  }, []);
+  }, [disabledOnSensitiveRoute]);
 
   useEffect(() => {
     if (!abierto || variant !== "navbar") return;
@@ -251,6 +258,7 @@ export function LanguageSelector({
     setAbierto(false);
     onSelected?.();
 
+    if (disabledOnSensitiveRoute) return;
     if (lang.code === idiomaActual) return;
 
     setIdiomaActual(lang.code);
@@ -317,6 +325,10 @@ export function LanguageSelector({
         </div>
       </div>
     );
+  }
+
+  if (disabledOnSensitiveRoute) {
+    return null;
   }
 
   return (

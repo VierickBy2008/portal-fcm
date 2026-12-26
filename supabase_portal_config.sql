@@ -27,23 +27,25 @@ CREATE TABLE IF NOT EXISTS public.portal_config (
   updated_at timestamptz DEFAULT now()
 );
 
+-- ============================================================================
+-- SEGURIDAD RLS: CERO ACCESO ANON / AUTHENTICATED EN portal_config
+-- Todas las lecturas/escrituras pasan por los Route Handlers del servidor
+-- usando SUPABASE_SERVICE_ROLE_KEY (/api/public/config y /api/admin/*).
+-- Ejecuta también `supabase/rls_security_hardening.sql` para tablas privadas.
+-- ============================================================================
 ALTER TABLE public.portal_config ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "Lectura publica portal_config" ON public.portal_config;
-CREATE POLICY "Lectura publica portal_config"
-ON public.portal_config FOR SELECT
-TO anon, authenticated
-USING (true);
-
 DROP POLICY IF EXISTS "Upsert publico portal_config" ON public.portal_config;
-CREATE POLICY "Upsert publico portal_config"
-ON public.portal_config FOR INSERT
-TO anon, authenticated
-WITH CHECK (true);
-
 DROP POLICY IF EXISTS "Update publico portal_config" ON public.portal_config;
-CREATE POLICY "Update publico portal_config"
-ON public.portal_config FOR UPDATE
-TO anon, authenticated
+DROP POLICY IF EXISTS "Acceso exclusivo service_role en portal_config" ON public.portal_config;
+
+CREATE POLICY "Acceso exclusivo service_role en portal_config"
+ON public.portal_config
+FOR ALL
+TO service_role
 USING (true)
 WITH CHECK (true);
+
+REVOKE ALL ON public.portal_config FROM anon, authenticated;
+GRANT ALL ON public.portal_config TO service_role;

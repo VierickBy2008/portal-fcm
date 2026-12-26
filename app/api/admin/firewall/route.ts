@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { verifyAdminToken, ADMIN_COOKIE_NAME } from "../auth/route";
+import { verifyAdminTokenAsync, ADMIN_COOKIE_NAME } from "../auth/route";
 import { isSameOriginRequest, getSupabaseAdminClient } from "@/app/utils/serverSecurity";
 import {
   getWafStats,
   getWafEvents,
-  setWafMode,
+  getWafModeAsync,
+  setWafModeAsync,
   clearWafEvents,
   recordBlockedEvent,
   WafMode,
@@ -13,19 +14,22 @@ import {
   HONEYTOKEN_CATALOG,
   getHoneytokenAlerts,
   clearHoneytokenAlerts,
-  triggerHoneytokenAlert,
+  triggerHoneytokenAlertAsync,
 } from "@/app/utils/honeytokenService";
+
+const NO_STORE_HEADERS = { "Cache-Control": "no-store, private" };
 
 export async function GET(req: NextRequest) {
   const token = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
-  if (!verifyAdminToken(token)) {
+  if (!(await verifyAdminTokenAsync(token))) {
     return NextResponse.json(
       { ok: false, error: "No autorizado. Inicia sesión como administrador." },
-      { status: 401 }
+      { status: 401, headers: NO_STORE_HEADERS }
     );
   }
 
-  // Combinar alertas en memoria con alertas persistentes de Supabase (fcm_honeytoken_alerts) si la tabla existe
+  await getWafModeAsync();
+
   let honeytokenAlerts = getHoneytokenAlerts();
   const supabaseAdmin = getSupabaseAdminClient();
   if (supabaseAdmin) {
@@ -56,7 +60,7 @@ export async function GET(req: NextRequest) {
         honeytokenAlerts = [...honeytokenAlerts, ...mapped].slice(0, 50);
       }
     } catch {
-      // Tabla opcional aún no migrada; se usan alertas en memoria
+      // Tabla opcional aún no migrada
     }
   }
 
@@ -73,11 +77,7 @@ export async function GET(req: NextRequest) {
         alerts: honeytokenAlerts,
       },
     },
-    {
-      headers: {
-        "Cache-Control": "no-store, private",
-      },
-    }
+    { headers: NO_STORE_HEADERS }
   );
 }
 
@@ -85,15 +85,15 @@ export async function POST(req: NextRequest) {
   if (!isSameOriginRequest(req)) {
     return NextResponse.json(
       { ok: false, error: "Solicitud rechazada por política anti-CSRF." },
-      { status: 403 }
+      { status: 403, headers: NO_STORE_HEADERS }
     );
   }
 
   const token = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
-  if (!verifyAdminToken(token)) {
+  if (!(await verifyAdminTokenAsync(token))) {
     return NextResponse.json(
       { ok: false, error: "No autorizado. Inicia sesión como administrador." },
-      { status: 401 }
+      { status: 401, headers: NO_STORE_HEADERS }
     );
   }
 
@@ -104,81 +104,119 @@ export async function POST(req: NextRequest) {
     if (action === "set_mode") {
       const mode = body?.mode as WafMode;
       if (mode === "normal" || mode === "strict" || mode === "under_attack") {
-        setWafMode(mode);
-        return NextResponse.json({
-          ok: true,
-          mensaje: `Modo del cortafuegos cambiado a: ${mode.toUpperCase()}`,
-          stats: getWafStats(),
-        });
+        const { persisted } = await setWafModeAsync(mode);
+        return NextResponse.json(
+          {
+            ok: true,
+            persistedInRedis: persisted,
+            mensaje: persisted
+              ? `Modo del cortafuegos sincronizado globalmente a: ${mode.toUpperCase()}`
+              : `Modo del cortafuegos cambiado localmente a: ${mode.toUpperCase()} (configura Upstash Redis para propagación multi-instancia).`,
+            stats: getWafStats(),
+          },
+          { headers: NO_STORE_HEADERS }
+        );
       }
-      return NextResponse.json({ ok: false, error: "Modo no válido" }, { status: 400 });
+      return NextResponse.json(
+        { ok: false, error: "Modo no válido" },
+        { status: 400, headers: NO_STORE_HEADERS }
+      );
     }
 
     if (action === "clear_events") {
       clearWafEvents();
       clearHoneytokenAlerts();
-      return NextResponse.json({
-        ok: true,
-        mensaje: "Historial de eventos de seguridad y alertas vaciados a 0.",
-        stats: getWafStats(),
-        events: getWafEvents(),
-        honeytokens: {
-          catalog: HONEYTOKEN_CATALOG,
-          alerts: getHoneytokenAlerts(),
+
+      // Borrar también alertas persistentes en Supabase para que no reaparezcan en el siguiente GET
+      const supabaseAdmin = getSupabaseAdminClient();
+      let dbCleared = false;
+      if (supabaseAdmin) {
+        try {
+          const { error } = await supabaseAdmin
+            .from("fcm_honeytoken_alerts")
+            .delete()
+            .neq("id", "");
+          if (!error) dbCleared = true;
+        } catch {
+          // Tabla opcional
+        }
+      }
+
+      return NextResponse.json(
+        {
+          ok: true,
+          dbCleared,
+          mensaje: "Historial de eventos de seguridad y alertas vaciados.",
+          stats: getWafStats(),
+          events: getWafEvents(),
+          honeytokens: {
+            catalog: HONEYTOKEN_CATALOG,
+            alerts: getHoneytokenAlerts(),
+          },
         },
-      });
+        { headers: NO_STORE_HEADERS }
+      );
     }
 
     if (action === "simulate_test") {
       const simulated = recordBlockedEvent({
         ip: "127.0.0.1 (Prueba Admin)",
         threatType: "SimulacionTest",
-        reason: "Simulación de auditoría de penetración ejecutada por el Administrador FCM",
+        reason: "Simulación de auditoría de penetración ejecutada por el Administrador MATHUB",
         path: "/repositorio",
-        userAgent: "FCM-Admin-Security-Auditor/2.1",
+        userAgent: "MATHUB-Admin-Security-Auditor/2.2",
         action: "blocked",
       });
-      return NextResponse.json({
-        ok: true,
-        mensaje: "Prueba de intercepción ejecutada exitosamente en 0 ms.",
-        simulated,
-        stats: getWafStats(),
-        events: getWafEvents(),
-        honeytokens: {
-          catalog: HONEYTOKEN_CATALOG,
-          alerts: getHoneytokenAlerts(),
+      return NextResponse.json(
+        {
+          ok: true,
+          mensaje: "Prueba de intercepción ejecutada exitosamente.",
+          simulated,
+          stats: getWafStats(),
+          events: getWafEvents(),
+          honeytokens: {
+            catalog: HONEYTOKEN_CATALOG,
+            alerts: getHoneytokenAlerts(),
+          },
         },
-      });
+        { headers: NO_STORE_HEADERS }
+      );
     }
 
     if (action === "test_honeytoken") {
-      const alert = triggerHoneytokenAlert({
+      const alert = await triggerHoneytokenAlertAsync({
         tokenId: "HT-ROUTE-BACKUP-01",
         ip: "127.0.0.1 (Prueba Admin)",
         path: "/api/internal/db-backup",
         method: "GET",
-        userAgent: "FCM-Admin-Honeytoken-SelfTest/2.1",
+        userAgent: "MATHUB-Admin-Honeytoken-SelfTest/2.2",
         severity: "HIGH",
         details: "Prueba de alerta de Honeytoken ejecutada por el Administrador desde /admin.",
       });
-      return NextResponse.json({
-        ok: true,
-        mensaje: "Prueba de trampa Honeytoken disparada correctamente.",
-        alert,
-        stats: getWafStats(),
-        events: getWafEvents(),
-        honeytokens: {
-          catalog: HONEYTOKEN_CATALOG,
-          alerts: getHoneytokenAlerts(),
+      return NextResponse.json(
+        {
+          ok: true,
+          mensaje: "Prueba de trampa Honeytoken disparada correctamente.",
+          alert,
+          stats: getWafStats(),
+          events: getWafEvents(),
+          honeytokens: {
+            catalog: HONEYTOKEN_CATALOG,
+            alerts: getHoneytokenAlerts(),
+          },
         },
-      });
+        { headers: NO_STORE_HEADERS }
+      );
     }
 
-    return NextResponse.json({ ok: false, error: "Acción no reconocida" }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: "Acción no reconocida" },
+      { status: 400, headers: NO_STORE_HEADERS }
+    );
   } catch {
     return NextResponse.json(
       { ok: false, error: "Error interno procesando la acción de seguridad." },
-      { status: 500 }
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }

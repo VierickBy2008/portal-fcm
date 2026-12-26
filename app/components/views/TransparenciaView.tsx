@@ -3,6 +3,7 @@
 import React from "react";
 import { ArrowLeft, Calendar, Download, FileText, Search } from "lucide-react";
 import type { DisenoPortadaId, DocumentoTransparencia } from "@/app/types/portal";
+import { sanitizarUrlSegura } from "@/app/utils/securitySanitizer";
 
 interface TransparenciaViewProps {
   disenoActivo?: DisenoPortadaId;
@@ -320,15 +321,30 @@ export function TransparenciaView({
 
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                   <span className="text-[11px] text-slate-400">Formato Oficial Digital</span>
-                  <a
-                    href={doc.url_pdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-xl bg-[#002855] hover:bg-red-700 text-white font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer shadow-xs"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Descargar PDF</span>
-                  </a>
+                  {(() => {
+                    const rawPdf = (doc.url_pdf || "").trim();
+                    const safePdf = /^data:application\/pdf;base64,[A-Za-z0-9+/=\s]+$/i.test(rawPdf)
+                      ? rawPdf
+                      : sanitizarUrlSegura(rawPdf);
+                    if (!safePdf || safePdf === "#") {
+                      return (
+                        <span className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400 font-bold text-xs">
+                          Enlace no disponible
+                        </span>
+                      );
+                    }
+                    return (
+                      <a
+                        href={safePdf}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 rounded-xl bg-[#002855] hover:bg-red-700 text-white font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer shadow-xs"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Descargar PDF</span>
+                      </a>
+                    );
+                  })()}
                 </div>
               </div>
             ))}

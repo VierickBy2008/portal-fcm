@@ -27,6 +27,10 @@ import type { HomeViewProps } from "@/app/components/views/HomeView";
 import { TEMA_CARRERA } from "@/app/data/portalInitialData";
 import { HERO_CONFIG_ACADEMICO_INICIAL } from "@/app/data/portalExtrasData";
 import { formatearFechaEspanol } from "@/app/utils/portalFormatters";
+import {
+  sanitizarColorHex,
+  sanitizarUrlImagenSegura,
+} from "@/app/utils/securitySanitizer";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
 import { OfertaAcademicaExplorer } from "@/app/components/views/OfertaAcademicaExplorer";
 import { PlanaDocenteExplorer } from "@/app/components/views/PlanaDocenteExplorer";
@@ -73,24 +77,28 @@ export function HomeViewAcademico({
 }: HomeViewProps) {
   const touchStartXRef = useRef<number | null>(null);
 
-  const bgUrlAcad =
+  const bgUrlAcad = sanitizarUrlImagenSegura(
     heroConfigAcademico?.hero_bg_url ||
-    HERO_CONFIG_ACADEMICO_INICIAL.hero_bg_url ||
-    heroBgUrl ||
-    heroDefaultBgUrl;
+      HERO_CONFIG_ACADEMICO_INICIAL.hero_bg_url ||
+      heroBgUrl ||
+      heroDefaultBgUrl,
+    heroDefaultBgUrl
+  );
   const blurAcad =
     heroConfigAcademico?.hero_blur ?? HERO_CONFIG_ACADEMICO_INICIAL.hero_blur;
-  const overlayColorAcad =
+  const overlayColorAcad = sanitizarColorHex(
     heroConfigAcademico?.hero_overlay_color ||
-    HERO_CONFIG_ACADEMICO_INICIAL.hero_overlay_color ||
-    "#001833";
+      HERO_CONFIG_ACADEMICO_INICIAL.hero_overlay_color,
+    "#001833"
+  );
   const overlayOpacityAcad =
     heroConfigAcademico?.hero_overlay_opacity ??
     HERO_CONFIG_ACADEMICO_INICIAL.hero_overlay_opacity;
-  const colorAcentoAcad =
+  const colorAcentoAcad = sanitizarColorHex(
     heroConfigAcademico?.color_acento_principal ||
-    HERO_CONFIG_ACADEMICO_INICIAL.color_acento_principal ||
-    "#8B1515";
+      HERO_CONFIG_ACADEMICO_INICIAL.color_acento_principal,
+    "#8B1515"
+  );
   const etiquetaAcad =
     heroConfigAcademico?.etiqueta_campus ||
     HERO_CONFIG_ACADEMICO_INICIAL.etiqueta_campus;
@@ -179,7 +187,10 @@ export function HomeViewAcademico({
           backgroundColor:
             slideActivoHero === 0
               ? overlayColorAcad
-              : noticiasDestacadas[slideActivoHero - 1]?.color_fondo || "#4d0713",
+              : sanitizarColorHex(
+                  noticiasDestacadas[slideActivoHero - 1]?.color_fondo,
+                  "#4d0713"
+                ),
         }}
         className="group relative w-full text-white overflow-hidden transition-colors duration-700 ease-in-out"
       >
@@ -392,11 +403,10 @@ export function HomeViewAcademico({
               {noticia.fondo_imagen_url && (
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
                   <img
-                    src={
-                      noticia.fondo_imagen_url.startsWith("blob:")
-                        ? "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80"
-                        : noticia.fondo_imagen_url
-                    }
+                    src={sanitizarUrlImagenSegura(
+                      noticia.fondo_imagen_url,
+                      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80"
+                    )}
                     alt=""
                     className="w-full h-full object-cover scale-105 transition-all duration-700"
                     style={{
@@ -406,8 +416,10 @@ export function HomeViewAcademico({
                   <div
                     className="absolute inset-0 transition-all duration-700"
                     style={{
-                      backgroundColor:
-                        noticia.fondo_overlay_color || noticia.color_fondo || "#002855",
+                      backgroundColor: sanitizarColorHex(
+                        noticia.fondo_overlay_color || noticia.color_fondo,
+                        "#002855"
+                      ),
                       opacity: (noticia.fondo_overlay_opacity ?? 65) / 100,
                     }}
                   />
@@ -457,7 +469,7 @@ export function HomeViewAcademico({
                 <div className="md:col-span-5 flex justify-center items-center">
                   <div className="relative w-full max-w-md aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/25 bg-slate-900">
                     <img
-                      src={noticia.imagen_url}
+                      src={sanitizarUrlImagenSegura(noticia.imagen_url)}
                       alt={noticia.titulo}
                       className="w-full h-full object-cover"
                     />

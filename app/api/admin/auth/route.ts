@@ -1,25 +1,33 @@
 import { NextRequest, NextResponse } from "next/server";
-import crypto from "crypto";
+import crypto from "node:crypto";
+import { promisify } from "node:util";
 import {
   getTrustedClientIp,
   isSameOriginRequest,
   checkDistributedRateLimit,
   getSupabaseAdminClient,
+  upstashKvGet,
+  upstashKvSet,
 } from "@/app/utils/serverSecurity";
 import {
   DECOY_ADMIN_PASSWORDS,
-  triggerHoneytokenAlert,
+  triggerHoneytokenAlertAsync,
 } from "@/app/utils/honeytokenService";
 
+const scryptAsync = promisify(crypto.scrypt);
+
 const ADMIN_COOKIE_NAME = "fcm_admin_session";
-const SESSION_TTL_SECONDS = 60 * 60 * 4; // Reducido a 4 horas para menor ventana de exposición
+const SESSION_TTL_SECONDS = 60 * 60 * 4; // 4 horas
+const MAX_PASSWORD_LENGTH = 128;
+const MAX_AUTH_BODY_BYTES = 4096;
 
 // ==========================================================================
-// CONTROL DE FUERZA BRUTA (IP CONFIABLE + BLOQUEO PROGRESIVO)
+// CONTROL DE FUERZA BRUTA (IP CONFIABLE + BLOQUEO DISTRIBUIDO / ACOTADO)
 // ==========================================================================
 const MAX_INTENTOS_FALLIDOS = 5;
-const TIEMPO_BLOQUEO_SEGUNDOS = 900; // 15 minutos = 900 segundos
+const TIEMPO_BLOQUEO_SEGUNDOS = 900; // 15 minutos
 const TIEMPO_BLOQUEO_MS = TIEMPO_BLOQUEO_SEGUNDOS * 1000;
+const MAX_LOCAL_MAP_ENTRIES = 2000;
 
 interface EstadoIpAuth {
   intentos: number;
@@ -27,68 +35,113 @@ interface EstadoIpAuth {
 }
 
 const intentosPorIp = new Map<string, EstadoIpAuth>();
-// Lista de tokens revocados en logout (jti -> expTimestamp)
+// Lista local de tokens revocados (jti -> expTimestamp) con poda acotada
 const revokedJtis = new Map<string, number>();
+// Caché corta de verificación remota de jti no-revocado (para reducir latencia BD sin perder revocación)
+const remoteRevokeCheckCache = new Map<string, { revoked: boolean; checkedAt: number }>();
+const REMOTE_REVOKE_CACHE_TTL_MS = 10_000;
+
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Secreto efímero por arranque SOLO para desarrollo local (nunca un literal fijo en el repo)
+const globalForAuth = globalThis as typeof globalThis & {
+  __mathubDevSigningSecret?: string;
+  __mathubExpectedScryptCache?: { key: string; derived: Buffer };
+  __mathubWarnedEnvMismatch?: boolean;
+};
 
 function cleanupRevokedTokens() {
   const now = Date.now();
   for (const [jti, exp] of revokedJtis.entries()) {
-    if (now > exp) revokedJtis.delete(jti);
+    if (!Number.isFinite(exp) || now > exp) revokedJtis.delete(jti);
+  }
+  while (revokedJtis.size > MAX_LOCAL_MAP_ENTRIES) {
+    const oldest = revokedJtis.keys().next().value;
+    if (!oldest) break;
+    revokedJtis.delete(oldest);
+  }
+  if (remoteRevokeCheckCache.size > MAX_LOCAL_MAP_ENTRIES) {
+    for (const [k, v] of remoteRevokeCheckCache.entries()) {
+      if (now - v.checkedAt > REMOTE_REVOKE_CACHE_TTL_MS) {
+        remoteRevokeCheckCache.delete(k);
+      }
+    }
+  }
+}
+
+function pruneIntentosPorIp(now: number) {
+  if (intentosPorIp.size < MAX_LOCAL_MAP_ENTRIES) return;
+  for (const [ip, st] of intentosPorIp.entries()) {
+    if (st.bloqueadoHasta > 0 && now > st.bloqueadoHasta) {
+      intentosPorIp.delete(ip);
+    }
+  }
+  while (intentosPorIp.size >= MAX_LOCAL_MAP_ENTRIES) {
+    const oldest = intentosPorIp.keys().next().value;
+    if (!oldest) break;
+    intentosPorIp.delete(oldest);
   }
 }
 
 function getAdminPassword(): string {
   const secret = process.env.ADMIN_MASTER_PASSWORD?.trim();
   if (secret) return secret;
-  if (process.env.NODE_ENV !== "production") {
-    return "fcm_admin_local_dev_2026";
+
+  if (
+    !globalForAuth.__mathubWarnedEnvMismatch &&
+    process.env.ADMIN_PASSWORD?.trim() &&
+    !process.env.ADMIN_MASTER_PASSWORD_HASH?.trim()
+  ) {
+    globalForAuth.__mathubWarnedEnvMismatch = true;
+    console.warn(
+      "[AdminAuth] Se detectó ADMIN_PASSWORD en el entorno, pero la aplicación requiere ADMIN_MASTER_PASSWORD o ADMIN_MASTER_PASSWORD_HASH."
+    );
   }
   return "";
 }
 
 /**
- * Exige un secreto HMAC independiente en producción (nunca reutilizar la contraseña
- * maestra como clave de firma en producción).
+ * Exige un secreto HMAC independiente de al menos 32 caracteres en producción
+ * (sin envoltorio SHA-256 de secretos cortos, sin derivación desde la contraseña maestra
+ * y sin constantes hardcodeadas en el repositorio).
  */
 function getSigningSecret(): string {
   const secret = process.env.ADMIN_SESSION_SECRET?.trim();
   if (secret && secret.length >= 32) return secret;
 
-  if (process.env.NODE_ENV !== "production") {
-    return secret || "fcm_dev_only_hmac_signing_secret_minimum_32_bytes_2026";
+  if (process.env.NODE_ENV === "development") {
+    if (!globalForAuth.__mathubDevSigningSecret) {
+      globalForAuth.__mathubDevSigningSecret = crypto.randomBytes(32).toString("hex");
+      console.warn(
+        "[AdminAuth] ADMIN_SESSION_SECRET (<32 chars o ausente) en desarrollo; se generó un secreto efímero en memoria para esta sesión."
+      );
+    }
+    return globalForAuth.__mathubDevSigningSecret;
   }
 
-  // En producción, si ADMIN_SESSION_SECRET existe pero es corto o falta, derivar con KDF
-  // fuerte solo si se definió ADMIN_SESSION_SECRET; si falta por completo, fallar cerrado
-  // excepto compatibilidad de emergencia si ADMIN_ALLOW_DERIVED_SESSION_SECRET="true"
-  if (secret) {
-    return crypto.createHash("sha256").update(`fcm-session-kdf:${secret}`).digest("hex");
-  }
-  if (process.env.ADMIN_ALLOW_DERIVED_SESSION_SECRET === "true") {
-    const adminPass = getAdminPassword();
-    if (adminPass) {
-      return crypto
-        .scryptSync(adminPass, "fcm-unmsm-session-salt-v2", 32)
-        .toString("hex");
-    }
-  }
   return "";
 }
 
 /**
- * Comparación segura de contraseñas usando KDF lento (scrypt) + timingSafeEqual.
- * Soporta ADMIN_MASTER_PASSWORD_HASH en formato "scrypt$<salt_hex>$<hash_hex>"
- * o ADMIN_MASTER_PASSWORD en texto plano (hasheada en servidor con scrypt).
+ * Comparación segura y asíncrona de contraseñas usando scrypt + timingSafeEqual.
+ * Nunca bloquea el event loop con scryptSync y acota la longitud máxima de entrada.
  */
-function verifyMasterPassword(entered: string): boolean {
-  if (!entered) return false;
+async function verifyMasterPasswordAsync(entered: string): Promise<boolean> {
+  if (!entered || entered.length > MAX_PASSWORD_LENGTH) return false;
 
   const prehashed = process.env.ADMIN_MASTER_PASSWORD_HASH?.trim();
   if (prehashed && prehashed.startsWith("scrypt$")) {
-    const [, saltHex, expectedHex] = prehashed.split("$");
-    if (saltHex && expectedHex) {
+    const parts = prehashed.split("$");
+    const saltHex = parts[1];
+    const expectedHex = parts[2];
+    if (parts.length === 3 && saltHex && expectedHex) {
       try {
-        const derived = crypto.scryptSync(entered, Buffer.from(saltHex, "hex"), 64);
+        const derived = (await scryptAsync(
+          entered,
+          Buffer.from(saltHex, "hex"),
+          64
+        )) as Buffer;
         const expectedBuf = Buffer.from(expectedHex, "hex");
         if (derived.length === expectedBuf.length) {
           return crypto.timingSafeEqual(derived, expectedBuf);
@@ -101,12 +154,76 @@ function verifyMasterPassword(entered: string): boolean {
   }
 
   const expected = getAdminPassword();
-  if (!expected) return false;
+  const signingSecret = getSigningSecret();
+  if (!expected || !signingSecret) return false;
 
-  const salt = `fcm-auth-scrypt-salt:${getSigningSecret().slice(0, 16) || "local"}`;
-  const enteredDerived = crypto.scryptSync(entered, salt, 32);
-  const expectedDerived = crypto.scryptSync(expected, salt, 32);
+  const salt = `mathub-auth-scrypt-v3:${signingSecret.slice(0, 16)}`;
+  const cacheKey = `${salt}:${expected.length}:${crypto
+    .createHash("sha256")
+    .update(expected)
+    .digest("hex")
+    .slice(0, 12)}`;
+
+  let expectedDerived: Buffer;
+  if (globalForAuth.__mathubExpectedScryptCache?.key === cacheKey) {
+    expectedDerived = globalForAuth.__mathubExpectedScryptCache.derived;
+  } else {
+    expectedDerived = (await scryptAsync(expected, salt, 32)) as Buffer;
+    globalForAuth.__mathubExpectedScryptCache = { key: cacheKey, derived: expectedDerived };
+  }
+
+  const enteredDerived = (await scryptAsync(entered, salt, 32)) as Buffer;
   return crypto.timingSafeEqual(enteredDerived, expectedDerived);
+}
+
+interface ParsedAdminToken {
+  exp: number;
+  jti: string;
+}
+
+function verifyAdminTokenSignature(token: string | undefined): ParsedAdminToken | null {
+  if (!token || token.length > 512) return null;
+  const secret = getSigningSecret();
+  if (!secret) return null;
+
+  const parts = token.split(".");
+  if (parts.length !== 2) return null;
+  const [payload, sig] = parts;
+  if (!payload || !sig || !/^[0-9a-f]{64}$/i.test(sig)) return null;
+
+  const segments = payload.split(":");
+  // Exigir estrictamente 3 segmentos: admin:<exp>:<uuid-jti>
+  if (segments.length !== 3 || segments[0] !== "admin") return null;
+
+  const exp = Number(segments[1]);
+  const jti = segments[2];
+  const now = Date.now();
+  const maxReasonableExp = now + (SESSION_TTL_SECONDS + 300) * 1000;
+
+  if (
+    !Number.isFinite(exp) ||
+    !Number.isInteger(exp) ||
+    exp <= now ||
+    exp > maxReasonableExp ||
+    !UUID_REGEX.test(jti)
+  ) {
+    return null;
+  }
+
+  const expectedSig = crypto
+    .createHmac("sha256", secret)
+    .update(payload)
+    .digest("hex");
+
+  try {
+    const sigBuf = Buffer.from(sig, "hex");
+    const expectedBuf = Buffer.from(expectedSig, "hex");
+    if (sigBuf.length !== expectedBuf.length) return null;
+    if (!crypto.timingSafeEqual(sigBuf, expectedBuf)) return null;
+    return { exp, jti };
+  } catch {
+    return null;
+  }
 }
 
 export function createAdminToken(): string {
@@ -122,54 +239,94 @@ export function createAdminToken(): string {
   return `${payload}.${sig}`;
 }
 
+/**
+ * Verificación síncrona rápida (firma HMAC + expiración finita + jti UUID + revocación local).
+ */
 export function verifyAdminToken(token: string | undefined): boolean {
-  if (!token) return false;
-  const secret = getSigningSecret();
-  if (!secret) return false;
-  const parts = token.split(".");
-  if (parts.length !== 2) return false;
-  const [payload, sig] = parts;
-  const segments = payload.split(":");
-  if (segments.length < 2 || segments[0] !== "admin") return false;
+  const parsed = verifyAdminTokenSignature(token);
+  if (!parsed) return false;
+  cleanupRevokedTokens();
+  return !revokedJtis.has(parsed.jti);
+}
 
-  const exp = Number(segments[1]);
-  const jti = segments[2];
-  if (!exp || Number.isNaN(exp) || Date.now() > exp) return false;
+/**
+ * Verificación asíncrona autoritativa para todos los Route Handlers administrativos:
+ * valida firma HMAC, expiración finita, UUID jti, caché local, Redis (si existe) y
+ * consulta la tabla persistente `public.fcm_admin_revoked_tokens` en Supabase.
+ */
+export async function verifyAdminTokenAsync(token: string | undefined): Promise<boolean> {
+  const parsed = verifyAdminTokenSignature(token);
+  if (!parsed) return false;
 
   cleanupRevokedTokens();
-  if (jti && revokedJtis.has(jti)) return false;
+  if (revokedJtis.has(parsed.jti)) return false;
 
-  const expectedSig = crypto
-    .createHmac("sha256", secret)
-    .update(payload)
-    .digest("hex");
+  const now = Date.now();
+  const cached = remoteRevokeCheckCache.get(parsed.jti);
+  if (cached && now - cached.checkedAt < REMOTE_REVOKE_CACHE_TTL_MS) {
+    return !cached.revoked;
+  }
 
-  try {
-    const sigBuf = Buffer.from(sig, "hex");
-    const expectedBuf = Buffer.from(expectedSig, "hex");
-    if (sigBuf.length !== expectedBuf.length) return false;
-    return crypto.timingSafeEqual(sigBuf, expectedBuf);
-  } catch {
+  // 1. Verificar revocación rápida en Upstash Redis si está configurado
+  const redisRevoked = await upstashKvGet(`fcm:revoked_jti:${parsed.jti}`);
+  if (redisRevoked === "1") {
+    revokedJtis.set(parsed.jti, parsed.exp);
+    remoteRevokeCheckCache.set(parsed.jti, { revoked: true, checkedAt: now });
     return false;
   }
+
+  // 2. Verificar tabla persistente fcm_admin_revoked_tokens en Supabase
+  const supabaseAdmin = getSupabaseAdminClient();
+  if (supabaseAdmin) {
+    try {
+      const { data, error } = await supabaseAdmin
+        .from("fcm_admin_revoked_tokens")
+        .select("jti")
+        .eq("jti", parsed.jti)
+        .maybeSingle();
+
+      if (!error && data?.jti) {
+        revokedJtis.set(parsed.jti, parsed.exp);
+        remoteRevokeCheckCache.set(parsed.jti, { revoked: true, checkedAt: now });
+        return false;
+      }
+      if (!error) {
+        remoteRevokeCheckCache.set(parsed.jti, { revoked: false, checkedAt: now });
+      }
+    } catch {
+      // Si falla la consulta remota transitoriamente, continuar con la verificación HMAC + memoria
+    }
+  }
+
+  return true;
+}
+
+async function isIpLockedAsync(ip: string): Promise<{ locked: boolean; retryAfterSeconds: number }> {
+  const ahora = Date.now();
+  const infoIp = intentosPorIp.get(ip);
+  if (infoIp && infoIp.bloqueadoHasta > ahora) {
+    return {
+      locked: true,
+      retryAfterSeconds: Math.max(1, Math.ceil((infoIp.bloqueadoHasta - ahora) / 1000)),
+    };
+  }
+  const redisLock = await upstashKvGet(`fcm:auth_lock:${ip}`);
+  if (redisLock) {
+    const until = Number(redisLock);
+    if (Number.isFinite(until) && until > ahora) {
+      return {
+        locked: true,
+        retryAfterSeconds: Math.max(1, Math.ceil((until - ahora) / 1000)),
+      };
+    }
+  }
+  return { locked: false, retryAfterSeconds: 0 };
 }
 
 export async function GET(req: NextRequest) {
-  const ip = getTrustedClientIp(req);
-  const ahora = Date.now();
-  const infoIp = intentosPorIp.get(ip);
-
-  if (infoIp && infoIp.bloqueadoHasta > ahora) {
-    const segundosRestantes = Math.max(1, Math.ceil((infoIp.bloqueadoHasta - ahora) / 1000));
-    return NextResponse.json({
-      authenticated: false,
-      locked: true,
-      retryAfterSeconds: segundosRestantes,
-    });
-  }
-
   const token = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
-  const authenticated = verifyAdminToken(token);
+  const authenticated = await verifyAdminTokenAsync(token);
+  // No exponer oráculo de bloqueo por IP en GET no autenticado
   return NextResponse.json(
     {
       authenticated,
@@ -185,64 +342,98 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const noStoreHeaders = { "Cache-Control": "no-store, private" };
   try {
     if (!isSameOriginRequest(req)) {
       return NextResponse.json(
         { ok: false, error: "Solicitud rechazada por política anti-CSRF." },
-        { status: 403 }
+        { status: 403, headers: noStoreHeaders }
+      );
+    }
+
+    const contentLength = Number(req.headers.get("content-length") || "0");
+    if (Number.isFinite(contentLength) && contentLength > MAX_AUTH_BODY_BYTES) {
+      return NextResponse.json(
+        { ok: false, error: "Cuerpo de solicitud excede el límite permitido." },
+        { status: 413, headers: noStoreHeaders }
       );
     }
 
     const ip = getTrustedClientIp(req);
     const userAgent = req.headers.get("user-agent") || "";
     const ahora = Date.now();
+    pruneIntentosPorIp(ahora);
     const infoIp = intentosPorIp.get(ip) || { intentos: 0, bloqueadoHasta: 0 };
 
-    // 1. Verificar bloqueo local + rate limit distribuido (Redis si está configurado)
-    if (infoIp.bloqueadoHasta > ahora) {
-      const segundosRestantes = Math.max(1, Math.ceil((infoIp.bloqueadoHasta - ahora) / 1000));
-      const minutosRestantes = Math.ceil(segundosRestantes / 60);
+    // 1. Verificar bloqueo distribuido / local + rate limit global y por IP
+    const lockState = await isIpLockedAsync(ip);
+    if (lockState.locked) {
+      const minutosRestantes = Math.ceil(lockState.retryAfterSeconds / 60);
       return NextResponse.json(
         {
           ok: false,
           locked: true,
-          retryAfterSeconds: segundosRestantes,
+          retryAfterSeconds: lockState.retryAfterSeconds,
           remainingAttempts: 0,
-          error: `Demasiados intentos fallidos desde esta dirección IP. Acceso bloqueado temporalmente (${minutosRestantes} min restantes).`,
+          error: `Demasiados intentos fallidos. Acceso bloqueado temporalmente (${minutosRestantes} min restantes).`,
         },
         {
           status: 429,
-          headers: { "Retry-After": String(segundosRestantes) },
+          headers: { ...noStoreHeaders, "Retry-After": String(lockState.retryAfterSeconds) },
         }
       );
     }
 
-    const distRl = await checkDistributedRateLimit(`auth_login:${ip}`, MAX_INTENTOS_FALLIDOS + 2, 60);
-    if (!distRl.allowed) {
+    const [distRl, globalRl] = await Promise.all([
+      checkDistributedRateLimit(`auth_login:${ip}`, MAX_INTENTOS_FALLIDOS, 60),
+      checkDistributedRateLimit("auth_login:global", 30, 60),
+    ]);
+
+    if (!distRl.allowed || !globalRl.allowed) {
+      const retry = !distRl.allowed ? distRl.resetSeconds : globalRl.resetSeconds;
       return NextResponse.json(
         {
           ok: false,
           locked: true,
-          retryAfterSeconds: distRl.resetSeconds,
+          retryAfterSeconds: retry,
           remainingAttempts: 0,
           error: "Límite de intentos excedido. Intenta nuevamente en unos minutos.",
         },
         {
           status: 429,
-          headers: { "Retry-After": String(distRl.resetSeconds) },
+          headers: { ...noStoreHeaders, "Retry-After": String(retry) },
         }
       );
     }
 
-    const body = await req.json();
-    const entered = typeof body?.password === "string" ? body.password.trim() : "";
+    const rawText = await req.text();
+    if (Buffer.byteLength(rawText, "utf8") > MAX_AUTH_BODY_BYTES) {
+      return NextResponse.json(
+        { ok: false, error: "Cuerpo de solicitud demasiado grande." },
+        { status: 413, headers: noStoreHeaders }
+      );
+    }
+    let body: { password?: unknown } | null = null;
+    try {
+      body = JSON.parse(rawText) as { password?: unknown };
+    } catch {
+      return NextResponse.json(
+        { ok: false, error: "JSON de autenticación inválido." },
+        { status: 400, headers: noStoreHeaders }
+      );
+    }
+
+    const rawPass = typeof body?.password === "string" ? body.password.trim() : "";
+    if (!rawPass || rawPass.length > MAX_PASSWORD_LENGTH) {
+      return NextResponse.json(
+        { ok: false, error: "Formato o longitud de credencial inválido." },
+        { status: 400, headers: noStoreHeaders }
+      );
+    }
 
     // 2. TRAMPA HONEYTOKEN DE CREDENCIALES SEÑUELO (HT-CRED-ADMIN-01)
-    if (
-      entered.length > 0 &&
-      (DECOY_ADMIN_PASSWORDS as readonly string[]).includes(entered)
-    ) {
-      triggerHoneytokenAlert({
+    if ((DECOY_ADMIN_PASSWORDS as readonly string[]).includes(rawPass)) {
+      await triggerHoneytokenAlertAsync({
         tokenId: "HT-CRED-ADMIN-01",
         ip,
         path: "/api/admin/auth",
@@ -253,11 +444,9 @@ export async function POST(req: NextRequest) {
           "Intento de inicio de sesión usando una contraseña señuelo plantada en archivos trampa.",
       });
 
-      // Bloquear inmediatamente la IP por 15 minutos
-      intentosPorIp.set(ip, {
-        intentos: MAX_INTENTOS_FALLIDOS,
-        bloqueadoHasta: ahora + TIEMPO_BLOQUEO_MS,
-      });
+      const bloqueadoHasta = ahora + TIEMPO_BLOQUEO_MS;
+      intentosPorIp.set(ip, { intentos: MAX_INTENTOS_FALLIDOS, bloqueadoHasta });
+      await upstashKvSet(`fcm:auth_lock:${ip}`, String(bloqueadoHasta), TIEMPO_BLOQUEO_SEGUNDOS);
 
       return NextResponse.json(
         {
@@ -267,7 +456,7 @@ export async function POST(req: NextRequest) {
           remainingAttempts: 0,
           error: "Credenciales inválidas. Acceso bloqueado temporalmente por seguridad.",
         },
-        { status: 401 }
+        { status: 401, headers: noStoreHeaders }
       );
     }
 
@@ -281,22 +470,20 @@ export async function POST(req: NextRequest) {
         {
           ok: false,
           error:
-            "Configuración de seguridad incompleta en el servidor (ADMIN_MASTER_PASSWORD y ADMIN_SESSION_SECRET requeridos en producción).",
+            "Configuración de seguridad incompleta en el servidor (ADMIN_MASTER_PASSWORD/HASH y ADMIN_SESSION_SECRET >= 32 caracteres requeridos).",
         },
-        { status: 500 }
+        { status: 500, headers: noStoreHeaders }
       );
     }
 
-    const match = verifyMasterPassword(entered);
+    const match = await verifyMasterPasswordAsync(rawPass);
 
     if (!match) {
       const nuevosIntentos = infoIp.intentos + 1;
       if (nuevosIntentos >= MAX_INTENTOS_FALLIDOS) {
         const bloqueadoHasta = ahora + TIEMPO_BLOQUEO_MS;
-        intentosPorIp.set(ip, {
-          intentos: nuevosIntentos,
-          bloqueadoHasta,
-        });
+        intentosPorIp.set(ip, { intentos: nuevosIntentos, bloqueadoHasta });
+        await upstashKvSet(`fcm:auth_lock:${ip}`, String(bloqueadoHasta), TIEMPO_BLOQUEO_SEGUNDOS);
         return NextResponse.json(
           {
             ok: false,
@@ -308,7 +495,7 @@ export async function POST(req: NextRequest) {
           },
           {
             status: 429,
-            headers: { "Retry-After": String(TIEMPO_BLOQUEO_SEGUNDOS) },
+            headers: { ...noStoreHeaders, "Retry-After": String(TIEMPO_BLOQUEO_SEGUNDOS) },
           }
         );
       } else {
@@ -324,7 +511,7 @@ export async function POST(req: NextRequest) {
               restantes === 1 ? "intento" : "intentos"
             } antes del bloqueo temporal de 15 minutos.`,
           },
-          { status: 401 }
+          { status: 401, headers: noStoreHeaders }
         );
       }
     }
@@ -332,12 +519,15 @@ export async function POST(req: NextRequest) {
     // 3. Éxito: limpiar intentos fallidos y emitir token firmado con jti único
     intentosPorIp.delete(ip);
     const token = createAdminToken();
-    const res = NextResponse.json({
-      ok: true,
-      authenticated: true,
-      locked: false,
-      retryAfterSeconds: 0,
-    });
+    const res = NextResponse.json(
+      {
+        ok: true,
+        authenticated: true,
+        locked: false,
+        retryAfterSeconds: 0,
+      },
+      { headers: noStoreHeaders }
+    );
     res.cookies.set(ADMIN_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: "strict",
@@ -349,40 +539,50 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json(
       { ok: false, error: "Solicitud de autenticación inválida." },
-      { status: 400 }
+      { status: 400, headers: noStoreHeaders }
     );
   }
 }
 
 export async function DELETE(req: NextRequest) {
+  const noStoreHeaders = { "Cache-Control": "no-store, private" };
   if (!isSameOriginRequest(req)) {
     return NextResponse.json(
       { ok: false, error: "Solicitud rechazada por política anti-CSRF." },
-      { status: 403 }
+      { status: 403, headers: noStoreHeaders }
     );
   }
 
-  // Revocar jti del token actual en memoria y (si existe) en Supabase
+  // Verificar firma HMAC ANTES de insertar en revokedJtis / Redis / Supabase (evita envenenamiento)
   const token = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
-  if (token) {
-    const [payload] = token.split(".");
-    const parts = payload?.split(":") || [];
-    const exp = Number(parts[1]);
-    const jti = parts[2];
-    if (jti && exp && !Number.isNaN(exp)) {
-      revokedJtis.set(jti, exp);
-      const supabaseAdmin = getSupabaseAdminClient();
-      if (supabaseAdmin) {
-        void Promise.resolve(
-          supabaseAdmin
-            .from("fcm_admin_revoked_tokens")
-            .upsert({ jti, expires_at: new Date(exp).toISOString() })
-        ).catch(() => {});
+  const parsed = verifyAdminTokenSignature(token);
+  if (parsed) {
+    cleanupRevokedTokens();
+    revokedJtis.set(parsed.jti, parsed.exp);
+    remoteRevokeCheckCache.set(parsed.jti, { revoked: true, checkedAt: Date.now() });
+
+    const ttlRemaining = Math.max(1, Math.ceil((parsed.exp - Date.now()) / 1000));
+    await upstashKvSet(`fcm:revoked_jti:${parsed.jti}`, "1", ttlRemaining);
+
+    const supabaseAdmin = getSupabaseAdminClient();
+    if (supabaseAdmin) {
+      try {
+        const { error } = await supabaseAdmin
+          .from("fcm_admin_revoked_tokens")
+          .upsert({ jti: parsed.jti, expires_at: new Date(parsed.exp).toISOString() });
+        if (error) {
+          console.warn("[AdminAuth] No se pudo persistir revocación en Supabase:", error.message);
+        }
+      } catch (err) {
+        console.warn("[AdminAuth] Excepción persistiendo revocación:", err);
       }
     }
   }
 
-  const res = NextResponse.json({ ok: true, authenticated: false });
+  const res = NextResponse.json(
+    { ok: true, authenticated: false },
+    { headers: noStoreHeaders }
+  );
   res.cookies.delete(ADMIN_COOKIE_NAME);
   return res;
 }

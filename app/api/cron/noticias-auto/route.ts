@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { ADMIN_COOKIE_NAME, verifyAdminToken } from "@/app/api/admin/auth/route";
+import { ADMIN_COOKIE_NAME, verifyAdminTokenAsync } from "@/app/api/admin/auth/route";
 import { isSameOriginRequest } from "@/app/utils/serverSecurity";
 import { ejecutarCicloAutoNoticias } from "@/app/utils/noticiasAutoEngine";
 
@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
   }
 
   const token = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
-  if (!verifyAdminToken(token)) {
+  if (!(await verifyAdminTokenAsync(token))) {
     return NextResponse.json(
       { ok: false, error: "No autorizado. Inicia sesión como Administrador." },
       { status: 401 }

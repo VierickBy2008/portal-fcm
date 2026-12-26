@@ -65,6 +65,9 @@ export function renderTextoEnriquecidoLinea(texto: string, keyPrefix: string): R
     if (matchLinkMd) {
       const label = sanitizarTextoEnriquecido(matchLinkMd[1]);
       const safeHref = sanitizarUrlSegura(matchLinkMd[2]);
+      if (!safeHref || safeHref === "#") {
+        return <React.Fragment key={key}>{label}</React.Fragment>;
+      }
       return (
         <a
           key={key}
@@ -81,6 +84,9 @@ export function renderTextoEnriquecidoLinea(texto: string, keyPrefix: string): R
     }
     if (/^https?:\/\/[^\s<]+$/.test(parte)) {
       const urlLimpia = sanitizarUrlSegura(parte.replace(/[.,;)]+$/, ""));
+      if (!urlLimpia || urlLimpia === "#") {
+        return <React.Fragment key={key}>{parte}</React.Fragment>;
+      }
       return (
         <a
           key={key}

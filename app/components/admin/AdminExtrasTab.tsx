@@ -54,52 +54,84 @@ interface AdminExtrasTabProps {
 }
 
 const SQL_MIGRACION_RELACIONAL_3A = `-- ==========================================================================================
--- ARQUITECTURA 3A: NORMALIZACIÓN RELACIONAL + ROW LEVEL SECURITY (RLS) - PORTAL FCM UNMSM
--- Compatible al 100% con portal_config (id = 1) y preparada para escalamiento institucional
+-- ARQUITECTURA 3A ENDURECIDA: COLUMNAS EXTENDIDAS + RLS EXCLUSIVO SERVICE_ROLE - MATHUB
+-- Alineado con supabase/rls_security_hardening.sql (CERO acceso anon directo en tablas)
 -- ==========================================================================================
 
--- 1. Asegurar columnas extendidas en portal_config (Persistencia Híbrida Instantánea)
-ALTER TABLE public.portal_config ADD COLUMN IF NOT EXISTS orgullo_data jsonb DEFAULT '[]'::jsonb;
-ALTER TABLE public.portal_config ADD COLUMN IF NOT EXISTS transparencia_data jsonb DEFAULT '[]'::jsonb;
-ALTER TABLE public.portal_config ADD COLUMN IF NOT EXISTS calendario_data jsonb DEFAULT '{}'::jsonb;
-ALTER TABLE public.portal_config ADD COLUMN IF NOT EXISTS asistente_ia_data jsonb DEFAULT '{}'::jsonb;
-ALTER TABLE public.portal_config ADD COLUMN IF NOT EXISTS accesibilidad_data jsonb DEFAULT '{}'::jsonb;
+-- 1. Asegurar TODAS las columnas extendidas y de apariencia en portal_config
+ALTER TABLE public.portal_config
+  ADD COLUMN IF NOT EXISTS hero_bg_url text,
+  ADD COLUMN IF NOT EXISTS hero_blur integer DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS hero_overlay_opacity integer DEFAULT 60,
+  ADD COLUMN IF NOT EXISTS hero_overlay_color text DEFAULT '#0a192f',
+  ADD COLUMN IF NOT EXISTS tipografia_activa text,
+  ADD COLUMN IF NOT EXISTS diseno_portada_activo text,
+  ADD COLUMN IF NOT EXISTS hero_config_bento jsonb DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS hero_config_harvard jsonb DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS hero_config_academico jsonb DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS docentes_data jsonb DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS resenas_docentes jsonb DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS materiales_data jsonb DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS orgullo_data jsonb DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS transparencia_data jsonb DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS calendario_data jsonb DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS asistente_ia_data jsonb DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS accesibilidad_data jsonb DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS tickets_data jsonb DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS malla_data jsonb DEFAULT '[]'::jsonb;
 
--- 2. Tabla Relacional de Calendario Académico Semestral (2026-I y 2026-II)
-CREATE TABLE IF NOT EXISTS public.fcm_calendario_semestral (
+-- 2. Endurecer RLS en portal_config (solo service_role; la web usa /api/public/config)
+ALTER TABLE public.portal_config ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Lectura publica portal_config" ON public.portal_config;
+DROP POLICY IF EXISTS "Upsert publico portal_config" ON public.portal_config;
+DROP POLICY IF EXISTS "Update publico portal_config" ON public.portal_config;
+DROP POLICY IF EXISTS "Acceso exclusivo service_role en portal_config" ON public.portal_config;
+CREATE POLICY "Acceso exclusivo service_role en portal_config"
+  ON public.portal_config FOR ALL TO service_role USING (true) WITH CHECK (true);
+REVOKE ALL ON public.portal_config FROM anon, authenticated;
+GRANT ALL ON public.portal_config TO service_role;
+
+-- 3. Tablas Privadas de PII (Tickets y Tutorías IA) y Revocación Admin
+--    Ejecuta también supabase/rls_security_hardening.sql completo para fcm_tesis,
+--    fcm_otros_recursos, fcm_honeytoken_alerts y políticas de fcm-assets.
+CREATE TABLE IF NOT EXISTS public.fcm_tickets_soporte (
   id text PRIMARY KEY,
-  semestre text NOT NULL CHECK (semestre IN ('2026-I', '2026-II')),
-  actividad text NOT NULL,
+  nombre text NOT NULL,
+  email text NOT NULL,
+  asunto text NOT NULL,
+  mensaje text NOT NULL,
   fecha text NOT NULL,
-  categoria text DEFAULT 'tramite',
-  destacado boolean DEFAULT false,
-  orden int DEFAULT 0,
-  updated_at timestamptz DEFAULT now()
+  estado_atencion text NOT NULL DEFAULT 'pendiente' CHECK (estado_atencion IN ('pendiente', 'en_proceso', 'resuelto')),
+  created_at timestamptz NOT NULL DEFAULT now()
 );
 
--- 3. Tabla Relacional de Base de Conocimiento del Asistente Virtual IA
-CREATE TABLE IF NOT EXISTS public.fcm_asistente_faqs (
+CREATE TABLE IF NOT EXISTS public.fcm_solicitudes_tutoria (
   id text PRIMARY KEY,
-  pregunta text NOT NULL,
-  palabras_clave text NOT NULL,
-  respuesta text NOT NULL,
-  categoria text DEFAULT 'General',
-  enlace_accion text,
-  texto_enlace text,
-  updated_at timestamptz DEFAULT now()
+  estudiante_nombre text NOT NULL,
+  estudiante_correo text NOT NULL,
+  codigo_estudiante text NOT NULL,
+  carrera_id text NOT NULL,
+  ciclo int NOT NULL,
+  curso_id text NOT NULL,
+  curso_nombre text NOT NULL,
+  docente_id text,
+  docente_nombre text,
+  dia text NOT NULL,
+  bloque_horario text NOT NULL,
+  modalidad text NOT NULL,
+  motivo_consulta text,
+  estado text NOT NULL DEFAULT 'pendiente',
+  fecha_solicitud text NOT NULL,
+  puntaje_match_ia int DEFAULT 90,
+  created_at timestamptz NOT NULL DEFAULT now()
 );
 
--- 4. Políticas Row Level Security (RLS) - Lectura Pública / Escritura exclusiva Service Role (Admin)
-ALTER TABLE public.fcm_calendario_semestral ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.fcm_asistente_faqs ENABLE ROW LEVEL SECURITY;
-
-DROP POLICY IF EXISTS "Lectura publica calendario FCM" ON public.fcm_calendario_semestral;
-CREATE POLICY "Lectura publica calendario FCM"
-  ON public.fcm_calendario_semestral FOR SELECT USING (true);
-
-DROP POLICY IF EXISTS "Lectura publica asistente FCM" ON public.fcm_asistente_faqs;
-CREATE POLICY "Lectura publica asistente FCM"
-  ON public.fcm_asistente_faqs FOR SELECT USING (true);
+ALTER TABLE public.fcm_tickets_soporte ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.fcm_solicitudes_tutoria ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.fcm_tickets_soporte FROM anon, authenticated;
+REVOKE ALL ON public.fcm_solicitudes_tutoria FROM anon, authenticated;
+GRANT ALL ON public.fcm_tickets_soporte TO service_role;
+GRANT ALL ON public.fcm_solicitudes_tutoria TO service_role;
 `;
 
 export function AdminExtrasTab({
@@ -530,6 +562,25 @@ export function AdminExtrasTab({
       e.preventDefault();
       if (!faqPregunta.trim() || !faqRespuesta.trim()) return;
 
+      const rawLink = faqEnlace.trim();
+      let safeFaqEnlace: string | undefined = undefined;
+      if (rawLink) {
+        if (/^\/(?!\/|\\)/.test(rawLink)) {
+          safeFaqEnlace = rawLink;
+        } else {
+          try {
+            const parsed = new URL(rawLink);
+            if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+              safeFaqEnlace = parsed.toString();
+            } else {
+              return;
+            }
+          } catch {
+            return;
+          }
+        }
+      }
+
       let nuevasFaqs: FaqAsistenteIA[];
       if (editFaqId) {
         nuevasFaqs = asistenteConfig.faqs.map((f) =>
@@ -540,7 +591,7 @@ export function AdminExtrasTab({
                 palabras_clave: faqKeywords.trim(),
                 respuesta: faqRespuesta.trim(),
                 categoria: faqCategoria,
-                enlace_accion: faqEnlace.trim() || undefined,
+                enlace_accion: safeFaqEnlace,
                 texto_enlace: faqTextoEnlace.trim() || undefined,
               }
             : f
@@ -552,7 +603,7 @@ export function AdminExtrasTab({
           palabras_clave: faqKeywords.trim(),
           respuesta: faqRespuesta.trim(),
           categoria: faqCategoria,
-          enlace_accion: faqEnlace.trim() || undefined,
+          enlace_accion: safeFaqEnlace,
           texto_enlace: faqTextoEnlace.trim() || undefined,
         };
         nuevasFaqs = [...asistenteConfig.faqs, nueva];

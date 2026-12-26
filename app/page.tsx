@@ -78,6 +78,27 @@ import {
   generarHtmlPosterOficial,
   generarHtmlTripticoOficial,
 } from "@/app/utils/carreraDocumentosGenerator";
+import { sanitizarUrlSegura } from "@/app/utils/securitySanitizer";
+
+function safeDecodeURIComponent(raw: string): string {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
+function stripTutoriasPii(cfg: TutoriasIAConfig): TutoriasIAConfig {
+  return { ...cfg, solicitudes: [] };
+}
+
+function stripAccesibilidadPii(cfg: AccesibilidadConfig): AccesibilidadConfig {
+  if (!cfg.tutorias_ia_config) return cfg;
+  return {
+    ...cfg,
+    tutorias_ia_config: stripTutoriasPii(cfg.tutorias_ia_config),
+  };
+}
 import {
   CALENDARIO_SEMESTRAL_INICIAL,
   ASISTENTE_IA_INICIAL,
@@ -557,7 +578,7 @@ export default function PortalFacultadCienciasMatematicas() {
       const segmentos = hash
         .replace("/areas/", "")
         .split("/")
-        .map((s) => decodeURIComponent(s.trim()))
+        .map((s) => safeDecodeURIComponent(s.trim()))
         .filter(Boolean);
       if (segmentos[0]) {
         setAreaSeleccionadaId(segmentos[0]);
@@ -567,7 +588,7 @@ export default function PortalFacultadCienciasMatematicas() {
       return;
     }
     if (hash.startsWith("/carreras/")) {
-      const id = decodeURIComponent(hash.replace("/carreras/", "").trim()) as CarreraId;
+      const id = safeDecodeURIComponent(hash.replace("/carreras/", "").trim()) as CarreraId;
       if (id) {
         setCarreraSeleccionadaId(id);
       }
@@ -575,7 +596,7 @@ export default function PortalFacultadCienciasMatematicas() {
       return;
     }
     if (hash.startsWith("/noticias/")) {
-      const idNot = hash.replace("/noticias/", "").trim();
+      const idNot = safeDecodeURIComponent(hash.replace("/noticias/", "").trim());
       if (idNot) setNoticiaSeleccionadaId(idNot);
       setVistaActual("/noticias/[id]");
       return;
@@ -589,7 +610,7 @@ export default function PortalFacultadCienciasMatematicas() {
       return;
     }
     if (hash === "/docentes" || hash.startsWith("/docentes/")) {
-      const idCar = decodeURIComponent(hash.replace("/docentes/", "").replace("/docentes", "").trim());
+      const idCar = safeDecodeURIComponent(hash.replace("/docentes/", "").replace("/docentes", "").trim());
       if (idCar) {
         setFiltroDocenteCarrera(idCar as "TODAS" | CarreraId);
       }
@@ -751,7 +772,12 @@ export default function PortalFacultadCienciasMatematicas() {
         const opVal = Number(opStr);
         if (!Number.isNaN(bVal) && bVal >= 0 && bVal <= 12) setHeroBlur(bVal);
         if (!Number.isNaN(opVal) && opVal >= 0 && opVal <= 95) setHeroOverlayOpacity(opVal);
-        if (colStr) setHeroOverlayColor(decodeURIComponent(colStr));
+        if (colStr) {
+          const decodedCol = safeDecodeURIComponent(colStr);
+          if (/^#[0-9a-fA-F]{3,8}$/.test(decodedCol)) {
+            setHeroOverlayColor(decodedCol);
+          }
+        }
       }
     };
 
@@ -948,7 +974,7 @@ export default function PortalFacultadCienciasMatematicas() {
             try {
               const parsedTut = JSON.parse(localTutoriasIA);
               if (parsedTut && Array.isArray(parsedTut.disponibilidades)) {
-                setTutoriasConfig(parsedTut);
+                setTutoriasConfig(stripTutoriasPii(parsedTut));
               }
             } catch {}
           }
@@ -1168,15 +1194,19 @@ export default function PortalFacultadCienciasMatematicas() {
             setModoAvance1(modoAvanceRemoto);
             setDisenoPortadaActivo(disenoRemoto);
             if (typeof window !== "undefined") {
-              window.localStorage.setItem("fcm_accesibilidad_data", JSON.stringify(accNormalizado));
+              window.localStorage.setItem(
+                "fcm_accesibilidad_data",
+                JSON.stringify(stripAccesibilidadPii(accNormalizado))
+              );
             }
             if (
               remoteAcc.tutorias_ia_config &&
               Array.isArray(remoteAcc.tutorias_ia_config.disponibilidades)
             ) {
-              setTutoriasConfig(remoteAcc.tutorias_ia_config);
+              const tutSinPii = stripTutoriasPii(remoteAcc.tutorias_ia_config);
+              setTutoriasConfig(tutSinPii);
               if (typeof window !== "undefined")
-                window.localStorage.setItem("fcm_tutorias_ia_data", JSON.stringify(remoteAcc.tutorias_ia_config));
+                window.localStorage.setItem("fcm_tutorias_ia_data", JSON.stringify(tutSinPii));
             }
             if (
               remoteAcc.tipografia_activa &&
@@ -1237,7 +1267,7 @@ export default function PortalFacultadCienciasMatematicas() {
               window.localStorage.setItem("fcm_hero_config_academico", JSON.stringify(heroNormalizado));
           }
         }
-        // Chequeo silencioso automático cada 6 h (con bloqueo en servidor) para publicar nuevos logros y fotos reales
+        // Chequeo silencioso automático secuencial cada 6 h (evita race condition entre orgullo-sync y noticias-sync)
         if (activo) {
           void fetch("/api/public/orgullo-sync", { method: "POST" })
             .then((r) => (r.ok ? r.json() : null))
@@ -1258,28 +1288,30 @@ export default function PortalFacultadCienciasMatematicas() {
                 }
               }
             })
-            .catch(() => {});
-
-          void fetch("/api/public/noticias-sync", { method: "POST" })
-            .then((r) => (r.ok ? r.json() : null))
-            .then((syncData) => {
-              if (
-                activo &&
-                syncData?.ok &&
-                syncData?.updated &&
-                Array.isArray(syncData.noticias_data) &&
-                syncData.noticias_data.length > 0
-              ) {
-                setNoticias(syncData.noticias_data);
-                if (typeof window !== "undefined") {
-                  window.localStorage.setItem(
-                    "fcm_noticias_data",
-                    JSON.stringify(syncData.noticias_data)
-                  );
-                }
-              }
-            })
-            .catch(() => {});
+            .catch(() => {})
+            .finally(() => {
+              if (!activo) return;
+              void fetch("/api/public/noticias-sync", { method: "POST" })
+                .then((r) => (r.ok ? r.json() : null))
+                .then((syncData) => {
+                  if (
+                    activo &&
+                    syncData?.ok &&
+                    syncData?.updated &&
+                    Array.isArray(syncData.noticias_data) &&
+                    syncData.noticias_data.length > 0
+                  ) {
+                    setNoticias(syncData.noticias_data);
+                    if (typeof window !== "undefined") {
+                      window.localStorage.setItem(
+                        "fcm_noticias_data",
+                        JSON.stringify(syncData.noticias_data)
+                      );
+                    }
+                  }
+                })
+                .catch(() => {});
+            });
         }
       } catch {
         // Mantiene estado por defecto si la tabla aún no fue creada
@@ -1387,7 +1419,12 @@ export default function PortalFacultadCienciasMatematicas() {
       if (cambios.orgullo_data) window.localStorage.setItem("fcm_orgullo_data", JSON.stringify(cambios.orgullo_data));
       if (cambios.calendario_data) window.localStorage.setItem("fcm_calendario_data", JSON.stringify(cambios.calendario_data));
       if (cambios.asistente_ia_data) window.localStorage.setItem("fcm_asistente_ia_data", JSON.stringify(cambios.asistente_ia_data));
-      if (cambios.accesibilidad_data) window.localStorage.setItem("fcm_accesibilidad_data", JSON.stringify(cambios.accesibilidad_data));
+      if (cambios.accesibilidad_data) {
+        window.localStorage.setItem(
+          "fcm_accesibilidad_data",
+          JSON.stringify(stripAccesibilidadPii(cambios.accesibilidad_data))
+        );
+      }
       if (cambios.tipografia_activa) window.localStorage.setItem("fcm_tipografia_activa", cambios.tipografia_activa);
       if (cambios.diseno_portada_activo) window.localStorage.setItem("fcm_diseno_portada_activo", cambios.diseno_portada_activo);
       if (cambios.hero_config_bento) window.localStorage.setItem("fcm_hero_config_bento", JSON.stringify(cambios.hero_config_bento));
@@ -2148,19 +2185,26 @@ export default function PortalFacultadCienciasMatematicas() {
 
   const abrirTripticoDeCarrera = (car: Carrera) => {
     if (car.triptico_pdf_url && car.triptico_pdf_url.trim() !== "") {
-      const link = document.createElement("a");
-      link.href = car.triptico_pdf_url;
-      link.target = "_blank";
-      link.download = car.triptico_nombre_archivo || `Triptico_${car.id}.pdf`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      lanzarToast(`📥 Descargando Tríptico PDF oficial de ${car.nombre}...`);
-      return;
+      const rawUrl = car.triptico_pdf_url.trim();
+      const safePdfUrl = /^data:application\/pdf;base64,[A-Za-z0-9+/=\s]+$/i.test(rawUrl)
+        ? rawUrl
+        : sanitizarUrlSegura(rawUrl);
+      if (safePdfUrl && safePdfUrl !== "#") {
+        const link = document.createElement("a");
+        link.href = safePdfUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.download = car.triptico_nombre_archivo || `Triptico_${car.id}.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        lanzarToast(`📥 Descargando Tríptico PDF oficial de ${car.nombre}...`);
+        return;
+      }
     }
 
     if (car.id === "computacion-cientifica") {
-      window.open("/tripticos/triptico-computacion-cientifica.html", "_blank");
+      window.open("/tripticos/triptico-computacion-cientifica.html", "_blank", "noopener,noreferrer");
       lanzarToast("💻 Abriendo Tríptico Oficial de Computación Científica (2 caras listas para imprimir/PDF)...");
       return;
     }
@@ -2169,6 +2213,11 @@ export default function PortalFacultadCienciasMatematicas() {
     if (!win) {
       window.print();
       return;
+    }
+    try {
+      win.opener = null;
+    } catch {
+      // noop
     }
     const cursosCar = malla.filter((c) => c.carrera_id === car.id);
     const facObj = facultades.find((f) => f.id === resolverFacultadIdDeCarrera(car));
@@ -2196,15 +2245,22 @@ export default function PortalFacultadCienciasMatematicas() {
 
   const handleDescargarPosterEstudios = () => {
     if (carreraActiva.poster_pdf_url && carreraActiva.poster_pdf_url.trim() !== "") {
-      const link = document.createElement("a");
-      link.href = carreraActiva.poster_pdf_url;
-      link.target = "_blank";
-      link.download = carreraActiva.poster_nombre_archivo || `Poster_Estudios_${carreraActiva.id}_Plan2026.pdf`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      lanzarToast(`📥 Descargando Póster Oficial de Estudios de ${carreraActiva.nombre}...`);
-      return;
+      const rawUrl = carreraActiva.poster_pdf_url.trim();
+      const safePdfUrl = /^data:application\/pdf;base64,[A-Za-z0-9+/=\s]+$/i.test(rawUrl)
+        ? rawUrl
+        : sanitizarUrlSegura(rawUrl);
+      if (safePdfUrl && safePdfUrl !== "#") {
+        const link = document.createElement("a");
+        link.href = safePdfUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.download = carreraActiva.poster_nombre_archivo || `Poster_Estudios_${carreraActiva.id}_Plan2026.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        lanzarToast(`📥 Descargando Póster Oficial de Estudios de ${carreraActiva.nombre}...`);
+        return;
+      }
     }
 
     setCiclosAbiertos([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
@@ -2212,6 +2268,11 @@ export default function PortalFacultadCienciasMatematicas() {
     if (!ventanaImpresion) {
       window.print();
       return;
+    }
+    try {
+      ventanaImpresion.opener = null;
+    } catch {
+      // noop
     }
 
     const facObj = facultades.find((f) => f.id === resolverFacultadIdDeCarrera(carreraActiva));
@@ -2234,6 +2295,11 @@ export default function PortalFacultadCienciasMatematicas() {
     if (!ventanaImpresion) {
       window.print();
       return;
+    }
+    try {
+      ventanaImpresion.opener = null;
+    } catch {
+      // noop
     }
     const facObj = facultades.find((f) => f.id === resolverFacultadIdDeCarrera(carreraActiva));
     const areaObj = areasAcademicas.find((a) => a.id === resolverAreaIdDeCarrera(carreraActiva, facultades));
@@ -2278,8 +2344,18 @@ export default function PortalFacultadCienciasMatematicas() {
       try {
         const parsed = new URL(urlLimpia);
         if (parsed.protocol !== "https:") return false;
-        const extensionesPeligrosas = /\.(exe|bat|cmd|sh|vbs|msi|scr|ps1|jar|apk)$/i;
-        if (extensionesPeligrosas.test(parsed.pathname)) return false;
+        if (parsed.username || parsed.password) return false;
+        const extensionesPeligrosas =
+          /\.(exe|bat|cmd|sh|vbs|msi|scr|ps1|jar|apk|svg|html?|xhtml|zip|rar|7z|iso|img|lnk|hta|docm|xlsm|pptm|js|mjs|cjs|com|pif|reg|dll|sys|dmg|pkg|deb|rpm)(?:$|[^a-z0-9])/i;
+        const decodedPath = safeDecodeURIComponent(parsed.pathname);
+        const decodedSearch = safeDecodeURIComponent(parsed.search);
+        if (
+          extensionesPeligrosas.test(parsed.pathname) ||
+          extensionesPeligrosas.test(decodedPath) ||
+          extensionesPeligrosas.test(decodedSearch)
+        ) {
+          return false;
+        }
         return true;
       } catch {
         return false;
@@ -2676,17 +2752,60 @@ Universidad Nacional Mayor de San Marcos`;
   };
 
   const handleCambiarEstadoTicket = async (id: string, nuevoEstado: EstadoAtencion) => {
-    const actualizados = tickets.map((t) => (t.id === id ? { ...t, estado_atencion: nuevoEstado } : t));
+    try {
+      const res = await fetch("/api/admin/config", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          entity: "ticket",
+          action: "update_status",
+          id,
+          estado: nuevoEstado,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) {
+        lanzarToast(`⚠️ ${data?.error || "No se pudo actualizar el ticket en Supabase."}`);
+        return;
+      }
+    } catch {
+      lanzarToast("⚠️ Error de red actualizando el ticket.");
+      return;
+    }
+
+    const actualizados = tickets.map((t) =>
+      t.id === id ? { ...t, estado_atencion: nuevoEstado } : t
+    );
     setTickets(actualizados);
     await sincronizarPortalConfigSupabase({ tickets_data: actualizados });
-    lanzarToast(`Ticket marcado como ${nuevoEstado}.`);
+    lanzarToast(`✅ Ticket marcado como ${nuevoEstado}.`);
   };
 
   const handleEliminarTicket = async (id: string) => {
+    try {
+      const res = await fetch("/api/admin/config", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          entity: "ticket",
+          action: "delete",
+          id,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) {
+        lanzarToast(`⚠️ ${data?.error || "No se pudo eliminar el ticket en Supabase."}`);
+        return;
+      }
+    } catch {
+      lanzarToast("⚠️ Error de red eliminando el ticket.");
+      return;
+    }
+
     const actualizados = tickets.filter((t) => t.id !== id);
     setTickets(actualizados);
     await sincronizarPortalConfigSupabase({ tickets_data: actualizados });
-    lanzarToast("Ticket eliminado.");
+    lanzarToast("🗑️ Ticket eliminado permanentemente.");
   };
 
   const handleGuardarNoticia = async (e: React.FormEvent) => {
@@ -3094,8 +3213,16 @@ Universidad Nacional Mayor de San Marcos`;
       // noop
     }
     setAdminAutenticado(false);
+    setModoSimuladorTutorias(false);
+    setTickets([]);
+    setTutoriasConfig((prev) => stripTutoriasPii(prev));
+    if (typeof window !== "undefined") {
+      window.localStorage.removeItem("fcm_tickets_data");
+      window.localStorage.removeItem("fcm_tutorias_ia_data");
+      window.localStorage.removeItem("fcm_accesibilidad_data");
+    }
     navegar("/");
-    lanzarToast("🔒 Sesión de administrador cerrada.");
+    lanzarToast("🔒 Sesión de administrador cerrada y caché privada limpiada.");
   };
 
   const handleToggleModoAvance1 = async (activar: boolean) => {
@@ -3183,7 +3310,10 @@ Universidad Nacional Mayor de San Marcos`;
   const handleGuardarTutoriasConfig = async (nuevoTutorias: TutoriasIAConfig) => {
     setTutoriasConfig(nuevoTutorias);
     if (typeof window !== "undefined") {
-      window.localStorage.setItem("fcm_tutorias_ia_data", JSON.stringify(nuevoTutorias));
+      window.localStorage.setItem(
+        "fcm_tutorias_ia_data",
+        JSON.stringify(stripTutoriasPii(nuevoTutorias))
+      );
     }
     const nuevaAcc: AccesibilidadConfig = {
       ...accesibilidadConfig,
@@ -3306,7 +3436,10 @@ Universidad Nacional Mayor de San Marcos`;
                 )}
               </button>
             )}
-            <LanguageSelector variant="navbar" />
+            <LanguageSelector
+              variant="navbar"
+              disabledOnSensitiveRoute={vistaActual === "/admin" || vistaActual === "/tutorias"}
+            />
             <button
               type="button"
               onClick={toggleModoOscuro}
@@ -3395,6 +3528,7 @@ Universidad Nacional Mayor de San Marcos`;
             <div className="pt-3 border-t border-white/10">
               <LanguageSelector
                 variant="mobile"
+                disabledOnSensitiveRoute={vistaActual === "/admin" || vistaActual === "/tutorias"}
                 onSelected={() => setMenuMovilAbierto(false)}
               />
             </div>
@@ -3701,27 +3835,32 @@ Universidad Nacional Mayor de San Marcos`;
       )}
 
       {vistaActual === "/tutorias" && (
-        <TutoriasView
-          tutoriasConfig={tutoriasConfig}
-          onGuardarTutoriasConfig={handleGuardarTutoriasConfig}
-          carreras={carreras}
-          malla={malla}
-          docentes={docentes}
-          adminAutenticado={adminAutenticado}
-          modoSimuladorAdmin={modoSimuladorTutorias}
-          setModoSimuladorAdmin={setModoSimuladorTutorias}
-          onVolverInicio={() => navegar("/")}
-          onIrAdminTutorias={() => {
-            setTabAdmin("tutorias_ia_cms");
-            navegar("/admin");
-          }}
-          lanzarToast={lanzarToast}
-        />
+        <div className="notranslate" translate="no">
+          <TutoriasView
+            tutoriasConfig={tutoriasConfig}
+            onGuardarTutoriasConfig={handleGuardarTutoriasConfig}
+            carreras={carreras}
+            malla={malla}
+            docentes={docentes}
+            adminAutenticado={adminAutenticado}
+            modoSimuladorAdmin={modoSimuladorTutorias}
+            setModoSimuladorAdmin={setModoSimuladorTutorias}
+            onVolverInicio={() => navegar("/")}
+            onIrAdminTutorias={() => {
+              setTabAdmin("tutorias_ia_cms");
+              navegar("/admin");
+            }}
+            lanzarToast={lanzarToast}
+          />
+        </div>
       )}
 
       {/* VISTA E: PANEL DE ADMINISTRACIÓN CMS MODULARIZADO (/admin) - PILAR 2 */}
       {vistaActual === "/admin" && (
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 view-transition-gpu">
+        <main
+          className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 view-transition-gpu notranslate"
+          translate="no"
+        >
           {!adminAutenticado ? (
             <div className="max-w-md mx-auto rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center shadow-2xl space-y-5">
               <div className="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 flex items-center justify-center mx-auto">
@@ -3883,20 +4022,32 @@ Universidad Nacional Mayor de San Marcos`;
                   calendarioConfig={calendarioConfig}
                   onGuardarCalendario={async (nuevo) => {
                     setCalendarioConfig(nuevo);
-                    await sincronizarPortalConfigSupabase({ calendario_data: nuevo });
-                    lanzarToast("📅 Calendario Académico 2026-I y 2026-II actualizado y sincronizado con Supabase.");
+                    const ok = await sincronizarPortalConfigSupabase({ calendario_data: nuevo });
+                    lanzarToast(
+                      ok
+                        ? "📅 Calendario Académico 2026-I y 2026-II actualizado y sincronizado con Supabase."
+                        : "⚠️ Error guardando el Calendario en Supabase. Verifica tu sesión admin."
+                    );
                   }}
                   asistenteConfig={asistenteConfig}
                   onGuardarAsistente={async (nuevo) => {
                     setAsistenteConfig(nuevo);
-                    await sincronizarPortalConfigSupabase({ asistente_ia_data: nuevo });
-                    lanzarToast("🤖 Base de conocimientos del Asistente Virtual IA guardada en Supabase.");
+                    const ok = await sincronizarPortalConfigSupabase({ asistente_ia_data: nuevo });
+                    lanzarToast(
+                      ok
+                        ? "🤖 Base de conocimientos del Asistente Virtual IA guardada en Supabase."
+                        : "⚠️ Error guardando el Asistente IA en Supabase. Verifica tu sesión admin."
+                    );
                   }}
                   accesibilidadConfig={accesibilidadConfig}
                   onGuardarAccesibilidad={async (nuevo) => {
                     setAccesibilidadConfig(nuevo);
-                    await sincronizarPortalConfigSupabase({ accesibilidad_data: nuevo });
-                    lanzarToast("♿ Configuración de Accesibilidad Inclusiva WCAG 2.1 guardada en Supabase.");
+                    const ok = await sincronizarPortalConfigSupabase({ accesibilidad_data: nuevo });
+                    lanzarToast(
+                      ok
+                        ? "♿ Configuración de Accesibilidad Inclusiva WCAG 2.1 guardada en Supabase."
+                        : "⚠️ Error guardando Accesibilidad en Supabase. Verifica tu sesión admin."
+                    );
                   }}
                   statsRelacionales={{
                     noticias: noticias.length,
@@ -3910,7 +4061,7 @@ Universidad Nacional Mayor de San Marcos`;
                     tickets: tickets.length,
                   }}
                   onForzarSyncTotalSupabase={async () => {
-                    await sincronizarPortalConfigSupabase({
+                    const ok = await sincronizarPortalConfigSupabase({
                       logo_url: logoUrl,
                       hero_bg_url: heroBgUrl,
                       hero_blur: heroBlur,
@@ -3928,7 +4079,11 @@ Universidad Nacional Mayor de San Marcos`;
                       asistente_ia_data: asistenteConfig,
                       accesibilidad_data: accesibilidadConfig,
                     });
-                    lanzarToast("🚀 Sincronización integral de todas las entidades completada en Supabase.");
+                    lanzarToast(
+                      ok
+                        ? "🚀 Sincronización integral de todas las entidades completada en Supabase."
+                        : "⚠️ Error en la sincronización integral con Supabase. Revisa el payload o tu sesión."
+                    );
                   }}
                   onExportarBackupJson={() => {
                     const backupObj = {
@@ -3946,7 +4101,7 @@ Universidad Nacional Mayor de San Marcos`;
                       documentosTransparencia,
                       calendarioConfig,
                       asistenteConfig,
-                      accesibilidadConfig,
+                      accesibilidadConfig: stripAccesibilidadPii(accesibilidadConfig),
                     };
                     const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: "application/json" });
                     const url = URL.createObjectURL(blob);

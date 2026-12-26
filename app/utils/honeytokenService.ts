@@ -88,7 +88,7 @@ export const HONEYTOKEN_CATALOG: HoneytokenDefinition[] = [
     name: "API Key Canario en Cabeceras HTTP",
     type: "decoy_api_key",
     mitreD3fend: "D3-DUC (Decoy User Credential)",
-    location: "Cabeceras Authorization / x-api-key o query string en todo el sitio (proxy.ts)",
+    location: "Cabeceras Authorization / x-api-key o parámetro exacto en todo el sitio (proxy.ts)",
     description:
       "Detecta el uso de la API Key falsa fcm_live_canary_... en cualquier endpoint del portal, confirmando exfiltración activa.",
   },
@@ -106,12 +106,48 @@ export const HONEYTOKEN_CATALOG: HoneytokenDefinition[] = [
 // Ring buffer de las últimas 50 alertas de honeytoken en memoria
 const recentHoneytokenAlerts: HoneytokenAlertEvent[] = [];
 
+// Deduplicación anti-flood (evita saturar cuotas externas y expulsar alertas legítimas del ring buffer)
+const ALERT_DEDUP_WINDOW_MS = 60_000;
+const MAX_DEDUP_ENTRIES = 1000;
+const recentAlertDedup = new Map<string, number>();
+
+function isDuplicateAlertFlood(tokenId: string, ip: string): boolean {
+  const now = Date.now();
+  if (recentAlertDedup.size >= MAX_DEDUP_ENTRIES) {
+    for (const [k, ts] of recentAlertDedup.entries()) {
+      if (now - ts > ALERT_DEDUP_WINDOW_MS) recentAlertDedup.delete(k);
+    }
+  }
+  const key = `${tokenId}:${ip}`;
+  const prev = recentAlertDedup.get(key);
+  if (prev && now - prev < ALERT_DEDUP_WINDOW_MS) {
+    return true;
+  }
+  recentAlertDedup.set(key, now);
+  return false;
+}
+
+/**
+ * Neutraliza caracteres Markdown, saltos de línea y menciones de Discord/Slack
+ * antes de interpolar datos no confiables en un webhook.
+ */
+function sanitizeWebhookField(value: string, maxLen: number): string {
+  return value
+    .replace(/[\r\n\u0000-\u001F\u007F]+/g, " ")
+    .replace(/[`*_~|<>\[\]()]/g, "")
+    .replace(/@(everyone|here)/gi, "(at)$1")
+    .replace(/@/g, "(at)")
+    .trim()
+    .slice(0, maxLen);
+}
+
 export function getHoneytokenAlerts(): HoneytokenAlertEvent[] {
   return [...recentHoneytokenAlerts];
 }
 
 export function clearHoneytokenAlerts(): void {
   recentHoneytokenAlerts.length = 0;
+  recentAlertDedup.clear();
 }
 
 /**
@@ -120,7 +156,7 @@ export function clearHoneytokenAlerts(): void {
 export function buildDecoyEnvFileContent(baseUrl: string): string {
   const cleanBase = baseUrl.replace(/\/+$/, "");
   return [
-    "# FCM UNMSM - Internal Staging Config Backup (DO NOT SHARE)",
+    "# MATHUB - Internal Staging Config Backup (DO NOT SHARE)",
     "# Canary Audit Ref: HT-FILE-ENV-01",
     "NODE_ENV=production",
     `ADMIN_BACKUP_LOGIN_URL=${cleanBase}/admin`,
@@ -135,12 +171,12 @@ export function buildDecoyEnvFileContent(baseUrl: string): string {
 function buildHoneytokenEmailHtml(alert: HoneytokenAlertEvent): string {
   return `<!DOCTYPE html>
 <html lang="es">
-<head><meta charset="UTF-8"><title>ALERTA CRITICA HONEYTOKEN - FCM UNMSM</title></head>
+<head><meta charset="UTF-8"><title>ALERTA CRITICA HONEYTOKEN - MATHUB</title></head>
 <body style="margin:0;padding:20px;background:#0f172a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#f8fafc;">
   <div style="max-width:600px;margin:auto;background:#1e293b;border:2px solid #e11d48;border-radius:16px;overflow:hidden;">
     <div style="background:#be123c;padding:20px 24px;text-align:center;">
       <h1 style="margin:0;font-size:18px;color:#ffffff;">ALERTA CRITICA DE INTRUSION (HONEYTOKEN ACTIVADO)</h1>
-      <p style="margin:6px 0 0 0;font-size:12px;color:#fecdd3;">Portal Web FCM UNMSM • Sistema de Decepcion Activa</p>
+      <p style="margin:6px 0 0 0;font-size:12px;color:#fecdd3;">Portal Web MATHUB • Sistema de Decepcion Activa</p>
     </div>
     <div style="padding:24px;font-size:13px;line-height:1.6;">
       <p style="margin:0 0 16px 0;color:#fca5a5;font-weight:bold;">
@@ -162,14 +198,114 @@ function buildHoneytokenEmailHtml(alert: HoneytokenAlertEvent): string {
 </html>`;
 }
 
-/**
- * Dispara alerta en tiempo real cuando un Honeytoken es tocado:
- * 1. Registra en WAF Engine + memoria de alertas
- * 2. Persiste en Supabase (fcm_honeytoken_alerts) via REST (compatible Edge y Node)
- * 3. Envía Webhook a Discord/Slack/Telegram/n8n si HONEYTOKEN_WEBHOOK_URL está configurado
- * 4. Envía Email crítico vía Resend API si RESEND_API_KEY está configurado
- */
-export function triggerHoneytokenAlert(params: {
+function buildDeliveryPromises(alert: HoneytokenAlertEvent): Promise<void>[] {
+  const tasks: Promise<void>[] = [];
+
+  // 2. Persistencia en Supabase REST (fcm_honeytoken_alerts)
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (supabaseUrl && serviceKey) {
+    tasks.push(
+      fetch(`${supabaseUrl}/rest/v1/fcm_honeytoken_alerts`, {
+        method: "POST",
+        headers: {
+          apikey: serviceKey,
+          Authorization: `Bearer ${serviceKey}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify({
+          id: alert.id,
+          token_id: alert.tokenId,
+          token_name: alert.tokenName,
+          token_type: alert.type,
+          severity: alert.severity,
+          ip: alert.ip,
+          path: alert.path,
+          method: alert.method,
+          user_agent: alert.userAgent,
+          details: alert.details,
+          triggered_at: alert.timestamp,
+        }),
+        signal: AbortSignal.timeout(2500),
+      })
+        .then((res) => {
+          if (!res.ok) console.warn("[Honeytoken] Error persistiendo en Supabase HTTP", res.status);
+        })
+        .catch((err) => {
+          console.warn("[Honeytoken] Excepción persistiendo en Supabase:", err instanceof Error ? err.message : "unknown");
+        })
+    );
+  }
+
+  // 3. Notificación vía Webhook externo (neutralizando Markdown y menciones)
+  const webhookUrl = process.env.HONEYTOKEN_WEBHOOK_URL?.trim();
+  if (webhookUrl && webhookUrl.startsWith("https://")) {
+    const safeIp = sanitizeWebhookField(alert.ip, 64);
+    const safeMethod = sanitizeWebhookField(alert.method, 12);
+    const safePath = sanitizeWebhookField(alert.path, 160);
+    const safeDetails = sanitizeWebhookField(alert.details, 260);
+    const safeName = sanitizeWebhookField(alert.tokenName, 100);
+    const summaryText = `ALERTA HONEYTOKEN [${alert.tokenId}] (${alert.severity})\n• Trampa: ${safeName}\n• IP: ${safeIp}\n• Ruta: ${safeMethod} ${safePath}\n• Detalle: ${safeDetails}\n• Hora UTC: ${alert.timestamp}`;
+    tasks.push(
+      fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          content: summaryText,
+          text: summaryText,
+          allowed_mentions: { parse: [] },
+          event: alert,
+        }),
+        signal: AbortSignal.timeout(2500),
+      })
+        .then((res) => {
+          if (!res.ok) console.warn("[Honeytoken] Webhook HTTP", res.status);
+        })
+        .catch((err) => {
+          console.warn("[Honeytoken] Excepción en webhook:", err instanceof Error ? err.message : "unknown");
+        })
+    );
+  }
+
+  // 4. Notificación por correo vía Resend API
+  const resendApiKey = process.env.RESEND_API_KEY?.trim();
+  const alertEmail = stripHeaderCRLF(
+    process.env.HONEYTOKEN_ALERT_EMAIL ||
+      process.env.ADMIN_NOTIFICATION_EMAIL ||
+      "decanato.matematicas@unmsm.edu.pe"
+  );
+  if (resendApiKey && alertEmail) {
+    const fromEmail =
+      process.env.RESEND_FROM_EMAIL || "MATHUB Seguridad Honeytokens <onboarding@resend.dev>";
+    tasks.push(
+      fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [alertEmail],
+          subject: stripHeaderCRLF(`[ALERTA HONEYTOKEN ${alert.tokenId}] Intrusion detectada desde ${alert.ip}`),
+          html: buildHoneytokenEmailHtml(alert),
+        }),
+        signal: AbortSignal.timeout(2500),
+      })
+        .then((res) => {
+          if (!res.ok) console.warn("[Honeytoken] Resend HTTP", res.status);
+        })
+        .catch((err) => {
+          console.warn("[Honeytoken] Excepción Resend:", err instanceof Error ? err.message : "unknown");
+        })
+    );
+  }
+
+  return tasks;
+}
+
+function createAndRecordAlert(params: {
   tokenId: string;
   ip: string;
   path: string;
@@ -177,7 +313,7 @@ export function triggerHoneytokenAlert(params: {
   userAgent?: string;
   details: string;
   severity?: "CRITICAL" | "HIGH";
-}): HoneytokenAlertEvent {
+}): { alert: HoneytokenAlertEvent; deduplicated: boolean } {
   const def = HONEYTOKEN_CATALOG.find((h) => h.tokenId === params.tokenId);
   const timestamp = new Date().toISOString();
   const id = `ht-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
@@ -196,23 +332,24 @@ export function triggerHoneytokenAlert(params: {
     timestamp,
   };
 
-  recentHoneytokenAlerts.unshift(alert);
-  if (recentHoneytokenAlerts.length > 50) {
-    recentHoneytokenAlerts.pop();
+  const deduplicated = isDuplicateAlertFlood(alert.tokenId, alert.ip);
+  if (!deduplicated) {
+    recentHoneytokenAlerts.unshift(alert);
+    if (recentHoneytokenAlerts.length > 50) {
+      recentHoneytokenAlerts.pop();
+    }
+
+    recordBlockedEvent({
+      ip: alert.ip,
+      threatType: "Honeytoken",
+      reason: `[${alert.tokenId}] ${alert.details}`,
+      path: alert.path,
+      userAgent: alert.userAgent,
+      action: "honeytoken_triggered",
+      tokenId: alert.tokenId,
+    });
   }
 
-  // 1. Registrar también en el panel del Cortafuegos WAF (/admin)
-  recordBlockedEvent({
-    ip: alert.ip,
-    threatType: "Honeytoken",
-    reason: `[${alert.tokenId}] ${alert.details}`,
-    path: alert.path,
-    userAgent: alert.userAgent,
-    action: "honeytoken_triggered",
-    tokenId: alert.tokenId,
-  });
-
-  // Log estructurado de alta visibilidad para logs de Vercel / SIEM
   console.warn(
     `[HONEYTOKEN_ALERT] ${JSON.stringify({
       id: alert.id,
@@ -222,78 +359,52 @@ export function triggerHoneytokenAlert(params: {
       method: alert.method,
       path: alert.path,
       details: alert.details,
+      deduplicated,
       timestamp: alert.timestamp,
     })}`
   );
 
-  // 2. Persistencia asíncrona no bloqueante en Supabase REST (fcm_honeytoken_alerts)
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-  if (supabaseUrl && serviceKey) {
-    void fetch(`${supabaseUrl}/rest/v1/fcm_honeytoken_alerts`, {
-      method: "POST",
-      headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal",
-      },
-      body: JSON.stringify({
-        id: alert.id,
-        token_id: alert.tokenId,
-        token_name: alert.tokenName,
-        token_type: alert.type,
-        severity: alert.severity,
-        ip: alert.ip,
-        path: alert.path,
-        method: alert.method,
-        user_agent: alert.userAgent,
-        details: alert.details,
-        triggered_at: alert.timestamp,
-      }),
-    }).catch(() => {});
-  }
+  return { alert, deduplicated };
+}
 
-  // 3. Notificación inmediata vía Webhook externo (Discord / Slack / n8n / Telegram)
-  const webhookUrl = process.env.HONEYTOKEN_WEBHOOK_URL?.trim();
-  if (webhookUrl && webhookUrl.startsWith("https://")) {
-    const summaryText = `🚨 **HONEYTOKEN ACTIVADO [${alert.tokenId}]** (${alert.severity})\n• **Trampa:** ${alert.tokenName}\n• **IP:** \`${alert.ip}\`\n• **Ruta:** \`${alert.method} ${alert.path}\`\n• **Detalle:** ${alert.details}\n• **Hora UTC:** ${alert.timestamp}`;
-    void fetch(webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        // Compatible con Discord ("content") y Slack ("text") simultáneamente
-        content: summaryText,
-        text: summaryText,
-        event: alert,
-      }),
-    }).catch(() => {});
+/**
+ * Dispara alerta en tiempo real con deduplicación anti-flood y timeout acotado.
+ */
+export function triggerHoneytokenAlert(params: {
+  tokenId: string;
+  ip: string;
+  path: string;
+  method?: string;
+  userAgent?: string;
+  details: string;
+  severity?: "CRITICAL" | "HIGH";
+}): HoneytokenAlertEvent {
+  const { alert, deduplicated } = createAndRecordAlert(params);
+  if (!deduplicated) {
+    void Promise.allSettled(buildDeliveryPromises(alert));
   }
+  return alert;
+}
 
-  // 4. Notificación inmediata por correo vía Resend API (compatible Edge y Node)
-  const resendApiKey = process.env.RESEND_API_KEY?.trim();
-  const alertEmail = stripHeaderCRLF(
-    process.env.HONEYTOKEN_ALERT_EMAIL ||
-      process.env.ADMIN_NOTIFICATION_EMAIL ||
-      "decanato.matematicas@unmsm.edu.pe"
-  );
-  if (resendApiKey && alertEmail) {
-    const fromEmail =
-      process.env.RESEND_FROM_EMAIL || "FCM Seguridad Honeytokens <onboarding@resend.dev>";
-    void fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendApiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [alertEmail],
-        subject: stripHeaderCRLF(`[ALERTA HONEYTOKEN ${alert.tokenId}] Intrusion detectada desde ${alert.ip}`),
-        html: buildHoneytokenEmailHtml(alert),
-      }),
-    }).catch(() => {});
+/**
+ * Variante asíncrona que espera la entrega (acotada a ~2.5s) para evitar que
+ * los aislamientos serverless congelen las peticiones antes de persistir/notificar.
+ */
+export async function triggerHoneytokenAlertAsync(params: {
+  tokenId: string;
+  ip: string;
+  path: string;
+  method?: string;
+  userAgent?: string;
+  details: string;
+  severity?: "CRITICAL" | "HIGH";
+}): Promise<HoneytokenAlertEvent> {
+  const { alert, deduplicated } = createAndRecordAlert(params);
+  if (!deduplicated) {
+    const tasks = buildDeliveryPromises(alert);
+    if (tasks.length > 0) {
+      await Promise.allSettled(tasks);
+    }
   }
-
   return alert;
 }

@@ -18,6 +18,10 @@ import {
   obtenerInicialesDocente,
   sanitizarTextoEnriquecido,
 } from "@/app/utils/portalFormatters";
+import {
+  construirMailtoSeguro,
+  sanitizarUrlHttpExterna,
+} from "@/app/utils/securitySanitizer";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
 
 interface FormResenaDocenteState {
@@ -78,6 +82,14 @@ export function DocenteModal({
   const carreraDoc = carreras.find((c) => c.id === docenteModalActivo.carrera_id);
   const temaDoc = obtenerTemaCarrera(docenteModalActivo.carrera_id, carreraDoc);
   const univDoc = resolverUniversidadDeDocente(docenteModalActivo);
+  const safeCorreoHref = construirMailtoSeguro(docenteModalActivo.correo);
+  const safeCtiVitaeUrl = sanitizarUrlHttpExterna(docenteModalActivo.cti_vitae_url);
+  const safeOrcidUrl = sanitizarUrlHttpExterna(docenteModalActivo.orcid_url);
+  const safeScholarUrl = sanitizarUrlHttpExterna(docenteModalActivo.google_scholar_url);
+  const safeScopusUrl = sanitizarUrlHttpExterna(docenteModalActivo.scopus_url);
+  const safeResearchGateUrl = sanitizarUrlHttpExterna(docenteModalActivo.researchgate_url);
+  const safeLinkedinUrl = sanitizarUrlHttpExterna(docenteModalActivo.linkedin_url);
+  const safePerfilInstUrl = sanitizarUrlHttpExterna(docenteModalActivo.perfil_institucional_url);
 
   return (
     <div
@@ -249,13 +261,17 @@ export function DocenteModal({
                 <p className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px]">
                   Correo Institucional
                 </p>
-                {docenteModalActivo.correo ? (
+                {safeCorreoHref ? (
                   <a
-                    href={`mailto:${docenteModalActivo.correo}`}
+                    href={safeCorreoHref}
                     className="font-mono font-bold text-slate-900 dark:text-white hover:underline break-all"
                   >
                     {docenteModalActivo.correo}
                   </a>
+                ) : docenteModalActivo.correo ? (
+                  <p className="font-mono font-semibold text-slate-700 dark:text-slate-300 break-all">
+                    {docenteModalActivo.correo}
+                  </p>
                 ) : (
                   <p className="font-semibold text-slate-500 dark:text-slate-400">
                     No publicado en perfil abierto
@@ -279,21 +295,21 @@ export function DocenteModal({
             </div>
           </div>
 
-          {(docenteModalActivo.cti_vitae_url ||
-            docenteModalActivo.orcid_url ||
-            docenteModalActivo.google_scholar_url ||
-            docenteModalActivo.linkedin_url ||
-            docenteModalActivo.scopus_url ||
-            docenteModalActivo.researchgate_url ||
-            docenteModalActivo.perfil_institucional_url) && (
+          {(safeCtiVitaeUrl ||
+            safeOrcidUrl ||
+            safeScholarUrl ||
+            safeLinkedinUrl ||
+            safeScopusUrl ||
+            safeResearchGateUrl ||
+            safePerfilInstUrl) && (
             <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                 Perfiles Científicos e Investigación:
               </span>
               <div className="flex flex-wrap gap-2">
-                {docenteModalActivo.cti_vitae_url && (
+                {safeCtiVitaeUrl && (
                   <a
-                    href={docenteModalActivo.cti_vitae_url}
+                    href={safeCtiVitaeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3 py-1.5 rounded-xl bg-[#002855] hover:bg-blue-900 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
@@ -302,9 +318,9 @@ export function DocenteModal({
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
-                {docenteModalActivo.orcid_url && (
+                {safeOrcidUrl && (
                   <a
-                    href={docenteModalActivo.orcid_url}
+                    href={safeOrcidUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
@@ -313,9 +329,9 @@ export function DocenteModal({
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
-                {docenteModalActivo.google_scholar_url && (
+                {safeScholarUrl && (
                   <a
-                    href={docenteModalActivo.google_scholar_url}
+                    href={safeScholarUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
@@ -324,9 +340,9 @@ export function DocenteModal({
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
-                {docenteModalActivo.scopus_url && (
+                {safeScopusUrl && (
                   <a
-                    href={docenteModalActivo.scopus_url}
+                    href={safeScopusUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
@@ -335,9 +351,9 @@ export function DocenteModal({
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
-                {docenteModalActivo.researchgate_url && (
+                {safeResearchGateUrl && (
                   <a
-                    href={docenteModalActivo.researchgate_url}
+                    href={safeResearchGateUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
@@ -346,9 +362,9 @@ export function DocenteModal({
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
-                {docenteModalActivo.linkedin_url && (
+                {safeLinkedinUrl && (
                   <a
-                    href={docenteModalActivo.linkedin_url}
+                    href={safeLinkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"
@@ -357,9 +373,9 @@ export function DocenteModal({
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
-                {docenteModalActivo.perfil_institucional_url && (
+                {safePerfilInstUrl && (
                   <a
-                    href={docenteModalActivo.perfil_institucional_url}
+                    href={safePerfilInstUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-950 text-white text-xs font-bold flex items-center gap-1.5 gpu-btn"

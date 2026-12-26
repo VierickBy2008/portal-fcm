@@ -1,17 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getTrustedClientIp } from "@/app/utils/serverSecurity";
-import { triggerHoneytokenAlert } from "@/app/utils/honeytokenService";
+import { triggerHoneytokenAlertAsync } from "@/app/utils/honeytokenService";
 
 /**
  * HONEYTOKEN HT-ROUTE-CREDS-01 (MITRE D3FEND: D3-DO Decoy Object)
- * Endpoint señuelo que aparenta exportar credenciales administrativas.
- * Ningún componente legítimo del portal llama jamás a esta ruta.
  */
-function handleDecoyExport(req: NextRequest) {
+async function handleDecoyExport(req: NextRequest) {
   const ip = getTrustedClientIp(req);
   const userAgent = req.headers.get("user-agent") || "";
 
-  const alert = triggerHoneytokenAlert({
+  const alert = await triggerHoneytokenAlertAsync({
     tokenId: "HT-ROUTE-CREDS-01",
     ip,
     path: `${req.nextUrl.pathname}${req.nextUrl.search}`,

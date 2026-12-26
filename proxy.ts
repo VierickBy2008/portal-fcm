@@ -2,18 +2,19 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   recordBlockedEvent,
   generateWafBlockHtml,
-  getWafStats,
+  getWafModeAsync,
   WafBlockedEvent,
 } from "./app/utils/wafEngine";
 import {
   getTrustedClientIp,
   isSameOriginRequest,
+  hasJsonContentType,
   checkDistributedRateLimit,
 } from "./app/utils/serverSecurity";
 import {
   DECOY_CANARY_API_KEY,
   buildDecoyEnvFileContent,
-  triggerHoneytokenAlert,
+  triggerHoneytokenAlertAsync,
 } from "./app/utils/honeytokenService";
 
 // Lista negra de User-Agents correspondientes a escáneres de vulnerabilidades y herramientas de ataque
@@ -43,6 +44,13 @@ const HONEYTOKEN_ENV_PATHS = [
   /^\/config\/database\.yml$/i,
 ];
 
+// Rutas API señuelo (deben pasar ANTES del WAF/CSRF para registrar intrusiones reales)
+const HONEYTOKEN_DECOY_API_PATHS = new Set([
+  "/api/internal/db-backup",
+  "/api/admin/export-credentials",
+  "/api/internal/telemetry-beacon",
+]);
+
 // Rutas de sondeo malicioso comunes (archivos sensibles o paneles externos)
 const BLOCKED_PATH_PATTERNS = [
   /^\/\.env/i,
@@ -57,13 +65,45 @@ const BLOCKED_PATH_PATTERNS = [
   /^\/web\.config/i,
 ];
 
-// Patrones de inyección en Query String (Path traversal, SQLi básica, XSS reflejado, LFI)
+// Patrones de inyección sin backtracking cuadrático (cuantificadores acotados)
 const SQLI_PATTERN =
-  /(union\s+select|select\s+.*\s+from|insert\s+into|drop\s+table|delete\s+from|update\s+.*\s+set|waitfor\s+delay|;\s*--|'\s*or\s*'1'\s*=\s*'1)/i;
+  /(union\s+(?:all\s+)?select|select\s+[^&;]{1,80}\s+from|insert\s+into|drop\s+table|delete\s+from|update\s+[^&;]{1,80}\s+set|waitfor\s+delay|;\s*--|'\s*or\s*'1'\s*=\s*'1)/i;
 const XSS_PATTERN =
-  /(<script|javascript:|onerror\s*=|onload\s*=|onclick\s*=|document\.cookie|<iframe|<img\s+src=x)/i;
+  /(<script|javascript:|vbscript:|onerror\s*=|onload\s*=|onclick\s*=|document\.cookie|<iframe|<img\s+src=x)/i;
 const PATH_TRAVERSAL_PATTERN =
-  /(\.\.\/|\.\.\\|etc\/passwd|\/windows\/win\.ini|%2e%2e%2f)/i;
+  /(\.\.\/|\.\.\\|etc\/passwd|\/windows\/win\.ini|%2e%2e[\/\\]|%2e%2e%2f|%2e%2e%5c)/i;
+
+function safeDecodeMulti(value: string, maxPasses = 2): string {
+  let current = value;
+  for (let i = 0; i < maxPasses; i++) {
+    try {
+      const next = decodeURIComponent(current);
+      if (next === current) break;
+      current = next;
+    } catch {
+      break;
+    }
+  }
+  return current;
+}
+
+function hasExactCanaryApiKey(req: NextRequest): boolean {
+  const authHeader = (req.headers.get("authorization") || "").trim();
+  const bearerToken = authHeader.replace(/^Bearer\s+/i, "").trim();
+  if (authHeader === DECOY_CANARY_API_KEY || bearerToken === DECOY_CANARY_API_KEY) {
+    return true;
+  }
+  const apiKeyHeader = (req.headers.get("x-api-key") || "").trim();
+  if (apiKeyHeader === DECOY_CANARY_API_KEY) {
+    return true;
+  }
+  for (const val of req.nextUrl.searchParams.values()) {
+    if (val.trim() === DECOY_CANARY_API_KEY) {
+      return true;
+    }
+  }
+  return false;
+}
 
 function responderBloqueoWaf(
   req: NextRequest,
@@ -91,7 +131,6 @@ function responderBloqueoWaf(
   const acceptHeader = req.headers.get("accept") || "";
 
   if (acceptHeader.includes("text/html")) {
-    // Nunca pasar query strings del atacante al HTML; solo pathname escapado en generateWafBlockHtml
     const html = generateWafBlockHtml({
       ip: details.ip,
       threatType: details.threatType,
@@ -104,9 +143,9 @@ function responderBloqueoWaf(
       headers: {
         "Content-Type": "text/html; charset=utf-8",
         "Content-Security-Policy":
-          "default-src 'none'; style-src 'unsafe-inline'; img-src https://upload.wikimedia.org; base-uri 'none'; form-action 'none';",
+          "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none';",
         "X-Content-Type-Options": "nosniff",
-        "X-Firewall-Status": "Blocked-By-FCM-WAF",
+        "X-Firewall-Status": "Blocked-By-MATHUB-WAF",
         "X-Firewall-Threat": details.threatType,
         "X-Firewall-Event-ID": recorded.id,
       },
@@ -116,7 +155,7 @@ function responderBloqueoWaf(
   return new NextResponse(
     JSON.stringify({
       ok: false,
-      error: "Acceso denegado por el Cortafuegos Institucional FCM UNMSM (WAF v2.1).",
+      error: "Acceso denegado por el Cortafuegos Institucional MATHUB (WAF v2.2).",
       threatType: details.threatType,
       eventId: recorded.id,
       timestamp: recorded.timestamp,
@@ -126,7 +165,7 @@ function responderBloqueoWaf(
       headers: {
         "Content-Type": "application/json; charset=utf-8",
         "X-Content-Type-Options": "nosniff",
-        "X-Firewall-Status": "Blocked-By-FCM-WAF",
+        "X-Firewall-Status": "Blocked-By-MATHUB-WAF",
         "X-Firewall-Threat": details.threatType,
         "X-Firewall-Event-ID": recorded.id,
       },
@@ -136,55 +175,61 @@ function responderBloqueoWaf(
 
 export async function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
+  const decodedPath = safeDecodeMulti(pathname);
+  const decodedSearch = search ? safeDecodeMulti(search) : "";
   const userAgent = req.headers.get("user-agent") || "";
   const ip = getTrustedClientIp(req);
-  const { activeMode } = getWafStats();
+  const activeMode = await getWafModeAsync();
 
-  // 0A. HONEYTOKEN HT-APIKEY-CANARY-01: Detecta uso de API Key señuelo en headers o query
-  const authHeader = req.headers.get("authorization") || "";
-  const apiKeyHeader = req.headers.get("x-api-key") || "";
-  if (
-    authHeader.includes(DECOY_CANARY_API_KEY) ||
-    apiKeyHeader.includes(DECOY_CANARY_API_KEY) ||
-    search.includes(DECOY_CANARY_API_KEY)
-  ) {
-    const alert = triggerHoneytokenAlert({
-      tokenId: "HT-APIKEY-CANARY-01",
-      ip,
-      path: pathname,
-      method: req.method,
-      userAgent,
-      severity: "CRITICAL",
-      details:
-        "Uso activo de la API Key canario (fcm_live_canary_...) en cabecera o parámetro HTTP.",
+  // 0A. HONEYTOKEN HT-APIKEY-CANARY-01: Coincidencia exacta de API Key señuelo
+  if (hasExactCanaryApiKey(req)) {
+    const { allowed } = await checkDistributedRateLimit(`ht_key_${ip}`, 10, 60);
+    if (allowed) {
+      const alert = await triggerHoneytokenAlertAsync({
+        tokenId: "HT-APIKEY-CANARY-01",
+        ip,
+        path: pathname,
+        method: req.method,
+        userAgent,
+        severity: "CRITICAL",
+        details:
+          "Uso activo de la API Key canario (fcm_live_canary_...) en cabecera o parámetro HTTP.",
+      });
+      return new NextResponse(
+        JSON.stringify({
+          ok: false,
+          error: "Invalid API credentials.",
+          ref: alert.id,
+        }),
+        {
+          status: 403,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Content-Type-Options": "nosniff",
+          },
+        }
+      );
+    }
+    return new NextResponse(JSON.stringify({ ok: false, error: "Invalid API credentials." }), {
+      status: 429,
+      headers: { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff" },
     });
-    return new NextResponse(
-      JSON.stringify({
-        ok: false,
-        error: "Invalid API credentials.",
-        ref: alert.id,
-      }),
-      {
-        status: 403,
-        headers: {
-          "Content-Type": "application/json; charset=utf-8",
-          "X-Content-Type-Options": "nosniff",
-        },
-      }
-    );
   }
 
   // 0B. HONEYTOKEN HT-FILE-ENV-01: Trampa de archivo .env señuelo de doble etapa
-  if (HONEYTOKEN_ENV_PATHS.some((pattern) => pattern.test(pathname))) {
-    triggerHoneytokenAlert({
-      tokenId: "HT-FILE-ENV-01",
-      ip,
-      path: pathname,
-      method: req.method,
-      userAgent,
-      severity: "CRITICAL",
-      details: `Descarga/acceso al archivo señuelo de secretos (${pathname}). Se sirvió contenido canario de doble etapa.`,
-    });
+  if (HONEYTOKEN_ENV_PATHS.some((pattern) => pattern.test(decodedPath))) {
+    const { allowed } = await checkDistributedRateLimit(`ht_env_${ip}`, 6, 60);
+    if (allowed) {
+      await triggerHoneytokenAlertAsync({
+        tokenId: "HT-FILE-ENV-01",
+        ip,
+        path: decodedPath,
+        method: req.method,
+        userAgent,
+        severity: "CRITICAL",
+        details: `Descarga/acceso al archivo señuelo de secretos (${decodedPath}). Se sirvió contenido canario de doble etapa.`,
+      });
+    }
 
     const decoyBody = buildDecoyEnvFileContent(req.nextUrl.origin);
     return new NextResponse(decoyBody, {
@@ -195,6 +240,21 @@ export async function proxy(req: NextRequest) {
         "X-Content-Type-Options": "nosniff",
       },
     });
+  }
+
+  // 0C. Rutas API señuelo: permitir paso al handler señuelo (rate-limited) antes de bloquear por UA/CSRF
+  if (HONEYTOKEN_DECOY_API_PATHS.has(pathname)) {
+    const { allowed } = await checkDistributedRateLimit(`ht_route_${ip}`, 10, 60);
+    if (!allowed) {
+      return new NextResponse(JSON.stringify({ ok: false, error: "Too many requests." }), {
+        status: 429,
+        headers: { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff" },
+      });
+    }
+    const response = NextResponse.next();
+    response.headers.set("X-Firewall-Status", "Active-MATHUB-WAF-v2.2");
+    response.headers.set("X-Firewall-Mode", activeMode);
+    return response;
   }
 
   // 1. REGLA WAF: Bloqueo de herramientas automatizadas de escaneo / hacking
@@ -208,20 +268,25 @@ export async function proxy(req: NextRequest) {
     });
   }
 
-  // 2. REGLA WAF: Bloqueo de sondeo de archivos sensibles (.env, .git, wp-admin, etc.)
-  if (BLOCKED_PATH_PATTERNS.some((pattern) => pattern.test(pathname))) {
+  // 2. REGLA WAF: Bloqueo de sondeo de archivos sensibles (raw y decodificado)
+  if (
+    BLOCKED_PATH_PATTERNS.some((pattern) => pattern.test(pathname) || pattern.test(decodedPath)) ||
+    PATH_TRAVERSAL_PATTERN.test(pathname) ||
+    PATH_TRAVERSAL_PATTERN.test(decodedPath)
+  ) {
     return responderBloqueoWaf(req, {
       ip,
       threatType: "PathProbe",
-      reason: "Intento de sondeo de directorio sensible o archivo de configuración.",
+      reason: "Intento de sondeo de directorio sensible o salto de ruta.",
       path: pathname,
       userAgent,
     });
   }
 
-  // 3. REGLA WAF: Detección y bloqueo de inyecciones en Query String
+  // 3. REGLA WAF: Detección y bloqueo de inyecciones en Query String (raw y decodificado)
   if (search) {
-    if (SQLI_PATTERN.test(search)) {
+    const sample = decodedSearch.slice(0, 4096);
+    if (SQLI_PATTERN.test(search) || SQLI_PATTERN.test(sample)) {
       return responderBloqueoWaf(req, {
         ip,
         threatType: "SQLi",
@@ -231,7 +296,7 @@ export async function proxy(req: NextRequest) {
       });
     }
 
-    if (XSS_PATTERN.test(search)) {
+    if (XSS_PATTERN.test(search) || XSS_PATTERN.test(sample)) {
       return responderBloqueoWaf(req, {
         ip,
         threatType: "XSS",
@@ -241,7 +306,7 @@ export async function proxy(req: NextRequest) {
       });
     }
 
-    if (PATH_TRAVERSAL_PATTERN.test(search)) {
+    if (PATH_TRAVERSAL_PATTERN.test(search) || PATH_TRAVERSAL_PATTERN.test(sample)) {
       return responderBloqueoWaf(req, {
         ip,
         threatType: "PathProbe",
@@ -252,11 +317,11 @@ export async function proxy(req: NextRequest) {
     }
   }
 
-  // 4. REGLA CSRF ROBUSTA: Validación estricta de origen en toda mutación a /api/admin/*
-  if (
-    pathname.startsWith("/api/admin") &&
-    ["POST", "PUT", "PATCH", "DELETE"].includes(req.method.toUpperCase())
-  ) {
+  const method = req.method.toUpperCase();
+  const isMutating = ["POST", "PUT", "PATCH", "DELETE"].includes(method);
+
+  // 4A. REGLA CSRF ROBUSTA: Validación estricta de origen en toda mutación a /api/admin/*
+  if (pathname.startsWith("/api/admin") && isMutating) {
     if (!isSameOriginRequest(req)) {
       return responderBloqueoWaf(req, {
         ip,
@@ -268,20 +333,57 @@ export async function proxy(req: NextRequest) {
     }
   }
 
+  // 4B. Protección same-origin + JSON Content-Type en POST públicos con costo o mutación
+  const isProtectedPublicPost =
+    method === "POST" &&
+    (pathname === "/api/chat" ||
+      pathname === "/api/public/submit" ||
+      pathname === "/api/public/tesis/submit" ||
+      pathname === "/api/public/recursos/submit" ||
+      pathname === "/api/public/tesis/extract" ||
+      pathname === "/api/public/noticias-sync" ||
+      pathname === "/api/public/orgullo-sync");
+
+  if (isProtectedPublicPost) {
+    if (!isSameOriginRequest(req)) {
+      return responderBloqueoWaf(req, {
+        ip,
+        threatType: "CSRF",
+        reason: "Petición pública cross-origin bloqueada por política same-origin.",
+        path: pathname,
+        userAgent,
+      });
+    }
+    const expectsJson =
+      pathname !== "/api/public/noticias-sync" && pathname !== "/api/public/orgullo-sync";
+    if (expectsJson && !hasJsonContentType(req)) {
+      return responderBloqueoWaf(req, {
+        ip,
+        threatType: "CSRF",
+        reason: "Se requiere cabecera Content-Type: application/json.",
+        path: pathname,
+        userAgent,
+        status: 415,
+      });
+    }
+  }
+
   // 5. REGLA RATE-LIMITING DISTRIBUIDO: Adaptativo según el Modo de Seguridad del WAF
   const authLimit = activeMode === "under_attack" ? 3 : activeMode === "strict" ? 5 : 8;
   const syncLimit = activeMode === "under_attack" ? 15 : activeMode === "strict" ? 25 : 40;
   const chatLimit = activeMode === "under_attack" ? 6 : activeMode === "strict" ? 12 : 25;
   const submitLimit = activeMode === "under_attack" ? 3 : activeMode === "strict" ? 6 : 10;
   const extractLimit = activeMode === "under_attack" ? 2 : activeMode === "strict" ? 3 : 5;
+  const catalogLimit = activeMode === "under_attack" ? 20 : activeMode === "strict" ? 40 : 60;
+  const catalogAiLimit = activeMode === "under_attack" ? 4 : activeMode === "strict" ? 8 : 12;
 
-  if (pathname === "/api/admin/auth" && req.method === "POST") {
-    const { allowed } = await checkDistributedRateLimit(`auth_${ip}`, authLimit, 60);
+  if (pathname === "/api/admin/auth" && (method === "POST" || method === "DELETE")) {
+    const { allowed } = await checkDistributedRateLimit(`auth_${method}_${ip}`, authLimit, 60);
     if (!allowed) {
       return responderBloqueoWaf(req, {
         ip,
         threatType: "RateLimit",
-        reason: `Exceso de intentos de autenticación (${authLimit}/min). Modo WAF: ${activeMode}.`,
+        reason: `Exceso de peticiones de autenticación (${authLimit}/min). Modo WAF: ${activeMode}.`,
         path: pathname,
         userAgent,
         action: "rate_limited",
@@ -305,7 +407,7 @@ export async function proxy(req: NextRequest) {
     }
   }
 
-  if (pathname === "/api/chat" && req.method === "POST") {
+  if (pathname === "/api/chat" && method === "POST") {
     const { allowed } = await checkDistributedRateLimit(`chat_${ip}`, chatLimit, 60);
     if (!allowed) {
       return responderBloqueoWaf(req, {
@@ -324,7 +426,7 @@ export async function proxy(req: NextRequest) {
     (pathname === "/api/public/submit" ||
       pathname === "/api/public/tesis/submit" ||
       pathname === "/api/public/recursos/submit") &&
-    req.method === "POST"
+    method === "POST"
   ) {
     const { allowed } = await checkDistributedRateLimit(`submit_${ip}`, submitLimit, 60);
     if (!allowed) {
@@ -340,7 +442,7 @@ export async function proxy(req: NextRequest) {
     }
   }
 
-  if (pathname === "/api/public/tesis/extract" && req.method === "POST") {
+  if (pathname === "/api/public/tesis/extract" && method === "POST") {
     const { allowed } = await checkDistributedRateLimit(`extract_${ip}`, extractLimit, 60);
     if (!allowed) {
       return responderBloqueoWaf(req, {
@@ -355,9 +457,49 @@ export async function proxy(req: NextRequest) {
     }
   }
 
+  // Rate limit para búsquedas de catálogos públicos (más estricto con aiMode=true o autor/asesor)
+  if ((pathname === "/api/public/tesis" || pathname === "/api/public/recursos") && method === "GET") {
+    const isExpensive =
+      req.nextUrl.searchParams.get("aiMode") === "true" ||
+      Boolean(req.nextUrl.searchParams.get("autor")?.trim()) ||
+      Boolean(req.nextUrl.searchParams.get("asesor")?.trim());
+    const bucket = isExpensive ? `catalog_ai_${ip}` : `catalog_${ip}`;
+    const limit = isExpensive ? catalogAiLimit : catalogLimit;
+    const { allowed } = await checkDistributedRateLimit(bucket, limit, 60);
+    if (!allowed) {
+      return responderBloqueoWaf(req, {
+        ip,
+        threatType: "RateLimit",
+        reason: `Límite de búsquedas en catálogo excedido (${limit}/min). Modo WAF: ${activeMode}.`,
+        path: pathname,
+        userAgent,
+        action: "rate_limited",
+        status: 429,
+      });
+    }
+  }
+
+  if (
+    (pathname === "/api/public/noticias-sync" || pathname === "/api/public/orgullo-sync") &&
+    method === "POST"
+  ) {
+    const { allowed } = await checkDistributedRateLimit(`autosync_${ip}`, 4, 60);
+    if (!allowed) {
+      return responderBloqueoWaf(req, {
+        ip,
+        threatType: "RateLimit",
+        reason: "Límite de sincronización automática excedido.",
+        path: pathname,
+        userAgent,
+        action: "rate_limited",
+        status: 429,
+      });
+    }
+  }
+
   // 6. Continuar flujo legítimo inyectando cabeceras de auditoría perimetral
   const response = NextResponse.next();
-  response.headers.set("X-Firewall-Status", "Active-FCM-WAF-v2.1");
+  response.headers.set("X-Firewall-Status", "Active-MATHUB-WAF-v2.2");
   response.headers.set("X-Firewall-Mode", activeMode);
   return response;
 }

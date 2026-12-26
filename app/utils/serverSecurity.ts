@@ -26,33 +26,63 @@ export function stripHeaderCRLF(value: unknown, maxLen = 200): string {
 }
 
 /**
+ * Normaliza y valida una IP candidata (IPv4 o IPv6, desempacando ::ffff:).
+ */
+function normalizeCandidateIp(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  let candidate = raw.trim().slice(0, 64);
+  if (!candidate) return null;
+  // Eliminar corchetes IPv6 y puerto opcional si viene en forma [ip]:port
+  if (candidate.startsWith("[")) {
+    const close = candidate.indexOf("]");
+    if (close > 1) candidate = candidate.slice(1, close);
+  }
+  const lower = candidate.toLowerCase();
+  if (lower.startsWith("::ffff:")) {
+    const v4 = lower.slice(7);
+    if (/^(?:\d{1,3}\.){3}\d{1,3}$/.test(v4)) {
+      return v4;
+    }
+  }
+  // Validación estricta de caracteres IPv4/IPv6
+  if (/^(?:\d{1,3}\.){3}\d{1,3}$/.test(candidate)) {
+    const octets = candidate.split(".").map(Number);
+    if (octets.every((n) => n >= 0 && n <= 255)) return candidate;
+    return null;
+  }
+  if (/^[0-9a-f:]{2,45}$/i.test(candidate) && candidate.includes(":")) {
+    return lower;
+  }
+  return null;
+}
+
+/**
  * Obtiene la IP del cliente priorizando cabeceras inyectadas por la plataforma Edge
- * (Vercel / Cloudflare) en lugar de confiar ciegamente en el primer salto falsificable
- * de X-Forwarded-For.
+ * (Vercel / Cloudflare) y normalizando formato IPv4/IPv6.
  */
 export function getTrustedClientIp(req: NextRequest): string {
-  // 1. Cabecera confiable de Vercel Edge (no falsificable por el cliente)
+  // 1. Cabecera confiable de Vercel Edge (no falsificable en despliegues Vercel)
   const vercelIp = req.headers.get("x-vercel-forwarded-for");
   if (vercelIp) {
-    const first = vercelIp.split(",")[0]?.trim();
+    const first = normalizeCandidateIp(vercelIp.split(",")[0]);
     if (first) return first;
   }
 
-  // 2. Cabecera confiable de Cloudflare (si se despliega detrás de CF)
-  const cfIp = req.headers.get("cf-connecting-ip")?.trim();
+  // 2. Cabecera confiable de Cloudflare
+  const cfIp = normalizeCandidateIp(req.headers.get("cf-connecting-ip"));
   if (cfIp) return cfIp;
 
   // 3. Cabecera x-real-ip inyectada por reverse proxy
-  const realIp = req.headers.get("x-real-ip")?.trim();
+  const realIp = normalizeCandidateIp(req.headers.get("x-real-ip"));
   if (realIp) return realIp;
 
-  // 4. Fallback seguro: tomar el salto más cercano al proxy (último elemento) de x-forwarded-for
+  // 4. Fallback seguro: salto más cercano al proxy (último elemento) de x-forwarded-for
   const xff = req.headers.get("x-forwarded-for");
   if (xff) {
     const parts = xff
       .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
+      .map((s) => normalizeCandidateIp(s))
+      .filter((s): s is string => Boolean(s));
     if (parts.length > 0) {
       return parts[parts.length - 1];
     }
@@ -62,9 +92,9 @@ export function getTrustedClientIp(req: NextRequest): string {
 }
 
 /**
- * Validación CSRF robusta (Defensa en profundidad junto a SameSite=Strict):
- * Verifica Sec-Fetch-Site, Origin y Referer contra el origen real del servidor
- * para toda petición mutadora (POST, PUT, PATCH, DELETE).
+ * Validación CSRF / Same-Origin estricta (Defensa en profundidad junto a SameSite=Strict):
+ * Verifica esquema + host (origin completo), Sec-Fetch-Site, y evita confiar en
+ * x-forwarded-host salvo en entornos Vercel verificados.
  */
 export function isSameOriginRequest(req: NextRequest): boolean {
   const method = req.method.toUpperCase();
@@ -73,24 +103,36 @@ export function isSameOriginRequest(req: NextRequest): boolean {
   }
 
   const secFetchSite = req.headers.get("sec-fetch-site");
-  if (secFetchSite && secFetchSite !== "same-origin" && secFetchSite !== "none") {
-    return false;
+  if (secFetchSite && secFetchSite !== "same-origin") {
+    // En peticiones XHR/fetch del mismo sitio el navegador envía "same-origin".
+    // Rechazar "cross-site", "same-site" (subdominios) y "none" para mutaciones API.
+    if (secFetchSite !== "none" || process.env.NODE_ENV === "production") {
+      return false;
+    }
   }
 
-  const expectedHost = (
-    req.headers.get("x-forwarded-host") ||
-    req.headers.get("host") ||
-    req.nextUrl.host
-  )
-    .split(",")[0]
-    .trim()
-    .toLowerCase();
+  const isVercelEdge = process.env.VERCEL === "1";
+  const hostHeader = isVercelEdge
+    ? req.headers.get("x-forwarded-host") || req.headers.get("host") || req.nextUrl.host
+    : req.headers.get("host") || req.nextUrl.host;
+  const expectedHost = hostHeader.split(",")[0].trim().toLowerCase();
+
+  const protoHeader = isVercelEdge
+    ? req.headers.get("x-forwarded-proto") || req.nextUrl.protocol.replace(":", "")
+    : req.nextUrl.protocol.replace(":", "");
+  const expectedProto =
+    process.env.NODE_ENV === "production"
+      ? "https:"
+      : protoHeader.split(",")[0].trim().toLowerCase() === "https"
+      ? "https:"
+      : "http:";
+  const expectedOrigin = `${expectedProto}//${expectedHost}`;
 
   const origin = req.headers.get("origin");
   if (origin) {
     try {
       const originUrl = new URL(origin);
-      if (originUrl.host.toLowerCase() !== expectedHost) {
+      if (originUrl.origin.toLowerCase() !== expectedOrigin) {
         return false;
       }
       return true;
@@ -103,7 +145,7 @@ export function isSameOriginRequest(req: NextRequest): boolean {
   if (referer) {
     try {
       const refUrl = new URL(referer);
-      if (refUrl.host.toLowerCase() !== expectedHost) {
+      if (refUrl.origin.toLowerCase() !== expectedOrigin) {
         return false;
       }
       return true;
@@ -112,41 +154,82 @@ export function isSameOriginRequest(req: NextRequest): boolean {
     }
   }
 
-  // En producción, rechazar peticiones mutadoras del navegador sin Origin ni Referer
-  // a menos que Sec-Fetch-Site sea explícitamente same-origin
+  // En producción, exigir siempre Origin/Referer coincidente o Sec-Fetch-Site: same-origin
   if (process.env.NODE_ENV === "production") {
     return secFetchSite === "same-origin";
   }
 
-  return true;
+  // Solo permitir sin Origin/Referer en desarrollo estrictamente local (localhost/127.0.0.1)
+  return (
+    expectedHost.startsWith("localhost") ||
+    expectedHost.startsWith("127.0.0.1") ||
+    expectedHost.startsWith("[::1]")
+  );
 }
 
 /**
+ * Valida que la petición JSON entrante tenga Content-Type: application/json
+ * para impedir envíos cross-origin "simple request" vía text/plain o form-urlencoded.
+ */
+export function hasJsonContentType(req: NextRequest): boolean {
+  const ct = (req.headers.get("content-type") || "").toLowerCase();
+  return ct.includes("application/json");
+}
+
+// Singleton de cliente administrativo Supabase (fail-closed: NUNCA cae a ANON_KEY)
+let cachedSupabaseAdminClient: SupabaseClient | null = null;
+let cachedSupabaseKeyFingerprint = "";
+
+/**
  * Cliente Supabase administrativo centralizado para Route Handlers en servidor.
- * Prioriza SUPABASE_SERVICE_ROLE_KEY y nunca expone secretos al navegador.
+ * Exige estrictamente SUPABASE_SERVICE_ROLE_KEY (fail-closed; jamás usa ANON_KEY).
  */
 export function getSupabaseAdminClient(): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 
-  if (!url || !key) {
+  if (!url || !serviceKey) {
+    if (process.env.NODE_ENV === "production") {
+      console.error("[ServerSecurity] SUPABASE_SERVICE_ROLE_KEY o NEXT_PUBLIC_SUPABASE_URL ausentes.");
+    }
     return null;
   }
 
-  return createClient(url, key, {
+  const fingerprint = `${url}:${serviceKey.length}:${serviceKey.slice(-6)}`;
+  if (cachedSupabaseAdminClient && cachedSupabaseKeyFingerprint === fingerprint) {
+    return cachedSupabaseAdminClient;
+  }
+
+  cachedSupabaseAdminClient = createClient(url, serviceKey, {
     auth: {
       persistSession: false,
       autoRefreshToken: false,
     },
   });
+  cachedSupabaseKeyFingerprint = fingerprint;
+  return cachedSupabaseAdminClient;
 }
 
 // ============================================================================
-// RATE LIMITING DISTRIBUIDO (UPSTASH REDIS OPCIONAL + FALLBACK EN MEMORIA)
+// RATE LIMITING DISTRIBUIDO (UPSTASH REDIS OPCIONAL + FALLBACK ACOTADO EN MEMORIA)
 // ============================================================================
+const MAX_LOCAL_RL_KEYS = 5000;
 const localRateLimitStore = new Map<string, { count: number; resetAt: number }>();
+
+function pruneLocalRateLimitStore(now: number): void {
+  if (localRateLimitStore.size < MAX_LOCAL_RL_KEYS) return;
+  for (const [k, v] of localRateLimitStore.entries()) {
+    if (now > v.resetAt) {
+      localRateLimitStore.delete(k);
+    }
+  }
+  // Si aún excede el límite, expulsar las entradas más antiguas (orden de inserción Map)
+  while (localRateLimitStore.size >= MAX_LOCAL_RL_KEYS) {
+    const oldestKey = localRateLimitStore.keys().next().value;
+    if (!oldestKey) break;
+    localRateLimitStore.delete(oldestKey);
+  }
+}
 
 export async function checkDistributedRateLimit(
   bucketKey: string,
@@ -156,7 +239,7 @@ export async function checkDistributedRateLimit(
   const upstashUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
   const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
 
-  // 1. Si hay Upstash Redis configurado en Vercel, usar incremento atómico distribuido
+  // 1. Si hay Upstash Redis configurado en Vercel, usar incremento atómico distribuido con timeout estricto
   if (upstashUrl && upstashToken) {
     try {
       const key = `fcm:rl:${bucketKey}`;
@@ -172,27 +255,41 @@ export async function checkDistributedRateLimit(
           ["TTL", key],
         ]),
         cache: "no-store",
+        signal: AbortSignal.timeout(2500),
       });
 
       if (res.ok) {
-        const data = (await res.json()) as Array<{ result?: number }>;
-        const count = Number(data?.[0]?.result ?? 1);
-        const ttl = Math.max(1, Number(data?.[2]?.result ?? windowSeconds));
-        const allowed = count <= limit;
-        return {
-          allowed,
-          remaining: Math.max(0, limit - count),
-          resetSeconds: ttl,
-          backend: "redis",
-        };
+        const data = (await res.json()) as Array<{ result?: unknown }>;
+        const rawCount = data?.[0]?.result;
+        const rawTtl = data?.[2]?.result;
+        if (typeof rawCount === "number" && Number.isFinite(rawCount) && rawCount >= 1) {
+          const ttlNum =
+            typeof rawTtl === "number" && Number.isFinite(rawTtl) && rawTtl > 0
+              ? rawTtl
+              : windowSeconds;
+          const allowed = rawCount <= limit;
+          return {
+            allowed,
+            remaining: Math.max(0, limit - rawCount),
+            resetSeconds: Math.max(1, Math.min(windowSeconds, Math.ceil(ttlNum))),
+            backend: "redis",
+          };
+        }
+        console.warn("[RateLimit] Respuesta inesperada de Upstash Redis; degradando a memoria local.");
+      } else {
+        console.warn("[RateLimit] Upstash Redis HTTP", res.status, "; degradando a memoria local.");
       }
-    } catch {
-      // Fallback limpio a memoria si Redis no responde
+    } catch (err) {
+      console.warn(
+        "[RateLimit] Error/timeout consultando Upstash Redis; degradando a memoria local:",
+        err instanceof Error ? err.message : "unknown"
+      );
     }
   }
 
-  // 2. Fallback en memoria local (con limpieza automática)
+  // 2. Fallback en memoria local con poda acotada
   const now = Date.now();
+  pruneLocalRateLimitStore(now);
   const windowMs = windowSeconds * 1000;
   const existing = localRateLimitStore.get(bucketKey);
 
@@ -223,4 +320,101 @@ export async function checkDistributedRateLimit(
     resetSeconds,
     backend: "memory",
   };
+}
+
+/**
+ * Helper simple de Upstash Redis KV (GET/SET) para compartir estado de WAF o bloqueos cortos
+ * entre múltiples instancias serverless. Devuelve null si Upstash no está configurado.
+ */
+export async function upstashKvGet(key: string): Promise<string | null> {
+  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (!upstashUrl || !upstashToken) return null;
+  try {
+    const res = await fetch(`${upstashUrl}/get/${encodeURIComponent(key)}`, {
+      method: "GET",
+      headers: { Authorization: `Bearer ${upstashToken}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2000),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { result?: unknown };
+    return typeof data?.result === "string" ? data.result : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function upstashKvSet(
+  key: string,
+  value: string,
+  exSeconds?: number
+): Promise<boolean> {
+  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (!upstashUrl || !upstashToken) return false;
+  try {
+    const cmd = exSeconds
+      ? ["SET", key, value, "EX", String(exSeconds)]
+      : ["SET", key, value];
+    const res = await fetch(`${upstashUrl}/pipeline`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${upstashToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([cmd]),
+      cache: "no-store",
+      signal: AbortSignal.timeout(2000),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function upstashAcquireLock(
+  lockKey: string,
+  ttlSeconds: number
+): Promise<"acquired" | "locked" | "unavailable"> {
+  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (!upstashUrl || !upstashToken) return "unavailable";
+  try {
+    const res = await fetch(`${upstashUrl}/pipeline`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${upstashToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([["SET", lockKey, String(Date.now()), "NX", "EX", String(ttlSeconds)]]),
+      cache: "no-store",
+      signal: AbortSignal.timeout(2000),
+    });
+    if (!res.ok) return "unavailable";
+    const data = (await res.json()) as Array<{ result?: unknown }>;
+    return data?.[0]?.result === "OK" ? "acquired" : "locked";
+  } catch {
+    return "unavailable";
+  }
+}
+
+export async function upstashReleaseLock(lockKey: string): Promise<void> {
+  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (!upstashUrl || !upstashToken) return;
+  try {
+    await fetch(`${upstashUrl}/pipeline`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${upstashToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([["DEL", lockKey]]),
+      cache: "no-store",
+      signal: AbortSignal.timeout(1500),
+    });
+  } catch {
+    // El TTL expirará automáticamente
+  }
 }

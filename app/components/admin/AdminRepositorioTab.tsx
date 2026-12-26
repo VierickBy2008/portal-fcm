@@ -9,6 +9,7 @@ import {
   MaterialRepositorio,
   ResenaDocente,
 } from "../../types/portal";
+import { sanitizarUrlHttpExterna } from "../../utils/securitySanitizer";
 
 interface AdminRepositorioTabProps {
   resenasDocentes: ResenaDocente[];
@@ -189,14 +190,32 @@ export function AdminRepositorioTab({
                     <tr key={m.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
                       <td className="py-4 px-4">
                         <p className="font-bold text-[#002855] dark:text-blue-300">{m.titulo}</p>
-                        <a
-                          href={m.url_archivo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-[11px] text-red-700 dark:text-red-400 hover:underline font-mono"
-                        >
-                          Ver enlace del archivo ↗
-                        </a>
+                        {(() => {
+                          const safeUrl = sanitizarUrlHttpExterna(m.url_archivo);
+                          if (!safeUrl) {
+                            return (
+                              <span className="text-[11px] text-amber-600 dark:text-amber-400 font-mono">
+                                Enlace bloqueado (protocolo no válido)
+                              </span>
+                            );
+                          }
+                          let hostLabel = "";
+                          try {
+                            hostLabel = new URL(safeUrl).hostname;
+                          } catch {
+                            hostLabel = "";
+                          }
+                          return (
+                            <a
+                              href={safeUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[11px] text-red-700 dark:text-red-400 hover:underline font-mono"
+                            >
+                              Ver enlace del archivo{hostLabel ? ` (${hostLabel})` : ""} ↗
+                            </a>
+                          );
+                        })()}
                       </td>
                       <td className="py-4 px-4 text-slate-700 dark:text-slate-300">
                         {carrera?.nombre} • [{curso?.codigo || m.curso_id}]{" "}

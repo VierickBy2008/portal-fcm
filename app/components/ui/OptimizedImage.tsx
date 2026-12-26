@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { ImageIcon } from "lucide-react";
+import { sanitizarUrlImagenSegura } from "@/app/utils/securitySanitizer";
 
 interface OptimizedImageProps {
   src: string;
@@ -65,7 +66,7 @@ export function OptimizedImage({
   const [loaded, setLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
 
-  const cleanSrc = (src || "").trim();
+  const cleanSrc = sanitizarUrlImagenSegura(src, "");
 
   if (!cleanSrc || hasError) {
     if (fallback) return <>{fallback}</>;

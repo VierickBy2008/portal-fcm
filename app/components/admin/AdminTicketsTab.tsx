@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { TicketSoporte, EstadoAtencion } from "../../types/portal";
+import { construirMailtoSeguro } from "../../utils/securitySanitizer";
 import { Mail, CheckCircle, Clock, Trash2, Search, ExternalLink, Inbox } from "lucide-react";
 
 interface AdminTicketsTabProps {
@@ -146,11 +147,10 @@ export function AdminTicketsTab({
             const esEnProceso = t.estado_atencion === "en_proceso";
             const esResuelto = t.estado_atencion === "resuelto";
 
-            const mailtoUrl = `mailto:${t.email}?subject=${encodeURIComponent(
-              `Re: [FCM UNMSM] ${t.asunto}`
-            )}&body=${encodeURIComponent(
-              `Estimado(a) ${t.nombre || "Estudiante"},\n\nEn atención a su consulta recibida en la Mesa de Ayuda de la Facultad de Ciencias Matemáticas:\n\n> "${t.mensaje}"\n\n[Escriba aquí su respuesta institucional]\n\nAtentamente,\nDecanato / Mesa de Ayuda FCM - UNMSM`
-            )}`;
+            const mailtoUrl = construirMailtoSeguro(t.email, {
+              subject: `Re: [FCM UNMSM] ${t.asunto}`,
+              body: `Estimado(a) ${t.nombre || "Estudiante"},\n\nEn atención a su consulta recibida en la Mesa de Ayuda de la Facultad de Ciencias Matemáticas:\n\n> "${t.mensaje}"\n\n[Escriba aquí su respuesta institucional]\n\nAtentamente,\nDecanato / Mesa de Ayuda FCM - UNMSM`,
+            });
 
             return (
               <div
@@ -190,17 +190,23 @@ export function AdminTicketsTab({
 
                   <div className="flex items-center gap-1.5">
                     {/* Botón Responder por Email */}
-                    <a
-                      href={mailtoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-900 text-blue-700 dark:text-blue-300 hover:bg-blue-100 text-xs font-bold transition"
-                      title="Abrir cliente de correo para responder a este estudiante"
-                    >
-                      <Mail className="w-3.5 h-3.5" />
-                      Responder al Alumno
-                      <ExternalLink className="w-3 h-3 opacity-60" />
-                    </a>
+                    {mailtoUrl ? (
+                      <a
+                        href={mailtoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-900 text-blue-700 dark:text-blue-300 hover:bg-blue-100 text-xs font-bold transition"
+                        title="Abrir cliente de correo para responder a este estudiante"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        Responder al Alumno
+                        <ExternalLink className="w-3 h-3 opacity-60" />
+                      </a>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400 text-xs font-bold">
+                        Correo inválido
+                      </span>
+                    )}
 
                     {/* Botones de Cambio de Estado */}
                     {onCambiarEstadoTicket && (

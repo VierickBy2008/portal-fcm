@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import type { TesisItem } from "@/app/types/portal";
-import { getSupabaseAdminClient } from "@/app/utils/serverSecurity";
+import { getSupabaseAdminClient, isSameOriginRequest } from "@/app/utils/serverSecurity";
 import {
   assertSafeAcademicUrl,
   enrichTesisMetadataWithAI,
-  upsertMemoryTesis,
 } from "@/app/utils/tesisAgentEngine";
 
 function cleanText(str: string, maxLen = 500): string {
@@ -34,11 +33,25 @@ const submitTesisSchema = z.object({
 
 /**
  * POST /api/public/tesis/submit
- * Permite que cualquier miembro de la comunidad sugiera una tesis con enlace oficial.
- * BLINDAJE: estado siempre forzado a "pendiente", honeypot anti-bots y anti-SSRF.
+ * Fail-closed: nunca simula éxito en memoria si Supabase no está disponible o falla.
  */
 export async function POST(req: NextRequest) {
   try {
+    if (!isSameOriginRequest(req)) {
+      return NextResponse.json(
+        { ok: false, error: "Solicitud rechazada por política same-origin." },
+        { status: 403 }
+      );
+    }
+
+    const supabaseAdmin = getSupabaseAdminClient();
+    if (!supabaseAdmin) {
+      return NextResponse.json(
+        { ok: false, error: "Servicio de repositorio temporalmente no disponible." },
+        { status: 503 }
+      );
+    }
+
     const body = await req.json().catch(() => null);
     if (!body || typeof body !== "object") {
       return NextResponse.json({ ok: false, error: "Payload inválido." }, { status: 400 });
@@ -57,6 +70,12 @@ export async function POST(req: NextRequest) {
     }
 
     const d = parsed.data;
+    const titulo = cleanText(d.titulo, 300);
+    const universidad = cleanText(d.universidad, 140);
+    if (titulo.length < 5 || universidad.length < 2) {
+      return NextResponse.json({ ok: false, error: "Título o universidad inválidos." }, { status: 400 });
+    }
+
     const safeUrl = await assertSafeAcademicUrl(d.url_oficial, {
       requireAcademicAllowlist: true,
     });
@@ -64,8 +83,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: safeUrl.error }, { status: 400 });
     }
 
-    const titulo = cleanText(d.titulo, 300);
-    const universidad = cleanText(d.universidad, 140);
     const resumenOriginal = cleanText(d.resumen_original, 2000);
     const temasClean = d.temas.map((t) => cleanText(t, 45)).filter(Boolean);
 
@@ -102,26 +119,24 @@ export async function POST(req: NextRequest) {
       url_oficial: safeUrl.url.toString(),
       doi_o_handle: cleanText(d.doi_o_handle, 140),
       fuente: "comunidad",
-      estado: "pendiente", // Inmutable en servidor: requiere moderación en /admin
+      estado: "pendiente",
       aportado_por: cleanText(d.aportado_por, 80) || "Comunidad Universitaria",
       created_at: new Date().toISOString(),
     };
 
-    const supabaseAdmin = getSupabaseAdminClient();
-    if (supabaseAdmin) {
-      const { error } = await supabaseAdmin.from("fcm_tesis").insert(nuevaTesis);
-      if (error) {
-        if (error.code === "23505") {
-          return NextResponse.json(
-            { ok: false, error: "Esta tesis ya se encuentra registrada en el repositorio." },
-            { status: 409 }
-          );
-        }
-        // Fallback en memoria si aún no se migró la tabla SQL
-        upsertMemoryTesis(nuevaTesis);
+    const { error } = await supabaseAdmin.from("fcm_tesis").insert(nuevaTesis);
+    if (error) {
+      if (error.code === "23505") {
+        return NextResponse.json(
+          { ok: false, error: "Esta tesis ya se encuentra registrada en el repositorio." },
+          { status: 409 }
+        );
       }
-    } else {
-      upsertMemoryTesis(nuevaTesis);
+      console.error("[PublicTesis Submit DB Err]:", error.message);
+      return NextResponse.json(
+        { ok: false, error: "No se pudo persistir la sugerencia de tesis en este momento." },
+        { status: 503 }
+      );
     }
 
     return NextResponse.json({

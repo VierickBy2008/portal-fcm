@@ -12,14 +12,14 @@ function normalizeStr(s: string): string {
 
 function sanitizePostgrestOrTerm(raw: string): string {
   return raw
-    .replace(/[%_\\,()]/g, " ")
+    .replace(/[%_\\,()*".:{}]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
 
 function sanitizeSqlLikeValue(raw: string): string {
   return raw
-    .replace(/[%_\\]/g, "")
+    .replace(/[%_*\\"]/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -29,18 +29,11 @@ let cachedRecFacets: {
   totalCatalogo: number;
   instituciones: string[];
 } | null = null;
+let inFlightRecMeta: Promise<{ totalCatalogo: number; instituciones: string[] } | null> | null = null;
 
-async function getRecursosMeta(
+async function computeRecursosMeta(
   supabaseAdmin: NonNullable<ReturnType<typeof getSupabaseAdminClient>>
 ): Promise<{ totalCatalogo: number; instituciones: string[] } | null> {
-  const now = Date.now();
-  if (cachedRecFacets && now < cachedRecFacets.expiresAt) {
-    return {
-      totalCatalogo: cachedRecFacets.totalCatalogo,
-      instituciones: cachedRecFacets.instituciones,
-    };
-  }
-
   const { count, error: countErr } = await supabaseAdmin
     .from("fcm_otros_recursos")
     .select("id", { count: "exact", head: true })
@@ -78,23 +71,39 @@ async function getRecursosMeta(
     .slice(0, 100)
     .map(([inst]) => inst);
 
-  cachedRecFacets = { totalCatalogo, instituciones, expiresAt: now + 120_000 };
+  cachedRecFacets = { totalCatalogo, instituciones, expiresAt: Date.now() + 120_000 };
   return { totalCatalogo, instituciones };
+}
+
+async function getRecursosMeta(
+  supabaseAdmin: NonNullable<ReturnType<typeof getSupabaseAdminClient>>
+): Promise<{ totalCatalogo: number; instituciones: string[] } | null> {
+  if (cachedRecFacets && Date.now() < cachedRecFacets.expiresAt) {
+    return {
+      totalCatalogo: cachedRecFacets.totalCatalogo,
+      instituciones: cachedRecFacets.instituciones,
+    };
+  }
+  if (!inFlightRecMeta) {
+    inFlightRecMeta = computeRecursosMeta(supabaseAdmin).finally(() => {
+      inFlightRecMeta = null;
+    });
+  }
+  return inFlightRecMeta;
 }
 
 /**
  * GET /api/public/recursos
- * Devuelve recursos aprobados de "Otros Materiales" con paginación en servidor.
  */
 export async function GET(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
   try {
     const rawQ = (sp.get("q") || "").trim().slice(0, 200);
-    const categoria = (sp.get("categoria") || "").trim();
-    const institucion = (sp.get("institucion") || "").trim();
-    const tema = (sp.get("tema") || "").trim();
-    const page = Math.max(1, Number(sp.get("page") || "1") || 1);
-    const pageSize = Math.min(40, Math.max(6, Number(sp.get("pageSize") || "18") || 18));
+    const categoria = (sp.get("categoria") || "").trim().slice(0, 60);
+    const institucion = (sp.get("institucion") || "").trim().slice(0, 140);
+    const tema = (sp.get("tema") || "").trim().slice(0, 80);
+    const page = Math.max(1, Math.min(500, Math.floor(Number(sp.get("page") || "1") || 1)));
+    const pageSize = Math.min(40, Math.max(6, Math.floor(Number(sp.get("pageSize") || "18") || 18)));
 
     const supabaseAdmin = getSupabaseAdminClient();
     if (supabaseAdmin) {
@@ -200,7 +209,7 @@ export async function GET(req: NextRequest) {
     console.error("[PublicRecursos GET Err]:", err);
     return NextResponse.json(
       { ok: false, error: "Error consultando otros recursos académicos." },
-      { status: 500 }
+      { status: 500, headers: { "Cache-Control": "no-store" } }
     );
   }
 }

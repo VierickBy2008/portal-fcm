@@ -365,13 +365,6 @@ export function TutoriasView({
           lanzarToast(`⚠️ ${resJson?.error || "Error al agendar la tutoría."}`);
           return;
         }
-        const nuevoConfig: TutoriasIAConfig = {
-          ...tutoriasConfig,
-          solicitudes: [resJson.item || nuevaSolicitud, ...tutoriasConfig.solicitudes],
-        };
-        if (typeof window !== "undefined") {
-          window.localStorage.setItem("fcm_tutorias_ia_data", JSON.stringify(nuevoConfig));
-        }
       } catch {
         lanzarToast("⚠️ Error de conexión al registrar la solicitud de tutoría.");
         return;

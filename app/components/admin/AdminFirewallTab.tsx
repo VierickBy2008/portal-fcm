@@ -51,27 +51,27 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
     setCargando(true);
     try {
       const res = await fetch("/api/admin/firewall", { cache: "no-store" });
-      if (res.ok) {
-        const data = await res.json();
-        if (data.ok) {
-          if (data.stats) setStats(data.stats);
-          if (Array.isArray(data.events)) setEvents(data.events);
-          if (data.honeytokens) {
-            if (Array.isArray(data.honeytokens.catalog)) {
-              setHoneytokenCatalog(data.honeytokens.catalog);
-            }
-            if (Array.isArray(data.honeytokens.alerts)) {
-              setHoneytokenAlerts(data.honeytokens.alerts);
-            }
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.ok) {
+        if (data.stats) setStats(data.stats);
+        if (Array.isArray(data.events)) setEvents(data.events);
+        if (data.honeytokens) {
+          if (Array.isArray(data.honeytokens.catalog)) {
+            setHoneytokenCatalog(data.honeytokens.catalog);
+          }
+          if (Array.isArray(data.honeytokens.alerts)) {
+            setHoneytokenAlerts(data.honeytokens.alerts);
           }
         }
+      } else {
+        lanzarToast(`⚠️ ${data?.error || `No se pudo cargar telemetría WAF (HTTP ${res.status}).`}`);
       }
     } catch {
-      // noop
+      lanzarToast("⚠️ Error de conexión consultando el estado del cortafuegos.");
     } finally {
       setCargando(false);
     }
-  }, []);
+  }, [lanzarToast]);
 
   useEffect(() => {
     cargarDatosWaf();
@@ -85,13 +85,15 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "set_mode", mode: nuevoModo }),
       });
-      const data = await res.json();
-      if (res.ok && data.ok) {
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.ok) {
         setStats(data.stats);
         lanzarToast(`🛡️ Modo del Cortafuegos actualizado a: ${nuevoModo.toUpperCase()}`);
+      } else {
+        lanzarToast(`⚠️ ${data?.error || `Error al cambiar modo del cortafuegos (HTTP ${res.status}).`}`);
       }
     } catch {
-      lanzarToast("Error al cambiar modo del cortafuegos");
+      lanzarToast("⚠️ Error de red al cambiar modo del cortafuegos.");
     } finally {
       setCambiandoModo(false);
     }
@@ -105,14 +107,16 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "simulate_test" }),
       });
-      const data = await res.json();
-      if (res.ok && data.ok) {
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.ok) {
         setStats(data.stats);
         if (Array.isArray(data.events)) setEvents(data.events);
         lanzarToast("⚡ Ataque simulado interceptado por las reglas WAF.");
+      } else {
+        lanzarToast(`⚠️ ${data?.error || `Error en la prueba de intercepción (HTTP ${res.status}).`}`);
       }
     } catch {
-      lanzarToast("Error en la prueba de intercepción");
+      lanzarToast("⚠️ Error de red en la prueba de intercepción.");
     } finally {
       setEjecutandoTest(false);
     }
@@ -126,17 +130,19 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "test_honeytoken" }),
       });
-      const data = await res.json();
-      if (res.ok && data.ok) {
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.ok) {
         if (data.stats) setStats(data.stats);
         if (Array.isArray(data.events)) setEvents(data.events);
         if (Array.isArray(data.honeytokens?.alerts)) {
           setHoneytokenAlerts(data.honeytokens.alerts);
         }
         lanzarToast("🚨 Alerta de prueba Honeytoken disparada y registrada correctamente.");
+      } else {
+        lanzarToast(`⚠️ ${data?.error || `Error al probar el Honeytoken (HTTP ${res.status}).`}`);
       }
     } catch {
-      lanzarToast("Error al probar el sistema Honeytoken");
+      lanzarToast("⚠️ Error de red al probar el sistema Honeytoken.");
     } finally {
       setProbandoHoneytoken(false);
     }
@@ -152,15 +158,17 @@ export function AdminFirewallTab({ lanzarToast }: AdminFirewallTabProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "clear_events" }),
       });
-      const data = await res.json();
-      if (res.ok && data.ok) {
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.ok) {
         setEvents([]);
         setHoneytokenAlerts([]);
         if (data.stats) setStats(data.stats);
         lanzarToast("🗑️ Historial de eventos y contadores vaciados a 0.");
+      } else {
+        lanzarToast(`⚠️ ${data?.error || `Error al limpiar historial (HTTP ${res.status}).`}`);
       }
     } catch {
-      lanzarToast("Error al limpiar historial");
+      lanzarToast("⚠️ Error de red al limpiar historial.");
     }
   };
 

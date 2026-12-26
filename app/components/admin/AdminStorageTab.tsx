@@ -11,6 +11,7 @@ import {
   Noticia,
 } from "../../types/portal";
 import { AdminHeroTab } from "./AdminHeroTab";
+import { sanitizarUrlImagenSegura } from "../../utils/securitySanitizer";
 
 interface AdminStorageTabProps {
   noticias?: Noticia[];
@@ -228,7 +229,7 @@ function StorageImageCard({
       <div>
         <div className="relative h-36 bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
           <img
-            src={img.url_publica}
+            src={sanitizarUrlImagenSegura(img.url_publica)}
             alt={img.nombre_archivo}
             className="w-full h-full object-cover"
           />

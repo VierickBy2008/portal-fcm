@@ -12,6 +12,7 @@ import {
 import { UNIVERSIDADES_PERU } from "../../data/universidadesPeruData";
 import { resolverUniversidadDeDocente } from "../../utils/docenteHelpers";
 import { obtenerInicialesDocente } from "../../utils/portalFormatters";
+import { sanitizarUrlImagenSegura } from "../../utils/securitySanitizer";
 
 export interface FormDocenteState {
   id: string;
@@ -435,7 +436,7 @@ export function AdminDocentesTab({
                 <div className="flex items-center gap-3 min-w-0">
                   {doc.foto_url ? (
                     <img
-                      src={doc.foto_url}
+                      src={sanitizarUrlImagenSegura(doc.foto_url)}
                       alt={doc.nombre_completo}
                       className="w-14 h-14 rounded-xl object-cover border border-slate-200 dark:border-slate-800 shrink-0"
                     />

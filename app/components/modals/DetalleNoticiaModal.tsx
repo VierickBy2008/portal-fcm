@@ -17,6 +17,10 @@ import {
 } from "lucide-react";
 import type { Noticia } from "@/app/types/portal";
 import { formatearFechaEspanol, renderizarContenidoNoticia } from "@/app/utils/portalFormatters";
+import {
+  sanitizarUrlHttpExterna,
+  sanitizarUrlImagenSegura,
+} from "@/app/utils/securitySanitizer";
 
 const EVENTO_RX =
   /\b(evento|convocatoria|congreso|seminario|taller|simposio|hackathon|hackaton|webinar|beca|pasant[ií]a|concurso|charla|curso|diplomado|inscripci[oó]n|feria|coloquio|foro|jornada|webinario)\b/i;
@@ -91,10 +95,12 @@ export function DetalleNoticiaModal({
   abrirNoticiaDetalle,
 }: DetalleNoticiaModalProps) {
   const { esEvento, esComunicado, esConvocatoria } = clasificarDetalleNoticia(noticiaActiva);
-  const tieneEnlaceSeguro = esUrlExternaSegura(noticiaActiva.enlace_inscripcion);
+  const enlaceInscripcionSeguro = sanitizarUrlHttpExterna(noticiaActiva.enlace_inscripcion) || "";
+  const tieneEnlaceSeguro = Boolean(enlaceInscripcionSeguro);
   const dominioFuente = tieneEnlaceSeguro
-    ? obtenerDominioLegible(noticiaActiva.enlace_inscripcion)
+    ? obtenerDominioLegible(enlaceInscripcionSeguro)
     : "";
+  const imagenNoticiaSegura = sanitizarUrlImagenSegura(noticiaActiva.imagen_url);
   const mostrarSidebar = Boolean(
     esEvento
       ? noticiaActiva.fecha_evento ||
@@ -147,13 +153,13 @@ export function DetalleNoticiaModal({
       <article className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
         <div className="relative bg-slate-950 flex items-center justify-center overflow-hidden min-h-[260px] max-h-[540px]">
           <img
-            src={noticiaActiva.imagen_url}
+            src={imagenNoticiaSegura}
             alt=""
             aria-hidden="true"
             className="absolute inset-0 w-full h-full object-cover opacity-25 blur-xl scale-110 pointer-events-none"
           />
           <img
-            src={noticiaActiva.imagen_url}
+            src={imagenNoticiaSegura}
             alt={noticiaActiva.titulo}
             className="relative z-10 w-full max-h-[520px] object-contain"
           />
@@ -266,7 +272,7 @@ export function DetalleNoticiaModal({
 
                   {tieneEnlaceSeguro && (
                     <a
-                      href={noticiaActiva.enlace_inscripcion}
+                      href={enlaceInscripcionSeguro}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full py-3 px-4 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-colors gpu-btn"
@@ -347,7 +353,7 @@ export function DetalleNoticiaModal({
                   {tieneEnlaceSeguro && (
                     <div className="space-y-1.5 pt-1">
                       <a
-                        href={noticiaActiva.enlace_inscripcion}
+                        href={enlaceInscripcionSeguro}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-full py-3 px-4 rounded-xl bg-[#002855] hover:bg-blue-900 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-colors gpu-btn"
@@ -398,7 +404,7 @@ export function DetalleNoticiaModal({
                   <div>
                     <div className="h-36 bg-slate-900 overflow-hidden">
                       <img
-                        src={rel.imagen_url}
+                        src={sanitizarUrlImagenSegura(rel.imagen_url)}
                         alt={rel.titulo}
                         className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
                       />

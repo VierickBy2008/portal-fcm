@@ -37,7 +37,17 @@ import {
   generarHtmlMallaImprimible,
   generarHtmlPosterOficial,
 } from "@/app/utils/carreraDocumentosGenerator";
+import { sanitizarUrlHttpExterna } from "@/app/utils/securitySanitizer";
 import { MallaCurricularInteractiva } from "./MallaCurricularInteractiva";
+
+function escapeHtmlInline(raw?: string | null): string {
+  return String(raw ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 interface CarreraMallaViewProps {
   disenoActivo?: DisenoPortadaId;
@@ -208,6 +218,11 @@ export function CarreraMallaView({
     ventanaExistente?: Window | null
   ) => {
     if (ventanaExistente && !ventanaExistente.closed) {
+      try {
+        ventanaExistente.opener = null;
+      } catch {
+        // noop
+      }
       ventanaExistente.document.open();
       ventanaExistente.document.write(html);
       ventanaExistente.document.close();
@@ -233,12 +248,19 @@ export function CarreraMallaView({
       typeof window !== "undefined"
         ? window.open("", "_blank", "width=1360,height=900")
         : null;
+    if (ventana) {
+      try {
+        ventana.opener = null;
+      } catch {
+        // noop
+      }
+    }
 
     let data = mallasCacheRef.current[cacheKey];
     if (!data) {
       if (ventana && !ventana.closed) {
         ventana.document.write(
-          `<!DOCTYPE html><html lang="es"><body style="font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;height:100vh;background:#0f172a;color:#fff;margin:0"><p>Generando póster oficial de ${oferta.universidad.sigla}...</p></body></html>`
+          `<!DOCTYPE html><html lang="es"><body style="font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;height:100vh;background:#0f172a;color:#fff;margin:0"><p>Generando póster oficial de ${escapeHtmlInline(oferta.universidad.sigla)}...</p></body></html>`
         );
       }
       try {
@@ -276,12 +298,19 @@ export function CarreraMallaView({
       typeof window !== "undefined"
         ? window.open("", "_blank", "width=1050,height=850")
         : null;
+    if (ventana) {
+      try {
+        ventana.opener = null;
+      } catch {
+        // noop
+      }
+    }
 
     let data = mallaExternaActiva || mallasCacheRef.current[cacheKey];
     if (!data) {
       if (ventana && !ventana.closed) {
         ventana.document.write(
-          `<!DOCTYPE html><html lang="es"><body style="font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;height:100vh;background:#0f172a;color:#fff;margin:0"><p>Generando malla curricular oficial de ${ofertaActiva.universidad.sigla}...</p></body></html>`
+          `<!DOCTYPE html><html lang="es"><body style="font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;height:100vh;background:#0f172a;color:#fff;margin:0"><p>Generando malla curricular oficial de ${escapeHtmlInline(ofertaActiva.universidad.sigla)}...</p></body></html>`
         );
       }
       try {
@@ -728,23 +757,29 @@ export function CarreraMallaView({
                     <span>Póster de la Malla ({ofertaActiva.universidad.sigla} • PDF)</span>
                   </button>
                 )}
-                <a
-                  href={ofertaActiva.url_oficial}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`px-5 py-3 rounded-xl font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer gpu-btn ${
-                    metaMallaExternaActiva
-                      ? "bg-black/25 hover:bg-black/35 text-white border border-white/25"
-                      : "bg-white text-slate-900 hover:bg-slate-100"
-                  }`}
-                >
-                  <ExternalLink
-                    className={`w-4 h-4 ${
-                      metaMallaExternaActiva ? "text-white" : "text-[#002855]"
-                    }`}
-                  />
-                  <span>Ir al portal oficial de {ofertaActiva.universidad.sigla}</span>
-                </a>
+                {(() => {
+                  const safeOficialUrl = sanitizarUrlHttpExterna(ofertaActiva.url_oficial);
+                  if (!safeOficialUrl) return null;
+                  return (
+                    <a
+                      href={safeOficialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`px-5 py-3 rounded-xl font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer gpu-btn ${
+                        metaMallaExternaActiva
+                          ? "bg-black/25 hover:bg-black/35 text-white border border-white/25"
+                          : "bg-white text-slate-900 hover:bg-slate-100"
+                      }`}
+                    >
+                      <ExternalLink
+                        className={`w-4 h-4 ${
+                          metaMallaExternaActiva ? "text-white" : "text-[#002855]"
+                        }`}
+                      />
+                      <span>Ir al portal oficial de {ofertaActiva.universidad.sigla}</span>
+                    </a>
+                  );
+                })()}
                 {metaMallaExternaActiva ? (
                   <button
                     type="button"
@@ -793,7 +828,7 @@ export function CarreraMallaView({
                     Para evitar datos inexactos o desactualizados, revisa la estructura curricular,
                     pensiones y modalidades de admisión directamente en su{" "}
                     <a
-                      href={ofertaActiva.url_oficial}
+                      href={sanitizarUrlHttpExterna(ofertaActiva.url_oficial) || "#"}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="underline font-bold"

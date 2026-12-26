@@ -14,21 +14,27 @@ function normalizeStr(s: string): string {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
-// Para cláusulas .or(...) de PostgREST (donde coma y paréntesis rompen el parser)
+// Sanitización estricta para cláusulas .or(...) de PostgREST (bloquea %, _, \, *, ", ., :, {, }, comas y paréntesis)
 function sanitizePostgrestOrTerm(raw: string): string {
   return raw
-    .replace(/[%_\\,()]/g, " ")
+    .replace(/[%_\\,()*".:{}]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
 
-// Para filtros standalone .ilike(col, pattern) donde paréntesis y comas SÍ son válidos
-// (ej. "ETH Zurich (Suiza)", "Massachusetts Institute of Technology (MIT, EE.UU.)")
+// Para filtros standalone .ilike(col, pattern): elimina comodines SQL/PostgREST (%, _, *, \)
 function sanitizeSqlLikeValue(raw: string): string {
   return raw
-    .replace(/[%_\\]/g, "")
+    .replace(/[%_*\\"]/g, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function parseOptionalYear(raw: string | null): number | undefined {
+  if (!raw) return undefined;
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < 1900 || n > 2100) return undefined;
+  return n;
 }
 
 interface TesisFacets {
@@ -38,18 +44,30 @@ interface TesisFacets {
 }
 
 let cachedFacets: { expiresAt: number; totalCatalogo: number; facets: TesisFacets } | null = null;
+let inFlightFacetsPromise: Promise<{ totalCatalogo: number; facets: TesisFacets } | null> | null = null;
 
-async function getSupabaseFacetsAndTotal(
+// Caché acotada para consultas aiMode (evita gastar cuota Gemini ante búsquedas repetidas)
+const aiQueryCache = new Map<string, { expiresAt: number; result: NaturalSearchInterpretation }>();
+const MAX_AI_QUERY_CACHE = 120;
+
+async function getCachedAiInterpretation(rawQ: string): Promise<NaturalSearchInterpretation> {
+  const key = normalizeStr(rawQ);
+  const now = Date.now();
+  const hit = aiQueryCache.get(key);
+  if (hit && now < hit.expiresAt) return hit.result;
+
+  const result = await interpretNaturalSearchQuery(rawQ);
+  if (aiQueryCache.size >= MAX_AI_QUERY_CACHE) {
+    const oldest = aiQueryCache.keys().next().value;
+    if (oldest) aiQueryCache.delete(oldest);
+  }
+  aiQueryCache.set(key, { expiresAt: now + 300_000, result });
+  return result;
+}
+
+async function computeSupabaseFacetsAndTotal(
   supabaseAdmin: NonNullable<ReturnType<typeof getSupabaseAdminClient>>
 ): Promise<{ totalCatalogo: number; facets: TesisFacets } | null> {
-  const now = Date.now();
-  if (cachedFacets && now < cachedFacets.expiresAt) {
-    return {
-      totalCatalogo: cachedFacets.totalCatalogo,
-      facets: cachedFacets.facets,
-    };
-  }
-
   const { count, error: countErr } = await supabaseAdmin
     .from("fcm_tesis")
     .select("id", { count: "exact", head: true })
@@ -62,7 +80,6 @@ async function getSupabaseFacetsAndTotal(
   const areaCounts = new Map<string, number>();
   const temaCounts = new Map<string, number>();
 
-  // Escanear columnas ligeras en lotes paralelos de 1000 (hasta 80,000 filas) con caché de 10 min
   const maxScan = Math.min(totalCatalogo, 80000);
   const batchSize = 1000;
   const offsets: number[] = [];
@@ -121,38 +138,52 @@ async function getSupabaseFacetsAndTotal(
     totalCatalogo,
     facets: { universidades, areas, temasPopulares },
   };
-  cachedFacets = { ...result, expiresAt: now + 600_000 };
+  cachedFacets = { ...result, expiresAt: Date.now() + 600_000 };
   return result;
+}
+
+async function getSupabaseFacetsAndTotal(
+  supabaseAdmin: NonNullable<ReturnType<typeof getSupabaseAdminClient>>
+): Promise<{ totalCatalogo: number; facets: TesisFacets } | null> {
+  if (cachedFacets && Date.now() < cachedFacets.expiresAt) {
+    return {
+      totalCatalogo: cachedFacets.totalCatalogo,
+      facets: cachedFacets.facets,
+    };
+  }
+  // Single-flight deduplication: evita amplificación concurrente cuando expira la caché
+  if (!inFlightFacetsPromise) {
+    inFlightFacetsPromise = computeSupabaseFacetsAndTotal(supabaseAdmin).finally(() => {
+      inFlightFacetsPromise = null;
+    });
+  }
+  return inFlightFacetsPromise;
 }
 
 /**
  * GET /api/public/tesis
- * Devuelve tesis aprobadas con filtrado y paginación en servidor (Postgres/Supabase)
- * soportando miles de tesis en milisegundos sin pérdida de rendimiento.
  */
 export async function GET(req: NextRequest) {
-  // Leer searchParams fuera del try/catch para que Next.js 16 (cacheComponents)
-  // detecte correctamente la ruta como dinámica sin atrapar NEXT_PRERENDER_INTERRUPTED.
   const sp = req.nextUrl.searchParams;
   try {
     const rawQ = (sp.get("q") || "").trim().slice(0, 300);
     const aiMode = sp.get("aiMode") === "true";
-    let universidad = (sp.get("universidad") || "").trim();
-    let area = (sp.get("area") || "").trim();
-    const tema = (sp.get("tema") || "").trim();
-    const autor = (sp.get("autor") || "").trim();
-    const asesor = (sp.get("asesor") || "").trim();
-    let grado = (sp.get("grado") || "").trim();
-    let anioMin = sp.get("anioMin") ? Number(sp.get("anioMin")) : undefined;
-    let anioMax = sp.get("anioMax") ? Number(sp.get("anioMax")) : undefined;
-    const page = Math.max(1, Number(sp.get("page") || "1") || 1);
-    const pageSize = Math.min(40, Math.max(6, Number(sp.get("pageSize") || "20") || 20));
+    let universidad = (sp.get("universidad") || "").trim().slice(0, 140);
+    let area = (sp.get("area") || "").trim().slice(0, 120);
+    const tema = (sp.get("tema") || "").trim().slice(0, 80);
+    const autor = (sp.get("autor") || "").trim().slice(0, 120);
+    const asesor = (sp.get("asesor") || "").trim().slice(0, 120);
+    let grado = (sp.get("grado") || "").trim().slice(0, 40);
+    let anioMin = parseOptionalYear(sp.get("anioMin"));
+    let anioMax = parseOptionalYear(sp.get("anioMax"));
+    const page = Math.max(1, Math.min(500, Math.floor(Number(sp.get("page") || "1") || 1)));
+    const pageSize = Math.min(40, Math.max(6, Math.floor(Number(sp.get("pageSize") || "20") || 20)));
 
     let aiInterpretation: NaturalSearchInterpretation | null = null;
     let searchTerms: string[] = [];
 
     if (aiMode && rawQ.length >= 3) {
-      aiInterpretation = await interpretNaturalSearchQuery(rawQ);
+      aiInterpretation = await getCachedAiInterpretation(rawQ);
       searchTerms = aiInterpretation.queryTerms;
       if (!universidad && aiInterpretation.universidad) {
         universidad = aiInterpretation.universidad;
@@ -163,10 +194,10 @@ export async function GET(req: NextRequest) {
       if (!grado && aiInterpretation.grado) {
         grado = aiInterpretation.grado;
       }
-      if (!anioMin && aiInterpretation.anioMin) {
+      if (!anioMin && aiInterpretation.anioMin && Number.isInteger(aiInterpretation.anioMin)) {
         anioMin = aiInterpretation.anioMin;
       }
-      if (!anioMax && aiInterpretation.anioMax) {
+      if (!anioMax && aiInterpretation.anioMax && Number.isInteger(aiInterpretation.anioMax)) {
         anioMax = aiInterpretation.anioMax;
       }
     } else if (rawQ) {
@@ -199,10 +230,10 @@ export async function GET(req: NextRequest) {
           if (grado) {
             q = q.eq("grado", grado);
           }
-          if (anioMin && !Number.isNaN(anioMin)) {
+          if (anioMin !== undefined) {
             q = q.gte("anio", anioMin);
           }
-          if (anioMax && !Number.isNaN(anioMax)) {
+          if (anioMax !== undefined) {
             q = q.lte("anio", anioMax);
           }
           if (tema) {
@@ -210,7 +241,6 @@ export async function GET(req: NextRequest) {
           }
           if (cleanTerms.length > 0) {
             if (aiMode) {
-              // Modo IA: coincide cualquiera de los términos temáticos en los campos principales
               const clauses = cleanTerms.flatMap((term) => [
                 `titulo.ilike.%${term}%`,
                 `facultad_escuela.ilike.%${term}%`,
@@ -220,7 +250,6 @@ export async function GET(req: NextRequest) {
               ]);
               q = q.or(clauses.join(","));
             } else {
-              // Modo exacto: todos los términos deben aparecer en algún campo
               for (const term of cleanTerms) {
                 q = q.or(
                   [
@@ -241,13 +270,14 @@ export async function GET(req: NextRequest) {
         const from = (page - 1) * pageSize;
         const to = from + pageSize - 1;
 
-        // Caso especial: filtro por autor o asesor (columnas text[] -> escaneo ligero por lotes)
+        // Filtro por autor o asesor acotado a 15,000 filas máximo por petición para prevenir DoS
         if (autor || asesor) {
           const normAutor = normalizeStr(autor);
           const normAsesor = normalizeStr(asesor);
           const matchingIds: string[] = [];
           const batchSize = 1000;
-          for (let offset = 0; offset < 80000; offset += batchSize) {
+          const MAX_AUTHOR_SCAN_ROWS = 15000;
+          for (let offset = 0; offset < MAX_AUTHOR_SCAN_ROWS; offset += batchSize) {
             const { data: batch, error: bErr } = await buildFilteredQuery("id,autores,asesores")
               .order("anio", { ascending: false })
               .order("created_at", { ascending: false })
@@ -283,6 +313,7 @@ export async function GET(req: NextRequest) {
             const { data: fullRows } = await supabaseAdmin
               .from("fcm_tesis")
               .select("*")
+              .eq("estado", "aprobado")
               .in("id", pageIds);
             const rowMap = new Map(
               ((fullRows || []) as TesisItem[]).map((r) => [r.id, r])
@@ -309,7 +340,6 @@ export async function GET(req: NextRequest) {
           );
         }
 
-        // Caso principal (99%): paginación directa en Postgres (<60ms incluso con 10,000+ filas)
         const { data, count, error } = await buildFilteredQuery("*", true)
           .order("anio", { ascending: false })
           .order("created_at", { ascending: false })
@@ -337,7 +367,7 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // Fallback en memoria (solo si Supabase no está configurado o aún no tiene la tabla)
+    // Fallback en memoria (solo si Supabase no está configurado)
     const todasAprobadas = getMemoryTesis().filter((t) => t.estado === "aprobado");
     const universidades = Array.from(
       new Set(todasAprobadas.map((t) => t.universidad).filter(Boolean))
@@ -368,8 +398,8 @@ export async function GET(req: NextRequest) {
       if (normUni && !normalizeStr(t.universidad).includes(normUni)) return false;
       if (normArea && !normalizeStr(t.area_conocimiento).includes(normArea)) return false;
       if (normGrado && normalizeStr(t.grado) !== normGrado) return false;
-      if (anioMin && !Number.isNaN(anioMin) && t.anio < anioMin) return false;
-      if (anioMax && !Number.isNaN(anioMax) && t.anio > anioMax) return false;
+      if (anioMin !== undefined && t.anio < anioMin) return false;
+      if (anioMax !== undefined && t.anio > anioMax) return false;
       if (normTema && !(t.temas || []).some((tg) => normalizeStr(tg).includes(normTema))) return false;
       if (normAutor && !(t.autores || []).some((a) => normalizeStr(a).includes(normAutor))) return false;
       if (normAsesor && !(t.asesores || []).some((a) => normalizeStr(a).includes(normAsesor))) return false;
@@ -424,7 +454,7 @@ export async function GET(req: NextRequest) {
     console.error("[PublicTesis GET Err]:", err);
     return NextResponse.json(
       { ok: false, error: "Error consultando el repositorio de tesis." },
-      { status: 500 }
+      { status: 500, headers: { "Cache-Control": "no-store" } }
     );
   }
 }

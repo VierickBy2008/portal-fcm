@@ -23,6 +23,7 @@ import {
   generarHtmlPosterOficial,
   generarHtmlTripticoOficial,
 } from "../../utils/carreraDocumentosGenerator";
+import { sanitizarUrlImagenSegura } from "../../utils/securitySanitizer";
 
 export interface FormCursoMallaState {
   id: string;
@@ -949,7 +950,9 @@ export function AdminMallaTab({
           </div>
 
           <img
-            src={urlImagenCarreraInput || carreraAdminSeleccionada.imagen_referencial_url}
+            src={sanitizarUrlImagenSegura(
+              urlImagenCarreraInput || carreraAdminSeleccionada.imagen_referencial_url
+            )}
             alt={carreraAdminSeleccionada.nombre}
             className="w-full h-48 object-cover rounded-xl shadow-md border border-slate-200 dark:border-slate-800"
           />
@@ -989,6 +992,11 @@ export function AdminMallaTab({
                   };
                   const win = window.open("", "_blank", "width=1200,height=850");
                   if (!win) return;
+                  try {
+                    win.opener = null;
+                  } catch {
+                    // noop
+                  }
                   const facObj = facultades.find((f) => f.id === borrador.facultad_id);
                   const areaObj = areasAcademicas.find((a) => a.id === borrador.area_id);
                   win.document.write(
@@ -1033,6 +1041,11 @@ export function AdminMallaTab({
                   };
                   const win = window.open("", "_blank", "width=1360,height=900");
                   if (!win) return;
+                  try {
+                    win.opener = null;
+                  } catch {
+                    // noop
+                  }
                   const facObj = facultades.find((f) => f.id === borrador.facultad_id);
                   const areaObj = areasAcademicas.find((a) => a.id === borrador.area_id);
                   win.document.write(

@@ -26,6 +26,7 @@ import {
   MALLAS_EXTERNAS_INDEX,
   obtenerMetaMallaExterna,
 } from "@/app/data/mallasDisponiblesIndex";
+import { sanitizarUrlSegura } from "@/app/utils/securitySanitizer";
 
 interface AsistenteVirtualIAProps {
   config: AsistenteIAConfig;
@@ -379,17 +380,21 @@ export function AsistenteVirtualIA({
                 >
                   {m.texto}
 
-                  {m.enlaceUrl && (
-                    <a
-                      href={m.enlaceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#002855] border border-blue-200 font-bold text-[11px] hover:underline dark:bg-blue-950 dark:text-blue-300 dark:border-blue-800"
-                    >
-                      <span>{m.enlaceTexto || "Abrir enlace oficial"}</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  )}
+                  {(() => {
+                    const safeHref = m.enlaceUrl ? sanitizarUrlSegura(m.enlaceUrl) : "#";
+                    if (!safeHref || safeHref === "#") return null;
+                    return (
+                      <a
+                        href={safeHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#002855] border border-blue-200 font-bold text-[11px] hover:underline dark:bg-blue-950 dark:text-blue-300 dark:border-blue-800"
+                      >
+                        <span>{m.enlaceTexto || "Abrir enlace oficial"}</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    );
+                  })()}
 
                   {m.carreraAccion && onExplorarCarrera && (
                     <button

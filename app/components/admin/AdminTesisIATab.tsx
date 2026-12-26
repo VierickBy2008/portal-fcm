@@ -36,7 +36,7 @@ export function AdminTesisIATab({ lanzarToast }: AdminTesisIATabProps) {
   const [limitHarvest, setLimitHarvest] = useState(8);
   const [onlyPeru, setOnlyPeru] = useState(true);
   const [soloTesis, setSoloTesis] = useState(false);
-  const [autoApprove, setAutoApprove] = useState(true);
+  const [autoApprove, setAutoApprove] = useState(false);
   const [oaiUrl, setOaiUrl] = useState("");
   const [setSpec, setSetSpec] = useState("");
   const [cosechando, setCosechando] = useState(false);
@@ -58,10 +58,14 @@ export function AdminTesisIATab({ lanzarToast }: AdminTesisIATabProps) {
           setTotalTesis(Number(data.totalTesis ?? (Array.isArray(data.tesis) ? data.tesis.length : 0)));
           setTotalRecursos(Number(data.totalRecursos ?? (Array.isArray(data.recursos) ? data.recursos.length : 0)));
           if (data.persistenceMode) setPersistenceMode(data.persistenceMode);
+        } else {
+          lanzarToast(`⚠️ ${data?.error || "No se pudo cargar el catálogo académico."}`);
         }
+      } else {
+        lanzarToast(`⚠️ Error HTTP ${res.status} al cargar el catálogo de tesis/recursos.`);
       }
     } catch {
-      // noop
+      lanzarToast("⚠️ Error de red al consultar el catálogo académico.");
     } finally {
       setCargando(false);
     }
