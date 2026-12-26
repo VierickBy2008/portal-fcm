@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Check, ChevronDown, Globe } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Globe } from "lucide-react";
 
 export interface IdiomaPortal {
   code: string;
@@ -34,6 +34,77 @@ const INCLUDED_LANGS = IDIOMAS_PORTAL.map((i) => i.code).join(",");
 const STORAGE_KEY = "mathub_portal_lang";
 const GT_CONTAINER_ID = "mathub-gt-element";
 const GT_SCRIPT_ID = "mathub-gt-script";
+const OVERLAY_MIN_MS = 350;
+const OVERLAY_QUIET_MS = 450;
+const OVERLAY_MAX_MS = 5500;
+const OVERLAY_SKIP_DELAY_MS = 2200;
+
+type OverlayPhase = "preparing" | "translating" | "finishing" | "restoring";
+
+interface OverlayState {
+  visible: boolean;
+  closing: boolean;
+  targetLang: string;
+  fromLang: string;
+  phase: OverlayPhase;
+  showSkip: boolean;
+  errorMsg: string | null;
+}
+
+const INITIAL_OVERLAY_STATE: OverlayState = {
+  visible: false,
+  closing: false,
+  targetLang: "es",
+  fromLang: "es",
+  phase: "preparing",
+  showSkip: false,
+  errorMsg: null,
+};
+
+let overlayState: OverlayState = { ...INITIAL_OVERLAY_STATE };
+const overlayListeners = new Set<(state: OverlayState) => void>();
+let activeRunId = 0;
+let activeObserver: MutationObserver | null = null;
+let activeTimers: number[] = [];
+let preconnectAdded = false;
+let gtScriptState: "idle" | "loading" | "ready" | "error" = "idle";
+const gtReadyQueue: Array<() => void> = [];
+const gtErrorQueue: Array<() => void> = [];
+
+function emitOverlay(partial: Partial<OverlayState>) {
+  overlayState = { ...overlayState, ...partial };
+  overlayListeners.forEach((fn) => fn(overlayState));
+}
+
+function clearActiveTranslationWatches() {
+  if (activeObserver) {
+    activeObserver.disconnect();
+    activeObserver = null;
+  }
+  for (const id of activeTimers) {
+    window.clearTimeout(id);
+  }
+  activeTimers = [];
+}
+
+function clearPreHydrationFlag() {
+  if (typeof document === "undefined") return;
+  document.documentElement.removeAttribute("data-mathub-translating");
+  document.documentElement.removeAttribute("data-mathub-target-lang");
+}
+
+function dismissOverlay(runId?: number) {
+  if (runId !== undefined && runId !== activeRunId) return;
+  clearActiveTranslationWatches();
+  clearPreHydrationFlag();
+  if (!overlayState.visible) return;
+  emitOverlay({ closing: true, showSkip: false });
+  const closeTimer = window.setTimeout(() => {
+    if (runId !== undefined && runId !== activeRunId) return;
+    emitOverlay({ ...INITIAL_OVERLAY_STATE });
+  }, 240);
+  activeTimers.push(closeTimer);
+}
 
 declare global {
   interface Window {
@@ -116,6 +187,22 @@ function setGoogTransCookie(langCode: string) {
   document.cookie = `googtrans=/es/${encodeURIComponent(langCode)}; path=/; SameSite=Lax${secureAttr}`;
 }
 
+function ensurePreconnect() {
+  if (typeof document === "undefined" || preconnectAdded) return;
+  preconnectAdded = true;
+  const origins = [
+    { href: "https://translate.google.com", crossOrigin: false },
+    { href: "https://translate.googleapis.com", crossOrigin: true },
+  ];
+  for (const origin of origins) {
+    const link = document.createElement("link");
+    link.rel = "preconnect";
+    link.href = origin.href;
+    if (origin.crossOrigin) link.crossOrigin = "anonymous";
+    document.head.appendChild(link);
+  }
+}
+
 function ensureGtContainer() {
   if (typeof document === "undefined") return;
   if (document.getElementById(GT_CONTAINER_ID)) return;
@@ -128,15 +215,34 @@ function ensureGtContainer() {
   document.body.appendChild(div);
 }
 
-function loadGoogleTranslateScript(onReady: () => void) {
+function flushGtReady() {
+  gtScriptState = "ready";
+  while (gtReadyQueue.length > 0) {
+    const cb = gtReadyQueue.shift();
+    cb?.();
+  }
+  gtErrorQueue.length = 0;
+}
+
+function flushGtError() {
+  gtScriptState = "error";
+  while (gtErrorQueue.length > 0) {
+    const cb = gtErrorQueue.shift();
+    cb?.();
+  }
+  gtReadyQueue.length = 0;
+}
+
+function loadGoogleTranslateScript(onReady: () => void, onError?: () => void) {
   if (typeof window === "undefined" || typeof document === "undefined") return;
+  ensurePreconnect();
   patchDomForReactWithTranslator();
   ensureGtContainer();
 
   const tryInit = () => {
     if (window.__mathubGtReady) {
-      onReady();
-      return;
+      flushGtReady();
+      return true;
     }
     const TE = window.google?.translate?.TranslateElement;
     if (TE) {
@@ -153,15 +259,32 @@ function loadGoogleTranslateScript(onReady: () => void) {
       } catch {
         // Ignorar si ya fue montado
       }
-      onReady();
+      flushGtReady();
+      return true;
     }
+    return false;
   };
 
-  if (document.getElementById(GT_SCRIPT_ID)) {
-    tryInit();
+  if (gtScriptState === "ready" || window.__mathubGtReady) {
+    onReady();
     return;
   }
 
+  gtReadyQueue.push(onReady);
+  if (onError) gtErrorQueue.push(onError);
+
+  if (document.getElementById(GT_SCRIPT_ID)) {
+    if (gtScriptState === "error") {
+      // Reintentar si falló previamente
+      document.getElementById(GT_SCRIPT_ID)?.remove();
+      gtScriptState = "idle";
+    } else {
+      tryInit();
+      return;
+    }
+  }
+
+  gtScriptState = "loading";
   window.googleTranslateElementInit = () => {
     tryInit();
   };
@@ -171,23 +294,61 @@ function loadGoogleTranslateScript(onReady: () => void) {
   script.src =
     "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
   script.async = true;
+  script.onerror = () => {
+    flushGtError();
+  };
   document.head.appendChild(script);
 }
 
-function applyComboLanguage(langCode: string, attemptsLeft = 24) {
-  if (typeof document === "undefined") return;
-  const combo = document.querySelector<HTMLSelectElement>(
-    ".goog-te-combo"
+function isSensitiveLocationNow(): boolean {
+  if (typeof window === "undefined") return false;
+  const path = (window.location.pathname || "").toLowerCase();
+  const hash = (window.location.hash || "").toLowerCase();
+  return (
+    path.startsWith("/admin") ||
+    path.startsWith("/tutorias") ||
+    hash.startsWith("#/admin") ||
+    hash.startsWith("#/tutorias")
   );
+}
+
+/**
+ * Calienta la conexión y descarga el script de traducción cuando el usuario
+ * muestra intención (hover/focus o apertura del selector), sin enviar texto
+ * del sitio ni traducir nada hasta que elija un idioma.
+ */
+function warmUpGoogleTranslate() {
+  if (typeof window === "undefined") return;
+  if (isSensitiveLocationNow()) return;
+  if (gtScriptState === "ready" || gtScriptState === "loading") return;
+  ensurePreconnect();
+  loadGoogleTranslateScript(() => {
+    // Listo en caché en segundo plano para respuesta inmediata al hacer clic
+  });
+}
+
+function applyComboLanguage(
+  langCode: string,
+  runId: number,
+  onDispatched?: () => void,
+  attemptsLeft = 100
+) {
+  if (typeof document === "undefined" || runId !== activeRunId) return;
+  const combo = document.querySelector<HTMLSelectElement>(".goog-te-combo");
   if (combo) {
     if (combo.value !== langCode) {
       combo.value = langCode;
     }
     combo.dispatchEvent(new Event("change", { bubbles: true }));
+    onDispatched?.();
     return;
   }
   if (attemptsLeft > 0) {
-    window.setTimeout(() => applyComboLanguage(langCode, attemptsLeft - 1), 150);
+    const t = window.setTimeout(
+      () => applyComboLanguage(langCode, runId, onDispatched, attemptsLeft - 1),
+      50
+    );
+    activeTimers.push(t);
   }
 }
 
@@ -196,6 +357,381 @@ function applyDocumentDirection(langCode: string) {
   const found = IDIOMAS_PORTAL.find((i) => i.code === langCode);
   document.documentElement.lang = langCode;
   document.documentElement.dir = found?.rtl ? "rtl" : "ltr";
+}
+
+function snapshotVisibleText(): string[] {
+  if (typeof document === "undefined") return [];
+  const root = document.querySelector("main") || document.body;
+  const nodes = root.querySelectorAll("h1, h2, h3, nav button, header a, p");
+  const out: string[] = [];
+  for (let i = 0; i < nodes.length && out.length < 10; i++) {
+    const el = nodes[i];
+    if (el.closest(".notranslate") || el.closest("[data-mathub-overlay]")) continue;
+    const text = (el.textContent || "").trim();
+    if (text.length >= 3) out.push(text.slice(0, 80));
+  }
+  return out;
+}
+
+function isInsideIgnoredElement(node: Node | null): boolean {
+  if (!node) return true;
+  const el = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+  if (!el) return true;
+  return Boolean(
+    el.closest("[data-mathub-overlay]") ||
+      el.closest(`#${GT_CONTAINER_ID}`) ||
+      el.closest(".notranslate")
+  );
+}
+
+/**
+ * Observa las mutaciones reales de Google Translate (`translated-ltr`/`rtl`,
+ * etiquetas `<font>` y reemplazos de texto) y cierra la pantalla de carga
+ * cuando el DOM se estabiliza.
+ */
+function watchUntilTranslated(runId: number, baselineTexts: string[]) {
+  if (typeof document === "undefined" || runId !== activeRunId) return;
+  const startedAt = Date.now();
+  let sawTranslationSignal = false;
+  let finishingScheduled = false;
+  let quietTimer: number | null = null;
+
+  const finishWhenMinElapsed = () => {
+    if (runId !== activeRunId || finishingScheduled) return;
+    finishingScheduled = true;
+    emitOverlay({ phase: "finishing" });
+    const elapsed = Date.now() - startedAt;
+    const remaining = Math.max(0, OVERLAY_MIN_MS - elapsed);
+    const t = window.setTimeout(() => {
+      dismissOverlay(runId);
+    }, Math.max(120, remaining));
+    activeTimers.push(t);
+  };
+
+  const scheduleQuietCheck = () => {
+    if (runId !== activeRunId || finishingScheduled) return;
+    if (quietTimer !== null) window.clearTimeout(quietTimer);
+    quietTimer = window.setTimeout(() => {
+      if (runId !== activeRunId || finishingScheduled) return;
+      finishWhenMinElapsed();
+    }, OVERLAY_QUIET_MS);
+    activeTimers.push(quietTimer);
+  };
+
+  const markSignal = () => {
+    if (!sawTranslationSignal) {
+      sawTranslationSignal = true;
+      emitOverlay({ phase: "translating" });
+    }
+    scheduleQuietCheck();
+  };
+
+  const html = document.documentElement;
+  const alreadyMarkedTranslated =
+    html.classList.contains("translated-ltr") ||
+    html.classList.contains("translated-rtl");
+
+  const observer = new MutationObserver((mutations) => {
+    if (runId !== activeRunId) return;
+    for (const m of mutations) {
+      if (m.target === html && m.type === "attributes" && m.attributeName === "class") {
+        if (
+          html.classList.contains("translated-ltr") ||
+          html.classList.contains("translated-rtl")
+        ) {
+          markSignal();
+          return;
+        }
+        continue;
+      }
+
+      if (isInsideIgnoredElement(m.target)) continue;
+
+      if (m.type === "characterData") {
+        markSignal();
+        return;
+      }
+
+      if (m.type === "childList") {
+        for (let i = 0; i < m.addedNodes.length; i++) {
+          const added = m.addedNodes[i];
+          if (
+            added.nodeType === Node.ELEMENT_NODE &&
+            (added as Element).tagName === "FONT"
+          ) {
+            markSignal();
+            return;
+          }
+        }
+      }
+    }
+  });
+
+  observer.observe(html, { attributes: true, attributeFilter: ["class"] });
+  observer.observe(document.body, {
+    childList: true,
+    characterData: true,
+    subtree: true,
+  });
+  activeObserver = observer;
+
+  // Chequeo rápido de texto por si Google Translate mutó en lote antes del primer tick
+  const pollText = window.setInterval(() => {
+    if (runId !== activeRunId || finishingScheduled) {
+      window.clearInterval(pollText);
+      return;
+    }
+    if (
+      html.classList.contains("translated-ltr") ||
+      html.classList.contains("translated-rtl")
+    ) {
+      if (!sawTranslationSignal) markSignal();
+    }
+    const current = snapshotVisibleText();
+    if (
+      baselineTexts.length > 0 &&
+      current.length > 0 &&
+      baselineTexts.some((txt, idx) => current[idx] && current[idx] !== txt)
+    ) {
+      markSignal();
+    }
+  }, 180);
+  // Registrar limpieza como timeout wrapper? Guardamos también el cleanup en disconnect
+  const origDisconnect = observer.disconnect.bind(observer);
+  observer.disconnect = () => {
+    window.clearInterval(pollText);
+    origDisconnect();
+  };
+
+  if (alreadyMarkedTranslated) {
+    // Si ya estaba traducida, dar una ventana corta para captar el nuevo idioma
+    const t = window.setTimeout(() => {
+      if (!sawTranslationSignal && runId === activeRunId) {
+        scheduleQuietCheck();
+      }
+    }, 1100);
+    activeTimers.push(t);
+  }
+
+  // Botón discreto "Continuar ahora" si la red demora
+  const skipTimer = window.setTimeout(() => {
+    if (runId === activeRunId && !finishingScheduled) {
+      emitOverlay({ showSkip: true });
+    }
+  }, OVERLAY_SKIP_DELAY_MS);
+  activeTimers.push(skipTimer);
+
+  // Tope de seguridad para nunca bloquear al usuario
+  const maxTimer = window.setTimeout(() => {
+    if (runId === activeRunId) {
+      dismissOverlay(runId);
+    }
+  }, OVERLAY_MAX_MS);
+  activeTimers.push(maxTimer);
+}
+
+function startTranslationFlow(langCode: string, fromLang: string) {
+  activeRunId += 1;
+  const runId = activeRunId;
+  clearActiveTranslationWatches();
+
+  const baselineTexts = snapshotVisibleText();
+
+  emitOverlay({
+    visible: true,
+    closing: false,
+    targetLang: langCode,
+    fromLang,
+    phase: gtScriptState === "ready" ? "translating" : "preparing",
+    showSkip: false,
+    errorMsg: null,
+  });
+
+  // Una vez que React pintó la pantalla oficial, retirar el splash CSS inicial
+  window.requestAnimationFrame(() => {
+    if (runId === activeRunId) {
+      clearPreHydrationFlag();
+    }
+  });
+
+  loadGoogleTranslateScript(
+    () => {
+      if (runId !== activeRunId) return;
+      emitOverlay({ phase: "translating" });
+      watchUntilTranslated(runId, baselineTexts);
+      applyComboLanguage(langCode, runId);
+    },
+    () => {
+      if (runId !== activeRunId) return;
+      emitOverlay({
+        errorMsg: "No se pudo conectar con el servicio de traducción.",
+      });
+      const t = window.setTimeout(() => dismissOverlay(runId), 1400);
+      activeTimers.push(t);
+    }
+  );
+
+  // Tope global por si el script no responde ni dispara onerror (ej. firewall)
+  const hardTimeout = window.setTimeout(() => {
+    if (runId === activeRunId && overlayState.visible) {
+      dismissOverlay(runId);
+    }
+  }, OVERLAY_MAX_MS + 1200);
+  activeTimers.push(hardTimeout);
+}
+
+/**
+ * Pantalla oficial de carga de traducción MATHUB.
+ * Montar una única vez en la raíz del portal (`app/page.tsx`).
+ */
+export function TranslationOverlay() {
+  const [state, setState] = useState<OverlayState>(overlayState);
+
+  useEffect(() => {
+    setState(overlayState);
+    const listener = (next: OverlayState) => setState(next);
+    overlayListeners.add(listener);
+    return () => {
+      overlayListeners.delete(listener);
+    };
+  }, []);
+
+  if (!state.visible) return null;
+
+  const target =
+    IDIOMAS_PORTAL.find((i) => i.code === state.targetLang) || IDIOMAS_PORTAL[0];
+  const origin =
+    IDIOMAS_PORTAL.find((i) => i.code === state.fromLang) || IDIOMAS_PORTAL[0];
+
+  const isRestoring = state.phase === "restoring";
+
+  const statusText = state.errorMsg
+    ? state.errorMsg
+    : isRestoring
+      ? "Restaurando la edición original en español…"
+      : state.phase === "preparing"
+        ? `Preparando traducción a ${target.native}…`
+        : state.phase === "finishing"
+          ? "Ajustando diseño, menús y tipografía…"
+          : `Traduciendo el portal a ${target.native}…`;
+
+  return (
+    <div
+      data-mathub-overlay="true"
+      translate="no"
+      role="status"
+      aria-live="polite"
+      aria-busy={!state.closing}
+      className={`notranslate fixed inset-0 z-[9999] flex items-center justify-center p-6 transition-opacity duration-200 ${
+        state.closing ? "opacity-0 pointer-events-none" : "opacity-100"
+      }`}
+      style={{
+        background:
+          "radial-gradient(circle at 20% 20%, rgba(176,21,26,0.22), transparent 46%), radial-gradient(circle at 82% 78%, rgba(217,119,6,0.16), transparent 42%), linear-gradient(145deg, #001126 0%, #00234d 52%, #021836 100%)",
+        transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
+      }}
+    >
+      <div
+        className={`relative w-full max-w-md rounded-3xl border border-white/15 bg-white/[0.06] backdrop-blur-xl shadow-2xl px-8 py-9 text-center text-white transition-transform duration-200 ${
+          state.closing ? "scale-[0.98]" : "scale-100"
+        }`}
+        style={{
+          transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
+        }}
+      >
+        {/* Acento superior institucional */}
+        <div
+          className="absolute inset-x-10 top-0 h-[2px] rounded-full"
+          style={{
+            background:
+              "linear-gradient(90deg, transparent 0%, #fbbf24 35%, #d11d22 65%, transparent 100%)",
+          }}
+        />
+
+        {/* Emblema oficial MATHUB con anillo de carga */}
+        <div className="relative mx-auto w-24 h-24 flex items-center justify-center mb-5">
+          <div
+            aria-hidden="true"
+            className="mathub-tr-spinner absolute inset-0 rounded-full border-2 border-white/15 border-t-amber-300 border-r-red-400"
+          />
+          <div className="w-[74px] h-[74px] rounded-2xl bg-[#001a3a]/85 border border-white/15 shadow-lg flex items-center justify-center p-2.5">
+            <img
+              src="/mathub-logo.svg"
+              alt="Logo Oficial MATHUB"
+              width={54}
+              height={54}
+              className="w-full h-full object-contain select-none"
+            />
+          </div>
+        </div>
+
+        {/* Marca oficial */}
+        <div className="flex items-center justify-center gap-2 mb-3">
+          <span className="text-xl font-extrabold tracking-[0.2em] text-white leading-none">
+            MATHUB
+          </span>
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-[#9e1419] border border-red-300/30 text-white">
+            Campus 2026
+          </span>
+        </div>
+
+        {/* Chip de transición de idioma */}
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-100 mb-4">
+          <Globe className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+          {isRestoring ? (
+            <span className="text-amber-200 font-bold">ES · Español</span>
+          ) : (
+            <>
+              <span className="font-mono text-[11px] opacity-80">{origin.short}</span>
+              <ArrowRight className="w-3 h-3 text-amber-300 shrink-0" />
+              <span className="font-mono text-[11px] text-amber-300 font-bold">
+                {target.short}
+              </span>
+              <span className="text-white font-bold">{target.native}</span>
+            </>
+          )}
+        </div>
+
+        {/* Estado actual */}
+        <p className="text-sm text-blue-100/90 font-medium leading-relaxed mb-5 min-h-[1.5rem]">
+          {statusText}
+        </p>
+
+        {/* Barra de progreso acelerada por GPU */}
+        <div
+          aria-hidden="true"
+          className="relative h-1.5 w-full rounded-full bg-white/10 overflow-hidden"
+        >
+          <div
+            className={`h-full w-full rounded-full ${
+              state.phase === "finishing" ? "" : "mathub-tr-bar-fill"
+            }`}
+            style={{
+              background:
+                "linear-gradient(90deg, #b0151a 0%, #fbbf24 55%, #ffffff 100%)",
+              transform: state.phase === "finishing" ? "scaleX(1)" : undefined,
+              transformOrigin: "left center",
+              transition: "transform 220ms cubic-bezier(0.23, 1, 0.32, 1)",
+            }}
+          />
+        </div>
+
+        <p className="mt-4 text-[11px] text-blue-200/70">
+          Comunidad Académica Universitaria
+        </p>
+
+        {state.showSkip && !state.errorMsg && (
+          <button
+            type="button"
+            onClick={() => dismissOverlay()}
+            className="mt-4 inline-flex items-center justify-center px-4 py-1.5 rounded-full text-xs font-semibold text-amber-200 bg-white/10 hover:bg-white/20 border border-white/15 transition-colors cursor-pointer"
+          >
+            Continuar ahora
+          </button>
+        )}
+      </div>
+    </div>
+  );
 }
 
 interface LanguageSelectorProps {
@@ -215,11 +751,27 @@ export function LanguageSelector({
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    const unsub = (next: OverlayState) => {
+      setCargando(next.visible && !next.closing);
+    };
+    overlayListeners.add(unsub);
+    return () => {
+      overlayListeners.delete(unsub);
+    };
+  }, []);
+
+  useEffect(() => {
     if (typeof window === "undefined") return;
-    if (disabledOnSensitiveRoute) {
+    if (disabledOnSensitiveRoute || isSensitiveLocationNow()) {
+      clearActiveTranslationWatches();
+      clearPreHydrationFlag();
+      if (overlayState.visible) {
+        emitOverlay({ ...INITIAL_OVERLAY_STATE });
+      }
       applyDocumentDirection("es");
       return;
     }
+
     const cookieLang = readGoogTransLang();
     setIdiomaActual(cookieLang);
     try {
@@ -230,11 +782,14 @@ export function LanguageSelector({
     applyDocumentDirection(cookieLang);
 
     if (cookieLang !== "es") {
-      loadGoogleTranslateScript(() => {
-        applyComboLanguage(cookieLang);
-      });
+      // Solo la instancia principal (navbar) inicia la carga automática para evitar duplicados
+      if (variant === "navbar") {
+        startTranslationFlow(cookieLang, "es");
+      }
+    } else {
+      clearPreHydrationFlag();
     }
-  }, [disabledOnSensitiveRoute]);
+  }, [disabledOnSensitiveRoute, variant]);
 
   useEffect(() => {
     if (!abierto || variant !== "navbar") return;
@@ -254,6 +809,11 @@ export function LanguageSelector({
     };
   }, [abierto, variant]);
 
+  const handleIntentWarmUp = () => {
+    if (disabledOnSensitiveRoute) return;
+    warmUpGoogleTranslate();
+  };
+
   const seleccionarIdioma = (lang: IdiomaPortal) => {
     setAbierto(false);
     onSelected?.();
@@ -261,6 +821,7 @@ export function LanguageSelector({
     if (disabledOnSensitiveRoute) return;
     if (lang.code === idiomaActual) return;
 
+    const prevLang = idiomaActual;
     setIdiomaActual(lang.code);
     try {
       window.localStorage.setItem(STORAGE_KEY, lang.code);
@@ -271,16 +832,25 @@ export function LanguageSelector({
     applyDocumentDirection(lang.code);
 
     if (lang.code === "es") {
-      // Recarga limpia para eliminar nodos <font> de Google Translate y volver al español original
-      window.location.reload();
+      // Mostrar pantalla oficial de restauración antes de recargar limpiamente
+      activeRunId += 1;
+      clearActiveTranslationWatches();
+      emitOverlay({
+        visible: true,
+        closing: false,
+        targetLang: "es",
+        fromLang: prevLang,
+        phase: "restoring",
+        showSkip: false,
+        errorMsg: null,
+      });
+      window.setTimeout(() => {
+        window.location.reload();
+      }, 180);
       return;
     }
 
-    setCargando(true);
-    loadGoogleTranslateScript(() => {
-      applyComboLanguage(lang.code);
-      window.setTimeout(() => setCargando(false), 700);
-    });
+    startTranslationFlow(lang.code, prevLang);
   };
 
   const actualObj =
@@ -288,7 +858,11 @@ export function LanguageSelector({
 
   if (variant === "mobile") {
     return (
-      <div className="space-y-2.5 notranslate" translate="no">
+      <div
+        className="space-y-2.5 notranslate"
+        translate="no"
+        onTouchStart={handleIntentWarmUp}
+      >
         <div className="flex items-center justify-between text-xs font-bold text-blue-200 px-1">
           <span className="inline-flex items-center gap-1.5">
             <Globe className="w-3.5 h-3.5 text-amber-300" />
@@ -306,7 +880,7 @@ export function LanguageSelector({
                 key={lang.code}
                 type="button"
                 onClick={() => seleccionarIdioma(lang)}
-                className={`px-2.5 py-2 rounded-lg text-left text-xs flex items-center justify-between gap-1.5 cursor-pointer transition-colors ${
+                className={`px-2.5 py-2 rounded-lg text-left text-xs flex items-center justify-between gap-1.5 cursor-pointer transition-colors active:scale-[0.97] ${
                   activo
                     ? "bg-amber-400 text-[#002855] font-bold"
                     : "bg-white/10 text-white/90 hover:bg-white/20 font-medium"
@@ -335,12 +909,17 @@ export function LanguageSelector({
     <div ref={containerRef} className="relative notranslate" translate="no">
       <button
         type="button"
-        onClick={() => setAbierto((v) => !v)}
+        onMouseEnter={handleIntentWarmUp}
+        onFocus={handleIntentWarmUp}
+        onClick={() => {
+          handleIntentWarmUp();
+          setAbierto((v) => !v);
+        }}
         aria-haspopup="listbox"
         aria-expanded={abierto}
         aria-label={`Idioma actual: ${actualObj.label}. Cambiar idioma`}
         title={`Idioma: ${actualObj.label}`}
-        className={`h-9 px-2.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer border ${
+        className={`h-9 px-2.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer border active:scale-[0.97] ${
           idiomaActual !== "es"
             ? "bg-amber-400/20 border-amber-300/60 text-amber-200 hover:bg-amber-400/30"
             : "bg-transparent border-white/15 text-blue-100 hover:text-white hover:bg-white/10"
@@ -359,7 +938,7 @@ export function LanguageSelector({
         <div
           role="listbox"
           aria-label="Seleccionar idioma del portal"
-          className="absolute right-0 mt-2 w-72 sm:w-80 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-3 z-50 text-slate-800 dark:text-slate-100"
+          className="absolute right-0 mt-2 w-72 sm:w-80 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-3 z-50 text-slate-800 dark:text-slate-100 origin-top-right"
         >
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2 mb-2 px-1">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#002855] dark:text-blue-300 inline-flex items-center gap-1.5">
@@ -381,7 +960,7 @@ export function LanguageSelector({
                   role="option"
                   aria-selected={activo}
                   onClick={() => seleccionarIdioma(lang)}
-                  className={`px-2.5 py-2 rounded-xl text-left transition-colors cursor-pointer flex items-center justify-between gap-1.5 ${
+                  className={`px-2.5 py-2 rounded-xl text-left transition-colors cursor-pointer flex items-center justify-between gap-1.5 active:scale-[0.98] ${
                     activo
                       ? "bg-[#002855] text-white"
                       : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200"
