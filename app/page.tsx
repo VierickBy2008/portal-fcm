@@ -110,11 +110,7 @@ import {
   TUTORIAS_IA_INICIAL,
 } from "@/app/data/portalExtrasData";
 import { AccesibilidadWidget } from "@/app/components/ui/AccesibilidadWidget";
-import {
-  LanguageSelector,
-  TranslationOverlay,
-  triggerRouteTranslationCover,
-} from "@/app/components/ui/LanguageSelector";
+import { LanguageSelector, nudgeRouteTranslation } from "@/app/components/ui/LanguageSelector";
 import { AsistenteVirtualIA } from "@/app/components/ui/AsistenteVirtualIA";
 import { CalendarioAcademicoSection } from "@/app/components/views/CalendarioAcademicoSection";
 import { AdminExtrasTab } from "@/app/components/admin/AdminExtrasTab";
@@ -671,7 +667,7 @@ export default function PortalFacultadCienciasMatematicas() {
       const idCarreraFinal = params?.carreraId || carreraSeleccionadaId;
       const idNoticiaFinal = params?.noticiaId || noticiaSeleccionadaId;
 
-      // Cubrir al instante el cambio de sección si el portal está traducido a otro idioma
+      // Empujar al traductor en segundo plano al cambiar de sección SPA (sin pantalla de carga)
       const docenteCarreraFinal = params?.docenteCarrera || filtroDocenteCarrera;
       const cambioDeSeccion =
         nuevaVista !== vistaActual ||
@@ -681,7 +677,7 @@ export default function PortalFacultadCienciasMatematicas() {
         idNoticiaFinal !== noticiaSeleccionadaId ||
         docenteCarreraFinal !== filtroDocenteCarrera;
       if (cambioDeSeccion) {
-        triggerRouteTranslationCover(nuevaVista);
+        nudgeRouteTranslation(nuevaVista);
       }
 
       if (params?.areaId) setAreaSeleccionadaId(params.areaId);
@@ -3351,9 +3347,6 @@ Universidad Nacional Mayor de San Marcos`;
       data-portal-theme={disenoPortadaActivo}
       className={`min-h-screen bg-slate-50 dark:bg-[#070b14] text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-blue-900 selection:text-white transition-colors duration-300 ${modoOscuro ? "dark" : ""}`}
     >
-      <TranslationOverlay
-        routeKey={`${vistaActual}|${areaSeleccionadaId}|${facultadSeleccionadaId || ""}|${carreraSeleccionadaId}|${noticiaSeleccionadaId}|${filtroDocenteCarrera}`}
-      />
       {toast && (
         <div className="toast-slide-gpu fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-xl bg-[#002855] border-l-4 border-red-600 shadow-2xl text-xs sm:text-sm font-semibold text-white">
           <Sparkles className="w-4 h-4 text-red-400 shrink-0" />
