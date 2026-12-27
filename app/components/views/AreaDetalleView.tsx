@@ -40,6 +40,12 @@ import {
 } from "@/app/data/universidadesPeruData";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
 import { useI18n } from "@/app/i18n/I18nProvider";
+import {
+  EXPLORER_LABELS,
+  formatLabel,
+  getAreaI18n,
+  getCareerNameI18n,
+} from "@/app/i18n/catalogTranslations";
 
 interface AreaDetalleViewProps {
   areasAcademicas: AreaAcademica[];
@@ -77,7 +83,8 @@ export function AreaDetalleView({
   navegarACarrera,
   handleDescargarTripticoPorCarrera,
 }: AreaDetalleViewProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const L = EXPLORER_LABELS[locale] || EXPLORER_LABELS.es;
   const [busqueda, setBusqueda] = useState("");
   const [univFiltroId, setUnivFiltroId] = useState<string>("TODAS");
 
@@ -119,6 +126,7 @@ export function AreaDetalleView({
 
   if (!areaActiva) return null;
 
+  const areaActivaText = getAreaI18n(locale, areaActiva.id, areaActiva);
   const temaArea = obtenerTemaPorColor(areaActiva.color_tema);
   const totalUnivsArea = contarUniversidadesDeArea(carrerasDelArea);
 
@@ -168,7 +176,7 @@ export function AreaDetalleView({
               <span
                 className={`px-3 py-1 rounded-md ${temaCar.headerBg} text-white font-mono text-[11px] font-bold shadow-md border border-white/25`}
               >
-                ÁREA {areaActiva.letra}
+                {t("areas.areaPrefix", { code: areaActiva.letra }).toUpperCase()}
               </span>
               <div className="flex items-center gap-1.5">
                 <span className="px-2.5 py-1 rounded-md bg-black/55 backdrop-blur-md text-white text-[11px] font-bold border border-white/20 flex items-center gap-1">
@@ -188,7 +196,7 @@ export function AreaDetalleView({
                   : car.subtitulo_bento || metaDefault.subtitulo}
               </span>
               <h3 className="text-xl sm:text-2xl font-extrabold text-white group-hover:text-amber-200 transition-colors">
-                {car.nombre}
+                {getCareerNameI18n(locale, car.nombre)}
               </h3>
             </div>
           </div>
@@ -229,7 +237,7 @@ export function AreaDetalleView({
                 <GraduationCap className={`w-4 h-4 ${temaCar.textAccent} shrink-0 mt-0.5`} />
                 <div className="min-w-0">
                   <span className="text-[10px] uppercase font-bold text-slate-400 block">
-                    Grado Referencial
+                    {L.refDegree}
                   </span>
                   <span className="font-bold text-slate-800 dark:text-slate-200 truncate block">
                     {car.grado_academico}
@@ -263,7 +271,7 @@ export function AreaDetalleView({
             className="px-4 py-2 rounded-xl bg-[#002855] hover:bg-blue-900 dark:bg-blue-700 dark:hover:bg-blue-600 text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs"
           >
             <BookOpen className="w-3.5 h-3.5" />
-            <span>Ver Carrera y Universidades</span>
+            <span>{L.viewProgramAndUnis}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
 
@@ -271,10 +279,10 @@ export function AreaDetalleView({
             type="button"
             onClick={(e) => handleDescargarTripticoPorCarrera(car, e)}
             className="group/btn px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-red-700 text-slate-700 dark:text-slate-200 hover:text-white border border-slate-300 dark:border-slate-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
-            title="Descargar tríptico referencial (Plan UNMSM)"
+            title={L.brochurePdf}
           >
             <Download className="w-3.5 h-3.5 text-red-700 dark:text-red-400 group-hover/btn:text-white" />
-            <span>Tríptico PDF</span>
+            <span>{L.brochurePdf}</span>
           </button>
         </div>
       </article>
@@ -293,11 +301,11 @@ export function AreaDetalleView({
               className="inline-flex items-center gap-1 text-[#002855] dark:text-blue-300 hover:underline cursor-pointer"
             >
               <Home className="w-3.5 h-3.5" />
-              <span>Inicio MATHUB</span>
+              <span>MATHUB</span>
             </button>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
             <span className="text-[#8B1515] dark:text-amber-300">
-              {areaActiva.nombre}
+              {areaActivaText.nombre}
             </span>
           </div>
 
@@ -308,7 +316,7 @@ export function AreaDetalleView({
               className="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#002855] hover:text-white text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Volver a Todas las Áreas</span>
+              <span>{L.backToAreas}</span>
             </button>
 
             {adminAutenticado && (
@@ -330,11 +338,12 @@ export function AreaDetalleView({
         {/* Selector rápido de las 5 Áreas Académicas */}
         <div className="flex flex-wrap items-center gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800">
           <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">
-            Áreas:
+            {L.allAreas}:
           </span>
           {areasAcademicas.map((a) => {
             const activa = a.id === areaActiva.id;
-            const t = obtenerTemaPorColor(a.color_tema);
+            const temaBtn = obtenerTemaPorColor(a.color_tema);
+            const aText = getAreaI18n(locale, a.id, a);
             return (
               <button
                 key={a.id}
@@ -346,11 +355,11 @@ export function AreaDetalleView({
                 }}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activa
-                    ? `${t.headerBg} text-white shadow-sm`
+                    ? `${temaBtn.headerBg} text-white shadow-sm`
                     : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
                 }`}
               >
-                Área {a.letra}: {a.nombre_corto}
+                {t("areas.areaPrefix", { code: a.letra })}: {aText.nombre_corto}
               </button>
             );
           })}
@@ -378,22 +387,22 @@ export function AreaDetalleView({
           <div className="space-y-3 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className={`px-3 py-1 rounded-md ${temaArea.headerBg} text-white font-mono text-xs font-extrabold border border-white/25`}>
-                ÁREA {areaActiva.letra} • MATHUB
+                {t("areas.areaPrefix", { code: areaActiva.letra }).toUpperCase()} • MATHUB
               </span>
               <span className="px-3 py-1 rounded-md bg-white/10 text-white text-xs font-bold border border-white/15">
-                {carrerasDelArea.length} Carreras Profesionales
+                {carrerasDelArea.length} {L.programsShort}
               </span>
               <span className="px-3 py-1 rounded-md bg-amber-400/20 text-amber-300 font-mono text-xs font-bold border border-amber-400/30">
-                {totalUnivsArea} Universidades del Perú
+                {totalUnivsArea} {L.univShort}
               </span>
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              {areaActiva.nombre}
+              {areaActivaText.nombre}
             </h1>
 
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-              {areaActiva.descripcion} Selecciona una carrera para comparar cómo se dicta en las principales universidades del Perú.
+              {areaActivaText.descripcion}
             </p>
           </div>
 
@@ -404,7 +413,7 @@ export function AreaDetalleView({
                 type="text"
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
-                placeholder={`Buscar carrera o universidad en Área ${areaActiva.letra}...`}
+                placeholder={L.searchPlaceholder}
                 className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white/95 dark:bg-slate-900/95 border border-white/25 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-lg"
               />
               {busqueda && (
@@ -427,7 +436,7 @@ export function AreaDetalleView({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
             <Building2 className="w-3.5 h-3.5 text-[#8B1515] dark:text-amber-400" />
-            Filtrar carreras por Universidad del Perú:
+            {t("areas.filterByUniversity")}
           </span>
           {univFiltroId !== "TODAS" && (
             <button

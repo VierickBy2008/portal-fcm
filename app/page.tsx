@@ -114,6 +114,7 @@ import { LanguageSelector } from "@/app/components/ui/LanguageSelector";
 import { useI18n } from "@/app/i18n/I18nProvider";
 import { prewarmDynamicTranslations } from "@/app/i18n/useDynamicTranslation";
 import type { LocaleCode } from "@/app/i18n/config";
+import { EXPLORER_LABELS, formatLabel } from "@/app/i18n/catalogTranslations";
 import { AsistenteVirtualIA } from "@/app/components/ui/AsistenteVirtualIA";
 import { CalendarioAcademicoSection } from "@/app/components/views/CalendarioAcademicoSection";
 import { AdminExtrasTab } from "@/app/components/admin/AdminExtrasTab";
@@ -158,7 +159,8 @@ import { OtrosRecursosView } from "@/app/components/views/OtrosRecursosView";
 import { AdminTesisIATab } from "@/app/components/admin/AdminTesisIATab";
 
 export default function PortalFacultadCienciasMatematicas() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const topLabels = EXPLORER_LABELS[locale] || EXPLORER_LABELS.es;
   const [vistaActual, setVistaActual] = useState<VistaPortal>("/");
   const [areaSeleccionadaId, setAreaSeleccionadaId] = useState<string>("area-a");
   const [facultadSeleccionadaId, setFacultadSeleccionadaId] = useState<string | null>(null);
@@ -3349,10 +3351,10 @@ Universidad Nacional Mayor de San Marcos`;
       <div className="text-white text-[11px] py-1.5 px-4 border-b print:hidden bg-[#001833] border-[#8B1515]/60">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <span className="font-semibold tracking-wide">
-            MATHUB • ECOSISTEMA ACADÉMICO Y COMUNIDAD UNIVERSITARIA
+            {topLabels.topBarLeft}
           </span>
           <span className="hidden sm:inline font-mono">
-            ÁREAS A • B • C • D • E — {facultades.length} FACULTADES • {carreras.length} ESCUELAS PROFESIONALES
+            {formatLabel(topLabels.topBarRight, { facs: facultades.length, cars: carreras.length })}
           </span>
         </div>
       </div>

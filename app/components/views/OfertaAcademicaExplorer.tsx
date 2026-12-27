@@ -35,6 +35,12 @@ import {
 } from "@/app/data/universidadesPeruData";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
 import { useI18n } from "@/app/i18n/I18nProvider";
+import {
+  EXPLORER_LABELS,
+  formatLabel,
+  getAreaI18n,
+  getCareerNameI18n,
+} from "@/app/i18n/catalogTranslations";
 
 interface OfertaAcademicaExplorerProps {
   areasAcademicas: AreaAcademica[];
@@ -69,7 +75,8 @@ export function OfertaAcademicaExplorer({
   navegarACarrera,
   handleDescargarTripticoPorCarrera,
 }: OfertaAcademicaExplorerProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const L = EXPLORER_LABELS[locale] || EXPLORER_LABELS.es;
   const [busqueda, setBusqueda] = useState("");
 
   const carrerasBuscadas = useMemo(() => {
@@ -152,7 +159,7 @@ export function OfertaAcademicaExplorer({
                 {car.subtitulo_bento || metaDefault.subtitulo}
               </span>
               <h3 className="text-xl sm:text-2xl font-extrabold text-white group-hover:text-amber-200 transition-colors">
-                {car.nombre}
+                {getCareerNameI18n(locale, car.nombre)}
               </h3>
             </div>
           </div>
@@ -165,8 +172,7 @@ export function OfertaAcademicaExplorer({
             {/* Universidades del Perú donde se dicta esta carrera */}
             <div className="space-y-1.5">
               <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-1">
-                <Building2 className="w-3 h-3" /> Disponible en {ofertas.length}{" "}
-                {ofertas.length === 1 ? "universidad" : "universidades"}:
+                <Building2 className="w-3 h-3" /> {formatLabel(L.availableIn, { count: ofertas.length })}
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {ofertas.slice(0, 5).map((o) => (
@@ -180,7 +186,7 @@ export function OfertaAcademicaExplorer({
                 ))}
                 {ofertas.length > 5 && (
                   <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                    +{ofertas.length - 5} más
+                    {formatLabel(L.more, { count: ofertas.length - 5 })}
                   </span>
                 )}
               </div>
@@ -191,7 +197,7 @@ export function OfertaAcademicaExplorer({
                 <GraduationCap className={`w-4 h-4 ${temaCar.textAccent} shrink-0 mt-0.5`} />
                 <div className="min-w-0">
                   <span className="text-[10px] uppercase font-bold text-slate-400 block">
-                    Grado Referencial
+                    {L.refDegree}
                   </span>
                   <span className="font-bold text-slate-800 dark:text-slate-200 truncate block">
                     {car.grado_academico}
@@ -202,12 +208,12 @@ export function OfertaAcademicaExplorer({
                 <Layers className={`w-4 h-4 ${temaCar.textAccent} shrink-0 mt-0.5`} />
                 <div className="min-w-0">
                   <span className="text-[10px] uppercase font-bold text-slate-400 block">
-                    Malla Interactiva
+                    {L.interactiveCurr}
                   </span>
                   <span className="font-bold text-slate-800 dark:text-slate-200 truncate block">
                     {cursosCar.length > 0
-                      ? `UNMSM (${cursosCar.length} cursos) + ${Math.max(0, ofertas.length - 1)} univ.`
-                      : `Comparativa en ${ofertas.length} univ.`}
+                      ? `UNMSM (${cursosCar.length}) + ${Math.max(0, ofertas.length - 1)} ${L.univShort}`
+                      : formatLabel(L.compareUnis, { count: ofertas.length })}
                   </span>
                 </div>
               </div>
@@ -225,7 +231,7 @@ export function OfertaAcademicaExplorer({
             className="px-4 py-2 rounded-xl bg-[#002855] hover:bg-blue-900 dark:bg-blue-700 dark:hover:bg-blue-600 text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs"
           >
             <BookOpen className="w-3.5 h-3.5" />
-            <span>Ver Carrera y Universidades</span>
+            <span>{L.viewProgramAndUnis}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
 
@@ -233,10 +239,10 @@ export function OfertaAcademicaExplorer({
             type="button"
             onClick={(e) => handleDescargarTripticoPorCarrera(car, e)}
             className="group/btn px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-red-700 text-slate-700 dark:text-slate-200 hover:text-white border border-slate-300 dark:border-slate-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
-            title="Descargar tríptico referencial (Plan UNMSM)"
+            title={L.brochurePdf}
           >
             <Download className="w-3.5 h-3.5 text-red-700 dark:text-red-400 group-hover/btn:text-white" />
-            <span>Tríptico PDF</span>
+            <span>{L.brochurePdf}</span>
           </button>
         </div>
       </article>
@@ -249,19 +255,19 @@ export function OfertaAcademicaExplorer({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-[#002855] dark:border-l-red-600 shadow-xs">
         <div className="space-y-1">
           <span className="text-[11px] font-extrabold uppercase tracking-widest text-red-700 dark:text-red-400 flex items-center gap-1.5">
-            <GraduationCap className="w-4 h-4" /> Oferta Académica Universitaria • MATHUB
+            <GraduationCap className="w-4 h-4" /> {L.ofertaEyebrow}
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#002855] dark:text-white tracking-tight">
             {busqueda.trim()
-              ? `Resultados para "${busqueda.trim()}"`
-              : "Áreas Académicas y Carreras del Perú"}
+              ? formatLabel(L.resultsFor, { q: busqueda.trim() })
+              : L.ofertaTitle}
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl">
-            Explora directamente por{" "}
+            {L.ofertaSubtitlePrefix}{" "}
             <strong className="text-[#002855] dark:text-blue-300">
-              Área ({areasAcademicas.length}) → Carrera ({carreras.length})
+              {L.areaWord} ({areasAcademicas.length}) → {L.programWord} ({carreras.length})
             </strong>{" "}
-            y compara planes de estudio, enfoques y pósters en universidades licenciadas del Perú.
+            {L.ofertaSubtitleSuffix}
           </p>
         </div>
 
@@ -272,7 +278,7 @@ export function OfertaAcademicaExplorer({
               type="text"
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
-              placeholder="Buscar carrera o universidad..."
+              placeholder={L.searchPlaceholder}
               className="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#002855]"
             />
             {busqueda && (
@@ -309,14 +315,14 @@ export function OfertaAcademicaExplorer({
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center space-y-2">
             <GraduationCap className="w-10 h-10 text-slate-400 mx-auto" />
             <p className="text-sm font-bold text-[#002855] dark:text-white">
-              No se encontraron carreras para &ldquo;{busqueda}&rdquo;
+              {formatLabel(L.noResultsFor, { q: busqueda })}
             </p>
             <button
               type="button"
               onClick={() => setBusqueda("")}
               className="px-4 py-2 rounded-xl bg-[#002855] text-white text-xs font-bold cursor-pointer"
             >
-              Ver Áreas Académicas
+              {L.viewAreas}
             </button>
           </div>
         ) : (
@@ -328,6 +334,7 @@ export function OfertaAcademicaExplorer({
         /* NIVEL ÚNICO EN PORTADA: ÁREAS ACADÉMICAS CON ACCESO DIRECTO A CARRERAS */
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {areasAcademicas.map((area, idx) => {
+            const areaText = getAreaI18n(locale, area.id, area);
             const temaArea = obtenerTemaPorColor(area.color_tema);
             const carsArea = carreras.filter(
               (c) => resolverAreaIdDeCarrera(c, facultades) === area.id
@@ -367,31 +374,31 @@ export function OfertaAcademicaExplorer({
                       <span
                         className={`px-3 py-1 rounded-md ${temaArea.headerBg} text-white font-mono text-xs font-extrabold shadow-md border border-white/25`}
                       >
-                        ÁREA {area.letra}
+                        {t("areas.areaPrefix", { code: area.letra }).toUpperCase()}
                       </span>
                       <div className="flex items-center gap-1.5">
                         <span className="px-2.5 py-1 rounded-md bg-black/55 backdrop-blur-md text-white text-[11px] font-bold border border-white/20">
-                          {carsArea.length} Carreras
+                          {carsArea.length} {L.programsShort}
                         </span>
                         <span className="px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md text-white font-mono text-[11px] font-extrabold border border-white/25">
-                          {univsAreaCount} Univ.
+                          {univsAreaCount} {L.univShort}
                         </span>
                       </div>
                     </div>
 
                     <div className="absolute bottom-3.5 left-5 right-5 z-10">
                       <span className="text-[10px] font-bold uppercase tracking-widest text-amber-300 block">
-                        MATHUB • ÁREA {area.letra}
+                        MATHUB • {t("areas.areaPrefix", { code: area.letra }).toUpperCase()}
                       </span>
                       <h3 className="text-xl sm:text-2xl font-extrabold text-white group-hover:text-amber-200 transition-colors">
-                        {area.nombre}
+                        {areaText.nombre}
                       </h3>
                     </div>
                   </div>
 
                   <div className="p-6 space-y-4">
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
-                      {area.descripcion}
+                      {areaText.descripcion}
                     </p>
 
                     <div className="flex flex-wrap gap-1.5">
@@ -404,14 +411,14 @@ export function OfertaAcademicaExplorer({
                             navegarACarrera(car.id);
                           }}
                           className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border ${temaArea.badgeSoft} hover:brightness-95 transition-all cursor-pointer`}
-                          title={`Ver carrera de ${car.nombre} en distintas universidades`}
+                          title={getCareerNameI18n(locale, car.nombre)}
                         >
-                          ✦ {car.nombre}
+                          ✦ {getCareerNameI18n(locale, car.nombre)}
                         </button>
                       ))}
                       {carsArea.length > carrerasDestacadas.length && (
                         <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                          +{carsArea.length - carrerasDestacadas.length} carreras más
+                          {formatLabel(L.morePrograms, { count: carsArea.length - carrerasDestacadas.length })}
                         </span>
                       )}
                     </div>
@@ -420,10 +427,10 @@ export function OfertaAcademicaExplorer({
 
                 <div className="px-6 py-3.5 bg-slate-50 dark:bg-slate-950/80 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
-                    {carsArea.length} carreras • {univsAreaCount} universidades del Perú
+                    {formatLabel(L.footerSummary, { cars: carsArea.length, univs: univsAreaCount })}
                   </span>
                   <span className="px-4 py-2 rounded-xl bg-[#002855] group-hover:bg-[#8B1515] text-white text-xs font-extrabold flex items-center gap-1.5 transition-colors shadow-xs">
-                    <span>Ver Carreras</span>
+                    <span>{L.viewPrograms}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </div>

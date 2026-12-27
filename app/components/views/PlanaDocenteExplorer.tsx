@@ -27,6 +27,12 @@ import { UNIVERSIDADES_PERU } from "@/app/data/universidadesPeruData";
 import { resolverUniversidadDeDocente } from "@/app/utils/docenteHelpers";
 import { obtenerInicialesDocente } from "@/app/utils/portalFormatters";
 import { useI18n } from "@/app/i18n/I18nProvider";
+import {
+  EXPLORER_LABELS,
+  formatLabel,
+  getAreaI18n,
+  getCareerNameI18n,
+} from "@/app/i18n/catalogTranslations";
 
 interface PlanaDocenteExplorerProps {
   areasAcademicas: AreaAcademica[];
@@ -59,7 +65,8 @@ export function PlanaDocenteExplorer({
   setTabAdmin,
   navegar,
 }: PlanaDocenteExplorerProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const L = EXPLORER_LABELS[locale] || EXPLORER_LABELS.es;
   const [areaActivaId, setAreaActivaId] = useState<string | null>(null);
   const [universidadFiltro, setUniversidadFiltro] = useState<string>("TODAS");
 
@@ -121,7 +128,7 @@ export function PlanaDocenteExplorer({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-red-700 dark:text-red-400">
-              Directorio de Cátedra e Investigación • {UNIVERSIDADES_PERU.length} Universidades
+              {formatLabel(L.facultyDirEyebrow, { count: UNIVERSIDADES_PERU.length })}
             </span>
             <h2 className="text-2xl font-extrabold text-[#002855] dark:text-white">
               {areaActiva
@@ -174,7 +181,7 @@ export function PlanaDocenteExplorer({
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-1">
               <Building2 className="w-3.5 h-3.5 text-[#002855] dark:text-blue-400" />
-              Universidad:
+              {L.universityLabel}
             </span>
             <button
               type="button"
@@ -185,7 +192,7 @@ export function PlanaDocenteExplorer({
                   : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
               }`}
             >
-              Todas ({docentes.length})
+              {L.allFem} ({docentes.length})
             </button>
             {universidadesConDocentes.slice(0, 6).map((u) => {
               const activa = universidadFiltro === u.id;
@@ -220,7 +227,7 @@ export function PlanaDocenteExplorer({
             aria-label="Filtrar docentes por universidad"
             className="sm:w-64 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-800 dark:text-white focus:outline-none focus:border-[#002855]"
           >
-            <option value="TODAS">Todas las universidades ({UNIVERSIDADES_PERU.length})</option>
+            <option value="TODAS">{formatLabel(L.allUniversities, { count: UNIVERSIDADES_PERU.length })}</option>
             {UNIVERSIDADES_PERU.map((u) => {
               const cnt = docentes.filter(
                 (d) => resolverUniversidadDeDocente(d).id === u.id
@@ -243,11 +250,11 @@ export function PlanaDocenteExplorer({
               onClick={() => setAreaActivaId(null)}
               className="text-[#002855] dark:text-blue-300 hover:underline cursor-pointer"
             >
-              Todas las Áreas
+              {L.allAreas}
             </button>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
             <span className="text-[#8B1515] dark:text-amber-300">
-              {areaActiva.nombre}
+              {getAreaI18n(locale, areaActiva.id, areaActiva).nombre}
             </span>
           </div>
 
@@ -257,7 +264,7 @@ export function PlanaDocenteExplorer({
             className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#002855] hover:text-white text-slate-700 dark:text-slate-200 font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Volver a Áreas</span>
+            <span>{L.backToAreas}</span>
           </button>
         </div>
       )}
@@ -266,6 +273,7 @@ export function PlanaDocenteExplorer({
         /* NIVEL 1: ÁREAS ACADÉMICAS */
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {areasAcademicas.map((area) => {
+            const areaText = getAreaI18n(locale, area.id, area);
             const temaArea = obtenerTemaPorColor(area.color_tema);
             const carsArea = carreras.filter(
               (c) => resolverAreaIdDeCarrera(c, facultades) === area.id
@@ -291,12 +299,12 @@ export function PlanaDocenteExplorer({
                       <span
                         className={`px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold text-white ${temaArea.headerBg}`}
                       >
-                        ÁREA {area.letra}
+                        {t("areas.areaPrefix", { code: area.letra }).toUpperCase()}
                       </span>
                       <span
                         className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${temaArea.badgeSoft}`}
                       >
-                        {docsArea.length} {docsArea.length === 1 ? "Docente" : "Docentes"}
+                        {docsArea.length} {docsArea.length === 1 ? L.teacherSingular : L.teacherPlural}
                       </span>
                     </div>
 
@@ -304,10 +312,10 @@ export function PlanaDocenteExplorer({
                       <h3
                         className={`text-base font-extrabold text-[#002855] dark:text-white ${temaArea.groupHoverText} transition-colors`}
                       >
-                        {area.nombre_corto}
+                        {areaText.nombre_corto}
                       </h3>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                        {carsArea.length} Carreras
+                        {carsArea.length} {L.programsShort}
                         {univsArea.size > 0
                           ? ` • ${univsArea.size} ${univsArea.size === 1 ? "univ." : "univs."}`
                           : ""}
@@ -338,7 +346,7 @@ export function PlanaDocenteExplorer({
                         })
                       ) : (
                         <span className="text-[11px] text-slate-400 italic">
-                          Listo para registrar en CMS
+                          {L.readyForCms}
                         </span>
                       )}
                     </div>
@@ -348,7 +356,7 @@ export function PlanaDocenteExplorer({
                 <div
                   className={`px-5 py-3 bg-slate-50 dark:bg-slate-950/70 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-[#002855] dark:text-blue-300 ${temaArea.groupHoverText} transition-colors`}
                 >
-                  <span>Explorar Carreras</span>
+                  <span>{L.viewPrograms}</span>
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
@@ -402,10 +410,10 @@ export function PlanaDocenteExplorer({
                         className={`text-base font-extrabold text-[#002855] dark:text-white ${temaCar.groupHoverText} transition-colors flex items-start gap-1.5`}
                       >
                         <GraduationCap className={`w-4 h-4 ${temaCar.textAccent} shrink-0 mt-0.5`} />
-                        <span>{car.nombre}</span>
+                        <span>{getCareerNameI18n(locale, car.nombre)}</span>
                       </h3>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                        {principalesCount} Principales • Investigación y cátedra
+                        {formatLabel(L.principalsAndResearch, { count: principalesCount })}
                       </p>
                     </div>
 
@@ -462,7 +470,7 @@ export function PlanaDocenteExplorer({
                 <div
                   className={`px-5 py-3 bg-slate-50 dark:bg-slate-950/70 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-[#002855] dark:text-blue-300 ${temaCar.groupHoverText} transition-colors`}
                 >
-                  <span>Explorar Docentes</span>
+                  <span>{L.exploreTeachers}</span>
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
