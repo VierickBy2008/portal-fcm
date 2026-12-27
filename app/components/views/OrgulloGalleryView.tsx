@@ -19,6 +19,7 @@ import {
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
 import { useI18n } from "@/app/i18n/I18nProvider";
 import { useDynamicTranslations } from "@/app/i18n/useDynamicTranslation";
+import { EXPLORER_LABELS } from "@/app/i18n/catalogTranslations";
 
 interface OrgulloGalleryViewProps {
   disenoActivo?: DisenoPortadaId;
@@ -49,9 +50,10 @@ export function OrgulloGalleryView({
   setModalDetalleOrgullo,
   onVolverInicio,
 }: OrgulloGalleryViewProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const L = EXPLORER_LABELS[locale] || EXPLORER_LABELS.es;
   const { getText } = useDynamicTranslations(
-    orgulloItems.slice(0, 30).flatMap((o) => [o.titulo, o.subtitulo_categoria, o.descripcion])
+    orgulloItems.slice(0, 36).flatMap((o) => [o.titulo, o.subtitulo_categoria, o.descripcion, o.estudiante])
   );
   const esHarvard = disenoActivo === "harvard_editorial";
   const esAcademico = disenoActivo === "academico_moderno";
@@ -401,7 +403,7 @@ export function OrgulloGalleryView({
                     {getText(item.titulo)}
                   </h3>
                   <p className="text-xs text-slate-200 font-medium line-clamp-1">
-                    👤 {item.estudiante}
+                    👤 {getText(item.estudiante)}
                   </p>
                 </div>
               </div>
@@ -414,10 +416,10 @@ export function OrgulloGalleryView({
                 <div className="flex items-center justify-between pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
                   <span className="text-[11px] font-bold text-[#002855] dark:text-blue-300">
                     {item.tipo_tarjeta === "afiche"
-                      ? "📜 Afiche Oficial"
+                      ? `📜 ${L.posterBadge}`
                       : item.tipo_tarjeta === "estudiante"
-                      ? "⭐ Reconocimiento"
-                      : "🏆 Logro Universitario"}
+                      ? `⭐ ${L.recognitionBadge}`
+                      : `🏆 ${L.achievementBadge}`}
                   </span>
                   <span className="text-xs font-bold text-[#8B1515] dark:text-red-400 group-hover:text-red-800 dark:group-hover:text-red-300 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                     <span className={esHarvard ? "uppercase tracking-wider" : ""}>{t("common.viewDetails")}</span>

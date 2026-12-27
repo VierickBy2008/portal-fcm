@@ -96,7 +96,7 @@ export function DetalleNoticiaModal({
   onCompartirNoticia,
   abrirNoticiaDetalle,
 }: DetalleNoticiaModalProps) {
-  const { t } = useI18n();
+  const { t, intlLocale } = useI18n();
   const relacionadas = noticias.filter((n) => n.id !== noticiaActiva.id).slice(0, 3);
   const { getText } = useDynamicTranslations([
     noticiaActiva.titulo,
@@ -191,7 +191,7 @@ export function DetalleNoticiaModal({
                 )}
                 <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1.5 ml-auto">
                   <Calendar className="w-4 h-4 text-red-700" />
-                  {formatearFechaEspanol(noticiaActiva.fecha_publicacion)}
+                  {formatearFechaEspanol(noticiaActiva.fecha_publicacion, intlLocale)}
                 </span>
               </div>
 
@@ -329,7 +329,7 @@ export function DetalleNoticiaModal({
                             Publicado
                           </p>
                           <p className="font-bold text-slate-900 dark:text-white">
-                            {formatearFechaEspanol(noticiaActiva.fecha_publicacion)}
+                            {formatearFechaEspanol(noticiaActiva.fecha_publicacion, intlLocale)}
                           </p>
                         </div>
                       </div>

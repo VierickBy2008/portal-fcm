@@ -28,8 +28,8 @@ export const Youtube = createLucideIcon("Youtube", [
   ["path", { d: "m10 15 5-3-5-3z", key: "yt-2" }],
 ]);
 
-export function formatearFechaEspanol(fechaIso: string): string {
-  if (!fechaIso) return "Fecha institucional";
+export function formatearFechaEspanol(fechaIso: string, intlLocale = "es-PE"): string {
+  if (!fechaIso) return intlLocale.startsWith("es") ? "Fecha institucional" : fechaIso;
   const partes = fechaIso.split("-");
   if (partes.length !== 3) return fechaIso;
   const anio = Number(partes[0]);
@@ -37,6 +37,20 @@ export function formatearFechaEspanol(fechaIso: string): string {
   const dia = Number(partes[2]);
   const fecha = new Date(Date.UTC(anio, mes, dia, 12, 0, 0));
   if (Number.isNaN(fecha.getTime())) return fechaIso;
+  if (!intlLocale.startsWith("es")) {
+    try {
+      const formatted = new Intl.DateTimeFormat(intlLocale, {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(fecha);
+      return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+    } catch {
+      // Fallback a español si el tag locale no es soportado
+    }
+  }
   const diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
   const meses = [
     "enero", "febrero", "marzo", "abril", "mayo", "junio",

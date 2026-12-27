@@ -3452,8 +3452,8 @@ Universidad Nacional Mayor de San Marcos`;
               onLocaleChanged={(code: LocaleCode) => {
                 if (code === "es") return;
                 const dynamicTexts = [
-                  ...noticias.slice(0, 10).flatMap((n) => [n.titulo, n.resumen, n.categoria]),
-                  ...orgulloItems.slice(0, 10).flatMap((o) => [o.titulo, o.subtitulo_categoria]),
+                  ...noticias.slice(0, 12).flatMap((n) => [n.titulo, n.resumen, n.categoria, n.modalidad]),
+                  ...orgulloItems.slice(0, 12).flatMap((o) => [o.titulo, o.subtitulo_categoria, o.descripcion, o.estudiante]),
                 ].filter((s): s is string => typeof s === "string" && s.trim().length > 1);
                 prewarmDynamicTranslations(code, dynamicTexts);
               }}

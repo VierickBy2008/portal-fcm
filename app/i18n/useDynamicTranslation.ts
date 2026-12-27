@@ -4,15 +4,17 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "@/app/i18n/I18nProvider";
 import type { LocaleCode } from "@/app/i18n/config";
 
-const DYN_CACHE_PREFIX = "mathub_i18n_dyn_v1_";
-const MAX_LOCAL_ENTRIES = 600;
-const BATCH_LIMIT = 35;
+// v2: descarta entradas cacheadas si antes se guardó texto original sin traducir
+const DYN_CACHE_PREFIX = "mathub_i18n_dyn_v2_";
+const MAX_LOCAL_ENTRIES = 900;
+const CHUNK_SIZE = 16;
 
 // Caché en memoria compartida entre vistas: 0 ms al cambiar de sección
 const memCache = new Map<string, Map<string, string>>();
 const inflightKeys = new Set<string>();
+const failedKeys = new Set<string>();
 const listeners = new Set<() => void>();
-let lsLoadedLocales = new Set<string>();
+const lsLoadedLocales = new Set<string>();
 
 function getLocaleBucket(locale: LocaleCode): Map<string, string> {
   let bucket = memCache.get(locale);
@@ -23,6 +25,8 @@ function getLocaleBucket(locale: LocaleCode): Map<string, string> {
   if (!lsLoadedLocales.has(locale) && typeof window !== "undefined") {
     lsLoadedLocales.add(locale);
     try {
+      // Limpiar prefijo antiguo v1 si existiera
+      window.localStorage.removeItem(`mathub_i18n_dyn_v1_${locale}`);
       const raw = window.localStorage.getItem(`${DYN_CACHE_PREFIX}${locale}`);
       if (raw) {
         const parsed = JSON.parse(raw) as Record<string, unknown>;
@@ -44,7 +48,6 @@ function getLocaleBucket(locale: LocaleCode): Map<string, string> {
 function saveLocaleBucket(locale: LocaleCode, bucket: Map<string, string>) {
   if (typeof window === "undefined") return;
   try {
-    // Mantener solo las últimas MAX_LOCAL_ENTRIES traducciones
     const entries = Array.from(bucket.entries());
     const trimmed =
       entries.length > MAX_LOCAL_ENTRIES
@@ -59,7 +62,6 @@ function saveLocaleBucket(locale: LocaleCode, bucket: Map<string, string>) {
 }
 
 function hashTextKey(text: string): string {
-  // FNV-1a rápido en cliente para indexar caché sin inflar claves
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) {
     h ^= text.charCodeAt(i);
@@ -72,14 +74,61 @@ function notifyListeners() {
   listeners.forEach((fn) => fn());
 }
 
-/**
- * Consulta sincrónica al caché (0 ms). Si no existe aún, devuelve el original.
- */
 export function getCachedTranslation(locale: LocaleCode, text: string): string | undefined {
   if (locale === "es" || !text) return text;
   const normalized = text.trim();
   if (!normalized) return text;
   return getLocaleBucket(locale).get(hashTextKey(normalized));
+}
+
+async function fetchSingleChunk(locale: LocaleCode, chunk: string[]) {
+  if (chunk.length === 0) return;
+  const bucket = getLocaleBucket(locale);
+
+  try {
+    const res = await fetch("/api/public/translate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ targetLocale: locale, texts: chunk }),
+    });
+    if (!res.ok) {
+      for (const s of chunk) failedKeys.add(`${locale}|${hashTextKey(s)}`);
+      return;
+    }
+    const data = (await res.json()) as {
+      ok?: boolean;
+      translations?: string[];
+      okMask?: boolean[];
+    };
+    if (!data?.ok || !Array.isArray(data.translations)) return;
+
+    let updated = false;
+    for (let i = 0; i < chunk.length; i++) {
+      const translated = data.translations[i];
+      const wasActuallyTranslated = Array.isArray(data.okMask)
+        ? Boolean(data.okMask[i])
+        : typeof translated === "string" && translated.trim() !== chunk[i].trim();
+
+      // Solo cachear en localStorage traducciones reales (nunca fallbacks en español)
+      if (wasActuallyTranslated && typeof translated === "string" && translated.trim()) {
+        bucket.set(hashTextKey(chunk[i]), translated.trim());
+        failedKeys.delete(`${locale}|${hashTextKey(chunk[i])}`);
+        updated = true;
+      } else {
+        failedKeys.add(`${locale}|${hashTextKey(chunk[i])}`);
+      }
+    }
+    if (updated) {
+      saveLocaleBucket(locale, bucket);
+      notifyListeners();
+    }
+  } catch {
+    for (const s of chunk) failedKeys.add(`${locale}|${hashTextKey(s)}`);
+  } finally {
+    for (const clean of chunk) {
+      inflightKeys.delete(`${locale}|${hashTextKey(clean)}`);
+    }
+  }
 }
 
 async function fetchTranslationsBatch(locale: LocaleCode, texts: string[]) {
@@ -93,54 +142,33 @@ async function fetchTranslationsBatch(locale: LocaleCode, texts: string[]) {
     if (!clean || clean.length < 2 || clean.length > 600) continue;
     const k = hashTextKey(clean);
     const fullKey = `${locale}|${k}`;
-    if (bucket.has(k) || inflightKeys.has(fullKey) || seen.has(k)) continue;
+    if (
+      bucket.has(k) ||
+      inflightKeys.has(fullKey) ||
+      failedKeys.has(fullKey) ||
+      seen.has(k)
+    ) {
+      continue;
+    }
     seen.add(k);
     uniqueMissing.push(clean);
     inflightKeys.add(fullKey);
-    if (uniqueMissing.length >= BATCH_LIMIT) break;
   }
 
   if (uniqueMissing.length === 0) return;
 
-  try {
-    const res = await fetch("/api/public/translate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ targetLocale: locale, texts: uniqueMissing }),
-    });
-    if (!res.ok) return;
-    const data = (await res.json()) as {
-      ok?: boolean;
-      translations?: string[];
-    };
-    if (!data?.ok || !Array.isArray(data.translations)) return;
+  // Dividir en lotes pequeños (16) para evitar truncamiento de tokens JSON en Gemini
+  const chunks: string[][] = [];
+  for (let i = 0; i < uniqueMissing.length; i += CHUNK_SIZE) {
+    chunks.push(uniqueMissing.slice(i, i + CHUNK_SIZE));
+  }
 
-    let updated = false;
-    for (let i = 0; i < uniqueMissing.length; i++) {
-      const translated = data.translations[i];
-      if (typeof translated === "string" && translated.trim()) {
-        bucket.set(hashTextKey(uniqueMissing[i]), translated.trim());
-        updated = true;
-      }
-    }
-    if (updated) {
-      saveLocaleBucket(locale, bucket);
-      notifyListeners();
-    }
-  } catch {
-    // Fallo silencioso: conservar texto original legible
-  } finally {
-    for (const clean of uniqueMissing) {
-      inflightKeys.delete(`${locale}|${hashTextKey(clean)}`);
-    }
+  // Máximo 3 lotes en paralelo para ser rápido sin saturar rate limit
+  for (let i = 0; i < chunks.length; i += 3) {
+    await Promise.all(chunks.slice(i, i + 3).map((c) => fetchSingleChunk(locale, c)));
   }
 }
 
-/**
- * Traduce un conjunto de textos dinámicos (noticias, logros, descripciones CMS)
- * leyendo primero del caché síncrono (0 ms) y completando faltantes en segundo plano
- * vía `/api/public/translate` (cacheado en servidor + Supabase).
- */
 export function useDynamicTranslations(texts: Array<string | null | undefined>): {
   getText: (raw: string | null | undefined) => string;
   locale: LocaleCode;
@@ -185,17 +213,11 @@ export function useDynamicTranslations(texts: Array<string | null | undefined>):
   return { getText, locale };
 }
 
-/**
- * Precarga traducciones dinámicas en caché (p. ej. noticias y logros visibles)
- * justo al cambiar de idioma, para que al entrar a la sección ya estén listas.
- */
 export function prewarmDynamicTranslations(locale: LocaleCode, texts: string[]) {
   if (locale === "es" || typeof window === "undefined") return;
   const cleaned = texts
     .map((t) => (typeof t === "string" ? t.trim() : ""))
     .filter((t) => t.length >= 2 && t.length <= 600);
   if (cleaned.length === 0) return;
-  for (let i = 0; i < cleaned.length; i += BATCH_LIMIT) {
-    void fetchTranslationsBatch(locale, cleaned.slice(i, i + BATCH_LIMIT));
-  }
+  void fetchTranslationsBatch(locale, cleaned);
 }

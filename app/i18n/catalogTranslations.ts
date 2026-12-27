@@ -708,6 +708,9 @@ export interface ExplorerLabels {
   readyForCms: string;
   principalsAndResearch: string;
   compareUnis: string;
+  posterBadge: string;
+  recognitionBadge: string;
+  achievementBadge: string;
 }
 
 const DEFAULT_EN_LABELS: ExplorerLabels = {
@@ -746,6 +749,9 @@ const DEFAULT_EN_LABELS: ExplorerLabels = {
   readyForCms: "Ready to add in CMS",
   principalsAndResearch: "{count} Tenured • Research & Teaching",
   compareUnis: "Comparison across {count} univ.",
+  posterBadge: "Official Poster",
+  recognitionBadge: "Recognition",
+  achievementBadge: "University Achievement",
 };
 
 export const EXPLORER_LABELS: Record<LocaleCode, ExplorerLabels> = {
@@ -785,6 +791,9 @@ export const EXPLORER_LABELS: Record<LocaleCode, ExplorerLabels> = {
     readyForCms: "Listo para registrar en CMS",
     principalsAndResearch: "{count} Principales • Investigación y cátedra",
     compareUnis: "Comparativa en {count} univ.",
+    posterBadge: "Afiche Oficial",
+    recognitionBadge: "Reconocimiento",
+    achievementBadge: "Logro Universitario",
   },
   en: DEFAULT_EN_LABELS,
   pt: {
@@ -822,6 +831,9 @@ export const EXPLORER_LABELS: Record<LocaleCode, ExplorerLabels> = {
     readyForCms: "Pronto para cadastrar no CMS",
     principalsAndResearch: "{count} Titulares • Pesquisa e ensino",
     compareUnis: "Comparativo em {count} univ.",
+    posterBadge: "Cartaz Oficial",
+    recognitionBadge: "Reconhecimento",
+    achievementBadge: "Conquista Universitária",
   },
   fr: {
     ...DEFAULT_EN_LABELS,
@@ -858,6 +870,9 @@ export const EXPLORER_LABELS: Record<LocaleCode, ExplorerLabels> = {
     readyForCms: "Prêt à ajouter dans le CMS",
     principalsAndResearch: "{count} Titulaires • Recherche et enseignement",
     compareUnis: "Comparaison dans {count} univ.",
+    posterBadge: "Affiche officielle",
+    recognitionBadge: "Distinction",
+    achievementBadge: "Réussite universitaire",
   },
   de: {
     ...DEFAULT_EN_LABELS,
@@ -894,6 +909,9 @@ export const EXPLORER_LABELS: Record<LocaleCode, ExplorerLabels> = {
     readyForCms: "Bereit für CMS",
     principalsAndResearch: "{count} Ordinarien • Forschung & Lehre",
     compareUnis: "Vergleich an {count} Unis",
+    posterBadge: "Offizielles Poster",
+    recognitionBadge: "Auszeichnung",
+    achievementBadge: "Universitärer Erfolg",
   },
   it: {
     ...DEFAULT_EN_LABELS,
@@ -917,6 +935,9 @@ export const EXPLORER_LABELS: Record<LocaleCode, ExplorerLabels> = {
     brochurePdf: "Brochure PDF",
     allFem: "Tutte",
     exploreTeachers: "Esplora Docenti",
+    posterBadge: "Poster Ufficiale",
+    recognitionBadge: "Riconoscimento",
+    achievementBadge: "Successo Universitario",
   },
   qu: {
     ...DEFAULT_EN_LABELS,
@@ -974,6 +995,9 @@ export const EXPLORER_LABELS: Record<LocaleCode, ExplorerLabels> = {
     teacherSingular: "أستاذ",
     teacherPlural: "أساتذة",
     exploreTeachers: "استكشف الأساتذة",
+    posterBadge: "ملصق رسمي",
+    recognitionBadge: "تكريم",
+    achievementBadge: "إنجاز جامعي",
   },
   "zh-CN": {
     ...DEFAULT_EN_LABELS,
@@ -999,6 +1023,9 @@ export const EXPLORER_LABELS: Record<LocaleCode, ExplorerLabels> = {
     teacherSingular: "教师",
     teacherPlural: "教师",
     exploreTeachers: "浏览教师",
+    posterBadge: "官方海报",
+    recognitionBadge: "表彰",
+    achievementBadge: "大学成就",
   },
   ja: {
     ...DEFAULT_EN_LABELS,
@@ -1024,6 +1051,9 @@ export const EXPLORER_LABELS: Record<LocaleCode, ExplorerLabels> = {
     teacherSingular: "教員",
     teacherPlural: "教員",
     exploreTeachers: "教員を見る",
+    posterBadge: "公式ポスター",
+    recognitionBadge: "表彰",
+    achievementBadge: "大学の成果",
   },
   ko: {
     ...DEFAULT_EN_LABELS,
@@ -1049,6 +1079,9 @@ export const EXPLORER_LABELS: Record<LocaleCode, ExplorerLabels> = {
     teacherSingular: "교수",
     teacherPlural: "교수",
     exploreTeachers: "교수진 보기",
+    posterBadge: "공식 포스터",
+    recognitionBadge: "수상",
+    achievementBadge: "대학 성과",
   },
   ru: {
     ...DEFAULT_EN_LABELS,
@@ -1074,6 +1107,9 @@ export const EXPLORER_LABELS: Record<LocaleCode, ExplorerLabels> = {
     teacherSingular: "Преподаватель",
     teacherPlural: "Преподаватели",
     exploreTeachers: "Смотреть преподавателей",
+    posterBadge: "Официальный постер",
+    recognitionBadge: "Награда",
+    achievementBadge: "Достижение",
   },
   hi: {
     ...DEFAULT_EN_LABELS,

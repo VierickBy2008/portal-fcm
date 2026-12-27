@@ -9,6 +9,7 @@ import {
 } from "@/app/utils/securitySanitizer";
 import { useI18n } from "@/app/i18n/I18nProvider";
 import { useDynamicTranslations } from "@/app/i18n/useDynamicTranslation";
+import { EXPLORER_LABELS } from "@/app/i18n/catalogTranslations";
 
 interface ServicioModalInfo {
   titulo: string;
@@ -32,7 +33,8 @@ export function OrgulloModal({
   servicioModalInfo,
   onCerrarServicio,
 }: OrgulloModalProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const L = EXPLORER_LABELS[locale] || EXPLORER_LABELS.es;
   const { getText } = useDynamicTranslations([
     modalDetalleOrgullo?.titulo,
     modalDetalleOrgullo?.subtitulo_categoria,
@@ -147,10 +149,10 @@ export function OrgulloModal({
                 <div className="absolute top-3 left-3">
                   <span className="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase bg-black/75 text-white backdrop-blur-md border border-white/20">
                     {modalDetalleOrgullo.tipo_tarjeta === "afiche"
-                      ? "📜 Afiche Oficial"
+                      ? `📜 ${L.posterBadge}`
                       : modalDetalleOrgullo.tipo_tarjeta === "estudiante"
-                      ? "⭐ Reconocimiento"
-                      : "🏆 Logro Universitario"}
+                      ? `⭐ ${L.recognitionBadge}`
+                      : `🏆 ${L.achievementBadge}`}
                   </span>
                 </div>
               </div>

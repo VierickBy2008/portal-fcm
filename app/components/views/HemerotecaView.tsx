@@ -31,7 +31,7 @@ export function HemerotecaView({
   abrirNoticiaDetalle,
   onVolverInicio,
 }: HemerotecaViewProps) {
-  const { t } = useI18n();
+  const { t, intlLocale } = useI18n();
   const { getText } = useDynamicTranslations(
     noticiasFiltradasHemeroteca.slice(0, 30).flatMap((n) => [n.titulo, n.resumen, n.categoria])
   );
@@ -224,7 +224,7 @@ export function HemerotecaView({
                   <div className="p-6 space-y-2.5">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
                       <Calendar className="w-3.5 h-3.5 text-red-700" />
-                      <span>{formatearFechaEspanol(not.fecha_publicacion)}</span>
+                      <span>{formatearFechaEspanol(not.fecha_publicacion, intlLocale)}</span>
                     </div>
                     <h3
                       className={`text-lg font-bold text-[#002855] dark:text-white group-hover:text-[#8B1515] dark:group-hover:text-red-400 transition-colors leading-snug ${

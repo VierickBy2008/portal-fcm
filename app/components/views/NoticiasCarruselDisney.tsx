@@ -33,7 +33,7 @@ export function NoticiasCarruselDisney({
   heroConfigAcademico,
   abrirNoticiaDetalle,
 }: NoticiasCarruselDisneyProps) {
-  const { t } = useI18n();
+  const { t, intlLocale } = useI18n();
   const { getText: getDynText } = useDynamicTranslations(
     noticias.flatMap((n) => [n.titulo, limpiarTextoNoticia(n), n.categoria, n.modalidad])
   );
@@ -330,7 +330,7 @@ export function NoticiasCarruselDisney({
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-xs text-amber-600 dark:text-amber-300 font-bold">
                   <Calendar className="w-3.5 h-3.5" />
-                  <span>{formatearFechaEspanol(not.fecha_publicacion)}</span>
+                  <span>{formatearFechaEspanol(not.fecha_publicacion, intlLocale)}</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-[#002855] dark:text-white group-hover:text-red-700 dark:group-hover:text-amber-300 transition-colors leading-snug">
                   {getDynText(not.titulo)}
@@ -387,7 +387,7 @@ export function NoticiasCarruselDisney({
                     <div className="absolute bottom-3.5 left-4 right-4 z-10">
                       <div className="flex items-center gap-1.5 text-[11px] text-amber-300 font-bold mb-1">
                         <Calendar className="w-3.5 h-3.5" />
-                        <span>{formatearFechaEspanol(not.fecha_publicacion)}</span>
+                        <span>{formatearFechaEspanol(not.fecha_publicacion, intlLocale)}</span>
                       </div>
                       <h3 className="text-base sm:text-lg font-extrabold text-white group-hover:text-amber-200 transition-colors leading-snug line-clamp-2 drop-shadow">
                         {getDynText(not.titulo)}
@@ -454,7 +454,7 @@ export function NoticiasCarruselDisney({
                 <div className="flex flex-wrap items-center gap-3 text-xs text-amber-300 font-bold mb-1">
                   <span className="flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5" />
-                    {formatearFechaEspanol(noticiaPrincipal.fecha_publicacion)}
+                    {formatearFechaEspanol(noticiaPrincipal.fecha_publicacion, intlLocale)}
                   </span>
                   {noticiaPrincipal.modalidad && (
                     <span className="px-2 py-0.5 rounded bg-white/15 backdrop-blur-md text-white text-[10px] border border-white/20">
@@ -519,7 +519,7 @@ export function NoticiasCarruselDisney({
                     <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
                       <Calendar className="w-3.5 h-3.5 text-red-700 dark:text-red-400 shrink-0" />
                       <span className="truncate">
-                        {formatearFechaEspanol(not.fecha_publicacion)}
+                        {formatearFechaEspanol(not.fecha_publicacion, intlLocale)}
                       </span>
                     </div>
                     <h3 className="text-sm sm:text-base font-extrabold text-[#002855] dark:text-white group-hover:text-red-700 dark:group-hover:text-amber-400 transition-colors line-clamp-2 leading-snug">
