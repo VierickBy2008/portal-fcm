@@ -4,8 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "@/app/i18n/I18nProvider";
 import type { LocaleCode } from "@/app/i18n/config";
 
-// v2: descarta entradas cacheadas si antes se guardó texto original sin traducir
-const DYN_CACHE_PREFIX = "mathub_i18n_dyn_v2_";
+// v3: descarta entradas antiguas tras migración a gemini-3.5-flash-lite
+const DYN_CACHE_PREFIX = "mathub_i18n_dyn_v3_";
 const MAX_LOCAL_ENTRIES = 900;
 const CHUNK_SIZE = 16;
 
@@ -25,8 +25,9 @@ function getLocaleBucket(locale: LocaleCode): Map<string, string> {
   if (!lsLoadedLocales.has(locale) && typeof window !== "undefined") {
     lsLoadedLocales.add(locale);
     try {
-      // Limpiar prefijo antiguo v1 si existiera
+      // Limpiar prefijos antiguos v1/v2 si existieran
       window.localStorage.removeItem(`mathub_i18n_dyn_v1_${locale}`);
+      window.localStorage.removeItem(`mathub_i18n_dyn_v2_${locale}`);
       const raw = window.localStorage.getItem(`${DYN_CACHE_PREFIX}${locale}`);
       if (raw) {
         const parsed = JSON.parse(raw) as Record<string, unknown>;

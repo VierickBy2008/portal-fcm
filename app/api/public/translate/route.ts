@@ -95,7 +95,7 @@ async function translateBatchWithGemini(
     `- No commentary, no markdown fences.`,
   ].join("\n");
 
-  const models = ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"];
+  const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
 
   for (const model of models) {
     try {

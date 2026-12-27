@@ -119,7 +119,7 @@ export async function POST(req: NextRequest) {
       },
     ];
 
-    const modelosParaProbar = ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"];
+    const modelosParaProbar = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
     interface GeminiResponse {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
     }
