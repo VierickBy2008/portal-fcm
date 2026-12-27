@@ -3451,9 +3451,16 @@ Universidad Nacional Mayor de San Marcos`;
               disabledOnSensitiveRoute={vistaActual === "/admin" || vistaActual === "/tutorias"}
               onLocaleChanged={(code: LocaleCode) => {
                 if (code === "es") return;
+                const heroTexts = [
+                  heroConfigAcademico?.etiqueta_campus,
+                  heroConfigAcademico?.titulo_principal,
+                  heroConfigAcademico?.descripcion_campus,
+                  ...noticiasDestacadas.flatMap((n) => [n.titulo, n.resumen, n.categoria]),
+                ].filter((s): s is string => typeof s === "string" && s.trim().length > 1);
                 const dynamicTexts = [
+                  ...heroTexts,
                   ...noticias.slice(0, 12).flatMap((n) => [n.titulo, n.resumen, n.categoria, n.modalidad]),
-                  ...orgulloItems.slice(0, 12).flatMap((o) => [o.titulo, o.subtitulo_categoria, o.descripcion, o.estudiante]),
+                  ...orgulloItems.slice(0, 6).flatMap((o) => [o.titulo, o.subtitulo_categoria, o.descripcion, o.estudiante]),
                 ].filter((s): s is string => typeof s === "string" && s.trim().length > 1);
                 prewarmDynamicTranslations(code, dynamicTexts);
               }}
@@ -3554,9 +3561,16 @@ Universidad Nacional Mayor de San Marcos`;
                 onSelected={() => setMenuMovilAbierto(false)}
                 onLocaleChanged={(code: LocaleCode) => {
                   if (code === "es") return;
+                  const heroTexts = [
+                    heroConfigAcademico?.etiqueta_campus,
+                    heroConfigAcademico?.titulo_principal,
+                    heroConfigAcademico?.descripcion_campus,
+                    ...noticiasDestacadas.flatMap((n) => [n.titulo, n.resumen, n.categoria]),
+                  ].filter((s): s is string => typeof s === "string" && s.trim().length > 1);
                   const dynamicTexts = [
-                    ...noticias.slice(0, 10).flatMap((n) => [n.titulo, n.resumen, n.categoria]),
-                    ...orgulloItems.slice(0, 10).flatMap((o) => [o.titulo, o.subtitulo_categoria]),
+                    ...heroTexts,
+                    ...noticias.slice(0, 12).flatMap((n) => [n.titulo, n.resumen, n.categoria, n.modalidad]),
+                    ...orgulloItems.slice(0, 6).flatMap((o) => [o.titulo, o.subtitulo_categoria, o.descripcion, o.estudiante]),
                   ].filter((s): s is string => typeof s === "string" && s.trim().length > 1);
                   prewarmDynamicTranslations(code, dynamicTexts);
                 }}

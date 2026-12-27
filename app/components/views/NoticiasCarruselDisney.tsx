@@ -18,14 +18,14 @@ const AUTO_INTERVAL_MS = 6500;
 const TRANSITION_MS = 650;
 
 function limpiarTextoNoticia(not: Noticia): string {
-  return (
+  const texto =
     (not.resumen && not.resumen.trim()) ||
     not.contenido
       .replace(/^[#>*-\d.]+\s*/gm, "")
       .replace(/\*\*/g, "")
       .replace(/\n+/g, " ")
-      .trim()
-  );
+      .trim();
+  return texto.length > 560 ? `${texto.slice(0, 560).trimEnd()}…` : texto;
 }
 
 export function NoticiasCarruselDisney({

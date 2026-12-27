@@ -115,13 +115,20 @@ export function HomeViewAcademico({
     heroConfigAcademico?.descripcion_campus ||
     HERO_CONFIG_ACADEMICO_INICIAL.descripcion_campus;
 
-  const { getText: getDynText } = useDynamicTranslations([
+  // Lote prioritario (Hero principal + slides destacados) para respuesta ultra rápida
+  const { getText: getHeroText } = useDynamicTranslations([
     etiquetaAcad,
     tituloAcad,
     descripcionAcad,
     ...noticiasDestacadas.flatMap((n) => [n.titulo, n.resumen, n.categoria]),
-    ...orgulloVisibles.flatMap((o) => [o.titulo, o.subtitulo_categoria, o.descripcion, o.estudiante]),
   ]);
+
+  // Lote independiente para las tarjetas visibles de Orgullo Universitario
+  const { getText: getOrgulloText } = useDynamicTranslations(
+    orgulloVisibles.flatMap((o) => [o.titulo, o.subtitulo_categoria, o.descripcion, o.estudiante])
+  );
+
+  const getDynText = (raw: string | null | undefined) => getHeroText(raw);
 
   // Separación editorial elegante (upright + cursiva, sin dejar conectores sueltos como "y")
   const dividirTituloEditorial = (texto: string): [string, string] => {
@@ -686,7 +693,7 @@ export function HomeViewAcademico({
 
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none z-20">
                       <span className="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-[#002855]/90 text-white backdrop-blur-md border border-white/20 shadow-md">
-                        {getDynText(item.subtitulo_categoria)}
+                        {getOrgulloText(item.subtitulo_categoria)}
                       </span>
                       <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500 text-slate-950 shadow-sm">
                         {item.anio}
@@ -698,17 +705,17 @@ export function HomeViewAcademico({
                         {item.universidad || item.carrera_nombre || "MATHUB"}
                       </span>
                       <h3 className="text-base font-bold leading-tight line-clamp-2 drop-shadow-md">
-                        {getDynText(item.titulo)}
+                        {getOrgulloText(item.titulo)}
                       </h3>
                       <p className="text-xs text-slate-200 font-medium line-clamp-1">
-                        👤 {getDynText(item.estudiante)}
+                        👤 {getOrgulloText(item.estudiante)}
                       </p>
                     </div>
                   </div>
 
                   <div className="p-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-800 space-y-3 flex-1 flex flex-col justify-between">
                     <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
-                      {getDynText(item.descripcion)}
+                      {getOrgulloText(item.descripcion)}
                     </p>
 
                     <div className="flex items-center justify-between pt-1 border-t border-slate-200/60 dark:border-slate-700/60">

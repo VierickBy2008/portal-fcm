@@ -98,6 +98,11 @@ export function DetalleNoticiaModal({
 }: DetalleNoticiaModalProps) {
   const { t, intlLocale } = useI18n();
   const relacionadas = noticias.filter((n) => n.id !== noticiaActiva.id).slice(0, 3);
+  const lineasContenido = (noticiaActiva.contenido || "")
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l.length >= 2 && l !== "---" && l !== "***")
+    .slice(0, 24);
   const { getText } = useDynamicTranslations([
     noticiaActiva.titulo,
     noticiaActiva.resumen,
@@ -106,6 +111,15 @@ export function DetalleNoticiaModal({
     noticiaActiva.dirigido_a,
     ...relacionadas.flatMap((r) => [r.titulo, r.categoria]),
   ]);
+  const { getText: getBodyText } = useDynamicTranslations(lineasContenido);
+  const contenidoTraducido = (noticiaActiva.contenido || "")
+    .split(/\r?\n/)
+    .map((l) => {
+      const trimmed = l.trim();
+      if (trimmed.length < 2 || trimmed === "---" || trimmed === "***") return l;
+      return getBodyText(trimmed);
+    })
+    .join("\n");
   const { esEvento, esComunicado, esConvocatoria } = clasificarDetalleNoticia(noticiaActiva);
   const enlaceInscripcionSeguro = sanitizarUrlHttpExterna(noticiaActiva.enlace_inscripcion) || "";
   const tieneEnlaceSeguro = Boolean(enlaceInscripcionSeguro);
@@ -215,7 +229,7 @@ export function DetalleNoticiaModal({
                     : "lg:col-span-12 max-w-3xl mx-auto w-full"
                 }
               >
-                {renderizarContenidoNoticia(noticiaActiva.contenido)}
+                {renderizarContenidoNoticia(contenidoTraducido)}
               </div>
 
               {mostrarSidebar && esEvento && (

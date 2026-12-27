@@ -95,10 +95,14 @@ async function translateBatchWithGemini(
     `- No commentary, no markdown fences.`,
   ].join("\n");
 
-  const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+  const models = ["gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash"];
 
-  for (const model of models) {
+  for (let attempt = 0; attempt < models.length; attempt++) {
+    const model = models[attempt];
     try {
+      if (attempt === 1) {
+        await new Promise((r) => setTimeout(r, 350));
+      }
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
         {
@@ -112,11 +116,11 @@ async function translateBatchWithGemini(
             contents: [{ role: "user", parts: [{ text: JSON.stringify(texts) }] }],
             generationConfig: {
               temperature: 0.1,
-              maxOutputTokens: 4096,
+              maxOutputTokens: 8192,
               responseMimeType: "application/json",
             },
           }),
-          signal: AbortSignal.timeout(12000),
+          signal: AbortSignal.timeout(18000),
         }
       );
 
@@ -142,7 +146,7 @@ async function translateBatchWithGemini(
         `[Translate] Gemini ${model} returned mismatched array length (${arr?.length ?? "invalid"} vs ${texts.length})`
       );
     } catch {
-      // Continuar con el siguiente modelo
+      // Continuar con el siguiente intento/modelo
     }
   }
 
@@ -288,11 +292,16 @@ export async function POST(req: NextRequest) {
         translatedCount = toTranslateTexts.length;
 
         if (supabaseAdmin && !supabaseTableUnavailable && rowsToPersist.length > 0) {
-          void Promise.resolve(
-            supabaseAdmin
-              .from("fcm_traducciones_cache")
-              .upsert(rowsToPersist, { onConflict: "cache_key" })
-          ).catch(() => {});
+          try {
+            await Promise.race([
+              supabaseAdmin
+                .from("fcm_traducciones_cache")
+                .upsert(rowsToPersist, { onConflict: "cache_key" }),
+              new Promise((r) => setTimeout(r, 2500)),
+            ]);
+          } catch {
+            // Ignorar error de persistencia de caché
+          }
         }
       }
     } else if (toTranslateTexts.length > 0 && !apiKey) {
