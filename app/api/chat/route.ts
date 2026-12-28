@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { isSameOriginRequest } from "@/app/utils/serverSecurity";
+import {
+  checkDistributedRateLimit,
+  getTrustedClientIp,
+  hasJsonContentType,
+  isSameOriginRequest,
+} from "@/app/utils/serverSecurity";
 import {
   getLocaleDisplayName,
   IDIOMAS_PORTAL,
@@ -78,7 +83,33 @@ export async function POST(req: NextRequest) {
     if (!isSameOriginRequest(req)) {
       return NextResponse.json(
         { ok: false, error: "Solicitud rechazada por política same-origin." },
-        { status: 403 }
+        { status: 403, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    if (!hasJsonContentType(req)) {
+      return NextResponse.json(
+        { ok: false, error: "Content-Type debe ser application/json." },
+        { status: 415, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    const ip = getTrustedClientIp(req);
+    const rl = await checkDistributedRateLimit(`chat:${ip}`, 20, 60);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          ok: false,
+          fallback: true,
+          error: "Demasiadas consultas al asistente. Intenta nuevamente en unos segundos.",
+        },
+        {
+          status: 429,
+          headers: {
+            "Cache-Control": "no-store",
+            "Retry-After": String(rl.resetSeconds),
+          },
+        }
       );
     }
 
@@ -91,7 +122,7 @@ export async function POST(req: NextRequest) {
           ok: false,
           error: parsed.error.issues[0]?.message || "Solicitud de chat inválida.",
         },
-        { status: 400 }
+        { status: 400, headers: { "Cache-Control": "no-store" } }
       );
     }
 
@@ -235,17 +266,20 @@ export async function POST(req: NextRequest) {
       carreraAccion = "matematica";
     }
 
-    return NextResponse.json({
-      ok: true,
-      texto: textoRespuesta.trim(),
-      carreraAccion,
-      fuente: modeloExitoso || "gemini",
-    });
+    return NextResponse.json(
+      {
+        ok: true,
+        texto: textoRespuesta.trim(),
+        carreraAccion,
+        fuente: modeloExitoso || "gemini",
+      },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   } catch (error) {
     console.error("Error en endpoint /api/chat:", error);
     return NextResponse.json(
       { ok: false, fallback: true, error: "Error interno del servidor" },
-      { status: 500 }
+      { status: 500, headers: { "Cache-Control": "no-store" } }
     );
   }
 }

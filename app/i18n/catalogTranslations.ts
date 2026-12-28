@@ -1,4 +1,6 @@
 import type { LocaleCode } from "@/app/i18n/config";
+import { CAREER_NAMES_EXTRA_A } from "@/app/i18n/careersExtraA";
+import { CAREER_NAMES_EXTRA_B } from "@/app/i18n/careersExtraB";
 
 export interface AreaTranslation {
   nombre: string;
@@ -493,7 +495,7 @@ export const AREAS_I18N: Record<LocaleCode, Record<string, AreaTranslation>> = {
   },
 };
 
-/** Traducciones instantáneas (0 ms) para los nombres de carrera principales en EN/PT/FR/DE/IT. */
+/** Traducciones instantáneas (0 ms) para las 75 carreras en todos los idiomas no españoles (15/15 + ES nativo = 16/16). */
 const CAREER_NAMES_MAP: Partial<Record<LocaleCode, Record<string, string>>> = {
   en: {
     "Medicina Humana": "Medicine",
@@ -880,6 +882,8 @@ const CAREER_NAMES_MAP: Partial<Record<LocaleCode, Record<string, string>>> = {
     "Educación Secundaria": "Istruzione secondaria",
     "Educación Física": "Scienze motorie",
   },
+  ...CAREER_NAMES_EXTRA_A,
+  ...CAREER_NAMES_EXTRA_B,
 };
 
 export interface ExplorerLabels {
