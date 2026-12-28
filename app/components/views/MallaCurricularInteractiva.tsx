@@ -10,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 import type { CarreraId, CursoMalla } from "@/app/types/portal";
+import { useI18n } from "@/app/i18n/I18nProvider";
 
 export interface TemaMallaVisual {
   borderAccent: string;
@@ -68,6 +69,7 @@ export function MallaCurricularInteractiva({
   handleDescargarPoster,
   onIrRepositorioCurso,
 }: MallaCurricularInteractivaProps) {
+  const { t } = useI18n();
   const [cursoHoverCodigo, setCursoHoverCodigo] = useState<string | null>(null);
   const [cursoFijadoCodigo, setCursoFijadoCodigo] = useState<string | null>(null);
 
@@ -149,7 +151,7 @@ export function MallaCurricularInteractiva({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 font-bold text-[#002855] dark:text-blue-300 hover:underline"
                   >
-                    <span>Fuente oficial</span>
+                    <span>{t("common.officialLink")}</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
@@ -178,7 +180,7 @@ export function MallaCurricularInteractiva({
                   : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700"
               }`}
             >
-              Vista Acordeón
+              {t("carreras.viewAccordion")}
             </button>
             <button
               type="button"
@@ -200,7 +202,7 @@ export function MallaCurricularInteractiva({
                   : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700"
               }`}
             >
-              Vista Columnas / Roadmap
+              {t("carreras.viewRoadmap")}
             </button>
             {handleDescargarPoster && (
               <button
@@ -219,7 +221,7 @@ export function MallaCurricularInteractiva({
                   esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
                 }`}
               >
-                <Download className="w-3.5 h-3.5" /> Póster de la Malla (PDF)
+                <Download className="w-3.5 h-3.5" /> {t("carreras.downloadPoster")}
               </button>
             )}
             <button
@@ -235,7 +237,7 @@ export function MallaCurricularInteractiva({
                 esHarvard ? "rounded-none uppercase tracking-wider" : "rounded-xl"
               }`}
             >
-              <Printer className="w-3.5 h-3.5" /> Exportar Malla PDF
+              <Printer className="w-3.5 h-3.5" /> {t("carreras.viewMallaPdf")}
             </button>
           </div>
         </div>

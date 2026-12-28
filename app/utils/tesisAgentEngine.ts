@@ -345,7 +345,7 @@ async function callGeminiJson(
   const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) return null;
 
-  const models = ["gemini-2.5-flash-lite", "gemini-2.5-flash"];
+  const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
   for (const model of models) {
     try {
       const res = await fetch(

@@ -1,9 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { isSameOriginRequest } from "@/app/utils/serverSecurity";
+import {
+  getLocaleDisplayName,
+  IDIOMAS_PORTAL,
+  type LocaleCode,
+} from "@/app/i18n/config";
+
+const VALID_LOCALE_CODES = IDIOMAS_PORTAL.map((i) => i.code) as [
+  LocaleCode,
+  ...LocaleCode[],
+];
 
 const chatRequestSchema = z.object({
   mensaje: z.string().trim().min(1, "El mensaje no puede estar vacío.").max(800, "Máximo 800 caracteres."),
+  locale: z.enum(VALID_LOCALE_CODES).optional(),
   historial: z
     .array(
       z.object({
@@ -85,7 +96,14 @@ export async function POST(req: NextRequest) {
     }
 
     const mensaje = sanitizeChatText(parsed.data.mensaje, 800);
+    const targetLocale: LocaleCode = parsed.data.locale || "es";
     const apiKey = (process.env.GEMINI_API_KEY || "").trim();
+
+    const languageDirective =
+      targetLocale === "es"
+        ? ""
+        : `\n\n6. IDIOMA DE RESPUESTA OBLIGATORIO: Responde íntegramente en ${getLocaleDisplayName(targetLocale)} (código: ${targetLocale}), salvo nombres propios de universidades (UNMSM, PUCP, UNI, etc.), siglas (MATHUB, SUNEDU, PDF, A3) y códigos de cursos.`;
+    const systemPromptFinal = `${SYSTEM_INSTRUCTION_MATHUB}${languageDirective}`;
 
     if (!apiKey) {
       return NextResponse.json({
@@ -136,7 +154,7 @@ export async function POST(req: NextRequest) {
             "x-goog-api-key": apiKey,
           },
           body: JSON.stringify({
-            systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION_MATHUB }] },
+            systemInstruction: { parts: [{ text: systemPromptFinal }] },
             contents,
             generationConfig: {
               temperature: 0.35,

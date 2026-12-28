@@ -319,11 +319,7 @@ export function TesisRepositorioView({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                aiMode
-                  ? 'Busca por tema, autor, universidad o año: ej. "redes neuronales desde 2018"...'
-                  : "Buscar por título, palabra clave, universidad, autor o tema..."
-              }
+              placeholder={t("tesis.searchPlaceholder")}
               className="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-[#002855] dark:focus:border-blue-500"
             />
           </div>
@@ -339,7 +335,7 @@ export function TesisRepositorioView({
             title="Activa la interpretación de consultas en lenguaje natural"
           >
             <Search className="w-4 h-4" />
-            <span>{aiMode ? "Búsqueda Flexible" : "Modo Exacto"}</span>
+            <span>{t("tesis.aiMode")}</span>
           </button>
 
           <button
@@ -348,7 +344,7 @@ export function TesisRepositorioView({
             className="px-6 py-3 rounded-xl bg-[#002855] hover:bg-blue-900 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer shrink-0 disabled:opacity-60"
           >
             {cargando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
-            <span>Buscar</span>
+            <span>{t("common.search")}</span>
           </button>
         </div>
 
@@ -372,21 +368,21 @@ export function TesisRepositorioView({
               onClick={limpiarFiltros}
               className="text-[11px] font-bold text-red-700 dark:text-red-400 hover:underline cursor-pointer"
             >
-              Limpiar
+              {t("common.clearFilters")}
             </button>
           </div>
 
           <div className="space-y-3 text-xs">
             <div>
               <label className="font-bold text-slate-600 dark:text-slate-300 block mb-1">
-                Universidad
+                {t("tesis.university")}
               </label>
               <select
                 value={universidad}
                 onChange={(e) => setUniversidad(e.target.value)}
                 className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-900 dark:text-white"
               >
-                <option value="">Todas las universidades</option>
+                <option value="">{t("areas.allUniversities")}</option>
                 {facetUnis.map((u) => (
                   <option key={u} value={u}>
                     {u}
@@ -397,14 +393,14 @@ export function TesisRepositorioView({
 
             <div>
               <label className="font-bold text-slate-600 dark:text-slate-300 block mb-1">
-                Área de Conocimiento
+                {t("tesis.area")}
               </label>
               <select
                 value={area}
                 onChange={(e) => setArea(e.target.value)}
                 className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2 text-slate-900 dark:text-white"
               >
-                <option value="">Todas las áreas</option>
+                <option value="">{t("areas.allAreas")}</option>
                 {facetAreas.map((a) => (
                   <option key={a} value={a}>
                     {a}
@@ -415,7 +411,7 @@ export function TesisRepositorioView({
 
             <div>
               <label className="font-bold text-slate-600 dark:text-slate-300 block mb-1">
-                Grado Académico
+                {t("tesis.degree")}
               </label>
               <select
                 value={grado}

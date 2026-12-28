@@ -6,6 +6,7 @@ import {
   upstashAcquireLock,
   upstashReleaseLock,
 } from "@/app/utils/serverSecurity";
+import { prewarmTranslationsInServerCache } from "@/app/utils/translateServerService";
 import {
   detectUniversity,
   parseRssXml,
@@ -310,7 +311,7 @@ SEGURIDAD ANTI-INYECCIÓN:
 - Devuelve ÚNICAMENTE un arreglo JSON válido con objetos: id, titulo, categoria, resumen (1-2 oraciones sin enlaces), universidad, modalidad, relevancia (1..10, solo >= 6).
 `.trim();
 
-  const models = ["gemini-2.5-flash-lite", "gemini-2.5-flash"];
+  const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
   for (const model of models) {
     try {
       const res = await fetch(
@@ -745,6 +746,24 @@ export async function ejecutarCicloAutoNoticias(opciones?: {
         status: 500,
         body: { ok: false, error: "Error guardando noticias en Supabase." },
       };
+    }
+
+    // Pre-traducir noticias nuevas en caché de Supabase (0 ms para el primer visitante)
+    if (run.nuevasPublicadas.length > 0) {
+      try {
+        const textosPrewarm = run.nuevasPublicadas.flatMap((n) => [
+          n.titulo,
+          n.resumen,
+          n.categoria,
+          n.modalidad,
+        ]);
+        await Promise.race([
+          prewarmTranslationsInServerCache(textosPrewarm),
+          new Promise((r) => setTimeout(r, 14000)),
+        ]);
+      } catch {
+        // No interrumpir publicación si falla la pre-traducción
+      }
     }
 
     return {

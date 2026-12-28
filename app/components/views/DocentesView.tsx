@@ -32,6 +32,11 @@ import { formatearNombreDocente } from "@/app/utils/docentesCatalogoLoader";
 import { obtenerInicialesDocente } from "@/app/utils/portalFormatters";
 import { OptimizedImage } from "@/app/components/ui/OptimizedImage";
 import { useI18n } from "@/app/i18n/I18nProvider";
+import {
+  EXPLORER_LABELS,
+  getAreaI18n,
+  getCareerNameI18n,
+} from "@/app/i18n/catalogTranslations";
 
 interface DocentesViewProps {
   disenoActivo?: DisenoPortadaId;
@@ -72,7 +77,8 @@ export function DocentesView({
   onCambiarCarrera,
   onVolverInicio,
 }: DocentesViewProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const L = EXPLORER_LABELS[locale] || EXPLORER_LABELS.es;
   const esHarvard = disenoActivo === "harvard_editorial";
   const esAcademico = disenoActivo === "academico_moderno";
   const esTodasCarreras = filtroDocenteCarrera === "TODAS";
@@ -418,7 +424,7 @@ export function DocentesView({
               <option value="TODAS">Todas las Carreras ({carrerasDisponibles.length})</option>
               {carrerasDisponibles.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.nombre} ({conteoPorCarrera.get(c.id) || 0})
+                  {getCareerNameI18n(locale, c.nombre)} ({conteoPorCarrera.get(c.id) || 0})
                 </option>
               ))}
             </select>
@@ -426,14 +432,14 @@ export function DocentesView({
 
           <div>
             <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block mb-1">
-              2. Universidad ({UNIVERSIDADES_PERU.length})
+              {t("docentes.blockUniversities")} ({UNIVERSIDADES_PERU.length})
             </label>
             <select
               value={univActivaId}
               onChange={(e) => cambiarUniv(e.target.value)}
               className="w-full py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold text-slate-800 dark:text-white"
             >
-              <option value="TODAS">Todas las Universidades ({docentes.length})</option>
+              <option value="TODAS">{t("areas.allUniversities")} ({docentes.length})</option>
               {UNIVERSIDADES_PERU.map((u) => (
                 <option key={u.id} value={u.id}>
                   {u.sigla} — {u.nombre} ({conteoPorUniv.get(u.id) || 0})
@@ -444,7 +450,7 @@ export function DocentesView({
 
           <div>
             <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block mb-1">
-              3. Área Académica
+              3. {L.areaWord}
             </label>
             <select
               value={filtroAreaId}
@@ -454,10 +460,10 @@ export function DocentesView({
               }}
               className="w-full py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold text-slate-800 dark:text-white"
             >
-              <option value="TODAS">Todas las Áreas ({areasAcademicas.length})</option>
+              <option value="TODAS">{L.allAreas} ({areasAcademicas.length})</option>
               {areasAcademicas.map((a) => (
                 <option key={a.id} value={a.id}>
-                  Área {a.letra}: {a.nombre_corto}
+                  {t("areas.areaPrefix", { code: a.letra })}: {getAreaI18n(locale, a.id, a).nombre_corto}
                 </option>
               ))}
             </select>
@@ -468,7 +474,7 @@ export function DocentesView({
         {univsConDocentes.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-100 dark:border-slate-800 pb-3">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mr-1">
-              Con docentes:
+              {t("docentes.withTeachers")}
             </span>
             <button
               type="button"
@@ -479,7 +485,7 @@ export function DocentesView({
                   : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
               }`}
             >
-              Todas
+              {t("docentes.allUniversities")}
             </button>
             {univsConDocentes.map((u) => {
               const activa = univActivaId === u.id;
@@ -517,7 +523,7 @@ export function DocentesView({
               type="text"
               value={busquedaDocentes}
               onChange={(e) => setBusquedaDocentes(e.target.value)}
-              placeholder="Buscar por apellido, especialidad, curso o universidad..."
+              placeholder={t("docentes.searchPlaceholder")}
               className={`w-full pl-10 pr-20 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#002855] dark:focus:border-blue-500 ${
                 esHarvard ? "rounded-none" : "rounded-xl"
               }`}
@@ -542,7 +548,7 @@ export function DocentesView({
                 esHarvard ? "rounded-none" : "rounded-xl"
               }`}
             >
-              <option value="TODAS">Todas las Categorías</option>
+              <option value="TODAS">{t("docentes.allCategories")}</option>
               <option value="Principal">Principal</option>
               <option value="Asociado">Asociado</option>
               <option value="Auxiliar">Auxiliar</option>

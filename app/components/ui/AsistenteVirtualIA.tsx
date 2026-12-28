@@ -28,6 +28,7 @@ import {
 } from "@/app/data/mallasDisponiblesIndex";
 import { sanitizarUrlSegura } from "@/app/utils/securitySanitizer";
 import { useI18n } from "@/app/i18n/I18nProvider";
+import { useDynamicTranslations } from "@/app/i18n/useDynamicTranslation";
 
 interface AsistenteVirtualIAProps {
   config: AsistenteIAConfig;
@@ -64,6 +65,7 @@ export function AsistenteVirtualIA({
   onExplorarCarrera,
 }: AsistenteVirtualIAProps) {
   const { t, locale } = useI18n();
+  const { getText: getDynChat } = useDynamicTranslations(config.preguntas_rapidas);
   const [abierto, setAbierto] = useState(false);
   const [inputPregunta, setInputPregunta] = useState("");
   const [pensando, setPensando] = useState(false);
@@ -287,6 +289,7 @@ export function AsistenteVirtualIA({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           mensaje: limpia,
+          locale,
           historial: mensajes.slice(-4).map((m) => ({ emisor: m.emisor, texto: m.texto })),
         }),
       });
@@ -336,10 +339,12 @@ export function AsistenteVirtualIA({
               </div>
               <div>
                 <h3 className="text-xs font-bold flex items-center gap-1.5 leading-tight">
-                  <span>{config.nombre_bot}</span>
+                  <span>{locale === "es" ? config.nombre_bot : t("chat.title")}</span>
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 </h3>
-                <p className="text-[10px] text-blue-100">{config.subtitulo_bot}</p>
+                <p className="text-[10px] text-blue-100">
+                  {locale === "es" ? config.subtitulo_bot : t("chat.subtitle")}
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-1">
@@ -350,11 +355,11 @@ export function AsistenteVirtualIA({
                     {
                       id: "msg-welcome",
                       emisor: "bot",
-                      texto: config.mensaje_bienvenida,
+                      texto: locale === "es" ? config.mensaje_bienvenida : t("chat.welcome"),
                     },
                   ])
                 }
-                title="Reiniciar conversación"
+                title={t("accessibility.reset")}
                 className="p-1.5 rounded-xl hover:bg-white/15 text-white/80 hover:text-white transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -362,7 +367,7 @@ export function AsistenteVirtualIA({
               <button
                 type="button"
                 onClick={() => setAbierto(false)}
-                title="Cerrar asistente"
+                title={t("chat.close")}
                 className="p-1.5 rounded-xl hover:bg-white/15 text-white/80 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -414,7 +419,7 @@ export function AsistenteVirtualIA({
                       className="mt-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-700 text-white font-bold text-[11px] hover:bg-red-800 cursor-pointer shadow-2xs"
                     >
                       <BookOpen className="w-3 h-3" />
-                      <span>Ver Carrera y Universidades</span>
+                      <span>{t("chat.openCareer")}</span>
                     </button>
                   )}
                 </div>
@@ -426,7 +431,7 @@ export function AsistenteVirtualIA({
                 <div className="rounded-2xl px-3.5 py-2 text-xs bg-white text-slate-800 border border-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700 rounded-bl-xs shadow-2xs flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-spin" />
                   <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                    Consultando a la IA...
+                    {t("chat.thinking")}
                   </span>
                   <span className="inline-flex gap-1 ml-0.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-bounce" style={{ animationDelay: "0ms" }} />
@@ -442,17 +447,20 @@ export function AsistenteVirtualIA({
           {/* Píldoras de Preguntas Rápidas */}
           {config.preguntas_rapidas.length > 0 && (
             <div className="px-3 py-2 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {config.preguntas_rapidas.map((preg, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  disabled={pensando}
-                  onClick={() => enviarConsulta(preg)}
-                  className="shrink-0 px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-[10px] font-bold transition-colors cursor-pointer dark:bg-slate-800 dark:hover:bg-blue-600 dark:text-blue-300 dark:border-slate-700 disabled:opacity-50"
-                >
-                  {preg}
-                </button>
-              ))}
+              {config.preguntas_rapidas.map((preg, idx) => {
+                const pregTraducida = getDynChat(preg);
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    disabled={pensando}
+                    onClick={() => enviarConsulta(pregTraducida)}
+                    className="shrink-0 px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-[10px] font-bold transition-colors cursor-pointer dark:bg-slate-800 dark:hover:bg-blue-600 dark:text-blue-300 dark:border-slate-700 disabled:opacity-50"
+                  >
+                    {pregTraducida}
+                  </button>
+                );
+              })}
             </div>
           )}
 
@@ -469,14 +477,14 @@ export function AsistenteVirtualIA({
               value={inputPregunta}
               onChange={(e) => setInputPregunta(e.target.value)}
               disabled={pensando}
-              placeholder={pensando ? "Esperando respuesta de la IA..." : "Pregunta sobre carreras, universidades, mallas..."}
+              placeholder={pensando ? t("chat.thinking") : t("chat.placeholder")}
               className="flex-1 rounded-xl bg-slate-50 border border-slate-300 px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#002855] dark:bg-slate-800 dark:border-slate-700 dark:text-white dark:focus:border-blue-400 disabled:opacity-60"
             />
             <button
               type="submit"
               disabled={pensando || !inputPregunta.trim()}
               className="gpu-btn p-2.5 rounded-xl bg-[#002855] hover:bg-blue-900 text-white cursor-pointer shadow-2xs disabled:opacity-40 disabled:cursor-not-allowed"
-              title="Enviar consulta"
+              title={t("chat.send")}
             >
               <Send className="w-3.5 h-3.5" />
             </button>
@@ -489,8 +497,8 @@ export function AsistenteVirtualIA({
         type="button"
         onClick={() => setAbierto((prev) => !prev)}
         className="gpu-btn group relative flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-white hover:bg-blue-50/90 text-[#002855] border-2 border-blue-200 hover:border-[#002855] dark:bg-gradient-to-r dark:from-[#002855] dark:via-blue-900 dark:to-red-900 dark:text-white dark:border-white/20 shadow-lg hover:shadow-2xl cursor-pointer transition-all"
-        title="Asistente IA MATHUB"
-        aria-label="Abrir Asistente IA MATHUB"
+        title={t("chat.title")}
+        aria-label={t("chat.openAria")}
       >
         <div className="relative flex items-center justify-center">
           {abierto ? (

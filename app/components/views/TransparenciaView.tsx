@@ -189,7 +189,7 @@ export function TransparenciaView({
                     : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
                 }`}
               >
-                {cat === "TODAS" ? "Todos los Documentos" : cat}
+                {cat === "TODAS" ? t("common.all") : cat}
               </button>
             );
           })}
@@ -206,7 +206,7 @@ export function TransparenciaView({
                 setBusquedaTransparencia(e.target.value);
                 setPaginaTransparencia(1);
               }}
-              placeholder="Buscar por número de resolución (ej. 0488), palabra clave o sumilla..."
+              placeholder={t("transparencia.searchPlaceholder")}
               className="w-full pl-10 pr-20 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-red-500"
             />
             {busquedaTransparencia && (
@@ -247,10 +247,10 @@ export function TransparenciaView({
             <FileText className="w-8 h-8 text-red-500" />
           </div>
           <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-            No se encontraron documentos oficiales
+            {t("transparencia.noResults")}
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
-            Intenta seleccionando otra categoría, borrando el término de búsqueda o cambiando el año.
+            {t("common.noResults")}
           </p>
           <button
             type="button"
@@ -262,7 +262,7 @@ export function TransparenciaView({
             }}
             className="px-5 py-2.5 rounded-xl bg-[#002855] hover:bg-blue-900 text-white text-xs font-bold cursor-pointer"
           >
-            Restablecer Filtros
+            {t("common.clearFilters")}
           </button>
         </div>
       ) : (

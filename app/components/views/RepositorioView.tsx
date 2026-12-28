@@ -15,6 +15,7 @@ import { TEMA_CARRERA } from "@/app/data/portalInitialData";
 import { RepositoriosHubBar } from "@/app/components/views/RepositoriosHubBar";
 import { sanitizarTextoEnriquecido, sanitizarUrlSegura } from "@/app/utils/securitySanitizer";
 import { useI18n } from "@/app/i18n/I18nProvider";
+import { getCareerNameI18n } from "@/app/i18n/catalogTranslations";
 
 interface RepositorioViewProps {
   disenoActivo?: DisenoPortadaId;
@@ -71,7 +72,7 @@ export function RepositorioView({
   renderIconoArchivo,
   onAbrirModalSubir,
 }: RepositorioViewProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const esHarvard = disenoActivo === "harvard_editorial";
   const esAcademico = disenoActivo === "academico_moderno";
 
@@ -170,13 +171,13 @@ export function RepositorioView({
               }}
               className="text-xs font-bold text-red-700 hover:underline cursor-pointer"
             >
-              Reiniciar
+              {t("common.clearFilters")}
             </button>
           </div>
 
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-              {esHarvard ? "I. Escuela Profesional" : "1. Carrera Profesional"}
+              1. {t("repositorio.filterCareer")}
             </label>
             <select
               value={repoFiltroCarrera}
@@ -188,10 +189,10 @@ export function RepositorioView({
                 esHarvard ? "rounded-none" : "rounded-xl"
               }`}
             >
-              <option value="TODAS">Todas las Carreras (4)</option>
+              <option value="TODAS">{t("docentes.allCareers")}</option>
               {carreras.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.nombre}
+                  {getCareerNameI18n(locale, c.nombre)}
                 </option>
               ))}
             </select>
@@ -199,7 +200,7 @@ export function RepositorioView({
 
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-              {esHarvard ? "II. Ciclo Académico (I - X)" : "2. Ciclo Académico (1 - 10)"}
+              2. {t("repositorio.filterCycle")} (1 - 10)
             </label>
             <select
               value={repoFiltroCiclo}
@@ -211,10 +212,10 @@ export function RepositorioView({
                 esHarvard ? "rounded-none" : "rounded-xl"
               }`}
             >
-              <option value="TODOS">Todos los Ciclos</option>
+              <option value="TODOS">{t("common.all")}</option>
               {Array.from({ length: 10 }, (_, i) => i + 1).map((c) => (
                 <option key={c} value={c}>
-                  Ciclo {c}
+                  {t("carreras.cycleLabel", { num: c })}
                 </option>
               ))}
             </select>

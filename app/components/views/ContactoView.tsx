@@ -235,7 +235,7 @@ Universidad Nacional Mayor de San Marcos`;
 
                 <div className="space-y-1">
                   <h3 className="text-lg font-extrabold text-[#002855] dark:text-white">
-                    ¡Consulta registrada en la Mesa de Ayuda!
+                    {t("contacto.successMessage")}
                   </h3>
                   <p className="text-xs text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
                     Tu solicitud quedó respaldada en el sistema. Para que el <strong>Decanato de la FCM</strong> reciba tu correo institucional y te responda directamente, envíala con un solo clic:
@@ -303,7 +303,7 @@ Universidad Nacional Mayor de San Marcos`;
                     required
                     value={formContacto.nombre}
                     onChange={(e) => setFormContacto({ ...formContacto, nombre: e.target.value })}
-                    placeholder="Nombre completo *"
+                    placeholder={`${t("contacto.nameLabel")} *`}
                     className={`w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#002855] dark:focus:border-blue-500 ${
                       esHarvard ? "rounded-none" : "rounded-xl"
                     }`}
@@ -313,7 +313,7 @@ Universidad Nacional Mayor de San Marcos`;
                     required
                     value={formContacto.email}
                     onChange={(e) => setFormContacto({ ...formContacto, email: e.target.value })}
-                    placeholder="Correo institucional (@unmsm.edu.pe) *"
+                    placeholder={`${t("contacto.emailLabel")} *`}
                     className={`w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#002855] dark:focus:border-blue-500 ${
                       esHarvard ? "rounded-none" : "rounded-xl"
                     }`}
@@ -324,7 +324,7 @@ Universidad Nacional Mayor de San Marcos`;
                   required
                   value={formContacto.asunto}
                   onChange={(e) => setFormContacto({ ...formContacto, asunto: e.target.value })}
-                  placeholder="Asunto de la consulta *"
+                  placeholder={`${t("contacto.subjectLabel")} *`}
                   className={`w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#002855] dark:focus:border-blue-500 ${
                     esHarvard ? "rounded-none" : "rounded-xl"
                   }`}
@@ -334,7 +334,7 @@ Universidad Nacional Mayor de San Marcos`;
                   required
                   value={formContacto.mensaje}
                   onChange={(e) => setFormContacto({ ...formContacto, mensaje: e.target.value })}
-                  placeholder="Describe tu solicitud..."
+                  placeholder={`${t("contacto.messageLabel")}…`}
                   className={`w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#002855] dark:focus:border-blue-500 ${
                     esHarvard ? "rounded-none" : "rounded-xl"
                   }`}
@@ -347,7 +347,7 @@ Universidad Nacional Mayor de San Marcos`;
                       : "rounded-xl bg-[#002855] hover:bg-blue-900"
                   }`}
                 >
-                  Enviar Mensaje a Soporte
+                  {t("contacto.submitButton")}
                 </button>
               </form>
             )}

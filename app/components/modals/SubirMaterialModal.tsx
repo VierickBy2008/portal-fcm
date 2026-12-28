@@ -3,6 +3,8 @@
 import React from "react";
 import { CheckCircle2 } from "lucide-react";
 import type { Carrera, CarreraId, CursoMalla, Docente, TipoArchivo } from "@/app/types/portal";
+import { useI18n } from "@/app/i18n/I18nProvider";
+import { getCareerNameI18n } from "@/app/i18n/catalogTranslations";
 
 interface FormSubidaAnonState {
   carrera_id: CarreraId;
@@ -45,6 +47,7 @@ export function SubirMaterialModal({
   handleCambiarCicloSubida,
   handleSubidaRepositorioAnonima,
 }: SubirMaterialModalProps) {
+  const { t, locale } = useI18n();
   if (!abierto) return null;
 
   return (
@@ -58,14 +61,14 @@ export function SubirMaterialModal({
       >
         <div className="flex items-center justify-between border-b-2 border-red-600 pb-3">
           <h3 className="text-lg font-bold text-[#002855] dark:text-white">
-            ➕ Aportar Material al Repositorio FCM
+            {t("modals.uploadTitle")}
           </h3>
           <button
             type="button"
             onClick={onCerrar}
             className="text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-red-700 dark:hover:text-red-400 cursor-pointer gpu-btn"
           >
-            ✕ Cerrar
+            ✕ {t("common.close")}
           </button>
         </div>
 
@@ -73,14 +76,14 @@ export function SubirMaterialModal({
           <div className="p-6 text-center space-y-4">
             <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
             <h4 className="text-base font-bold text-[#002855] dark:text-white">
-              ¡Gracias! Tu material será revisado antes de publicarse
+              {t("modals.submittedOk")}
             </h4>
             <button
               type="button"
               onClick={onCerrar}
               className="px-4 py-2 rounded-xl bg-[#002855] text-xs font-bold text-white cursor-pointer gpu-btn"
             >
-              Cerrar
+              {t("common.close")}
             </button>
           </div>
         ) : (
@@ -105,7 +108,7 @@ export function SubirMaterialModal({
               >
                 {carreras.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.nombre}
+                    {getCareerNameI18n(locale, c.nombre)}
                   </option>
                 ))}
               </select>
@@ -117,7 +120,7 @@ export function SubirMaterialModal({
               >
                 {Array.from({ length: 10 }, (_, i) => i + 1).map((num) => (
                   <option key={num} value={num}>
-                    Ciclo {num}
+                    {t("carreras.cycleLabel", { num })}
                   </option>
                 ))}
               </select>
@@ -228,14 +231,14 @@ export function SubirMaterialModal({
                 required
                 value={formSubidaAnon.url_archivo}
                 onChange={(e) => setFormSubidaAnon({ ...formSubidaAnon, url_archivo: e.target.value })}
-                placeholder="URL (Google Drive / GitHub) *"
+                placeholder={t("modals.externalUrl")}
                 className="col-span-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs text-slate-900 dark:text-white"
               />
               <input
                 type="text"
                 value={formSubidaAnon.autor_alias}
                 onChange={(e) => setFormSubidaAnon({ ...formSubidaAnon, autor_alias: e.target.value })}
-                placeholder="Alias (Opcional)"
+                placeholder="Alias"
                 className="rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs text-slate-900 dark:text-white"
               />
             </div>
@@ -244,7 +247,7 @@ export function SubirMaterialModal({
               type="submit"
               className="w-full py-3 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold cursor-pointer gpu-btn"
             >
-              Enviar Material a Revisión
+              {t("modals.submitForReview")}
             </button>
           </form>
         )}

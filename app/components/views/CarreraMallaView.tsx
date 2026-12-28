@@ -39,6 +39,12 @@ import {
 } from "@/app/utils/carreraDocumentosGenerator";
 import { sanitizarUrlHttpExterna } from "@/app/utils/securitySanitizer";
 import { MallaCurricularInteractiva } from "./MallaCurricularInteractiva";
+import { useI18n } from "@/app/i18n/I18nProvider";
+import {
+  EXPLORER_LABELS,
+  getAreaI18n,
+  getCareerNameI18n,
+} from "@/app/i18n/catalogTranslations";
 
 function escapeHtmlInline(raw?: string | null): string {
   return String(raw ?? "")
@@ -102,6 +108,8 @@ export function CarreraMallaView({
   onIrRepositorioCurso,
   onEditarCarreraAdmin,
 }: CarreraMallaViewProps) {
+  const { t, locale } = useI18n();
+  const L = EXPLORER_LABELS[locale] || EXPLORER_LABELS.es;
   const esHarvard = disenoActivo === "harvard_editorial";
   const esAcademico = disenoActivo === "academico_moderno";
   const temaActivo = obtenerTemaCarrera(carreraActiva.id, carreraActiva);
@@ -436,7 +444,7 @@ export function CarreraMallaView({
             >
               {areasAcademicas.map((a) => (
                 <option key={a.id} value={a.id}>
-                  {a.nombre}
+                  {getAreaI18n(locale, a.id, a).nombre}
                 </option>
               ))}
             </select>
@@ -444,7 +452,7 @@ export function CarreraMallaView({
 
           <div>
             <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block mb-1">
-              2. Carrera Profesional ({carrerasDelAreaActiva.length})
+              2. {L.programWord} ({carrerasDelAreaActiva.length})
             </label>
             <select
               value={carreraSeleccionadaId}
@@ -460,8 +468,7 @@ export function CarreraMallaView({
                 const nUniv = obtenerOfertasPorCarrera(c).length;
                 return (
                   <option key={c.id} value={c.id}>
-                    {c.nombre} ({nUniv}{" "}
-                    {nUniv === 1 ? "universidad" : "universidades"})
+                    {getCareerNameI18n(locale, c.nombre)} ({nUniv} {L.univShort})
                   </option>
                 );
               })}
@@ -495,7 +502,7 @@ export function CarreraMallaView({
                       : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
                   }`}
                 >
-                  <span>{c.nombre}</span>
+                  <span>{getCareerNameI18n(locale, c.nombre)}</span>
                   {count > 0 && (
                     <span
                       className={`px-2 py-0.5 text-[10px] ${esHarvard ? "rounded-none" : "rounded-full"} ${
@@ -537,11 +544,11 @@ export function CarreraMallaView({
             </div>
             <div>
               <h2 className="text-xs sm:text-sm font-extrabold text-[#002855] dark:text-white leading-tight">
-                Comparar esta carrera en universidades del Perú
+                {t("carreras.compareUniversities")}
               </h2>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Selecciona una universidad para ver cómo presenta{" "}
-                <strong>{carreraActiva.nombre}</strong>, su enfoque y enlace oficial.
+                {t("carreras.selectUniversity")} —{" "}
+                <strong>{getCareerNameI18n(locale, carreraActiva.nombre)}</strong>
               </p>
             </div>
           </div>

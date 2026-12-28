@@ -94,15 +94,15 @@ export function AccesibilidadWidget({ config }: AccesibilidadWidgetProps) {
                 <Eye className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-xs font-bold leading-tight">Accesibilidad Inclusiva</h3>
-                <p className="text-[10px] text-blue-200">Estándar WCAG 2.1 • SUNEDU</p>
+                <h3 className="text-xs font-bold leading-tight">{t("accessibility.title")}</h3>
+                <p className="text-[10px] text-blue-200">WCAG 2.1 • SUNEDU</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setAbierto(false)}
               className="p-1 rounded-lg hover:bg-white/15 text-white/80 hover:text-white cursor-pointer transition-colors"
-              title="Cerrar panel de accesibilidad"
+              title={t("common.close")}
             >
               <X className="w-4 h-4" />
             </button>
@@ -114,7 +114,7 @@ export function AccesibilidadWidget({ config }: AccesibilidadWidgetProps) {
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                   <Type className="w-3.5 h-3.5 text-[#002855] dark:text-blue-400" />
-                  <span>Tamaño de Texto</span>
+                  <span>{t("accessibility.fontSize")}</span>
                 </span>
                 <span className="font-mono font-bold text-[#002855] dark:text-blue-300 bg-blue-50 dark:bg-blue-950/80 px-2 py-0.5 rounded-md border border-blue-200 dark:border-blue-800">
                   {escalaFuente}%
@@ -157,7 +157,7 @@ export function AccesibilidadWidget({ config }: AccesibilidadWidgetProps) {
                 >
                   <span className="flex items-center gap-2">
                     <Contrast className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
-                    <span>Alto Contraste y Nitidez</span>
+                    <span>{t("accessibility.highContrast")}</span>
                   </span>
                   {altoContraste && <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />}
                 </button>
@@ -193,7 +193,7 @@ export function AccesibilidadWidget({ config }: AccesibilidadWidgetProps) {
                 >
                   <span className="flex items-center gap-2">
                     <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                    <span>Reducir Animaciones</span>
+                    <span>{t("accessibility.reduceMotion")}</span>
                   </span>
                   {reducirAnimaciones && <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />}
                 </button>
@@ -213,12 +213,12 @@ export function AccesibilidadWidget({ config }: AccesibilidadWidgetProps) {
                     {leyendoVoz ? (
                       <>
                         <VolumeX className="w-4 h-4 text-white animate-pulse" />
-                        <span>Detener Lectura por Voz</span>
+                        <span>{t("accessibility.stopReading")}</span>
                       </>
                     ) : (
                       <>
                         <Volume2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-                        <span>Escuchar Resumen del Portal (TTS)</span>
+                        <span>{t("accessibility.readAloud")}</span>
                       </>
                     )}
                   </span>
@@ -232,7 +232,7 @@ export function AccesibilidadWidget({ config }: AccesibilidadWidgetProps) {
               className="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 dark:border-slate-700 font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-              <span>Restablecer Valores</span>
+              <span>{t("accessibility.reset")}</span>
             </button>
           </div>
         </div>
@@ -243,8 +243,8 @@ export function AccesibilidadWidget({ config }: AccesibilidadWidgetProps) {
         type="button"
         onClick={() => setAbierto((p) => !p)}
         className="gpu-btn group flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-amber-50/90 text-amber-600 border-2 border-amber-300 hover:border-amber-500 dark:bg-[#002855] dark:hover:bg-blue-900 dark:text-amber-300 dark:border-white/20 shadow-md hover:shadow-xl cursor-pointer transition-all"
-        title="Opciones de Accesibilidad Inclusiva WCAG 2.1"
-        aria-label="Abrir opciones de accesibilidad"
+        title={t("accessibility.title")}
+        aria-label={t("accessibility.openAria")}
       >
         {abierto ? (
           <X className="w-5 h-5 text-amber-700 dark:text-white" />

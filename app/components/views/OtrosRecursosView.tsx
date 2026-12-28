@@ -201,7 +201,7 @@ export function OtrosRecursosView({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar artículos, libros abiertos, datasets, software o temas..."
+            placeholder={t("recursos.searchPlaceholder")}
             className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white"
           />
         </div>
@@ -211,7 +211,7 @@ export function OtrosRecursosView({
           onChange={(e) => setCategoria(e.target.value)}
           className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs font-semibold text-slate-900 dark:text-white"
         >
-          <option value="">Todas las categorías</option>
+          <option value="">{t("noticias.allCategories")}</option>
           {CATEGORIAS.map((c) => (
             <option key={c} value={c}>
               {c}
@@ -224,7 +224,7 @@ export function OtrosRecursosView({
           onChange={(e) => setInstitucion(e.target.value)}
           className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs font-semibold text-slate-900 dark:text-white max-w-xs"
         >
-          <option value="">Todas las instituciones</option>
+          <option value="">{t("areas.allUniversities")}</option>
           {instituciones.map((inst) => (
             <option key={inst} value={inst}>
               {inst}
@@ -260,7 +260,7 @@ export function OtrosRecursosView({
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center space-y-2">
           <Library className="w-9 h-9 text-slate-400 mx-auto" />
           <p className="text-sm font-bold text-[#002855] dark:text-white">
-            Sin resultados para estos filtros
+            {t("recursos.noResults")}
           </p>
           <p className="text-xs text-slate-500">
             Prueba otra categoría o sugiere un enlace útil para toda la comunidad universitaria.

@@ -8,6 +8,7 @@ import {
   upstashAcquireLock,
   upstashReleaseLock,
 } from "@/app/utils/serverSecurity";
+import { prewarmTranslationsInServerCache } from "@/app/utils/translateServerService";
 import {
   isPrivateOrReservedIp,
   readResponseBytesWithLimit,
@@ -1015,7 +1016,7 @@ Solo incluye logros con importancia >= 6.
 
   const userContent = `<rss_candidates>\n${JSON.stringify(compactInput)}\n</rss_candidates>`;
 
-  const models = ["gemini-2.5-flash-lite", "gemini-2.5-flash"];
+  const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
   for (const model of models) {
     try {
       const res = await fetch(
@@ -1522,6 +1523,24 @@ export async function ejecutarCicloAutoOrgullo(opciones?: {
         };
       }
       persistenceMode = "storage_fallback";
+    }
+
+    // Pre-traducir logros nuevos en caché de Supabase (0 ms para el primer visitante)
+    if (nuevosFiltrados.length > 0) {
+      try {
+        const textosPrewarm = nuevosFiltrados.flatMap((o) => [
+          o.titulo,
+          o.subtitulo_categoria,
+          o.descripcion,
+          o.estudiante,
+        ]);
+        await Promise.race([
+          prewarmTranslationsInServerCache(textosPrewarm),
+          new Promise((r) => setTimeout(r, 14000)),
+        ]);
+      } catch {
+        // No interrumpir publicación si falla la pre-traducción
+      }
     }
 
     return {
