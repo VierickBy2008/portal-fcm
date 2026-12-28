@@ -164,11 +164,13 @@ function mergePreservingApproved<T extends { estado?: string }>(
   nuevoPendiente: T,
   existentes: T[]
 ): T[] {
-  const aprobados = existentes.filter((x) => x?.estado === "aprobado").slice(0, MAX_TOTAL_JSONB_ITEMS - MAX_PENDING_JSONB_ITEMS);
-  const pendientes = [
-    nuevoPendiente,
-    ...existentes.filter((x) => x?.estado !== "aprobado"),
-  ].slice(0, MAX_PENDING_JSONB_ITEMS);
+  // Nunca descartar silenciosamente ítems ya aprobados salvo que superen el tope absoluto MAX_TOTAL_JSONB_ITEMS
+  const aprobados = existentes.filter((x) => x?.estado === "aprobado").slice(0, MAX_TOTAL_JSONB_ITEMS);
+  const cupoPendientes = Math.max(0, Math.min(MAX_PENDING_JSONB_ITEMS, MAX_TOTAL_JSONB_ITEMS - aprobados.length));
+  const pendientes =
+    cupoPendientes > 0
+      ? [nuevoPendiente, ...existentes.filter((x) => x?.estado !== "aprobado")].slice(0, cupoPendientes)
+      : [];
   return [...pendientes, ...aprobados];
 }
 

@@ -82,7 +82,7 @@ function generarHtmlTicket(ticket: TicketSoporte, urlAdmin: string): string {
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td align="center" style="padding-bottom: 10px;">
-                    <a href="${safeUrlAdmin}" target="_blank" style="display: inline-block; background-color: #002855; color: #ffffff; font-size: 13px; font-weight: bold; text-decoration: none; padding: 12px 24px; border-radius: 10px;">
+                    <a href="${safeUrlAdmin}" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #002855; color: #ffffff; font-size: 13px; font-weight: bold; text-decoration: none; padding: 12px 24px; border-radius: 10px;">
                       Gestionar en el Panel /admin
                     </a>
                   </td>
@@ -142,6 +142,25 @@ function generarHtmlTutoria(tut: SolicitudTutoria, urlAdmin: string): string {
   `.trim();
 }
 
+const SIMPLE_EMAIL_REGEX = /^[^\s@<>(),;:"']+@[^\s@<>(),;:"']+\.[^\s@<>(),;:"']{2,}$/;
+
+function getSafeSiteBaseUrl(): string {
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || "https://portal-fcm.vercel.app").trim();
+  try {
+    const parsed = new URL(raw);
+    if (
+      parsed.protocol === "https:" ||
+      (process.env.NODE_ENV !== "production" &&
+        (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1"))
+    ) {
+      return parsed.origin;
+    }
+  } catch {
+    // Usar origen oficial seguro por defecto
+  }
+  return "https://portal-fcm.vercel.app";
+}
+
 async function dispatchConfiguredEmail(params: {
   destinatario: string;
   replyTo: string;
@@ -154,13 +173,17 @@ async function dispatchConfiguredEmail(params: {
   const resendApiKey = (process.env.RESEND_API_KEY || "").trim();
   const smtpUser = (process.env.SMTP_USER || "").trim();
   const smtpPass = (process.env.SMTP_PASS || "").trim();
+  const cleanReplyTo = SIMPLE_EMAIL_REGEX.test(params.replyTo) ? params.replyTo : undefined;
   let attemptedProvider: "resend" | "smtp" | undefined;
   let lastError: string | undefined;
 
   if (resendApiKey) {
     attemptedProvider = "resend";
     try {
-      const fromEmail = process.env.RESEND_FROM_EMAIL || params.resendFromFallback;
+      const fromEmail = stripHeaderCRLF(
+        process.env.RESEND_FROM_EMAIL || params.resendFromFallback,
+        160
+      );
       const resp = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -170,7 +193,7 @@ async function dispatchConfiguredEmail(params: {
         body: JSON.stringify({
           from: fromEmail,
           to: [params.destinatario],
-          reply_to: params.replyTo,
+          ...(cleanReplyTo ? { reply_to: cleanReplyTo } : {}),
           subject: params.subject,
           html: params.html,
         }),
@@ -206,7 +229,7 @@ async function dispatchConfiguredEmail(params: {
       await transporter.sendMail({
         from: `"${stripHeaderCRLF(process.env.SMTP_FROM_NAME || params.smtpFromFallback, 80)}" <${smtpUser}>`,
         to: params.destinatario,
-        replyTo: params.replyTo,
+        ...(cleanReplyTo ? { replyTo: cleanReplyTo } : {}),
         subject: params.subject,
         html: params.html,
       });
@@ -240,7 +263,7 @@ export async function enviarNotificacionTicketEmail(
 ): Promise<SendEmailResult> {
   const destinatario = stripHeaderCRLF(destinatarioOverride || DEFAULT_DESTINATARIO, 120);
   const safeReplyTo = stripHeaderCRLF(ticket.email, 120);
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://portal-fcm.vercel.app";
+  const baseUrl = getSafeSiteBaseUrl();
   const urlAdmin = `${baseUrl}/admin`;
   const subject = stripHeaderCRLF(`[MATHUB] Nueva consulta de soporte: ${ticket.asunto}`, 180);
   const html = generarHtmlTicket(ticket, urlAdmin);
@@ -262,7 +285,7 @@ export async function enviarNotificacionTutoriaEmail(
 ): Promise<SendEmailResult> {
   const destinatario = stripHeaderCRLF(destinatarioOverride || DEFAULT_DESTINATARIO, 120);
   const safeReplyTo = stripHeaderCRLF(tutoria.estudiante_correo, 120);
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://portal-fcm.vercel.app";
+  const baseUrl = getSafeSiteBaseUrl();
   const urlAdmin = `${baseUrl}/admin`;
   const subject = stripHeaderCRLF(
     `[Tutorías IA MATHUB] Reserva de tutoría: ${tutoria.curso_nombre} - ${tutoria.estudiante_nombre}`,

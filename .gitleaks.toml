@@ -1,0 +1,19 @@
+title = "MATHUB Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore intentional decoy honeytokens and documentation examples"
+paths = [
+  '''^app/utils/honeytokenService\.ts$''',
+  '''^supabase/rls_security_hardening\.sql$''',
+  '''^\.env\.example$''',
+  '''^public/robots\.txt$''',
+  '''^docs/''',
+  '''^tests/security\.test\.mjs$''',
+]
+regexes = [
+  '''AIzaSy_DECOY_.*''',
+  '''FCM_DECOY_.*''',
+]

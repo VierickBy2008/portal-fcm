@@ -132,6 +132,18 @@ export function Footer({ logoUrl, onOpenAdmin, disenoActivo = "bento_moderno" }:
           </div>
           <div className="flex flex-wrap gap-4 text-[11px]">
             <a
+              href="/privacidad"
+              className="hover:text-white underline decoration-amber-400"
+            >
+              Privacidad (Ley 29733)
+            </a>
+            <a
+              href="/.well-known/security.txt"
+              className="hover:text-white underline decoration-amber-400"
+            >
+              Seguridad
+            </a>
+            <a
               href="https://posgrado.unmsm.edu.pe/"
               target="_blank"
               rel="noopener noreferrer"

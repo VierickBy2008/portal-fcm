@@ -276,8 +276,10 @@ function buildDeliveryPromises(alert: HoneytokenAlertEvent): Promise<void>[] {
       "decanato.matematicas@unmsm.edu.pe"
   );
   if (resendApiKey && alertEmail) {
-    const fromEmail =
-      process.env.RESEND_FROM_EMAIL || "MATHUB Seguridad Honeytokens <onboarding@resend.dev>";
+    const fromEmail = stripHeaderCRLF(
+      process.env.RESEND_FROM_EMAIL || "MATHUB Seguridad Honeytokens <onboarding@resend.dev>",
+      160
+    );
     tasks.push(
       fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -400,7 +402,33 @@ export async function triggerHoneytokenAlertAsync(params: {
   severity?: "CRITICAL" | "HIGH";
 }): Promise<HoneytokenAlertEvent> {
   const { alert, deduplicated } = createAndRecordAlert(params);
-  if (!deduplicated) {
+  let distributedDup = deduplicated;
+  if (!distributedDup) {
+    const upstashUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
+    const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+    if (upstashUrl && upstashToken) {
+      try {
+        const dedupKey = `fcm:ht_dedup:${alert.tokenId}:${alert.ip}`;
+        const res = await fetch(`${upstashUrl}/pipeline`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${upstashToken}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify([["SET", dedupKey, "1", "NX", "EX", "60"]]),
+          cache: "no-store",
+          signal: AbortSignal.timeout(1200),
+        });
+        if (res.ok) {
+          const data = (await res.json()) as Array<{ result?: unknown }>;
+          if (data?.[0]?.result !== "OK") distributedDup = true;
+        }
+      } catch {
+        // Fallback a deduplicación local
+      }
+    }
+  }
+  if (!distributedDup) {
     const tasks = buildDeliveryPromises(alert);
     if (tasks.length > 0) {
       await Promise.allSettled(tasks);

@@ -2684,37 +2684,7 @@ export default function PortalFacultadCienciasMatematicas() {
 
     setUltimoTicketEnviado(payloadTicket);
 
-    // Intentar abrir automáticamente Gmail Web para enviar a Decanato con 1 clic
-    const destinatarioDecanato = "decanato.matematicas@unmsm.edu.pe";
-    const asuntoFinal = `[Mesa de Ayuda FCM] ${payloadTicket.asunto}`;
-    const cuerpoEmail = `Estimado Decanato de la Facultad de Ciencias Matemáticas - UNMSM,
-
-Por medio de la presente, me dirijo a su despacho para remitir la siguiente consulta a través de la Mesa de Ayuda del portal oficial:
-
---------------------------------------------------
-ESTUDIANTE: ${payloadTicket.nombre}
-CORREO INSTITUCIONAL: ${payloadTicket.email}
-FECHA: ${new Date().toLocaleDateString("es-PE")}
-ASUNTO: ${payloadTicket.asunto}
---------------------------------------------------
-
-DETALLE DE LA CONSULTA:
-${payloadTicket.mensaje}
-
---------------------------------------------------
-Atentamente,
-${payloadTicket.nombre}
-Facultad de Ciencias Matemáticas
-Universidad Nacional Mayor de San Marcos`;
-
-    const urlGmailWeb = `https://mail.google.com/mail/?view=cm&fs=1&to=${destinatarioDecanato}&su=${encodeURIComponent(
-      asuntoFinal
-    )}&body=${encodeURIComponent(cuerpoEmail)}`;
-
-    try {
-      window.open(urlGmailWeb, "_blank", "noopener,noreferrer");
-    } catch {}
-
+    // No abrir automáticamente URLs externas de correo con PII en query string
     try {
       const resp = await fetch("/api/public/submit", {
         method: "POST",
@@ -2725,36 +2695,21 @@ Universidad Nacional Mayor de San Marcos`;
         }),
       });
       const data = await resp.json().catch(() => null);
-      if (data?.item) {
-        setTickets((prev) => [data.item, ...prev]);
-      } else {
-        const nuevoTicket: TicketSoporte = {
-          id: `tck-${Date.now()}`,
-          nombre: formContacto.nombre.trim(),
-          email: formContacto.email.trim(),
-          asunto: formContacto.asunto.trim(),
-          mensaje: formContacto.mensaje.trim(),
-          fecha: new Date().toISOString().slice(0, 16).replace("T", " "),
-          estado_atencion: "pendiente",
-        };
-        setTickets((prev) => [nuevoTicket, ...prev]);
+      if (!resp.ok || !data?.ok) {
+        lanzarToast(
+          `⚠️ ${data?.error || "No se pudo enviar tu mensaje en este momento. Intenta nuevamente."}`
+        );
+        return;
       }
+      if (data.item) {
+        setTickets((prev) => [data.item, ...prev]);
+      }
+      setTicketEnviadoOk(true);
+      setFormContacto({ nombre: "", email: "", asunto: "", mensaje: "", bot_trap: "" });
+      lanzarToast("✅ Mensaje recibido con éxito. Tu ticket ha sido canalizado a Mesa de Ayuda.");
     } catch {
-      const nuevoTicket: TicketSoporte = {
-        id: `tck-${Date.now()}`,
-        nombre: formContacto.nombre.trim(),
-        email: formContacto.email.trim(),
-        asunto: formContacto.asunto.trim(),
-        mensaje: formContacto.mensaje.trim(),
-        fecha: new Date().toISOString().slice(0, 16).replace("T", " "),
-        estado_atencion: "pendiente",
-      };
-      setTickets((prev) => [nuevoTicket, ...prev]);
+      lanzarToast("⚠️ Error de conexión al enviar tu mensaje. Intenta nuevamente.");
     }
-
-    setTicketEnviadoOk(true);
-    setFormContacto({ nombre: "", email: "", asunto: "", mensaje: "", bot_trap: "" });
-    lanzarToast("✅ Mensaje recibido con éxito. Tu ticket ha sido canalizado a Mesa de Partes FCM.");
   };
 
   const handleCambiarEstadoTicket = async (id: string, nuevoEstado: EstadoAtencion) => {
@@ -3226,6 +3181,7 @@ Universidad Nacional Mayor de San Marcos`;
       window.localStorage.removeItem("fcm_tickets_data");
       window.localStorage.removeItem("fcm_tutorias_ia_data");
       window.localStorage.removeItem("fcm_accesibilidad_data");
+      window.localStorage.removeItem("fcm_resenas_docentes");
     }
     navegar("/");
     lanzarToast("🔒 Sesión de administrador cerrada y caché privada limpiada.");

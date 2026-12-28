@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import { promisify } from "node:util";
 import {
   getTrustedClientIp,
+  hasJsonContentType,
   isSameOriginRequest,
   checkDistributedRateLimit,
   getSupabaseAdminClient,
@@ -292,13 +293,72 @@ export async function verifyAdminTokenAsync(token: string | undefined): Promise<
       }
       if (!error) {
         remoteRevokeCheckCache.set(parsed.jti, { revoked: false, checkedAt: now });
+      } else if (process.env.NODE_ENV === "production") {
+        console.error("[AdminAuth] Error verificando revocación en Supabase; fail-closed.");
+        return false;
       }
     } catch {
-      // Si falla la consulta remota transitoriamente, continuar con la verificación HMAC + memoria
+      if (process.env.NODE_ENV === "production") {
+        console.error("[AdminAuth] Excepción verificando revocación en Supabase; fail-closed.");
+        return false;
+      }
     }
   }
 
   return true;
+}
+
+async function incrementFailedAttemptsDistributed(ip: string, currentLocal: number): Promise<number> {
+  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (upstashUrl && upstashToken) {
+    try {
+      const key = `fcm:auth_fails:${ip}`;
+      const res = await fetch(`${upstashUrl}/pipeline`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${upstashToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify([
+          ["INCR", key],
+          ["EXPIRE", key, String(TIEMPO_BLOQUEO_SEGUNDOS), "NX"],
+        ]),
+        cache: "no-store",
+        signal: AbortSignal.timeout(2000),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as Array<{ result?: unknown }>;
+        const count = data?.[0]?.result;
+        if (typeof count === "number" && Number.isFinite(count) && count >= 1) {
+          return count;
+        }
+      }
+    } catch {
+      // Fallback al contador local
+    }
+  }
+  return currentLocal + 1;
+}
+
+async function clearFailedAttemptsDistributed(ip: string): Promise<void> {
+  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (!upstashUrl || !upstashToken) return;
+  try {
+    await fetch(`${upstashUrl}/pipeline`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${upstashToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([["DEL", `fcm:auth_fails:${ip}`]]),
+      cache: "no-store",
+      signal: AbortSignal.timeout(1500),
+    });
+  } catch {
+    // TTL expirará automáticamente
+  }
 }
 
 async function isIpLockedAsync(ip: string): Promise<{ locked: boolean; retryAfterSeconds: number }> {
@@ -348,6 +408,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { ok: false, error: "Solicitud rechazada por política anti-CSRF." },
         { status: 403, headers: noStoreHeaders }
+      );
+    }
+
+    if (!hasJsonContentType(req)) {
+      return NextResponse.json(
+        { ok: false, error: "Content-Type debe ser application/json." },
+        { status: 415, headers: noStoreHeaders }
       );
     }
 
@@ -479,7 +546,7 @@ export async function POST(req: NextRequest) {
     const match = await verifyMasterPasswordAsync(rawPass);
 
     if (!match) {
-      const nuevosIntentos = infoIp.intentos + 1;
+      const nuevosIntentos = await incrementFailedAttemptsDistributed(ip, infoIp.intentos);
       if (nuevosIntentos >= MAX_INTENTOS_FALLIDOS) {
         const bloqueadoHasta = ahora + TIEMPO_BLOQUEO_MS;
         intentosPorIp.set(ip, { intentos: nuevosIntentos, bloqueadoHasta });
@@ -518,6 +585,7 @@ export async function POST(req: NextRequest) {
 
     // 3. Éxito: limpiar intentos fallidos y emitir token firmado con jti único
     intentosPorIp.delete(ip);
+    void clearFailedAttemptsDistributed(ip);
     const token = createAdminToken();
     const res = NextResponse.json(
       {
@@ -583,7 +651,13 @@ export async function DELETE(req: NextRequest) {
     { ok: true, authenticated: false },
     { headers: noStoreHeaders }
   );
-  res.cookies.delete(ADMIN_COOKIE_NAME);
+  res.cookies.set(ADMIN_COOKIE_NAME, "", {
+    httpOnly: true,
+    sameSite: "strict",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 0,
+  });
   return res;
 }
 

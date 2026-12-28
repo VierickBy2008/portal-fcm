@@ -1343,9 +1343,10 @@ export async function ejecutarCicloAutoOrgullo(opciones?: {
       .maybeSingle();
 
     if (readErr && readErr.code !== "PGRST116") {
+      console.error("[OrgulloAuto] Error leyendo configuración actual:", readErr.message);
       return {
         status: 500,
-        body: { ok: false, error: `Error leyendo configuración actual: ${readErr.message}` },
+        body: { ok: false, error: "Error leyendo configuración actual en base de datos." },
       };
     }
 
@@ -1517,9 +1518,10 @@ export async function ejecutarCicloAutoOrgullo(opciones?: {
         { onConflict: "id" }
       );
       if (fallbackErr) {
+        console.error("[OrgulloAuto] Error guardando logros en fallback:", fallbackErr.message);
         return {
           status: 500,
-          body: { ok: false, error: `Error guardando logros en Supabase: ${fallbackErr.message}` },
+          body: { ok: false, error: "Error guardando logros en base de datos." },
         };
       }
       persistenceMode = "storage_fallback";

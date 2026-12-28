@@ -427,13 +427,24 @@ Resumen fuente: ${input.resumen_original.slice(0, 900)}`;
   const rawJson = await callGeminiJson(prompt, 360, input.timeoutMs || 4000);
   if (!rawJson) return fallback;
 
+function stripLinksFromTesisText(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\(\s*(?:https?|ftp|javascript|data|vbscript):[^)]*\)/gi, "$1")
+    .replace(/\b(?:https?|ftp|javascript|data|vbscript):\/\/[^\s)]+/gi, "")
+    .replace(/\b(?:javascript|vbscript|data):[^\s)]+/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
   try {
     const parsed = geminiEnrichSchema.safeParse(JSON.parse(rawJson));
     if (parsed.success) {
       return {
-        resumen_ia: parsed.data.resumen_ia.trim(),
+        resumen_ia: stripLinksFromTesisText(parsed.data.resumen_ia),
         area_conocimiento: parsed.data.area_conocimiento.trim(),
-        temas: Array.from(new Set(parsed.data.temas.map((t) => t.trim()))).slice(0, 6),
+        temas: Array.from(
+          new Set(parsed.data.temas.map((t) => stripLinksFromTesisText(t)).filter(Boolean))
+        ).slice(0, 6),
         grado: input.grado_actual || parsed.data.grado_estimado || "Título Profesional",
         usedAI: true,
       };
@@ -670,6 +681,7 @@ export async function extractThesisMetadataFromUrl(
         timeoutMs: 7000,
         maxRedirects: 5,
         initialHostPredicate: options?.bypassAllowlist ? undefined : isAcademicHost,
+        hopHostPredicate: options?.bypassAllowlist ? undefined : isAcademicHost,
       }
     );
 
@@ -837,7 +849,9 @@ export async function harvestCybertesisUnmsm(
       };
     };
   }
-  const json = (await res.json()) as {
+  const rawCyber = await readResponseTextWithLimit(res, 2 * 1024 * 1024);
+  if (!rawCyber) throw new Error("Respuesta de Cybertesis UNMSM excede el límite permitido.");
+  const json = JSON.parse(rawCyber) as {
     _embedded?: { searchResult?: { _embedded?: { objects?: DSpaceObject[] } } };
   };
   const objects = json?._embedded?.searchResult?._embedded?.objects || [];
@@ -954,7 +968,9 @@ export async function harvestAliciaConcytec(
     summary?: string[];
   }
 
-  const json = (await res.json()) as { records?: AliciaRecord[] };
+  const rawAlicia = await readResponseTextWithLimit(res, 2 * 1024 * 1024);
+  if (!rawAlicia) throw new Error("Respuesta de ALICIA CONCYTEC excede el límite permitido.");
+  const json = JSON.parse(rawAlicia) as { records?: AliciaRecord[] };
   const records = json?.records || [];
   const tesisCosechadas: TesisItem[] = [];
   const recursosEnrutados: OtroRecursoItem[] = [];
@@ -1156,7 +1172,9 @@ export async function harvestOpenAlex(
     primary_location?: { landing_page_url?: string };
   }
 
-  const json = (await res.json()) as { results?: OpenAlexWork[] };
+  const rawOpenAlex = await readResponseTextWithLimit(res, 2 * 1024 * 1024);
+  if (!rawOpenAlex) throw new Error("Respuesta de OpenAlex excede el límite permitido.");
+  const json = JSON.parse(rawOpenAlex) as { results?: OpenAlexWork[] };
   const works = json?.results || [];
   const tesisCosechadas: TesisItem[] = [];
   const recursosEnrutados: OtroRecursoItem[] = [];
@@ -1300,7 +1318,12 @@ export async function harvestOaiPmh(
   const fetched = await safeOutboundFetch(
     oaiUrl.toString(),
     { headers: { Accept: "application/xml,text/xml" } },
-    { timeoutMs: 10000, maxRedirects: 4, initialHostPredicate: isAcademicHost }
+    {
+      timeoutMs: 10000,
+      maxRedirects: 4,
+      initialHostPredicate: isAcademicHost,
+      hopHostPredicate: isAcademicHost,
+    }
   );
   if (!fetched) throw new Error("Endpoint OAI-PMH o redirección bloqueada por política anti-SSRF.");
   const res = fetched.response;

@@ -337,6 +337,7 @@ export async function proxy(req: NextRequest) {
   const isProtectedPublicPost =
     method === "POST" &&
     (pathname === "/api/chat" ||
+      pathname === "/api/public/translate" ||
       pathname === "/api/public/submit" ||
       pathname === "/api/public/tesis/submit" ||
       pathname === "/api/public/recursos/submit" ||
@@ -370,12 +371,84 @@ export async function proxy(req: NextRequest) {
 
   // 5. REGLA RATE-LIMITING DISTRIBUIDO: Adaptativo según el Modo de Seguridad del WAF
   const authLimit = activeMode === "under_attack" ? 3 : activeMode === "strict" ? 5 : 8;
+  const authGetLimit = activeMode === "under_attack" ? 15 : activeMode === "strict" ? 30 : 60;
   const syncLimit = activeMode === "under_attack" ? 15 : activeMode === "strict" ? 25 : 40;
+  const adminOpsLimit = activeMode === "under_attack" ? 20 : activeMode === "strict" ? 40 : 80;
   const chatLimit = activeMode === "under_attack" ? 6 : activeMode === "strict" ? 12 : 25;
+  const translateLimit = activeMode === "under_attack" ? 20 : activeMode === "strict" ? 40 : 60;
   const submitLimit = activeMode === "under_attack" ? 3 : activeMode === "strict" ? 6 : 10;
   const extractLimit = activeMode === "under_attack" ? 2 : activeMode === "strict" ? 3 : 5;
   const catalogLimit = activeMode === "under_attack" ? 20 : activeMode === "strict" ? 40 : 60;
   const catalogAiLimit = activeMode === "under_attack" ? 4 : activeMode === "strict" ? 8 : 12;
+  const publicConfigLimit = activeMode === "under_attack" ? 30 : activeMode === "strict" ? 60 : 120;
+
+  if (pathname === "/api/admin/auth" && method === "GET") {
+    const { allowed } = await checkDistributedRateLimit(`auth_GET_${ip}`, authGetLimit, 60);
+    if (!allowed) {
+      return responderBloqueoWaf(req, {
+        ip,
+        threatType: "RateLimit",
+        reason: `Límite de verificación de sesión excedido (${authGetLimit}/min).`,
+        path: pathname,
+        userAgent,
+        action: "rate_limited",
+        status: 429,
+      });
+    }
+  }
+
+  if (
+    pathname === "/api/admin/config" ||
+    pathname === "/api/admin/firewall" ||
+    pathname === "/api/admin/tesis" ||
+    pathname === "/api/admin/tesis/harvest" ||
+    pathname === "/api/admin/upload" ||
+    ((pathname === "/api/cron/noticias-auto" || pathname === "/api/cron/orgullo-auto") &&
+      method === "POST")
+  ) {
+    const { allowed } = await checkDistributedRateLimit(`admin_ops_${ip}`, adminOpsLimit, 60);
+    if (!allowed) {
+      return responderBloqueoWaf(req, {
+        ip,
+        threatType: "RateLimit",
+        reason: `Límite administrativo excedido (${adminOpsLimit}/min).`,
+        path: pathname,
+        userAgent,
+        action: "rate_limited",
+        status: 429,
+      });
+    }
+  }
+
+  if (pathname === "/api/public/config" && method === "GET") {
+    const { allowed } = await checkDistributedRateLimit(`pubcfg_${ip}`, publicConfigLimit, 60);
+    if (!allowed) {
+      return responderBloqueoWaf(req, {
+        ip,
+        threatType: "RateLimit",
+        reason: `Límite de lectura de configuración pública excedido (${publicConfigLimit}/min).`,
+        path: pathname,
+        userAgent,
+        action: "rate_limited",
+        status: 429,
+      });
+    }
+  }
+
+  if (pathname === "/api/public/translate" && method === "POST") {
+    const { allowed } = await checkDistributedRateLimit(`translate_${ip}`, translateLimit, 60);
+    if (!allowed) {
+      return responderBloqueoWaf(req, {
+        ip,
+        threatType: "RateLimit",
+        reason: `Límite de traducción excedido (${translateLimit}/min). Modo WAF: ${activeMode}.`,
+        path: pathname,
+        userAgent,
+        action: "rate_limited",
+        status: 429,
+      });
+    }
+  }
 
   if (pathname === "/api/admin/auth" && (method === "POST" || method === "DELETE")) {
     const { allowed } = await checkDistributedRateLimit(`auth_${method}_${ip}`, authLimit, 60);

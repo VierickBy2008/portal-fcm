@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import {
+  checkDailyAiBudget,
   checkDistributedRateLimit,
   getTrustedClientIp,
   hasJsonContentType,
   isSameOriginRequest,
+  readJsonWithSizeLimit,
 } from "@/app/utils/serverSecurity";
 import {
   getLocaleDisplayName,
@@ -78,6 +80,30 @@ function sanitizeChatText(text: string, maxLen: number): string {
   return text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, maxLen);
 }
 
+/**
+ * Mitiga phishing/inyección de enlaces en salidas del asistente IA:
+ * elimina esquemas activos y URLs externas que no pertenezcan a dominios académicos oficiales.
+ */
+function sanitizeAssistantOutput(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\(\s*(?:javascript|vbscript|data):[^)]*\)/gi, "$1")
+    .replace(/\[([^\]]+)\]\(\s*https?:\/\/([^/\s)]+)[^)]*\)/gi, (full, label: string, host: string) => {
+      const h = host.toLowerCase();
+      if (h.endsWith(".edu.pe") || h === "portal-fcm.vercel.app" || h.endsWith(".sunedu.gob.pe")) {
+        return full;
+      }
+      return label;
+    })
+    .replace(/\b(?:javascript|vbscript|data\s*:\s*text\/html):[^\s)]*/gi, "[enlace omitido]")
+    .replace(/https?:\/\/([a-zA-Z0-9.-]+)[^\s)]*/gi, (full, host: string) => {
+      const h = host.toLowerCase();
+      if (h.endsWith(".edu.pe") || h === "portal-fcm.vercel.app" || h.endsWith(".sunedu.gob.pe")) {
+        return full;
+      }
+      return "[enlace externo omitido]";
+    });
+}
+
 export async function POST(req: NextRequest) {
   try {
     if (!isSameOriginRequest(req)) {
@@ -113,8 +139,27 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const rawBody = await req.json().catch(() => null);
-    const parsed = chatRequestSchema.safeParse(rawBody);
+    const dailyCap = Number(process.env.AI_DAILY_CHAT_LIMIT) || 500;
+    const budget = await checkDailyAiBudget("chat", dailyCap);
+    if (!budget.allowed) {
+      return NextResponse.json(
+        {
+          ok: false,
+          fallback: true,
+          motivo: "Límite diario de IA en la nube alcanzado; usando motor local.",
+        },
+        { status: 429, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    const bodyRes = await readJsonWithSizeLimit(req, 16 * 1024);
+    if (!bodyRes.ok) {
+      return NextResponse.json(
+        { ok: false, error: bodyRes.error },
+        { status: bodyRes.status, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+    const parsed = chatRequestSchema.safeParse(bodyRes.data);
 
     if (!parsed.success) {
       return NextResponse.json(
@@ -137,11 +182,14 @@ export async function POST(req: NextRequest) {
     const systemPromptFinal = `${SYSTEM_INSTRUCTION_MATHUB}${languageDirective}`;
 
     if (!apiKey) {
-      return NextResponse.json({
-        ok: false,
-        fallback: true,
-        motivo: "Motor de IA en la nube no configurado; usando motor local.",
-      });
+      return NextResponse.json(
+        {
+          ok: false,
+          fallback: true,
+          motivo: "Motor de IA en la nube no configurado; usando motor local.",
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
     }
 
     // Seguridad: nunca mapear historial no firmado del cliente a role="model" privilegiado.
@@ -213,20 +261,26 @@ export async function POST(req: NextRequest) {
     }
 
     if (!dataGoogle || !dataGoogle.candidates?.[0]) {
-      return NextResponse.json({
-        ok: false,
-        fallback: true,
-        motivo: "Modelos no respondieron, usando motor local",
-      });
+      return NextResponse.json(
+        {
+          ok: false,
+          fallback: true,
+          motivo: "Modelos no respondieron, usando motor local",
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
     }
 
     const textoRespuesta = dataGoogle.candidates[0]?.content?.parts?.[0]?.text;
     if (!textoRespuesta) {
-      return NextResponse.json({
-        ok: false,
-        fallback: true,
-        motivo: "Sin respuesta de texto del modelo",
-      });
+      return NextResponse.json(
+        {
+          ok: false,
+          fallback: true,
+          motivo: "Sin respuesta de texto del modelo",
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
     }
 
     const lower = mensaje
@@ -269,7 +323,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         ok: true,
-        texto: textoRespuesta.trim(),
+        texto: sanitizeAssistantOutput(textoRespuesta.trim()),
         carreraAccion,
         fuente: modeloExitoso || "gemini",
       },

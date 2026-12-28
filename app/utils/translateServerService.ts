@@ -50,6 +50,21 @@ export function sanitizeTranslationInput(text: string): string {
     .slice(0, 600);
 }
 
+/**
+ * Defensa contra envenenamiento de caché IA: evita almacenar una traducción
+ * que introduzca esquemas activos o URLs externas ausentes en el texto original.
+ */
+function isSafeTranslationOutput(source: string, translated: string): boolean {
+  if (/(?:javascript|vbscript|data\s*:\s*text\/html)\s*:/i.test(translated)) {
+    return false;
+  }
+  const sourceHasUrl = /https?:\/\//i.test(source);
+  if (!sourceHasUrl && /https?:\/\//i.test(translated)) {
+    return false;
+  }
+  return true;
+}
+
 function parseJsonStringArray(raw: string): string[] | null {
   const cleaned = raw
     .trim()
@@ -139,7 +154,13 @@ async function translateBatchWithGemini(
 
       const arr = parseJsonStringArray(rawText);
       if (arr && arr.length === texts.length) {
-        return arr.map((item, idx) => sanitizeTranslationInput(item) || texts[idx]);
+        return arr.map((item, idx) => {
+          const clean = sanitizeTranslationInput(item);
+          if (!clean || !isSafeTranslationOutput(texts[idx], clean)) {
+            return texts[idx];
+          }
+          return clean;
+        });
       }
       console.warn(
         `[Translate] Gemini ${model} returned mismatched array length (${arr?.length ?? "invalid"} vs ${texts.length})`

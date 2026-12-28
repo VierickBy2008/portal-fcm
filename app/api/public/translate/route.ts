@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import {
+  checkDailyAiBudget,
   checkDistributedRateLimit,
   getTrustedClientIp,
   hasJsonContentType,
   isSameOriginRequest,
+  readJsonWithSizeLimit,
 } from "@/app/utils/serverSecurity";
 import {
   ALLOWED_TARGET_LOCALES,
@@ -42,8 +44,23 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const rawBody = await req.json().catch(() => null);
-    const parsed = translateRequestSchema.safeParse(rawBody);
+    const dailyCap = Number(process.env.AI_DAILY_TRANSLATE_CHUNKS_LIMIT) || 1500;
+    const budget = await checkDailyAiBudget("translate_chunks", dailyCap);
+    if (!budget.allowed) {
+      return NextResponse.json(
+        { ok: false, error: "Presupuesto diario de traducción agotado temporalmente." },
+        { status: 429, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    const bodyRes = await readJsonWithSizeLimit(req, 32 * 1024);
+    if (!bodyRes.ok) {
+      return NextResponse.json(
+        { ok: false, error: bodyRes.error },
+        { status: bodyRes.status, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+    const parsed = translateRequestSchema.safeParse(bodyRes.data);
     if (!parsed.success) {
       return NextResponse.json(
         { ok: false, error: "Parámetros de traducción inválidos." },

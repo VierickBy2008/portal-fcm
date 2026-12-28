@@ -106,7 +106,7 @@ function detectSafeFileType(bytes: Uint8Array): { ext: string; mime: string } | 
     return { ext: "avif", mime: "image/avif" };
   }
 
-  // PDF: %PDF-1.x o %PDF-2.x y sin scripts/acciones incrustadas obvias (/JavaScript, /Launch)
+  // PDF: %PDF-1.x o %PDF-2.x y sin scripts/acciones/incrustaciones activas (decodificando escapes #xx)
   if (
     bytes[0] === 0x25 &&
     bytes[1] === 0x50 &&
@@ -116,8 +116,16 @@ function detectSafeFileType(bytes: Uint8Array): { ext: string; mime: string } | 
     (bytes[5] === 0x31 || bytes[5] === 0x32) &&
     bytes[6] === 0x2e
   ) {
-    const asciiPreview = Buffer.from(bytes).toString("latin1");
-    if (/\/(?:JavaScript|JS|Launch|OpenAction)\b/i.test(asciiPreview)) {
+    const asciiPreview = Buffer.from(bytes)
+      .toString("latin1")
+      .replace(/#([0-9a-fA-F]{2})/g, (_, hex: string) =>
+        String.fromCharCode(parseInt(hex, 16))
+      );
+    if (
+      /\/(?:JavaScript|JS|Launch|OpenAction|AA|SubmitForm|GoToR|RichMedia|EmbeddedFile)\b/i.test(
+        asciiPreview
+      )
+    ) {
       return null;
     }
     return { ext: "pdf", mime: "application/pdf" };
@@ -153,6 +161,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { ok: false, error: "Almacenamiento en la nube no configurado." },
         { status: 503, headers: NO_STORE_HEADERS }
+      );
+    }
+
+    const contentLength = Number(req.headers.get("content-length") || "0");
+    if (Number.isFinite(contentLength) && contentLength > MAX_FILE_SIZE_BYTES + 1024 * 1024) {
+      return NextResponse.json(
+        { ok: false, error: "El cuerpo multipart supera el límite máximo permitido (5 MB)." },
+        { status: 413, headers: NO_STORE_HEADERS }
       );
     }
 
@@ -288,7 +304,26 @@ export async function DELETE(req: NextRequest) {
     }
 
     const expectedOrigin = new URL(supabaseUrlEnv).origin;
-    const body = (await req.json().catch(() => null)) as { url?: unknown } | null;
+    const contentType = (req.headers.get("content-type") || "").toLowerCase();
+    if (!contentType.includes("application/json")) {
+      return NextResponse.json(
+        { ok: false, error: "Content-Type debe ser application/json." },
+        { status: 415, headers: NO_STORE_HEADERS }
+      );
+    }
+    const rawDelBody = await req.text();
+    if (Buffer.byteLength(rawDelBody, "utf8") > 8 * 1024) {
+      return NextResponse.json(
+        { ok: false, error: "Cuerpo de solicitud demasiado grande." },
+        { status: 413, headers: NO_STORE_HEADERS }
+      );
+    }
+    let body: { url?: unknown } | null = null;
+    try {
+      body = JSON.parse(rawDelBody) as { url?: unknown };
+    } catch {
+      body = null;
+    }
     const rawUrl = typeof body?.url === "string" ? body.url.trim() : "";
     if (!rawUrl || rawUrl.length > 2048) {
       return NextResponse.json(

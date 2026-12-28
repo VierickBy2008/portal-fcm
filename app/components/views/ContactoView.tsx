@@ -339,6 +339,17 @@ Universidad Nacional Mayor de San Marcos`;
                     esHarvard ? "rounded-none" : "rounded-xl"
                   }`}
                 />
+                <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                  Al enviar este formulario aceptas el tratamiento de tus datos únicamente para
+                  atender tu consulta conforme a nuestra{" "}
+                  <a
+                    href="/privacidad"
+                    className="font-semibold text-[#002855] dark:text-amber-300 underline hover:opacity-80"
+                  >
+                    Política de Privacidad (Ley N.° 29733)
+                  </a>
+                  . No incluyas contraseñas ni información sensible.
+                </p>
                 <button
                   type="submit"
                   className={`w-full py-3 text-xs font-bold text-white cursor-pointer gpu-btn ${

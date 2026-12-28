@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 import { verifyAdminTokenAsync, ADMIN_COOKIE_NAME } from "../auth/route";
-import { isSameOriginRequest, getSupabaseAdminClient } from "@/app/utils/serverSecurity";
+import {
+  isSameOriginRequest,
+  hasJsonContentType,
+  readJsonWithSizeLimit,
+  getTrustedClientIp,
+  getSupabaseAdminClient,
+} from "@/app/utils/serverSecurity";
 import {
   getWafStats,
   getWafEvents,
@@ -18,6 +25,37 @@ import {
 } from "@/app/utils/honeytokenService";
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store, private" };
+
+const firewallActionSchema = z.discriminatedUnion("action", [
+  z.object({
+    action: z.literal("set_mode"),
+    mode: z.enum(["normal", "strict", "under_attack"]),
+  }),
+  z.object({ action: z.literal("clear_events") }),
+  z.object({ action: z.literal("simulate_test") }),
+  z.object({ action: z.literal("test_honeytoken") }),
+]);
+
+async function recordAdminAuditLog(action: string, ip: string, details: Record<string, unknown>) {
+  const entry = {
+    action,
+    ip,
+    details,
+    timestamp: new Date().toISOString(),
+  };
+  console.log("[ADMIN_AUDIT]", JSON.stringify(entry));
+  const supabaseAdmin = getSupabaseAdminClient();
+  if (!supabaseAdmin) return;
+  try {
+    await supabaseAdmin.from("fcm_admin_audit_log").insert({
+      action,
+      actor_ip: ip.slice(0, 64),
+      details,
+    });
+  } catch {
+    // Tabla opcional aún no migrada (supabase/security_hardening_v2.sql)
+  }
+}
 
 export async function GET(req: NextRequest) {
   const token = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
@@ -97,33 +135,52 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  if (!hasJsonContentType(req)) {
+    return NextResponse.json(
+      { ok: false, error: "Content-Type debe ser application/json." },
+      { status: 415, headers: NO_STORE_HEADERS }
+    );
+  }
+
   try {
-    const body = await req.json();
-    const action = body?.action;
+    const bodyRes = await readJsonWithSizeLimit(req, 8 * 1024);
+    if (!bodyRes.ok) {
+      return NextResponse.json(
+        { ok: false, error: bodyRes.error },
+        { status: bodyRes.status, headers: NO_STORE_HEADERS }
+      );
+    }
+    const parsed = firewallActionSchema.safeParse(bodyRes.data);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { ok: false, error: "Acción o parámetros de firewall inválidos." },
+        { status: 400, headers: NO_STORE_HEADERS }
+      );
+    }
+    const ip = getTrustedClientIp(req);
+    const body = parsed.data;
+    const action = body.action;
 
     if (action === "set_mode") {
-      const mode = body?.mode as WafMode;
-      if (mode === "normal" || mode === "strict" || mode === "under_attack") {
-        const { persisted } = await setWafModeAsync(mode);
-        return NextResponse.json(
-          {
-            ok: true,
-            persistedInRedis: persisted,
-            mensaje: persisted
-              ? `Modo del cortafuegos sincronizado globalmente a: ${mode.toUpperCase()}`
-              : `Modo del cortafuegos cambiado localmente a: ${mode.toUpperCase()} (configura Upstash Redis para propagación multi-instancia).`,
-            stats: getWafStats(),
-          },
-          { headers: NO_STORE_HEADERS }
-        );
-      }
+      const mode = body.mode as WafMode;
+      const { persisted } = await setWafModeAsync(mode);
+      await recordAdminAuditLog("firewall.set_mode", ip, { mode, persisted });
       return NextResponse.json(
-        { ok: false, error: "Modo no válido" },
-        { status: 400, headers: NO_STORE_HEADERS }
+        {
+          ok: true,
+          persistedInRedis: persisted,
+          mensaje: persisted
+            ? `Modo del cortafuegos sincronizado globalmente a: ${mode.toUpperCase()}`
+            : `Modo del cortafuegos cambiado localmente a: ${mode.toUpperCase()} (configura Upstash Redis para propagación multi-instancia).`,
+          stats: getWafStats(),
+        },
+        { headers: NO_STORE_HEADERS }
       );
     }
 
     if (action === "clear_events") {
+      const prevWafCount = getWafEvents().length;
+      const prevAlertCount = getHoneytokenAlerts().length;
       clearWafEvents();
       clearHoneytokenAlerts();
 
@@ -141,6 +198,11 @@ export async function POST(req: NextRequest) {
           // Tabla opcional
         }
       }
+      await recordAdminAuditLog("firewall.clear_events", ip, {
+        prevWafCount,
+        prevAlertCount,
+        dbCleared,
+      });
 
       return NextResponse.json(
         {

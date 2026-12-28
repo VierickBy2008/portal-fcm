@@ -1,10 +1,11 @@
 import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { ADMIN_COOKIE_NAME, verifyAdminTokenAsync } from "@/app/api/admin/auth/route";
-import { isSameOriginRequest } from "@/app/utils/serverSecurity";
+import { hasJsonContentType, isSameOriginRequest, readJsonWithSizeLimit } from "@/app/utils/serverSecurity";
 import { ejecutarCicloAutoNoticias } from "@/app/utils/noticiasAutoEngine";
 
 export const maxDuration = 60;
+const NO_STORE_HEADERS = { "Cache-Control": "no-store, private" };
 
 function verifyCronBearer(req: NextRequest): boolean {
   const secret = (process.env.CRON_SECRET || "").trim();
@@ -21,21 +22,28 @@ export async function GET(req: NextRequest) {
   if (!verifyCronBearer(req)) {
     return NextResponse.json(
       { ok: false, error: "Cron no autorizado. Configura CRON_SECRET en Vercel." },
-      { status: 401 }
+      { status: 401, headers: NO_STORE_HEADERS }
     );
   }
   const result = await ejecutarCicloAutoNoticias({
     maxPublish: 6,
     upgradeLegacyImages: true,
   });
-  return NextResponse.json(result.body, { status: result.status });
+  return NextResponse.json(result.body, { status: result.status, headers: NO_STORE_HEADERS });
 }
 
 export async function POST(req: NextRequest) {
   if (!isSameOriginRequest(req)) {
     return NextResponse.json(
       { ok: false, error: "Solicitud rechazada por política anti-CSRF." },
-      { status: 403 }
+      { status: 403, headers: NO_STORE_HEADERS }
+    );
+  }
+
+  if (!hasJsonContentType(req)) {
+    return NextResponse.json(
+      { ok: false, error: "Content-Type debe ser application/json." },
+      { status: 415, headers: NO_STORE_HEADERS }
     );
   }
 
@@ -43,11 +51,12 @@ export async function POST(req: NextRequest) {
   if (!(await verifyAdminTokenAsync(token))) {
     return NextResponse.json(
       { ok: false, error: "No autorizado. Inicia sesión como Administrador." },
-      { status: 401 }
+      { status: 401, headers: NO_STORE_HEADERS }
     );
   }
 
-  const body = (await req.json().catch(() => null)) as { maxPublish?: number } | null;
+  const bodyRes = await readJsonWithSizeLimit(req, 4 * 1024);
+  const body = bodyRes.ok ? (bodyRes.data as { maxPublish?: number } | null) : null;
   const maxPublish =
     typeof body?.maxPublish === "number" && Number.isFinite(body.maxPublish)
       ? Math.min(Math.max(Math.round(body.maxPublish), 1), 12)
@@ -57,5 +66,5 @@ export async function POST(req: NextRequest) {
     maxPublish,
     upgradeLegacyImages: true,
   });
-  return NextResponse.json(result.body, { status: result.status });
+  return NextResponse.json(result.body, { status: result.status, headers: NO_STORE_HEADERS });
 }

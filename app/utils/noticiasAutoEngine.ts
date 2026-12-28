@@ -14,7 +14,7 @@ import {
   stripLinksFromLlmText,
   type RawRssNewsItem,
 } from "@/app/utils/orgulloAutoEngine";
-import { readResponseTextWithLimit } from "@/app/utils/safeOutboundFetch";
+import { readResponseTextWithLimit, safeOutboundFetch } from "@/app/utils/safeOutboundFetch";
 
 export interface NoticiasAutoRunResult {
   nuevasPublicadas: Noticia[];
@@ -327,7 +327,7 @@ SEGURIDAD ANTI-INYECCIÓN:
             contents: [
               {
                 role: "user",
-                parts: [{ text: `Noticias candidatas JSON:\n${JSON.stringify(compact)}` }],
+                parts: [{ text: `<rss_candidates>\n${JSON.stringify(compact)}\n</rss_candidates>` }],
               },
             ],
             generationConfig: {
@@ -488,14 +488,28 @@ export async function cosecharNoticiasActuales(
       const url = `https://news.google.com/rss/search?q=${encodeURIComponent(
         q
       )}&hl=es-419&gl=PE&ceid=PE:es-419`;
-      const res = await fetch(url, {
-        headers: {
-          "User-Agent": "MATHUB-News-Curator/1.0 (+https://portal-fcm.vercel.app)",
-          Accept: "application/rss+xml, application/xml, text/xml",
+      const isGoogleNewsHost = (h: string) => h.toLowerCase() === "news.google.com";
+      const fetched = await safeOutboundFetch(
+        url,
+        {
+          headers: {
+            "User-Agent": "MATHUB-News-Curator/1.0 (+https://portal-fcm.vercel.app)",
+            Accept: "application/rss+xml, application/xml, text/xml",
+          },
+          cache: "no-store",
         },
-        signal: AbortSignal.timeout(12000),
-        cache: "no-store",
-      });
+        {
+          timeoutMs: 12000,
+          maxRedirects: 3,
+          initialHostPredicate: isGoogleNewsHost,
+          hopHostPredicate: isGoogleNewsHost,
+        }
+      );
+      if (!fetched) {
+        advertencias.push("RSS Noticias bloqueado por política anti-SSRF.");
+        continue;
+      }
+      const res = fetched.response;
       if (!res.ok) {
         advertencias.push(`RSS Noticias HTTP ${res.status}.`);
         continue;
@@ -650,6 +664,22 @@ export async function ejecutarCicloAutoNoticias(opciones?: {
         }
       }
     }
+
+    // Reclamamos el lock en BD como respaldo cuando Upstash Redis no está configurado
+    const storageClaim = [
+      ...rawStorage.filter((x) => x && x.id !== "__fcm_noticias_auto_meta__"),
+      {
+        ...(autoMeta || {}),
+        id: "__fcm_noticias_auto_meta__",
+        en_progreso_hasta: now + LOCK_TTL_MS,
+      },
+    ];
+    await supabaseAdmin
+      .from("portal_config")
+      .upsert(
+        { id: 1, storage_data: storageClaim, updated_at: new Date().toISOString() },
+        { onConflict: "id" }
+      );
 
     const actuales: Noticia[] =
       Array.isArray(row?.noticias_data) && row.noticias_data.length > 0

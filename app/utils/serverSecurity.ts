@@ -62,19 +62,25 @@ function normalizeCandidateIp(raw: string | null | undefined): string | null {
  */
 export function getTrustedClientIp(req: NextRequest): string {
   // 1. Cabecera confiable de Vercel Edge (no falsificable en despliegues Vercel)
-  const vercelIp = req.headers.get("x-vercel-forwarded-for");
-  if (vercelIp) {
-    const first = normalizeCandidateIp(vercelIp.split(",")[0]);
-    if (first) return first;
+  if (process.env.VERCEL === "1") {
+    const vercelIp = req.headers.get("x-vercel-forwarded-for");
+    if (vercelIp) {
+      const first = normalizeCandidateIp(vercelIp.split(",")[0]);
+      if (first) return first;
+    }
   }
 
-  // 2. Cabecera confiable de Cloudflare
-  const cfIp = normalizeCandidateIp(req.headers.get("cf-connecting-ip"));
-  if (cfIp) return cfIp;
+  // 2. Cabecera confiable de Cloudflare (solo cuando se declara proxy Cloudflare explícito)
+  if (process.env.TRUST_CLOUDFLARE_PROXY === "1") {
+    const cfIp = normalizeCandidateIp(req.headers.get("cf-connecting-ip"));
+    if (cfIp) return cfIp;
+  }
 
-  // 3. Cabecera x-real-ip inyectada por reverse proxy
-  const realIp = normalizeCandidateIp(req.headers.get("x-real-ip"));
-  if (realIp) return realIp;
+  // 3. Cabecera x-real-ip (solo detrás de reverse proxy propio configurado explícitamente)
+  if (process.env.TRUST_REVERSE_PROXY === "1") {
+    const realIp = normalizeCandidateIp(req.headers.get("x-real-ip"));
+    if (realIp) return realIp;
+  }
 
   // 4. Fallback seguro: salto más cercano al proxy (último elemento) de x-forwarded-for
   const xff = req.headers.get("x-forwarded-for");
@@ -397,6 +403,46 @@ export async function upstashAcquireLock(
   } catch {
     return "unavailable";
   }
+}
+
+/**
+ * Lee y parsea JSON con tope estricto de tamaño en bytes ANTES y DESPUÉS de leer el cuerpo.
+ * Previene consumo excesivo de memoria con payloads maliciosos.
+ */
+export async function readJsonWithSizeLimit(
+  req: NextRequest,
+  maxBytes = 64 * 1024
+): Promise<{ ok: true; data: unknown } | { ok: false; status: 400 | 413; error: string }> {
+  const cl = Number(req.headers.get("content-length") || "0");
+  if (Number.isFinite(cl) && cl > maxBytes) {
+    return { ok: false, status: 413, error: "El cuerpo de la solicitud excede el límite permitido." };
+  }
+  try {
+    const rawText = await req.text();
+    if (Buffer.byteLength(rawText, "utf8") > maxBytes) {
+      return { ok: false, status: 413, error: "El cuerpo de la solicitud excede el límite permitido." };
+    }
+    if (!rawText.trim()) {
+      return { ok: false, status: 400, error: "Cuerpo JSON vacío." };
+    }
+    return { ok: true, data: JSON.parse(rawText) as unknown };
+  } catch {
+    return { ok: false, status: 400, error: "JSON inválido." };
+  }
+}
+
+/**
+ * Circuit breaker diario global para proteger cuotas de APIs de IA (Gemini).
+ * Usa Upstash Redis si está configurado, con fallback en memoria acotado por día UTC.
+ */
+export async function checkDailyAiBudget(
+  bucket: string,
+  maxDaily: number
+): Promise<{ allowed: boolean; remaining: number }> {
+  const dayKey = new Date().toISOString().slice(0, 10);
+  const safeLimit = Math.max(1, Math.floor(maxDaily));
+  const res = await checkDistributedRateLimit(`ai_daily:${bucket}:${dayKey}`, safeLimit, 90000);
+  return { allowed: res.allowed, remaining: res.remaining };
 }
 
 export async function upstashReleaseLock(lockKey: string): Promise<void> {
